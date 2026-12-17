@@ -23,6 +23,8 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `odata-v4.01-json-format` | [OData JSON Format Version 4.01](https://docs.oasis-open.org/odata/odata-json-format/v4.01/os/odata-json-format-v4.01-os.html) | OASIS Standard of 11 May 2020: its HTML, and its authoritative .docx |
 | `odata-v4.01-csdl-json` | [OData CSDL JSON Representation Version 4.01](https://docs.oasis-open.org/odata/odata-csdl-json/v4.01/os/odata-csdl-json-v4.01-os.html) | OASIS Standard of 11 May 2020: its HTML, and its authoritative .docx |
 | `odata-v4.01-csdl-xml` | [OData CSDL XML Representation Version 4.01](https://docs.oasis-open.org/odata/odata-csdl-xml/v4.01/os/odata-csdl-xml-v4.01-os.html) | OASIS Standard of 11 May 2020: its HTML, and its authoritative .docx |
+| `zalando-restful-api` | [Zalando RESTful API and Event Guidelines](https://opensource.zalando.com/restful-api-guidelines/) | The page GitHub Pages serves, at a commit of the gh-pages branch |
+| `clig` | [Command Line Interface Guidelines](https://clig.dev/) | Its Markdown, at a commit of cli-guidelines/cli-guidelines |
 | `owasp-asvs` | [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0/en), Application Security Verification Standard, with the official profiles Level 1, 2 and 3 | Markdown pages and requirements JSON of `OWASP/ASVS`, at a fixed commit |
 | `slsa` | [SLSA 1.2](https://slsa.dev/spec/v1.2/), Supply-chain Levels for Software Artifacts, with the official profiles of its levels, Build L1–L3 and Source L1–L4 | Markdown pages of `slsa-framework/slsa`, at a fixed commit |
 
@@ -58,6 +60,8 @@ the reader in `tools/`. The build stops if one word is lost, added or moved. Onl
 | `aip` | `tools/markdown.py` | a group for each AIP, `aip-131`, with its `state`, dates and `category`; a control for each section, `aip-131.guidance`, with each `keyword` it sets in bold (**must**, **should not**) |
 | `cloudevents` | `tools/markdown.py` | a group for each document, a control for each section, `spec.id`, `http-protocol-binding.311-…`, named after its anchor on GitHub, with its BCP 14 `keyword`s |
 | `slsa` | `tools/markdown.py` | one for each requirement, such as `build-requirements.hosted`, with each `level` that needs it, such as `build-l2`, and its BCP 14 keywords; a group for each page |
+| `clig` | `tools/markdown.py` | a group for each chapter and for each section of Guidelines, `clig-output`; a control for each guideline that opens in bold, `clig-output.use-color-with-intention`, and for each principle of Philosophy, `clig-empathy` |
+| `zalando` | `tools/zalando.py` | one for each numbered rule, `zalando-104`, labelled `#104`, with its `keyword` (MUST, SHOULD, MAY); one for each other section, `zalando-status-code-205`, nested as the page nests them; a group for each chapter, and one for the footnotes |
 
 Left out of laws: footnotes, and the opening and closing formulas. Left out of RFCs: the front matter, the references,
 the index and the authors' addresses. Left out of WCAG: the informative introduction, summaries and appendices, and the

@@ -100,8 +100,51 @@ What lamps are.
 Lamps SHOULD be small.
 """)
 
+CLIG = ("clig", """# Lamp Guidelines
+
+A guide to lamps.
+
+## Philosophy {#philosophy}
+
+### Light first {#light-first}
+
+Light&nbsp;matters.
+
+## Guidelines {#guidelines}
+
+Things to do.
+
+### The Basics {#the-basics}
+
+A few rules.
+
+**Switch it off.**
+Save power.
+
+* at night
+
+**Keep it clean.** Dust dims.
+
+### Bulbs
+
+**Use LEDs.**
+""")
+
 
 class Pages(unittest.TestCase):
+    def test_a_clig_guideline_is_the_paragraph_that_opens_in_bold_up_to_the_next(self):
+        group = tool.convert_page(*CLIG, "clig", "https://example.org/")
+        self.assertEqual([g["id"] for g in group["groups"]], ["clig-philosophy", "clig-guidelines"])
+        principle = group["groups"][0]["controls"][0]
+        self.assertEqual((principle["id"], principle["parts"][0]["prose"]), ("clig-light-first", "Light\xa0matters."))
+        basics, bulbs = group["groups"][1]["groups"]
+        self.assertEqual(basics["parts"][0]["prose"], "A few rules.")
+        self.assertEqual([c["title"] for c in basics["controls"]], ["Switch it off.", "Keep it clean."])
+        self.assertEqual(basics["controls"][0]["parts"][0]["prose"], "Save power.\n\n* at night")
+        self.assertEqual(basics["controls"][1]["id"], "clig-the-basics.keep-it-clean")
+        self.assertEqual(bulbs["links"][0]["href"], "https://example.org/#bulbs")
+        self.assertNotIn("parts", bulbs["controls"][0])
+
     def test_a_cloudevents_document_has_a_control_for_each_section_with_its_bcp14_keywords(self):
         group = tool.convert_page(*CLOUDEVENTS, "cloudevents", "https://example.org/spec.md")
         self.assertEqual(group["title"], "Lamps - Version 1.0")

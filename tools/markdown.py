@@ -333,6 +333,78 @@ def cloudevents_page(name: str, text: str, url: str = "") -> dict:
     return group
 
 
+# ---- Command Line Interface Guidelines: a group for each chapter, a control for each guideline in bold.
+
+CLIG_ANCHOR = re.compile(r"\s*\{#([\w-]+)\}\s*$")
+CLIG_RULE = re.compile(r"^\*\*(.+?)\*\*[ \t]*\n?")
+
+
+def clig_text(text: str) -> str:
+    """The page as the site shows it: without the anchors Hugo reads from headings, and &nbsp; as the space it is."""
+    lines = [CLIG_ANCHOR.sub("", line) if line.startswith("#") else line for line in text.split("\n")]
+    return "\n".join(lines).replace("&nbsp;", "\xa0")
+
+
+def clig_guidelines(identifier: str, prose: str, unique) -> tuple[str, list[dict]]:
+    """The text before the first guideline, and each guideline: the paragraph that starts in bold, up to the next."""
+    pieces = re.split(r"\n\s*\n(?=\*\*)", "\n\n" + prose)
+    opening = pieces[0].strip()
+    controls = []
+    for piece in pieces[1:]:
+        match = CLIG_RULE.match(piece)
+        title = match[1].strip()
+        control = {"id": f"{identifier}.{token(unique(slug(title)))}", "class": "guideline", "title": title}
+        if rest := piece[match.end():].strip():
+            control["parts"] = [{"id": f"{control['id']}_smt", "name": "statement", "prose": rest}]
+        controls.append(control)
+    return opening, controls
+
+
+def clig_page(name: str, text: str, url: str = "") -> dict:
+    found = sections_of(text.replace("&nbsp;", "\xa0"))
+    if "\n".join(found[0]["lines"]).strip() or len(found) < 2 or found[1]["depth"] != 1:
+        raise Failure(f"{name}: the page does not start with its title")
+    unique = unique_names()
+    root: dict = {"id": "clig", "class": "guide", "title": found[1]["title"]}
+    if opening := "\n".join(found[1]["lines"]).strip():
+        root["parts"] = [{"id": "clig_ovw", "name": "overview", "prose": opening}]
+    chapters: list[dict] = []
+    for section in found[2:]:
+        prose = "\n".join(section["lines"]).strip()
+        named = CLIG_ANCHOR.search(section["title"])
+        title = plain(CLIG_ANCHOR.sub("", section["title"]))
+        # The anchor the page gives the heading, or the one Hugo makes from it.
+        anchor = named[1] if named else unique(slug(title))
+        identifier = f"clig-{token(anchor)}"
+        item: dict = {"id": identifier, "title": title}
+        if url:
+            item["links"] = [{"href": f"{url}#{anchor}", "rel": "reference"}]
+        if section["depth"] == 2:
+            item["class"] = "chapter"
+            if prose:
+                item["parts"] = [{"id": f"{identifier}_ovw", "name": "overview", "prose": prose}]
+            chapters.append(item)
+            continue
+        if section["depth"] != 3 or not chapters:
+            raise Failure(f"{name}: unexpected heading {section['title']!r}")
+        chapter = chapters[-1]
+        if chapter["id"] == "clig-guidelines":
+            item["class"] = "section"
+            opening, controls = clig_guidelines(identifier, prose, unique)
+            if opening:
+                item["parts"] = [{"id": f"{identifier}_ovw", "name": "overview", "prose": opening}]
+            if controls:
+                item["controls"] = controls
+            chapter.setdefault("groups", []).append(item)
+        else:
+            item["class"] = "principle"
+            if prose:
+                item["parts"] = [{"id": f"{identifier}_smt", "name": "statement", "prose": prose}]
+            chapter.setdefault("controls", []).append(item)
+    root["groups"] = chapters
+    return root
+
+
 # ---- Proof that no word was lost.
 
 def words_of(text: str) -> list[str]:
@@ -377,6 +449,8 @@ def check_words(name: str, text: str, group: dict, kind: str) -> None:
         source = aip_front(name, text)[1]
     elif kind == "cloudevents":
         source = text
+    elif kind == "clig":
+        source = clig_text(text)
     else:
         title, description, body = front_matter(name, text)
         source = f"{title}\n{description}\n{body}"
@@ -425,6 +499,8 @@ def check_against_data(groups: list[dict], data: str) -> None:
 def convert_page(name: str, text: str, kind: str, url: str = "") -> dict:
     if kind == "cloudevents":
         group = cloudevents_page(name, text, url)
+    elif kind == "clig":
+        group = clig_page(name, text, url)
     else:
         group = {"asvs": asvs_page, "slsa": slsa_page, "aip": aip_page}[kind](name, text)
     check_words(name, text, group, kind)
@@ -504,6 +580,9 @@ def summary(catalog: dict) -> str:
     groups = catalog["catalog"]["groups"]
     if groups and groups[0].get("class") == "document":
         return f"documents {len(groups)}, sections {sum(len(group.get('controls', [])) for group in groups)}, word for word"
+    if groups and groups[0].get("class") == "guide":
+        sections = [group for chapter in groups[0]["groups"] for group in chapter.get("groups", [])]
+        return f"guidelines {sum(len(group.get('controls', [])) for group in sections)}, sections {len(sections)}, word for word"
     if groups and groups[0].get("class") == "aip":
         return f"AIPs {len(groups)}, sections {sum(len(group.get('controls', [])) for group in groups)}, word for word"
     return f"requirements {sum(len(requirements_of(group)) for group in groups)}, pages {len(groups)}, word for word"
