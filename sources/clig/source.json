@@ -1,0 +1,25 @@
+{
+  "kind": "clig",
+  "uuid": "3f2f83e7-947a-59f8-a682-999d068cd719",
+  "title": "Command Line Interface Guidelines",
+  "version": "main at 697d6a29fc8c93d3981a755c0c7683507ad39c3e",
+  "modified": "2026-05-16",
+  "url": "https://clig.dev/",
+  "repository": "https://github.com/cli-guidelines/cli-guidelines.git",
+  "commit": "697d6a29fc8c93d3981a755c0c7683507ad39c3e",
+  "folder": "content",
+  "path": {
+    "clig.md": "content/_index.md"
+  },
+  "links": {
+    "clig.md": "https://clig.dev/"
+  },
+  "licence": "https://github.com/cli-guidelines/cli-guidelines/blob/697d6a29fc8c93d3981a755c0c7683507ad39c3e/LICENSE",
+  "remarks": "Material: Command Line Interface Guidelines, by Aanand Prasad, Ben Firshman, Carl Tashian and Eva Parish, from https://github.com/cli-guidelines/cli-guidelines (content/_index.md) at commit 697d6a29fc8c93d3981a755c0c7683507ad39c3e, under the Creative Commons Attribution-ShareAlike 4.0 International licence. Changes: converted from Markdown to OSCAL, words unchanged; each guideline in bold is a control. This catalog is under the same licence. Not made or endorsed by the authors.",
+  "pages": [
+    "clig"
+  ],
+  "sha256": {
+    "clig.md": "05b22ad61dee2b86a50cf5bcc97b86301a058d6520346cc9e57cba88f9879e34"
+  }
+}

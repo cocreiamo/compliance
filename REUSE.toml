@@ -86,3 +86,24 @@ path = ["catalogs/odata-*/**", "profiles/odata-*/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["OASIS Open 2020", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
 SPDX-License-Identifier = "LicenseRef-OASIS AND LicenseRef-Cocreiamo"
+
+# Zalando RESTful API and Event Guidelines: the repository licenses them under CC BY 4.0, the page declares CC BY-SA 4.0;
+# the catalog keeps the stricter. The page also carries stylesheets under the MIT licence.
+[[annotations]]
+path = "sources/zalando-restful-api/**"
+precedence = "override"
+SPDX-FileCopyrightText = "Zalando SE"
+SPDX-License-Identifier = "CC-BY-4.0 AND MIT"
+
+[[annotations]]
+path = "catalogs/zalando-restful-api/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["Zalando SE", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Command Line Interface Guidelines: under CC BY-SA 4.0, and so is their OSCAL version.
+[[annotations]]
+path = ["sources/clig/**", "catalogs/clig/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["Aanand Prasad, Ben Firshman, Carl Tashian and Eva Parish", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"

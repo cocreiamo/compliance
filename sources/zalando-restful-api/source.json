@@ -1,0 +1,13 @@
+{
+  "kind": "zalando",
+  "title": "Zalando RESTful API and Event Guidelines",
+  "version": "main at 53e2970008ca2a59321daa507030774cbcf37662, published by gh-pages commit 30784af4163293786ece552929fa1ded549f0d20",
+  "modified": "2026-12-09T09:51:36Z",
+  "canonical": "https://opensource.zalando.com/restful-api-guidelines/",
+  "copyright": "Copyright Zalando SE, published under the Creative Commons Attribution 4.0 International licence (LICENSE file of zalando/restful-api-guidelines); the page itself declares CC-BY-SA 4.0. Changes: arranged as OSCAL.",
+  "html": {
+    "file": "index.html",
+    "url": "https://raw.githubusercontent.com/zalando/restful-api-guidelines/30784af4163293786ece552929fa1ded549f0d20/index.html",
+    "sha256": "4b3a2168ca3dfddec025169ea56f0b684af78ead66d89ca95058ea47b0dbf3bc"
+  }
+}
