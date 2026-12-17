@@ -6,7 +6,7 @@
     python3 tools/build.py check          # fail if a source or a catalog was changed alone
 
 Each catalog has a folder in sources/ whose source.json says what kind of text it is, which official files
-it uses and their SHA-256. The kind chooses the reader: eurlex.py for European laws, rfc.py for RFCs.
+it uses and their SHA-256. The kind chooses the reader: eurlex.py for European laws, rfc.py for RFCs, markdown.py for ASVS and SLSA.
 """
 
 from __future__ import annotations
@@ -16,11 +16,12 @@ import json
 from pathlib import Path
 
 import eurlex
+import markdown
 import rfc
 from common import Failure, write
 
 ROOT = Path(__file__).resolve().parents[1]
-READERS = {"eur-lex": eurlex, "rfc": rfc}
+READERS = {"eur-lex": eurlex, "rfc": rfc, "asvs": markdown, "slsa": markdown}
 
 
 def catalogs(root: Path) -> dict[str, Path]:

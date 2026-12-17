@@ -1,0 +1,48 @@
+# Which licence each file has, in the form of the REUSE specification. The texts are in LICENSES/.
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Cocreiamo di Bilotta Francesco"
+SPDX-License-Identifier = "LicenseRef-Cocreiamo"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = ["sources/gdpr/**", "sources/ai-act/**", "sources/cra/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "European Union, 1998-2026"
+SPDX-License-Identifier = "LicenseRef-EUR-Lex"
+
+[[annotations]]
+path = ["catalogs/gdpr/**", "catalogs/ai-act/**", "catalogs/cra/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = "sources/rfc*/**"
+precedence = "override"
+SPDX-FileCopyrightText = "IETF Trust and the persons identified as the document authors"
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+[[annotations]]
+path = "catalogs/rfc*/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# The OSCAL version of OWASP ASVS is an adaptation of it, so it keeps its licence. Its converter is ours.
+[[annotations]]
+path = ["sources/owasp-asvs/**", "catalogs/owasp-asvs/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# The OSCAL version of SLSA keeps the licence of the specification. Its converter is ours.
+[[annotations]]
+path = ["sources/slsa/**", "catalogs/slsa/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["The SLSA Working Group", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Community-Spec-1.0"

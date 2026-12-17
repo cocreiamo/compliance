@@ -1,0 +1,4 @@
+Copyright (c) 2026 Cocreiamo di Bilotta Francesco. All rights reserved.
+
+No licence is granted to use, copy, modify or distribute this software
+without prior written permission of the copyright holder.

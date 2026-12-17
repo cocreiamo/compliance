@@ -1,0 +1,406 @@
+"""Security standards published as Markdown, word for word: OWASP ASVS and SLSA.
+
+Only the structure is added: groups, controls, identifiers and the levels that the standard gives each requirement.
+No word is written, dropped or changed: every word of a page is in its group as many times as in the page, every
+paragraph is in the page as it is, and the requirements of ASVS agree with the data that OWASP publishes beside them.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+from common import NS, Failure, sha256, verify
+
+# \w without the underscore is a letter or a number of any script.
+WORD = r"[^\W_]"
+
+
+def slug(text: str) -> str:
+    text = re.sub(r"<[^>]*>", "", text.lower())
+    return re.sub(r"\s+", "-", re.sub(r"[^\w\s-]", "", text).strip())
+
+
+def token(text: str) -> str:
+    """An OSCAL identifier starts with a letter or an underscore."""
+    name = re.sub(r"[^\w.-]", "-", text)
+    return name if re.match(r"[^\W\d]", name) else f"_{name}"
+
+
+def plain(title: str) -> str:
+    """A title as plain text: without tags, and without the link to itself that the site shows as a symbol."""
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]*>", "", title).replace("🔗", "", 1)).strip()
+
+
+def sections_of(text: str) -> list[dict]:
+    """The sections of a page: the text under each heading. A `#` inside a block of code is no heading."""
+    sections = [{"title": "", "depth": 0, "lines": []}]
+    fence = ""
+    for line in text.split("\n"):
+        mark = (re.match(r"\s*(```+|~~~+)", line) or [None, ""])[1]
+        if mark and not fence:
+            fence = mark
+        elif mark and mark.startswith(fence):
+            fence = ""
+        heading = None if fence else re.match(r"(#{1,6})\s+(.*?)\s*#*\s*$", line)
+        if heading:
+            sections.append({"title": heading[2], "depth": len(heading[1]), "lines": []})
+        else:
+            sections[-1]["lines"].append(line)
+    return sections
+
+
+def unique_names():
+    """Gives each name once: the second `example` becomes `example-2`."""
+    used: dict[str, int] = {}
+
+    def unique(name: str) -> str:
+        used[name] = used.get(name, 0) + 1
+        return name if used[name] == 1 else f"{name}-{used[name]}"
+
+    return unique
+
+
+# ---- OWASP ASVS: a chapter for each page, a table row for each requirement.
+
+ASVS_ROW = re.compile(r"^\| \*\*(\d+\.\d+\.\d+)\*\* \| (.*) \| (\d) \|\s*$")
+ASVS_TABLE_HEAD = re.compile(r"^\| # \| Description \| Level \|\s*$|^\| :---: \| :--- \| :---: \|\s*$")
+
+
+def asvs_page(name: str, text: str) -> dict:
+    found = sections_of(text)
+    chapter, sections = (found[1] if len(found) > 1 else None), found[2:]
+    if not chapter or chapter["depth"] != 1:
+        raise Failure(f"{name}: the page does not start with its title")
+    number = re.match(r"(V\d+) ", chapter["title"])
+    if number:
+        identifier = number[1].lower()
+    else:
+        bare = re.sub(r"^Appendix-", "appendix-", re.sub(r"^0x\d+-", "", name)).replace("_", "-")
+        identifier = token(slug(bare))
+    unique = unique_names()
+    group = {"id": identifier, "class": "chapter" if number else "information", "title": chapter["title"], "parts": [], "groups": []}
+    for section in [{**chapter, "title": ""}, *sections]:
+        requirement_section = re.match(r"V(\d+\.\d+) ", section["title"])
+        prose, controls = [], []
+        for line in section["lines"]:
+            if row := ASVS_ROW.match(line):
+                requirement, description, level = row.groups()
+                controls.append({
+                    "id": f"v{requirement}", "class": "requirement", "title": f"V{requirement}",
+                    "props": [{"name": "label", "value": f"V{requirement}"}, {"name": "level", "ns": NS, "value": level}],
+                    "parts": [{"id": f"v{requirement}_smt", "name": "statement", "prose": description}],
+                })
+            elif not ASVS_TABLE_HEAD.search(line):
+                prose.append(line)
+        words = "\n".join(prose).strip()
+
+        def overview(part_id: str, title: str = "") -> dict:
+            part = {"id": part_id, "name": "overview"}
+            if title:
+                part["title"] = title
+            if words:
+                part["prose"] = words
+            return part
+
+        if requirement_section:
+            section_id = f"v{requirement_section[1]}"
+            entry = {"id": section_id, "class": "section", "title": section["title"]}
+            if words:
+                entry["parts"] = [overview(f"{section_id}_ovw")]
+            entry["controls"] = controls
+            group["groups"].append(entry)
+        else:
+            if controls:
+                raise Failure(f'{name}: requirements under "{section["title"]}", which has no number')
+            if section["title"] or words:
+                group["parts"].append(overview(f"{identifier}_{unique(token(slug(section['title']) or 'intro'))}", section["title"]))
+    if not group["groups"]:
+        del group["groups"]
+    return group
+
+
+# ---- SLSA: a section for each heading, and tables in which each row is a requirement with the levels that need it.
+
+LEVEL_TABLE = re.compile(r"<th>L1\b")
+SLSA_ROW = re.compile(r'^<tr id="([^"]+)">\s*(?:<td>(.*)<td>)?\s*$')
+SLSA_LEVELS = re.compile(r"^<td>\s*(?:✓)?\s*(?:<td>\s*✓?\s*)+$")
+KEYWORDS = re.compile(r"\b(MUST NOT|MUST|SHALL NOT|SHALL|REQUIRED|SHOULD NOT|SHOULD|NOT RECOMMENDED|RECOMMENDED|MAY|OPTIONAL)\b")
+
+
+def levels_of(cells: str, track: str) -> list[str]:
+    return [f"{track}-l{index}" for index, cell in enumerate(cells.split("<td>")[1:], 1) if "✓" in cell]
+
+
+def levels_of_sections(text: str, track: str) -> dict[str, list[str]]:
+    """The levels of the requirements that are sections and not rows: the table at the start of the page names them."""
+    pattern = r'<td(?: colspan=\d)?><a href="#([^"]+)">[^<]*</a>\n\s*(<td>\s*✓?.*✓.*)\n'
+    return {anchor: levels_of(cells, track) for anchor, cells in re.findall(pattern, text)}
+
+
+def slsa_control(identifier: str, kind: str, title: str, prose: str, levels: list[str]) -> dict:
+    keywords = list(dict.fromkeys(KEYWORDS.findall(prose)))
+    props = [{"name": "level", "ns": NS, "value": value} for value in levels]
+    props += [{"name": "keyword", "ns": NS, "value": value} for value in keywords]
+    control = {"id": identifier, "class": kind, "title": title}
+    if props:
+        control["props"] = props
+    if prose:
+        control["parts"] = [{"id": f"{identifier}_smt", "name": "statement", "prose": prose}]
+    return control
+
+
+def front_matter(name: str, text: str) -> tuple[str, str, str]:
+    """Title and description of the page, which stand before its text between two lines of dashes."""
+    match = re.fullmatch(r"---\n(.*?)\n---\n(.*)", text, re.S)
+    head, body = (match[1], match[2]) if match else ("", None)
+
+    def field(key: str) -> str:
+        found = re.search(rf"^{key}:((?:.*)(?:\n[ \t]+.*)*)", head, re.M)
+        value = re.sub(r"^\s*\|\s*\n", "", found[1] if found else "", count=1)
+        return re.sub(r'^"(.*)"$', r"\1", re.sub(r"\s+", " ", value).strip())
+
+    if not head or body is None or not field("title"):
+        raise Failure(f"{name}: the page has no title")
+    return field("title"), field("description"), body
+
+
+def slsa_page(name: str, text: str) -> dict:
+    title, description, body = front_matter(name, text)
+    identifier = token(name)
+    track = name.split("-")[0]
+    named = levels_of_sections(body, track)
+    unique = unique_names()
+    controls: list[dict] = []
+    state = {"introduction": "", "in_row": False, "in_level_table": False}
+    current = {"id": f"{identifier}_int", "kind": "", "title": "", "levels": [], "text": []}
+
+    def close() -> None:
+        prose = "\n".join(current["text"]).strip()
+        if current["id"] == f"{identifier}_int":
+            state["introduction"] = prose
+        elif current["kind"] == "rest":
+            # What follows the rows belongs to the section that holds the table.
+            section = next((control for control in reversed(controls) if control["class"] == "section"), None)
+            if prose and not section:
+                raise Failure(f"{name}: this belongs to no section: {prose}")
+            if prose and section:
+                section["parts"] = [*section.get("parts", []), {"id": f"{section['id']}_smt-after", "name": "statement", "prose": prose}]
+        else:
+            controls.append(slsa_control(current["id"], current["kind"], current["title"], prose, current["levels"]))
+
+    def start(anchor: str, kind: str, heading: str, levels: list[str] | None = None) -> None:
+        close()
+        current.update(id=f"{identifier}.{token(unique(anchor))}", kind=kind, title=heading, levels=levels or [], text=[])
+
+    for section in sections_of(body):
+        heading, depth, lines = section["title"], section["depth"], section["lines"]
+        # A heading inside a row belongs to the requirement.
+        if depth > 0 and state["in_row"]:
+            current["text"].append(f"{'#' * depth} {heading}")
+        elif depth > 0:
+            anchor = slug(plain(heading))
+            start(anchor, "requirement" if anchor in named else "section", plain(heading), named.get(anchor))
+        index = 0
+        while index < len(lines):
+            line = lines[index]
+            if LEVEL_TABLE.search(line):
+                state["in_level_table"] = "<th>Requirement<th>Description" in line
+            row = SLSA_ROW.match(line) if state["in_level_table"] else None
+            if row:
+                row_title = row[2]
+                # The title can also stand on the line below.
+                if row_title is None:
+                    index += 1
+                    row_title = re.sub(r"^<td>", "", lines[index])
+                if index + 1 < len(lines) and lines[index + 1].strip() == "<td>":
+                    index += 1
+                start(row[1], "requirement", plain(row_title))
+                state["in_row"] = True
+            elif state["in_row"] and SLSA_LEVELS.search(line):
+                current["levels"] = levels_of(line, track)
+                state["in_row"] = False
+                close()
+                current.update(id="", kind="rest", title="", levels=[], text=[])
+            elif current["kind"] != "rest" or line.strip() != "</table>":
+                current["text"].append(line)
+            if "</table>" in line:
+                state["in_level_table"] = False
+            index += 1
+    if state["in_row"]:
+        raise Failure(f"{name}: {current['id']} has no levels")
+    close()
+    group = {"id": identifier, "class": "page", "title": title}
+    parts = [part for part in (
+        {"id": f"{identifier}_ovw", "name": "overview", "prose": description},
+        {"id": f"{identifier}_int", "name": "overview", "prose": state["introduction"]},
+    ) if part["prose"]]
+    if parts:
+        group["parts"] = parts
+    if controls:
+        group["controls"] = controls
+    return group
+
+
+# ---- Proof that no word was lost.
+
+def words_of(text: str) -> list[str]:
+    return re.findall(rf"{WORD}+", re.sub(r"<[^>]*>", " ", text))
+
+
+def texts_of(group: dict) -> list[str]:
+    def of_parts(parts: list[dict]) -> list[str]:
+        return [text for part in parts for text in (part.get("title", ""), part.get("prose", ""), *of_parts(part.get("parts", [])))]
+
+    out = [group["title"], *of_parts(group.get("parts", []))]
+    for control in group.get("controls", []):
+        bare_number = control["class"] == "requirement" and re.fullmatch(r"V[\d.]+", control["title"])
+        out += ["" if bare_number else control["title"], *of_parts(control.get("parts", []))]
+    for inner in group.get("groups", []):
+        out += texts_of(inner)
+    return out
+
+
+def proses_of(value) -> list[str]:
+    if isinstance(value, dict):
+        return [prose for key, inner in value.items() for prose in ([inner] if key == "prose" else proses_of(inner))]
+    if isinstance(value, list):
+        return [prose for inner in value for prose in proses_of(inner)]
+    return []
+
+
+def count(words: list[str]) -> dict[str, int]:
+    found: dict[str, int] = {}
+    for word in words:
+        found[word] = found.get(word, 0) + 1
+    return found
+
+
+def check_words(name: str, text: str, group: dict, kind: str) -> None:
+    """Every word of the page is in the group, as many times as in the page, and no other; and every paragraph is
+    in the page as it is."""
+    if kind == "asvs":
+        source = "\n".join(ASVS_ROW.sub(r"\2", line, count=1) for line in text.split("\n") if not ASVS_TABLE_HEAD.search(line))
+    else:
+        title, description, body = front_matter(name, text)
+        source = f"{title}\n{description}\n{body}"
+
+    def spaced(value: str) -> str:
+        return re.sub(r"\s+", " ", value).strip()
+
+    whole = spaced(source)
+    for paragraph in (spaced(each) for prose in proses_of(group) for each in re.split(r"\n\s*\n", prose)):
+        if paragraph not in whole:
+            raise Failure(f"{name}: this paragraph is not in the source: {paragraph}")
+    before = count(words_of(source))
+    after = count([word for text in texts_of(group) for word in words_of(text)])
+    changed = [word for word in dict.fromkeys([*before, *after]) if before.get(word) != after.get(word)]
+    if changed:
+        listed = ", ".join(f"{word} ({before.get(word, 0)} in the source, {after.get(word, 0)} in the catalog)" for word in changed[:20])
+        raise Failure(f"{name}: lost or added: {listed}")
+
+
+def requirements_of(group: dict) -> list[dict]:
+    own = [control for control in group.get("controls", []) if control["class"] == "requirement"]
+    return own + [control for inner in group.get("groups", []) for control in requirements_of(inner)]
+
+
+def check_against_data(groups: list[dict], data: str) -> None:
+    """ASVS also publishes its requirements as data: the two must agree."""
+    def rows(items: list[dict]) -> list[str]:
+        out = []
+        for item in items:
+            if "Items" in item:
+                out += rows(item["Items"])
+            else:
+                out.append(f"{item['Shortcode']}|{item.get('L')}|{' '.join(words_of(item.get('Description', '')))}")
+        return out
+
+    published = rows(json.loads(data)["Requirements"])
+    converted = []
+    for control in (control for group in groups for control in requirements_of(group)):
+        level = next((prop["value"] for prop in control.get("props", []) if prop["name"] == "level"), None)
+        converted.append(f"{control['title']}|{level}|{' '.join(words_of(control['parts'][0]['prose']))}")
+    different = [row for row in published if row not in converted] + [row for row in converted if row not in published]
+    if different or len(published) != len(converted):
+        raise Failure("the requirements differ from the published data:\n" + "\n".join(different[:10]))
+
+
+def convert_page(name: str, text: str, kind: str) -> dict:
+    group = (asvs_page if kind == "asvs" else slsa_page)(name, text)
+    check_words(name, text, group, kind)
+    return group
+
+
+def check_identifiers(groups: list[dict]) -> None:
+    seen: set[str] = set()
+
+    def visit(value) -> None:
+        if isinstance(value, list):
+            for inner in value:
+                visit(inner)
+        elif isinstance(value, dict):
+            identifier = value.get("id")
+            if identifier is not None and (identifier in seen or not re.fullmatch(r"[^\W\d][\w.-]*", identifier)):
+                raise Failure(f"the identifier {identifier} is not valid or is there twice")
+            if identifier is not None:
+                seen.add(identifier)
+            for inner in value.values():
+                visit(inner)
+
+    visit(groups)
+
+
+def build(name: str, facts: dict, folder: Path) -> dict:
+    files = {path.name for path in folder.iterdir() if path.name != "source.json"}
+    for file in sorted(files | set(facts["sha256"])):
+        if file not in files:
+            raise Failure(f"{file} is in source.json but not in sources/{name}")
+        if file not in facts["sha256"]:
+            raise Failure(f"{file} is in sources/{name} but not in source.json")
+        verify(folder / file, facts["sha256"][file])
+    pages = sorted(file.removesuffix(".md") for file in files if file.endswith(".md"))
+    order = facts.get("pages") or pages
+    if sorted(order) != pages:
+        raise Failure("the list of pages and the files differ")
+    groups = [convert_page(page, (folder / f"{page}.md").read_text(encoding="utf-8"), facts["kind"]) for page in order]
+    if "requirements.json" in files:
+        check_against_data(groups, (folder / "requirements.json").read_text(encoding="utf-8"))
+    check_identifiers(groups)
+    return {
+        "catalog": {
+            "uuid": facts["uuid"],
+            "metadata": {
+                "title": facts["title"],
+                "last-modified": f"{facts['modified']}T00:00:00Z",
+                "version": facts["version"],
+                "oscal-version": "1.1.2",
+                "props": [
+                    {"name": "source-commit", "ns": NS, "value": facts["commit"]},
+                    *({"name": "source-sha256", "ns": NS, "value": value, "remarks": file} for file, value in facts["sha256"].items()),
+                ],
+                "links": [{"href": facts["url"], "rel": "canonical"}, {"href": facts["licence"], "rel": "license"}],
+                "remarks": facts["remarks"],
+            },
+            "groups": groups,
+        }
+    }
+
+
+def fetch(name: str, facts: dict, folder: Path) -> None:
+    """Take the pages again from the commit that source.json names, and record their SHA-256."""
+    with tempfile.TemporaryDirectory() as work:
+        subprocess.run(["git", "clone", "--quiet", "--filter=blob:none", "--no-checkout", facts["repository"], work], check=True)
+        subprocess.run(["git", "-C", work, "checkout", "--quiet", facts["commit"]], check=True)
+        for file in facts["sha256"]:
+            content = (Path(work) / facts["path"].get(file, f"{facts['folder']}/{file}")).read_bytes()
+            (folder / file).write_bytes(content)
+            facts["sha256"][file] = sha256(content)
+
+
+def summary(catalog: dict) -> str:
+    groups = catalog["catalog"]["groups"]
+    return f"requirements {sum(len(requirements_of(group)) for group in groups)}, pages {len(groups)}, word for word"
