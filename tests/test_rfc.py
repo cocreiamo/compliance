@@ -1,0 +1,129 @@
+"""Run: python3 -m unittest discover tests"""
+
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import build as tool  # noqa: E402
+from common import Failure  # noqa: E402
+
+XML = """<?xml version='1.0' encoding='utf-8'?>
+<rfc number="9205" version="3">
+<middle>
+<section pn="section-1"><name>Lamps</name>
+<t pn="section-1-1">Lamps <bcp14>MUST</bcp14> be tested; see <xref target="LIGHT" derivedContent="LIGHT"/>.</t>
+<ul pn="section-1-2"><li><t pn="section-1-2.1">white,</t></li><li>yellow.</li></ul>
+<section pn="section-1.1"><name>Testing</name>
+<dl pn="section-1.1-1"><dt>Colour:</dt><dd>See <xref target="LIGHT" section="4.2" sectionFormat="comma" derivedContent="LIGHT"/> and <xref target="section-1" derivedContent="Section 1"/>.</dd></dl>
+<t pn="section-1.1-2">Write to <eref target="mailto:lamps@example.org" brackets="angle"/> or read <xref target="LIGHT" section="3" sectionFormat="of" derivedContent="LIGHT"/>.</t>
+</section>
+</section>
+</middle>
+<back><references><reference anchor="LIGHT"/></references></back>
+</rfc>
+"""
+
+TXT = """RFC 9205                Building Protocols with HTTP               June 2022
+
+1.  Lamps
+
+   Lamps MUST be tested; see [LIGHT].
+
+   *  white,
+
+   *  yellow.
+
+1.1.  Testing
+
+   Colour:  See [LIGHT], Section 4.2 and Section 1.
+
+   Write to <mailto:lamps@example.org> or read Section 3 of [LIGHT].
+
+2.  References
+"""
+
+
+class Repository(unittest.TestCase):
+    """The tool on a small RFC in a temporary folder."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        self.sources = self.root / "sources/rfc9205"
+        self.sources.mkdir(parents=True)
+        self.save(XML, TXT)
+
+    def save(self, xml, txt, *, register=True):
+        (self.sources / "rfc9205.xml").write_text(xml, encoding="utf-8")
+        (self.sources / "rfc9205.txt").write_text(txt, encoding="utf-8")
+        if register:
+            facts = {
+                "kind": "rfc", "rfc": 9205, "series": "BCP 56", "title": "Lamps", "modified": "2022-06-08T09:57:04Z",
+                "canonical": "https://example.org/rfc9205", "sections": 1,
+                "xml": {"file": "rfc9205.xml", "url": "", "sha256": hashlib.sha256(xml.encode()).hexdigest()},
+                "txt": {"file": "rfc9205.txt", "url": "", "sha256": hashlib.sha256(txt.encode()).hexdigest()},
+            }
+            (self.sources / "source.json").write_text(json.dumps(facts), encoding="utf-8")
+
+    def catalog(self):
+        return json.loads((self.root / "catalogs/rfc9205/catalog.json").read_text(encoding="utf-8"))["catalog"]
+
+    def controls(self):
+        return {control["id"]: control for group in self.catalog()["groups"] for control in group["controls"]}
+
+    def test_each_paragraph_is_a_control_named_after_its_official_anchor(self):
+        tool.run(self.root, "build", [])
+        self.assertEqual([g["title"] for g in self.catalog()["groups"]], ["1. Lamps", "1.1. Testing"])
+        controls = self.controls()
+        self.assertEqual(list(controls), ["rfc9205-1-1", "rfc9205-1-2", "rfc9205-1.1-1", "rfc9205-1.1-2"])
+        first = controls["rfc9205-1-1"]
+        self.assertEqual(first["props"], [{"name": "label", "value": "Section 1, paragraph 1"}])
+        self.assertEqual(first["links"][0]["href"], "https://www.rfc-editor.org/rfc/rfc9205#section-1-1")
+        self.assertEqual(first["parts"][0]["prose"], "Lamps MUST be tested; see [LIGHT].")
+
+    def test_list_items_are_parts(self):
+        tool.run(self.root, "build", [])
+        items = self.controls()["rfc9205-1-2"]["parts"][0]["parts"]
+        self.assertEqual([item["prose"] for item in items], ["white,", "yellow."])
+        term = self.controls()["rfc9205-1.1-1"]["parts"][0]["parts"][0]
+        self.assertEqual(term["props"], [{"name": "label", "value": "Colour:"}])
+
+    def test_references_are_written_as_in_the_plain_text(self):
+        tool.run(self.root, "build", [])
+        self.assertEqual(self.controls()["rfc9205-1.1-1"]["parts"][0]["parts"][0]["prose"],
+                         "See [LIGHT], Section 4.2 and Section 1.")
+        self.assertEqual(self.controls()["rfc9205-1.1-2"]["parts"][0]["prose"],
+                         "Write to <mailto:lamps@example.org> or read Section 3 of [LIGHT].")
+
+    def test_a_word_missing_from_the_plain_text_stops_the_build(self):
+        self.save(XML, TXT.replace("Lamps MUST be tested", "Lamps MUST be checked"))
+        with self.assertRaisesRegex(Failure, "official"):
+            tool.run(self.root, "build", [])
+
+    def test_a_source_changed_alone_stops_the_build(self):
+        self.save(XML.replace("yellow", "red"), TXT, register=False)
+        with self.assertRaisesRegex(Failure, "SHA-256"):
+            tool.run(self.root, "build", [])
+
+    def test_check_fails_when_the_catalog_was_edited(self):
+        tool.run(self.root, "build", [])
+        target = self.root / "catalogs/rfc9205/catalog.json"
+        target.write_text(target.read_text(encoding="utf-8").replace("white", "black"), encoding="utf-8")
+        with self.assertRaisesRegex(Failure, "run build"):
+            tool.run(self.root, "check", [])
+
+    def test_the_catalog_is_the_same_every_time(self):
+        tool.run(self.root, "build", [])
+        first = (self.root / "catalogs/rfc9205/catalog.json").read_bytes()
+        tool.run(self.root, "build", [])
+        self.assertEqual(first, (self.root / "catalogs/rfc9205/catalog.json").read_bytes())
+
+
+if __name__ == "__main__":
+    unittest.main()

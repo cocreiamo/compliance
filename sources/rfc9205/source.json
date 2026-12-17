@@ -1,0 +1,19 @@
+{
+  "kind": "rfc",
+  "rfc": 9205,
+  "series": "BCP 56",
+  "title": "Building Protocols with HTTP",
+  "modified": "2022-06-08T09:57:04Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc9205",
+  "sections": 6,
+  "xml": {
+    "file": "rfc9205.xml",
+    "url": "https://www.rfc-editor.org/rfc/rfc9205.xml",
+    "sha256": "02d57b865e6e1794d2b2ea18c30b6db396868aa260fd8250f48c81a4bc9e28ab"
+  },
+  "txt": {
+    "file": "rfc9205.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc9205.txt",
+    "sha256": "43f73e1abf672f4183892a022efe9e71fd40d2def597e546cfb3c035990e2675"
+  }
+}

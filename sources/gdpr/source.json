@@ -1,0 +1,20 @@
+{
+  "kind": "eur-lex",
+  "celex": "02016R0679-20160504",
+  "regulation": "Regulation (EU) 2016/679",
+  "title": "General Data Protection Regulation",
+  "modified": "2016-05-04T00:00:00Z",
+  "eli": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+  "articles": 99,
+  "sha256": "a681ff22f32f125749af6e96947224369efc132edb8a95b12637e357df1056de",
+  "acts": [
+    {
+      "id": "recital",
+      "celex": "32016R0679",
+      "regulation": "Regulation (EU) 2016/679",
+      "recitals": 173,
+      "file": "gdpr-original.xhtml",
+      "sha256": "962539af03738bf552319ff4ce42d69e5f95a576307c4dfed7bf87e81b646b9d"
+    }
+  ]
+}

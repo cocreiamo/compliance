@@ -1,0 +1,17 @@
+Tools, tests and arrangement of the catalogs:
+Copyright (c) 2026 Cocreiamo di Bilotta Francesco. All rights reserved.
+
+No licence is granted to use, copy, modify or distribute them
+without prior written permission of the copyright holder.
+
+The official texts, in sources/ and quoted in catalogs/, are not ours and the
+reservation above does not cover them. Each may be reused under its own terms:
+
+- European laws (sources/gdpr, sources/ai-act, sources/cra):
+  © European Union, https://eur-lex.europa.eu, 1998-2026.
+  https://eur-lex.europa.eu/content/legal-notice/legal-notice.html
+
+- RFCs (sources/rfc*):
+  Copyright (c) IETF Trust and the persons identified as the document authors.
+  BCP 78 and the IETF Trust's Legal Provisions Relating to IETF Documents:
+  https://trustee.ietf.org/license-info

@@ -1,0 +1,154 @@
+"""Run: python3 -m unittest discover tests"""
+
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import build as tool  # noqa: E402
+import eurlex  # noqa: E402
+
+LAW = """<html xmlns="http://www.w3.org/1999/xhtml"><body>
+<div class="eli-subdivision" id="art_1"><p class="title-article-norm">Article 1</p>
+<div class="eli-title"><p class="stitle-article-norm">Lamps</p></div>
+<div class="norm"><span class="no-parag">1. </span><div class="norm inline-element">
+<p class="norm inline-element">A seller shall:</p>
+<div class="grid-container grid-list"><div class="list grid-list-column-1"><span>(a) </span></div>
+<div class="grid-list-column-2"><p class="norm">test each lamp;<a><span class="superscript">3</span></a></p></div></div>
+<div class="grid-container grid-list"><div class="list grid-list-column-1"><span>(b) </span></div>
+<div class="grid-list-column-2"><p class="norm">keep the result.</p></div></div></div></div>
+<div class="norm"><span class="no-parag">1a. </span><div class="norm inline-element">Paragraph 1 does not apply to candles.</div></div>
+</div>
+<div class="eli-subdivision" id="art_1a"><p class="title-article-norm">Article 1a</p>
+<div class="eli-title"><p class="stitle-article-norm">Change of another law</p></div>
+<p class="norm">The following paragraph is added:</p>
+<div class="norm"><span class="no-parag">‘5. </span><div class="norm inline-element">Lamps are goods.’</div></div>
+</div>
+<div id="anx_I"><p class="title-annex-1">ANNEX I</p>
+<p class="title-annex-2">COLOURS</p>
+<p class="norm">White and yellow.</p></div>
+</body></html>"""
+
+ORIGINAL = """<html xmlns="http://www.w3.org/1999/xhtml"><body>
+<div id="rct_1"><table><tr><td><p>(1)</p></td> <td><p>Dark rooms are dangerous <a>(<span class="oj-super oj-note-tag">1</span>)</a>.</p></td></tr></table></div>
+</body></html>"""
+
+
+class Repository(unittest.TestCase):
+    """The tool on a small law in a temporary folder."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        self.sources = self.root / "sources/lamps"
+        self.sources.mkdir(parents=True)
+        self.save(LAW)
+
+    def save(self, text, *, register=True):
+        source = text.encode("utf-8")
+        (self.sources / "lamps.xhtml").write_bytes(source)
+        if register:
+            facts = {
+                "kind": "eur-lex",
+                "celex": "02000R0001-20000101",
+                "regulation": "Regulation (EU) 2000/1",
+                "title": "Lamps Act",
+                "modified": "2000-01-01T00:00:00Z",
+                "eli": "https://example.org/lamps",
+                "articles": 2,
+                "sha256": hashlib.sha256(source).hexdigest(),
+                "acts": [{
+                    "id": "recital", "celex": "32000R0001", "regulation": "Regulation (EU) 2000/1", "recitals": 1,
+                    "file": "lamps-original.xhtml", "sha256": hashlib.sha256(ORIGINAL.encode("utf-8")).hexdigest(),
+                }],
+            }
+            (self.sources / "lamps-original.xhtml").write_text(ORIGINAL, encoding="utf-8")
+            (self.sources / "source.json").write_text(json.dumps(facts), encoding="utf-8")
+
+    def run_tool(self, command):
+        return tool.run(self.root, command, [])
+
+    def catalog(self):
+        return json.loads((self.root / "catalogs/lamps/catalog.json").read_text(encoding="utf-8"))["catalog"]
+
+    def controls(self):
+        return {control["id"]: control for group in self.catalog()["groups"] for control in group["controls"]}
+
+    def test_each_paragraph_is_a_control_with_its_points(self):
+        self.run_tool("build")
+        self.assertEqual(list(self.controls()), ["lamps-recital-1", "lamps-1.1", "lamps-1.1a", "lamps-1a", "lamps-annex-i"])
+        statement = self.controls()["lamps-1.1"]["parts"][0]
+        self.assertEqual(statement["prose"], "A seller shall:")
+        self.assertEqual([part["prose"] for part in statement["parts"]], ["test each lamp;", "keep the result."])
+
+    def test_a_paragraph_quoted_from_another_law_stays_inside_its_article(self):
+        self.run_tool("build")
+        self.assertIn("‘5. Lamps are goods.’", json.dumps(self.controls()["lamps-1a"], ensure_ascii=False))
+
+    def test_a_recital_is_marked_as_such_and_loses_its_footnote_number(self):
+        self.run_tool("build")
+        recital = self.controls()["lamps-recital-1"]
+        self.assertEqual(recital["class"], "recital")
+        self.assertEqual(recital["parts"][0]["prose"], "Dark rooms are dangerous.")
+
+    def test_the_catalog_names_the_source_it_comes_from(self):
+        self.run_tool("build")
+        expected = hashlib.sha256(LAW.encode("utf-8")).hexdigest()
+        self.assertEqual(self.catalog()["metadata"]["props"][0]["value"], expected)
+
+    def test_a_built_catalog_passes_the_check(self):
+        self.run_tool("build")
+        self.assertEqual(self.run_tool("check"), ["lamps: controls 4, recitals 1, word for word"])
+
+    def test_a_changed_source_changes_the_catalog(self):
+        self.run_tool("build")
+        self.save(LAW.replace("test each lamp", "test every lamp"))
+        with self.assertRaisesRegex(tool.Failure, "lamps: the catalog is not what the source gives"):
+            self.run_tool("check")
+        self.run_tool("build")
+        self.assertIn("test every lamp", json.dumps(self.catalog()))
+
+    def test_a_source_changed_without_its_hash_is_refused(self):
+        self.save(LAW.replace("yellow", "red"), register=False)
+        with self.assertRaisesRegex(tool.Failure, "lamps: lamps.xhtml has SHA-256"):
+            self.run_tool("build")
+
+    def test_a_catalog_changed_by_hand_is_refused(self):
+        self.run_tool("build")
+        path = self.root / "catalogs/lamps/catalog.json"
+        path.write_text(path.read_text(encoding="utf-8").replace("keep the result", "keep no result"), encoding="utf-8")
+        with self.assertRaisesRegex(tool.Failure, "the catalog is not what the source gives"):
+            self.run_tool("check")
+
+    def test_a_lost_word_stops_the_build(self):
+        lossy = eurlex.annex
+        self.addCleanup(setattr, eurlex, "annex", lossy)
+
+        def without_last_item(law, node):
+            group = lossy(law, node)
+            group["controls"][0]["parts"][0].pop("parts", None)
+            group["controls"][0]["parts"][0]["prose"] = "White."
+            return group
+
+        eurlex.annex = without_last_item
+        with self.assertRaisesRegex(tool.Failure, "official"):
+            self.run_tool("build")
+
+    def test_a_missing_article_stops_the_build(self):
+        self.save(LAW.replace('id="art_1a"', 'id="other"'))
+        with self.assertRaisesRegex(tool.Failure, "expected 2 articles, found 1"):
+            self.run_tool("build")
+
+
+class PublishedCatalogs(unittest.TestCase):
+    def test_every_catalog_is_what_its_source_gives(self):
+        self.assertEqual(len(tool.run(ROOT, "check", [])), len(tool.catalogs(ROOT)))
+
+
+if __name__ == "__main__":
+    unittest.main()

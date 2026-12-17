@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Turn official texts into OSCAL catalogs, word for word.
+
+    python3 tools/build.py fetch gdpr     # download the official texts of a catalog into its sources/
+    python3 tools/build.py build          # generate every catalog from its sources/
+    python3 tools/build.py check          # fail if a source or a catalog was changed alone
+
+Each catalog has a folder in sources/ whose source.json says what kind of text it is, which official files
+it uses and their SHA-256. The kind chooses the reader: eurlex.py for European laws, rfc.py for RFCs.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import eurlex
+import rfc
+from common import Failure, write
+
+ROOT = Path(__file__).resolve().parents[1]
+READERS = {"eur-lex": eurlex, "rfc": rfc}
+
+
+def catalogs(root: Path) -> dict[str, Path]:
+    return {path.parent.name: path for path in sorted((root / "sources").glob("*/source.json"))}
+
+
+def run(root: Path, command: str, wanted: list[str]) -> list[str]:
+    """Do one command for the wanted catalogs, or for all of them. Returns one line for each catalog."""
+    known = catalogs(root)
+    if unknown := set(wanted) - set(known):
+        raise Failure(f"no such catalog: {', '.join(sorted(unknown))}")
+    report = []
+    for name in wanted or known:
+        register = known[name]
+        facts = json.loads(register.read_text(encoding="utf-8"))
+        if facts.get("kind") not in READERS:
+            raise Failure(f"{name}: unknown kind {facts.get('kind')!r} in source.json")
+        reader = READERS[facts["kind"]]
+        target = root / "catalogs" / name / "catalog.json"
+        if command == "fetch":
+            reader.fetch(name, facts, register.parent)
+            register.write_text(write(facts), encoding="utf-8")
+            report.append(f"{name}: saved, now run build")
+            continue
+        try:
+            catalog = reader.build(name, facts, register.parent)
+        except Failure as failure:
+            raise Failure(f"{name}: {failure}") from None
+        if command == "build":
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(write(catalog), encoding="utf-8")
+        elif not target.exists() or target.read_text(encoding="utf-8") != write(catalog):
+            raise Failure(f"{name}: the catalog is not what the source gives, run build")
+        report.append(f"{name}: {reader.summary(catalog)}")
+    return report
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("command", choices=["fetch", "build", "check"])
+    parser.add_argument("catalog", nargs="*", help="folders of sources/; all of them if none is given")
+    arguments = parser.parse_args()
+    try:
+        print("\n".join(run(ROOT, arguments.command, arguments.catalog)))
+    except Failure as failure:
+        raise SystemExit(f"FAIL: {failure}") from None
+
+
+if __name__ == "__main__":
+    main()

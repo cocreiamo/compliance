@@ -1,0 +1,20 @@
+{
+  "kind": "eur-lex",
+  "celex": "02024R2847-20241120",
+  "regulation": "Regulation (EU) 2024/2847",
+  "title": "Cyber Resilience Act",
+  "modified": "2024-11-20T00:00:00Z",
+  "eli": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng",
+  "articles": 71,
+  "sha256": "55e0efc4c6451553c7d440d45691bf49fbd2ea57406c88fb631ec84a88e4b8c3",
+  "acts": [
+    {
+      "id": "recital",
+      "celex": "32024R2847",
+      "regulation": "Regulation (EU) 2024/2847",
+      "recitals": 130,
+      "file": "cra-original.xhtml",
+      "sha256": "fe0cca4a0caec50e7cf5a91432b94a19b211f86be8584fdba56372bdcea571ed"
+    }
+  ]
+}

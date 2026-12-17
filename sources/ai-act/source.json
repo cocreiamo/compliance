@@ -1,0 +1,28 @@
+{
+  "kind": "eur-lex",
+  "celex": "02024R1689-20260727",
+  "regulation": "Regulation (EU) 2024/1689",
+  "title": "Artificial Intelligence Act",
+  "modified": "2026-07-27T00:00:00Z",
+  "eli": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+  "articles": 119,
+  "sha256": "5e7719f77e8a606b257dc25958ee3222c4383300a5a34270a5b850a2ce8b8715",
+  "acts": [
+    {
+      "id": "recital",
+      "celex": "32024R1689",
+      "regulation": "Regulation (EU) 2024/1689",
+      "recitals": 180,
+      "file": "ai-act-original.xhtml",
+      "sha256": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a"
+    },
+    {
+      "id": "2026-recital",
+      "celex": "32026R1744",
+      "regulation": "Regulation (EU) 2026/1744",
+      "recitals": 47,
+      "file": "ai-act-amendment-2026.xhtml",
+      "sha256": "9d754652b867722807e4219c85912ce354233e58a1b4eb8c7752b4d1922993db"
+    }
+  ]
+}
