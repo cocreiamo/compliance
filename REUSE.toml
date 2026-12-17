@@ -35,14 +35,14 @@ SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
 
 # The OSCAL version of OWASP ASVS is an adaptation of it, so it keeps its licence. Its converter is ours.
 [[annotations]]
-path = ["sources/owasp-asvs/**", "catalogs/owasp-asvs/**"]
+path = ["sources/owasp-asvs/**", "catalogs/owasp-asvs/**", "profiles/owasp-asvs-*/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["The OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
 # The OSCAL version of SLSA keeps the licence of the specification. Its converter is ours.
 [[annotations]]
-path = ["sources/slsa/**", "catalogs/slsa/**"]
+path = ["sources/slsa/**", "catalogs/slsa/**", "profiles/slsa-*/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["The SLSA Working Group", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "Community-Spec-1.0"

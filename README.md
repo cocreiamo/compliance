@@ -17,8 +17,8 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `google-aip` | [Google AIPs](https://google.aip.dev/general), API Improvement Proposals, the general ones | Markdown pages of `aip-dev/google.aip.dev`, at a fixed commit |
 | `cloudevents` | [CloudEvents 1.0.2](https://github.com/cloudevents/spec/tree/v1.0.2/cloudevents): the specification, the JSON Event Format and the HTTP Protocol Binding | Markdown of `cloudevents/spec`, tag `v1.0.2` |
 | `odata-v4.01-protocol` | [OData Version 4.01. Part 1: Protocol](https://docs.oasis-open.org/odata/odata/v4.01/os/part1-protocol/odata-v4.01-os-part1-protocol.html), with the official profiles of its six conformance levels (4.0 and 4.01: Minimal, Intermediate, Advanced) | OASIS Standard of 23 April 2020: its HTML, and its authoritative .docx |
-| `owasp-asvs` | [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0/en), Application Security Verification Standard | Markdown pages and requirements JSON of `OWASP/ASVS`, at a fixed commit |
-| `slsa` | [SLSA 1.2](https://slsa.dev/spec/v1.2/), Supply-chain Levels for Software Artifacts | Markdown pages of `slsa-framework/slsa`, at a fixed commit |
+| `owasp-asvs` | [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0/en), Application Security Verification Standard, with the official profiles Level 1, 2 and 3 | Markdown pages and requirements JSON of `OWASP/ASVS`, at a fixed commit |
+| `slsa` | [SLSA 1.2](https://slsa.dev/spec/v1.2/), Supply-chain Levels for Software Artifacts, with the official profiles of its levels, Build L1–L3 and Source L1–L4 | Markdown pages of `slsa-framework/slsa`, at a fixed commit |
 
 ## Rules
 
