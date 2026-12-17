@@ -73,3 +73,16 @@ path = ["sources/cloudevents/**", "catalogs/cloudevents/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["The CloudEvents Authors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "Apache-2.0"
+
+# OASIS specifications: copied in part under the OASIS notice, which each catalog carries.
+[[annotations]]
+path = "sources/odata-*/**"
+precedence = "override"
+SPDX-FileCopyrightText = "OASIS Open 2020"
+SPDX-License-Identifier = "LicenseRef-OASIS"
+
+[[annotations]]
+path = ["catalogs/odata-*/**", "profiles/odata-*/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["OASIS Open 2020", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-OASIS AND LicenseRef-Cocreiamo"
