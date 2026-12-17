@@ -13,6 +13,7 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `rfc9457` | [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457), Problem Details for HTTP APIs | XML and plain text of the RFC Editor |
 | `rfc9745` | [RFC 9745](https://www.rfc-editor.org/rfc/rfc9745), The Deprecation HTTP Response Header Field | XML and plain text of the RFC Editor |
 | `rfc8594` | [RFC 8594](https://www.rfc-editor.org/rfc/rfc8594), The Sunset HTTP Header Field | plain text of the RFC Editor, its only official form |
+| `wcag22` | [WCAG 2.2](https://www.w3.org/TR/2024/REC-WCAG22-20241212/), Web Content Accessibility Guidelines, with the official profiles Level A, AA and AAA | the W3C Recommendation of 12 December 2024, and its `wcag.json` |
 | `owasp-asvs` | [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0/en), Application Security Verification Standard | Markdown pages and requirements JSON of `OWASP/ASVS`, at a fixed commit |
 | `slsa` | [SLSA 1.2](https://slsa.dev/spec/v1.2/), Supply-chain Levels for Software Artifacts | Markdown pages of `slsa-framework/slsa`, at a fixed commit |
 
@@ -42,11 +43,13 @@ the reader in `tools/`. The build stops if one word is lost, added or moved. Onl
 | `eur-lex` | `tools/eurlex.py` | one for each paragraph, with its points as parts: `gdpr-17.2`, `ai-act-4a.1`, `cra-annex-i`; recitals have the class `recital`, such as `gdpr-recital-26` |
 | `rfc` | `tools/rfc.py` | one for each paragraph of the body, named after its official anchor: `rfc9205-4.1-4` is Section 4.1, paragraph 4; the words are also compared with the official plain text, where `broken` in `source.json` names the words it breaks across lines (`Aut\|hors`); tables and figures are `rfc9110-table-1`, `rfc9110-figure-1` |
 | `rfc-text` | `tools/rfctext.py` | for RFCs older than their XML: one for each block of the official plain text, named by section and place, `rfc8594-3-2`, counted here since there is no official anchor; a paragraph cut by a page break is joined again |
+| `wcag` | `tools/wcag.py` | one for each success criterion, `wcag-1.4.3`, with its `level` and a group for each principle and guideline; each section of Conformance, `wcag-5.2.1`, each term of the Glossary, `wcag-term-web-page-s`, and the Input Purposes, `wcag-7`; criteria and terms are also compared with the `wcag.json` of the W3C. The profiles `wcag22-level-a`, `-aa` and `-aaa` are the conformance levels of section 5.2.1 |
 | `asvs` | `tools/markdown.py` | one for each requirement, such as `v15.2.4`, with its `level`; a group for each chapter and section; the requirements are also compared with the JSON that OWASP publishes |
 | `slsa` | `tools/markdown.py` | one for each requirement, such as `build-requirements.hosted`, with each `level` that needs it, such as `build-l2`, and its BCP 14 keywords; a group for each page |
 
 Left out of laws: footnotes, and the opening and closing formulas. Left out of RFCs: the front matter, the references,
-the index and the authors' addresses.
+the index and the authors' addresses. Left out of WCAG: the informative introduction, summaries and appendices, and the
+links to the Understanding documents.
 
 This is not legal advice. Only the Official Journal of the European Union is authentic for the laws. None of the
 publishers has any part in this project, nor endorses it.
@@ -55,4 +58,5 @@ publishers has any part in this project, nor endorses it.
 
 Our tools and tests: © Cocreiamo di Bilotta Francesco, all rights reserved. Each text keeps its own licence, and so
 does a catalog that quotes it: `REUSE.toml` says which licence each file has, and `LICENSES/` holds their texts. The
+catalogs of WCAG keep the notice that the W3C Document License asks for. The
 catalogs of ASVS (CC BY-SA 4.0) and SLSA (Community Specification License 1.0) are under the licence of their standard.

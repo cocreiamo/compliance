@@ -6,7 +6,8 @@
     python3 tools/build.py check          # fail if a source or a catalog was changed alone
 
 Each catalog has a folder in sources/ whose source.json says what kind of text it is, which official files
-it uses and their SHA-256. The kind chooses the reader: eurlex.py for European laws, rfc.py for RFCs, rfctext.py for RFCs older than their XML, markdown.py for ASVS and SLSA.
+it uses and their SHA-256. The kind chooses the reader: eurlex.py for European laws, rfc.py for RFCs, rfctext.py for RFCs older than their XML, markdown.py for ASVS and SLSA, wcag.py for WCAG.
+A reader that has profiles() also gives the official profiles, written to profiles/<id>/profile.json.
 """
 
 from __future__ import annotations
@@ -19,10 +20,11 @@ import eurlex
 import markdown
 import rfc
 import rfctext
+import wcag
 from common import Failure, write
 
 ROOT = Path(__file__).resolve().parents[1]
-READERS = {"eur-lex": eurlex, "rfc": rfc, "rfc-text": rfctext, "asvs": markdown, "slsa": markdown}
+READERS = {"eur-lex": eurlex, "rfc": rfc, "rfc-text": rfctext, "asvs": markdown, "slsa": markdown, "wcag": wcag}
 
 
 def catalogs(root: Path) -> dict[str, Path]:
@@ -51,11 +53,17 @@ def run(root: Path, command: str, wanted: list[str]) -> list[str]:
             catalog = reader.build(name, facts, register.parent)
         except Failure as failure:
             raise Failure(f"{name}: {failure}") from None
-        if command == "build":
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(write(catalog), encoding="utf-8")
-        elif not target.exists() or target.read_text(encoding="utf-8") != write(catalog):
-            raise Failure(f"{name}: the catalog is not what the source gives, run build")
+        outputs = {target: catalog}
+        if hasattr(reader, "profiles"):
+            for profile, content in reader.profiles(name, facts, catalog).items():
+                outputs[root / "profiles" / profile / "profile.json"] = content
+        for path, content in outputs.items():
+            if command == "build":
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(write(content), encoding="utf-8")
+            elif not path.exists() or path.read_text(encoding="utf-8") != write(content):
+                what = "the catalog" if path == target else f"the profile {path.parent.name}"
+                raise Failure(f"{name}: {what} is not what the source gives, run build")
         report.append(f"{name}: {reader.summary(catalog)}")
     return report
 

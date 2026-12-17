@@ -46,3 +46,16 @@ path = ["sources/slsa/**", "catalogs/slsa/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["The SLSA Working Group", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "Community-Spec-1.0"
+
+# WCAG: the Recommendation is the W3C's; a catalog and its profiles quote it in an arrangement of ours.
+[[annotations]]
+path = "sources/wcag*/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2020-2024 World Wide Web Consortium"
+SPDX-License-Identifier = "LicenseRef-W3C-Document"
+
+[[annotations]]
+path = ["catalogs/wcag*/**", "profiles/wcag*/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2020-2024 World Wide Web Consortium", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-W3C-Document AND LicenseRef-Cocreiamo"
