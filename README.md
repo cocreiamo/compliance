@@ -9,6 +9,8 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `ai-act` | Artificial Intelligence Act, [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), with the changes of Regulation (EU) 2026/1744 | consolidated text CELEX 02024R1689-20260727 |
 | `cra` | Cyber Resilience Act, [Regulation (EU) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng) | consolidated text CELEX 02024R2847-20241120 |
 | `rfc9205` | [RFC 9205](https://www.rfc-editor.org/rfc/rfc9205), Building Protocols with HTTP (BCP 56) | XML and plain text of the RFC Editor |
+| `owasp-asvs` | [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0/en), Application Security Verification Standard | Markdown pages and requirements JSON of `OWASP/ASVS`, at a fixed commit |
+| `slsa` | [SLSA 1.2](https://slsa.dev/spec/v1.2/), Supply-chain Levels for Software Artifacts | Markdown pages of `slsa-framework/slsa`, at a fixed commit |
 
 ## Rules
 
@@ -29,17 +31,23 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 
 Each catalog has a folder in `sources/`: the official files and `source.json`, which says what kind of text it is and
 holds the SHA-256 of each file. Each catalog repeats them, so it always says which texts it comes from. The kind chooses
-the reader in `tools/`. The build stops if one word is lost, added or moved. Only Python 3.11 or later is needed.
+the reader in `tools/`. The build stops if one word is lost, added or moved. Only Python 3.11 or later is needed, and git to fetch the Markdown standards.
 
 | Kind | Reader | Controls |
 |---|---|---|
 | `eur-lex` | `tools/eurlex.py` | one for each paragraph, with its points as parts: `gdpr-17.2`, `ai-act-4a.1`, `cra-annex-i`; recitals have the class `recital`, such as `gdpr-recital-26` |
 | `rfc` | `tools/rfc.py` | one for each paragraph of the body, named after its official anchor: `rfc9205-4.1-4` is Section 4.1, paragraph 4; the words are also compared with the official plain text |
+| `asvs` | `tools/markdown.py` | one for each requirement, such as `v15.2.4`, with its `level`; a group for each chapter and section; the requirements are also compared with the JSON that OWASP publishes |
+| `slsa` | `tools/markdown.py` | one for each requirement, such as `build-requirements.hosted`, with each `level` that needs it, such as `build-l2`, and its BCP 14 keywords; a group for each page |
 
 Left out of laws: footnotes, and the opening and closing formulas. Left out of RFCs: the front matter, the references,
 the index and the authors' addresses.
 
-This is not legal advice. Only the Official Journal of the European Union is authentic for the laws. Neither the
-European Union nor the IETF has any part in this project.
+This is not legal advice. Only the Official Journal of the European Union is authentic for the laws. None of the
+publishers has any part in this project, nor endorses it.
 
-Our work: © Cocreiamo di Bilotta Francesco. All rights reserved. The texts: see [LICENSE](LICENSE).
+## Licences
+
+Our tools and tests: © Cocreiamo di Bilotta Francesco, all rights reserved. Each text keeps its own licence, and so
+does a catalog that quotes it: `REUSE.toml` says which licence each file has, and `LICENSES/` holds their texts. The
+catalogs of ASVS (CC BY-SA 4.0) and SLSA (Community Specification License 1.0) are under the licence of their standard.
