@@ -1,0 +1,14 @@
+{
+  "kind": "bikeshed",
+  "prefix": "trusted-types",
+  "title": "Trusted Types",
+  "status": "W3C Working Draft 7 October 2026",
+  "modified": "2026-10-07T00:00:00Z",
+  "canonical": "https://www.w3.org/TR/2026/WD-trusted-types-20261007/",
+  "copyright": "Copyright © 2026 World Wide Web Consortium.",
+  "html": {
+    "file": "trusted-types.html",
+    "url": "https://www.w3.org/TR/2026/WD-trusted-types-20261007/",
+    "sha256": "a487f2501c7bae462a9c74c0cebc0bb40b5cefb229f130c9edb6b971effc8a79"
+  }
+}

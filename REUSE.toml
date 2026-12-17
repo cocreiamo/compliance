@@ -107,3 +107,17 @@ path = ["sources/clig/**", "catalogs/clig/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["Aanand Prasad, Ben Firshman, Carl Tashian and Eva Parish", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# W3C specifications made with Bikeshed: under the W3C Software and Document License; a catalog quotes them in an
+# arrangement of ours, with the notice the licence asks for.
+[[annotations]]
+path = ["sources/csp3/**", "sources/trusted-types/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 World Wide Web Consortium"
+SPDX-License-Identifier = "LicenseRef-W3C-Software-Document"
+
+[[annotations]]
+path = ["catalogs/csp3/**", "catalogs/trusted-types/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 World Wide Web Consortium", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-W3C-Software-Document AND LicenseRef-Cocreiamo"

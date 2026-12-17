@@ -1,0 +1,14 @@
+{
+  "kind": "bikeshed",
+  "prefix": "csp3",
+  "title": "Content Security Policy Level 3",
+  "status": "W3C Working Draft 8 December 2026",
+  "modified": "2026-12-08T00:00:00Z",
+  "canonical": "https://www.w3.org/TR/2026/WD-CSP3-20261208/",
+  "copyright": "Copyright © 2026 World Wide Web Consortium.",
+  "html": {
+    "file": "csp3.html",
+    "url": "https://www.w3.org/TR/2026/WD-CSP3-20261208/",
+    "sha256": "bd6d0d5b3c1ce75910dbe29e9ac3ca848488fdce19208a8ae06382781b8bf252"
+  }
+}
