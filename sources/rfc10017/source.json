@@ -1,0 +1,19 @@
+{
+  "kind": "rfc",
+  "rfc": 10017,
+  "series": "BCP 212",
+  "title": "OAuth 2.0 for Browser-Based Applications",
+  "modified": "2026-08-21T21:05:32Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc10017",
+  "sections": 10,
+  "xml": {
+    "file": "rfc10017.xml",
+    "url": "https://www.rfc-editor.org/rfc/rfc10017.xml",
+    "sha256": "91e97bded69e059af41c1caa3fadbf1bbf2d55e960cec6aac34830bdd32797df"
+  },
+  "txt": {
+    "file": "rfc10017.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc10017.txt",
+    "sha256": "ebbf745b69cb48390ed65b30b8d3e5badfec5b6f250979f7107dfa4684f82b7d"
+  }
+}

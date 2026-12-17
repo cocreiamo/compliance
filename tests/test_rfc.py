@@ -147,6 +147,23 @@ class Repository(unittest.TestCase):
         self.assertEqual(controls["rfc9205-1-4"]["parts"][0]["prose"],
                          "See Testing (Section 1.1), the light and Appendix B.1 of [LIGHT].")
 
+    def test_artsets_bare_quotations_and_emphasis_are_read_as_the_plain_text_shows_them(self):
+        xml = XML.replace(
+            '<ul pn="section-1-2"><li><t pn="section-1-2.1">white,</t></li><li>yellow.</li></ul>',
+            '<figure pn="figure-1"><name>Two lamps</name><artset><artwork type="svg"><svg/></artwork>'
+            '<artwork type="ascii-art">o  o</artwork></artset></figure>'
+            '<blockquote pn="section-1-3">keep the <em>lamp_light</em> on</blockquote>',
+        )
+        txt = TXT.replace(
+            "   *  white,\n\n   *  yellow.\n",
+            "      o  o\n\n                       Figure 1: Two lamps\n\n      keep the _lamp_light_ on\n",
+        )
+        self.save(xml, txt)
+        tool.run(self.root, "build", [])
+        controls = self.controls()
+        self.assertEqual(controls["rfc9205-figure-1"]["parts"][0]["prose"], "```\no  o\n```")
+        self.assertEqual(controls["rfc9205-1-3"]["parts"][0]["parts"][0]["prose"], "keep the lamp_light on")
+
     def test_a_word_the_plain_text_breaks_is_joined_only_when_named(self):
         self.save(XML, TXT.replace("Lamps MUST be tested", "Lamps MUST be tes\n   ted"))
         with self.assertRaisesRegex(Failure, "official"):

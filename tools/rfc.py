@@ -123,6 +123,9 @@ def items(node: ET.Element, prefix: str, references: set[str]) -> list[dict]:
     elif node.tag in ("blockquote", "aside"):
         for index, child in enumerate(child for child in node if child.tag in BLOCKS):
             parts.append({"id": f"{prefix}.{index + 1}", "name": "item", "prose": clean(inline(child, references))})
+        if not parts and clean(inline(node, references)):
+            # A quotation of words alone, with no paragraph around them.
+            parts.append({"id": f"{prefix}.1", "name": "item", "prose": clean(inline(node, references))})
     elif node.tag == "table":
         for index, row in enumerate(node.iter("tr"), 1):
             cells = [clean(inline(cell, references)) for cell in row if cell.tag in ("th", "td")]
@@ -139,7 +142,10 @@ def control(node: ET.Element, title: str, references: set[str], tables: list[str
         label = f"Figure {match[1]}"
         if (name := node.find("name")) is not None:
             label += f": {clean(inline(name, references))}"
-        arts = [child for child in node if child.tag in ("artwork", "sourcecode")]
+        # An artset gives the same drawing more than once: the plain text shows its ASCII art.
+        arts = [child for child in node if child.tag in ("artwork", "sourcecode")] + [
+            art for artset in node.findall("artset") for art in artset.findall("artwork") if art.get("type") == "ascii-art"
+        ]
         if not arts:
             raise Failure(f"{anchor}: a figure with no artwork")
         prose = "\n\n".join("```\n" + (art.text or "").strip("\n") + "\n```" for art in arts)
@@ -201,7 +207,8 @@ def groups_of(section: ET.Element, references: set[str], tables: list[str], rfc:
 
 
 def words(value: str) -> list[str]:
-    return re.findall(r"\w+", value)
+    # The plain text marks emphasis as _words_: underscores at the edges of a word are not part of it.
+    return re.findall(r"[^\W_]+(?:_+[^\W_]+)*", value)
 
 
 def spoken(value: dict) -> list[str]:
