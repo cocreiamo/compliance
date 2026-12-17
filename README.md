@@ -12,6 +12,8 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `rfc9110` | [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110), HTTP Semantics (STD 97) | XML and plain text of the RFC Editor |
 | `rfc9457` | [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457), Problem Details for HTTP APIs | XML and plain text of the RFC Editor |
 | `rfc9745` | [RFC 9745](https://www.rfc-editor.org/rfc/rfc9745), The Deprecation HTTP Response Header Field | XML and plain text of the RFC Editor |
+| `rfc9700` | [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) (BCP 240), Best Current Practice for OAuth 2.0 Security | XML and plain text of the RFC Editor |
+| `rfc10017` | [RFC 10017](https://www.rfc-editor.org/rfc/rfc10017) (BCP 212), OAuth 2.0 for Browser-Based Applications | XML and plain text of the RFC Editor |
 | `rfc8594` | [RFC 8594](https://www.rfc-editor.org/rfc/rfc8594), The Sunset HTTP Header Field | plain text of the RFC Editor, its only official form |
 | `wcag22` | [WCAG 2.2](https://www.w3.org/TR/2024/REC-WCAG22-20241212/), Web Content Accessibility Guidelines, with the official profiles Level A, AA and AAA | the W3C Recommendation of 12 December 2024, and its `wcag.json` |
 | `google-aip` | [Google AIPs](https://google.aip.dev/general), API Improvement Proposals, the general ones | Markdown pages of `aip-dev/google.aip.dev`, at a fixed commit |

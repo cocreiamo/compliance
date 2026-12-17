@@ -1,0 +1,19 @@
+{
+  "kind": "rfc",
+  "rfc": 9700,
+  "series": "BCP 240",
+  "title": "Best Current Practice for OAuth 2.0 Security",
+  "modified": "2025-01-30T14:16:53Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc9700",
+  "sections": 6,
+  "xml": {
+    "file": "rfc9700.xml",
+    "url": "https://www.rfc-editor.org/rfc/rfc9700.xml",
+    "sha256": "ff43a8606ee54f90a317cc6f0ba0214799daa63083f72b3e4a957777a6ec0775"
+  },
+  "txt": {
+    "file": "rfc9700.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc9700.txt",
+    "sha256": "9919d061d40a97886ca866b51c69389b6c81c65cd4b979056c14fdbebfcf622a"
+  }
+}
