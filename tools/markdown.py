@@ -1,4 +1,4 @@
-"""Standards published as Markdown, word for word: OWASP ASVS, SLSA and the Google AIPs.
+"""Standards published as Markdown, word for word: OWASP ASVS, SLSA, the Google AIPs and CloudEvents.
 
 Only the structure is added: groups, controls, identifiers and the levels that the standard gives each requirement.
 No word is written, dropped or changed: every word of a page is in its group as many times as in the page, every
@@ -306,6 +306,32 @@ def aip_page(name: str, text: str) -> dict:
     return group
 
 
+# ---- CloudEvents: a group for each document, a control for each section, with its BCP 14 keywords.
+
+def cloudevents_page(name: str, text: str, url: str = "") -> dict:
+    found = sections_of(text)
+    if "\n".join(found[0]["lines"]).strip() or len(found) < 2 or found[1]["depth"] != 1:
+        raise Failure(f"{name}: the document does not start with its title")
+    identifier = token(name)
+    unique = unique_names()
+    group: dict = {"id": identifier, "class": "document", "title": plain(found[1]["title"])}
+    introduction = "\n".join(found[1]["lines"]).strip()
+    if introduction:
+        group["parts"] = [{"id": f"{identifier}_int", "name": "overview", "prose": introduction}]
+    controls = []
+    for section in found[2:]:
+        title = plain(section["title"])
+        anchor = unique(slug(title))
+        prose = "\n".join(section["lines"]).strip()
+        control = slsa_control(f"{identifier}.{token(anchor)}", "section", title, prose, [])
+        if url:
+            control["links"] = [{"href": f"{url}#{anchor}", "rel": "reference"}]
+        controls.append(control)
+    if controls:
+        group["controls"] = controls
+    return group
+
+
 # ---- Proof that no word was lost.
 
 def words_of(text: str) -> list[str]:
@@ -348,6 +374,8 @@ def check_words(name: str, text: str, group: dict, kind: str) -> None:
         source = "\n".join(ASVS_ROW.sub(r"\2", line, count=1) for line in text.split("\n") if not ASVS_TABLE_HEAD.search(line))
     elif kind == "aip":
         source = aip_front(name, text)[1]
+    elif kind == "cloudevents":
+        source = text
     else:
         title, description, body = front_matter(name, text)
         source = f"{title}\n{description}\n{body}"
@@ -393,8 +421,11 @@ def check_against_data(groups: list[dict], data: str) -> None:
         raise Failure("the requirements differ from the published data:\n" + "\n".join(different[:10]))
 
 
-def convert_page(name: str, text: str, kind: str) -> dict:
-    group = {"asvs": asvs_page, "slsa": slsa_page, "aip": aip_page}[kind](name, text)
+def convert_page(name: str, text: str, kind: str, url: str = "") -> dict:
+    if kind == "cloudevents":
+        group = cloudevents_page(name, text, url)
+    else:
+        group = {"asvs": asvs_page, "slsa": slsa_page, "aip": aip_page}[kind](name, text)
     check_words(name, text, group, kind)
     return group
 
@@ -430,7 +461,10 @@ def build(name: str, facts: dict, folder: Path) -> dict:
     order = facts.get("pages") or pages
     if sorted(order) != pages:
         raise Failure("the list of pages and the files differ")
-    groups = [convert_page(page, (folder / f"{page}.md").read_text(encoding="utf-8"), facts["kind"]) for page in order]
+    groups = [
+        convert_page(page, (folder / f"{page}.md").read_text(encoding="utf-8"), facts["kind"], facts.get("links", {}).get(f"{page}.md", ""))
+        for page in order
+    ]
     if "requirements.json" in files:
         check_against_data(groups, (folder / "requirements.json").read_text(encoding="utf-8"))
     check_identifiers(groups)
@@ -467,6 +501,8 @@ def fetch(name: str, facts: dict, folder: Path) -> None:
 
 def summary(catalog: dict) -> str:
     groups = catalog["catalog"]["groups"]
+    if groups and groups[0].get("class") == "document":
+        return f"documents {len(groups)}, sections {sum(len(group.get('controls', [])) for group in groups)}, word for word"
     if groups and groups[0].get("class") == "aip":
         return f"AIPs {len(groups)}, sections {sum(len(group.get('controls', [])) for group in groups)}, word for word"
     return f"requirements {sum(len(requirements_of(group)) for group in groups)}, pages {len(groups)}, word for word"

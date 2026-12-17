@@ -1,0 +1,33 @@
+{
+  "kind": "cloudevents",
+  "uuid": "0b7313c1-7f9f-5b04-8440-1e51ab32cdb9",
+  "title": "CloudEvents 1.0.2: specification, JSON Event Format and HTTP Protocol Binding",
+  "version": "1.0.2",
+  "modified": "2025-08-19",
+  "url": "https://github.com/cloudevents/spec/tree/v1.0.2/cloudevents",
+  "repository": "https://github.com/cloudevents/spec.git",
+  "commit": "fc1f6f31f5f011a72183f1bcea20c987cb683ade",
+  "folder": "cloudevents",
+  "path": {
+    "spec.md": "cloudevents/spec.md",
+    "json-format.md": "cloudevents/formats/json-format.md",
+    "http-protocol-binding.md": "cloudevents/bindings/http-protocol-binding.md"
+  },
+  "links": {
+    "spec.md": "https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md",
+    "json-format.md": "https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/formats/json-format.md",
+    "http-protocol-binding.md": "https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md"
+  },
+  "licence": "https://github.com/cloudevents/spec/blob/fc1f6f31f5f011a72183f1bcea20c987cb683ade/LICENSE",
+  "remarks": "Material: CloudEvents version 1.0.2 (the specification, the JSON Event Format and the HTTP Protocol Binding), by the CloudEvents project of the CNCF, from https://github.com/cloudevents/spec at tag v1.0.2, under the Apache License 2.0. Changes: converted from Markdown to OSCAL, words unchanged; the BCP 14 keywords of each section are properties. Left out: the other formats and protocol bindings, the extensions, the SDK and adapter documents. Not made or endorsed by the CloudEvents project.",
+  "pages": [
+    "spec",
+    "json-format",
+    "http-protocol-binding"
+  ],
+  "sha256": {
+    "spec.md": "e327435c858d19fd171e4ab9781a01fc22dfa949d23c4220976529ebd16a1aa3",
+    "json-format.md": "30778f995a2c82f3ac6c4f7cd56415d675111990151c9ab67bd0a2de1d0e1ce5",
+    "http-protocol-binding.md": "35b0bc7949dd95e1134867c0f3854d97f7d7f3adcfe7a9b378705489ccc65e83"
+  }
+}

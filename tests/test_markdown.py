@@ -83,8 +83,32 @@ See [errors][].
 [errors]: ./0193.md
 """)
 
+CLOUDEVENTS = ("spec", """# Lamps - Version 1.0
+
+## Abstract
+
+What lamps are.
+
+### id
+
+- Constraints:
+  - REQUIRED
+  - MUST be a non-empty string
+
+# Size Limits
+
+Lamps SHOULD be small.
+""")
+
 
 class Pages(unittest.TestCase):
+    def test_a_cloudevents_document_has_a_control_for_each_section_with_its_bcp14_keywords(self):
+        group = tool.convert_page(*CLOUDEVENTS, "cloudevents", "https://example.org/spec.md")
+        self.assertEqual(group["title"], "Lamps - Version 1.0")
+        self.assertEqual([c["id"] for c in group["controls"]], ["spec.abstract", "spec.id", "spec.size-limits"])
+        self.assertEqual([p["value"] for p in group["controls"][1]["props"]], ["REQUIRED", "MUST"])
+        self.assertEqual(group["controls"][1]["links"][0]["href"], "https://example.org/spec.md#id")
+
     def test_an_aip_is_a_group_with_a_control_for_each_section_and_its_bold_keywords(self):
         group = tool.convert_page(*AIP, "aip")
         self.assertEqual((group["id"], group["title"]), ("aip-131", "Standard methods: Get"))

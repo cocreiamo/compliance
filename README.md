@@ -15,6 +15,7 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `rfc8594` | [RFC 8594](https://www.rfc-editor.org/rfc/rfc8594), The Sunset HTTP Header Field | plain text of the RFC Editor, its only official form |
 | `wcag22` | [WCAG 2.2](https://www.w3.org/TR/2024/REC-WCAG22-20241212/), Web Content Accessibility Guidelines, with the official profiles Level A, AA and AAA | the W3C Recommendation of 12 December 2024, and its `wcag.json` |
 | `google-aip` | [Google AIPs](https://google.aip.dev/general), API Improvement Proposals, the general ones | Markdown pages of `aip-dev/google.aip.dev`, at a fixed commit |
+| `cloudevents` | [CloudEvents 1.0.2](https://github.com/cloudevents/spec/tree/v1.0.2/cloudevents): the specification, the JSON Event Format and the HTTP Protocol Binding | Markdown of `cloudevents/spec`, tag `v1.0.2` |
 | `owasp-asvs` | [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0/en), Application Security Verification Standard | Markdown pages and requirements JSON of `OWASP/ASVS`, at a fixed commit |
 | `slsa` | [SLSA 1.2](https://slsa.dev/spec/v1.2/), Supply-chain Levels for Software Artifacts | Markdown pages of `slsa-framework/slsa`, at a fixed commit |
 
@@ -47,6 +48,7 @@ the reader in `tools/`. The build stops if one word is lost, added or moved. Onl
 | `wcag` | `tools/wcag.py` | one for each success criterion, `wcag-1.4.3`, with its `level` and a group for each principle and guideline; each section of Conformance, `wcag-5.2.1`, each term of the Glossary, `wcag-term-web-page-s`, and the Input Purposes, `wcag-7`; criteria and terms are also compared with the `wcag.json` of the W3C. The profiles `wcag22-level-a`, `-aa` and `-aaa` are the conformance levels of section 5.2.1 |
 | `asvs` | `tools/markdown.py` | one for each requirement, such as `v15.2.4`, with its `level`; a group for each chapter and section; the requirements are also compared with the JSON that OWASP publishes |
 | `aip` | `tools/markdown.py` | a group for each AIP, `aip-131`, with its `state`, dates and `category`; a control for each section, `aip-131.guidance`, with each `keyword` it sets in bold (**must**, **should not**) |
+| `cloudevents` | `tools/markdown.py` | a group for each document, a control for each section, `spec.id`, `http-protocol-binding.311-…`, named after its anchor on GitHub, with its BCP 14 `keyword`s |
 | `slsa` | `tools/markdown.py` | one for each requirement, such as `build-requirements.hosted`, with each `level` that needs it, such as `build-l2`, and its BCP 14 keywords; a group for each page |
 
 Left out of laws: footnotes, and the opening and closing formulas. Left out of RFCs: the front matter, the references,
@@ -61,5 +63,5 @@ publishers has any part in this project, nor endorses it.
 Our tools and tests: © Cocreiamo di Bilotta Francesco, all rights reserved. Each text keeps its own licence, and so
 does a catalog that quotes it: `REUSE.toml` says which licence each file has, and `LICENSES/` holds their texts. The
 catalogs of WCAG keep the notice that the W3C Document License asks for. The
-catalogs of ASVS (CC BY-SA 4.0), SLSA (Community Specification License 1.0) and the AIPs (CC BY 4.0, code samples
-Apache 2.0) are under the licence of their standard.
+catalogs of ASVS (CC BY-SA 4.0), SLSA (Community Specification License 1.0), the AIPs (CC BY 4.0, code samples
+Apache 2.0) and CloudEvents (Apache 2.0) are under the licence of their standard.
