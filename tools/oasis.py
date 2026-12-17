@@ -65,6 +65,11 @@ def automatic(node: Node) -> tuple[str, str] | None:
     return marker, whole[len(marker):].strip()
 
 
+def own(item: Node) -> str:
+    """The text of a list item without the lists inside it, which are items of their own."""
+    return clean("".join(child if isinstance(child, str) else ("" if child.tag in ("ul", "ol") else inline_all(child)) for child in item.children))
+
+
 def text(node: Node) -> str:
     return clean(inline_all(node))
 
@@ -79,7 +84,7 @@ def blocks_of(body: list[Node]) -> list[dict]:
             out.append({"kind": "heading", "depth": int(heading[1]), "text": text(node), "anchors": anchors(node)})
         elif node.tag == "p" and classes in CODE:
             line = inline_all(node).replace("\xa0", " ").rstrip()
-            if out and out[-1]["kind"] == "code":
+            if out and out[-1]["kind"] == "code" and not out[-1].get("whole"):
                 out[-1]["lines"].append(line)
             else:
                 out.append({"kind": "code", "lines": [line]})
@@ -91,8 +96,11 @@ def blocks_of(body: list[Node]) -> list[dict]:
             else:
                 out.append({"kind": "list", "items": [entry]})
         elif node.tag in ("ul", "ol"):
-            items = [{"marker": "·", "text": text(li)} for li in node.elements() if li.tag == "li"]
+            # Word nests a list in a list without an item around it: every item, at any depth, in order.
+            items = [{"marker": "·", "text": own(li)} for li in walk(node, "li")]
             out.append({"kind": "list", "items": items})
+        elif node.tag == "pre":
+            out.append({"kind": "code", "whole": True, "lines": inline_all(node).replace("\xa0", " ").rstrip().split("\n")})
         elif node.tag == "table":
             rows = [[text(cell) for cell in row.elements() if cell.tag in ("td", "th")] for row in walk(node, "tr")]
             out.append({"kind": "table", "rows": rows})
