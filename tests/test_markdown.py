@@ -173,6 +173,23 @@ class Pages(unittest.TestCase):
         with self.assertRaises(Failure):
             tool.check_against_data(groups, data("3"))
 
+    def test_asvs_levels_hold_the_levels_below_and_slsa_levels_what_they_mark(self):
+        def catalog(page, kind):
+            return {"catalog": {"groups": [tool.convert_page(*page, kind)]}}
+
+        facts = {"modified": "2025-05-30", "version": "5.0.0", "title": "ASVS", "kind": "asvs"}
+        asvs = tool.profiles("owasp-asvs", facts, catalog(ASVS, "asvs"))
+        self.assertEqual(sorted(asvs), ["owasp-asvs-level-1", "owasp-asvs-level-2", "owasp-asvs-level-3"])
+
+        def ids(found, name):
+            return found[name]["profile"]["imports"][0]["include-controls"][0]["with-ids"]
+
+        self.assertEqual(ids(asvs, "owasp-asvs-level-1"), [])
+        self.assertEqual(ids(asvs, "owasp-asvs-level-2"), ["v1.1.1"])
+        slsa = tool.profiles("slsa", dict(facts, kind="slsa", title="SLSA"), catalog(SLSA, "slsa"))
+        self.assertEqual(ids(slsa, "slsa-build-l1"), ["build-rules.exists"])
+        self.assertEqual(ids(slsa, "slsa-build-l2"), ["build-rules.choose-a-tool", "build-rules.exists", "build-rules.hosted"])
+
 
 class Sources(unittest.TestCase):
     def test_a_source_that_was_changed_by_hand_stops_the_conversion(self):
