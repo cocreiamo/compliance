@@ -66,3 +66,10 @@ path = ["sources/google-aip/**", "catalogs/google-aip/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["Google LLC", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "CC-BY-4.0 AND Apache-2.0"
+
+# CloudEvents: the specification is under the Apache License 2.0, and so is its OSCAL version.
+[[annotations]]
+path = ["sources/cloudevents/**", "catalogs/cloudevents/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["The CloudEvents Authors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
