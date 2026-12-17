@@ -1,0 +1,18 @@
+{
+  "kind": "rfc",
+  "rfc": 9457,
+  "title": "Problem Details for HTTP APIs",
+  "modified": "2023-07-31T21:18:23Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc9457",
+  "sections": 6,
+  "xml": {
+    "file": "rfc9457.xml",
+    "url": "https://www.rfc-editor.org/rfc/rfc9457.xml",
+    "sha256": "142106de6424e9be04be8d1f8ba22db657aadb86fc8f3991c4bee323d20c8589"
+  },
+  "txt": {
+    "file": "rfc9457.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc9457.txt",
+    "sha256": "f2b3db92fb0bf3489cb3841a0da0c0d88dff40797b64d40b6123085183886c7b"
+  }
+}

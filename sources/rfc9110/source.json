@@ -1,0 +1,22 @@
+{
+  "kind": "rfc",
+  "rfc": 9110,
+  "series": "STD 97",
+  "title": "HTTP Semantics",
+  "modified": "2022-06-06T11:05:59Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc9110",
+  "sections": 18,
+  "broken": [
+    "Aut|hors"
+  ],
+  "xml": {
+    "file": "rfc9110.xml",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.xml",
+    "sha256": "09ec9ad4d1664623adcb298577e3fb9cd5c285f1bbe6b24d8c715b29f218e721"
+  },
+  "txt": {
+    "file": "rfc9110.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+    "sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a"
+  }
+}

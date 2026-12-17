@@ -9,6 +9,10 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `ai-act` | Artificial Intelligence Act, [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), with the changes of Regulation (EU) 2026/1744 | consolidated text CELEX 02024R1689-20260727 |
 | `cra` | Cyber Resilience Act, [Regulation (EU) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng) | consolidated text CELEX 02024R2847-20241120 |
 | `rfc9205` | [RFC 9205](https://www.rfc-editor.org/rfc/rfc9205), Building Protocols with HTTP (BCP 56) | XML and plain text of the RFC Editor |
+| `rfc9110` | [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110), HTTP Semantics (STD 97) | XML and plain text of the RFC Editor |
+| `rfc9457` | [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457), Problem Details for HTTP APIs | XML and plain text of the RFC Editor |
+| `rfc9745` | [RFC 9745](https://www.rfc-editor.org/rfc/rfc9745), The Deprecation HTTP Response Header Field | XML and plain text of the RFC Editor |
+| `rfc8594` | [RFC 8594](https://www.rfc-editor.org/rfc/rfc8594), The Sunset HTTP Header Field | plain text of the RFC Editor, its only official form |
 | `owasp-asvs` | [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0/en), Application Security Verification Standard | Markdown pages and requirements JSON of `OWASP/ASVS`, at a fixed commit |
 | `slsa` | [SLSA 1.2](https://slsa.dev/spec/v1.2/), Supply-chain Levels for Software Artifacts | Markdown pages of `slsa-framework/slsa`, at a fixed commit |
 
@@ -36,7 +40,8 @@ the reader in `tools/`. The build stops if one word is lost, added or moved. Onl
 | Kind | Reader | Controls |
 |---|---|---|
 | `eur-lex` | `tools/eurlex.py` | one for each paragraph, with its points as parts: `gdpr-17.2`, `ai-act-4a.1`, `cra-annex-i`; recitals have the class `recital`, such as `gdpr-recital-26` |
-| `rfc` | `tools/rfc.py` | one for each paragraph of the body, named after its official anchor: `rfc9205-4.1-4` is Section 4.1, paragraph 4; the words are also compared with the official plain text |
+| `rfc` | `tools/rfc.py` | one for each paragraph of the body, named after its official anchor: `rfc9205-4.1-4` is Section 4.1, paragraph 4; the words are also compared with the official plain text, where `broken` in `source.json` names the words it breaks across lines (`Aut\|hors`); tables and figures are `rfc9110-table-1`, `rfc9110-figure-1` |
+| `rfc-text` | `tools/rfctext.py` | for RFCs older than their XML: one for each block of the official plain text, named by section and place, `rfc8594-3-2`, counted here since there is no official anchor; a paragraph cut by a page break is joined again |
 | `asvs` | `tools/markdown.py` | one for each requirement, such as `v15.2.4`, with its `level`; a group for each chapter and section; the requirements are also compared with the JSON that OWASP publishes |
 | `slsa` | `tools/markdown.py` | one for each requirement, such as `build-requirements.hosted`, with each `level` that needs it, such as `build-l2`, and its BCP 14 keywords; a group for each page |
 

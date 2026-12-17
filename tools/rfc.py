@@ -33,17 +33,24 @@ def inline(node: ET.Element, references: set[str]) -> str:
 def element(node: ET.Element, references: set[str]) -> str:
     if node.tag == "xref":
         own = inline(node, references).strip()
+        if node.get("format") == "none":
+            return own
         if node.get("target") not in references:
-            return own or node.get("derivedContent", "")
+            # Inside the document: its own words, and where they point when they do not say it, as the RFC Editor renders it.
+            derived = node.get("derivedContent", "")
+            if own and derived and own != derived and node.get("format") != "none":
+                return f"{own} ({derived})"
+            return own or derived
         cite = f"[{node.get('derivedContent') or node.get('target')}]"
         if section := node.get("section"):
             form = node.get("sectionFormat", "of")
+            where = f"{'Appendix' if section[0].isalpha() else 'Section'} {section}"
             if form == "of":
-                cite = f"Section {section} of {cite}"
+                cite = f"{where} of {cite}"
             elif form == "comma":
-                cite = f"{cite}, Section {section}"
+                cite = f"{cite}, {where}"
             elif form == "parens":
-                cite = f"{cite} (Section {section})"
+                cite = f"{cite} ({where})"
             elif form == "bare":
                 cite = section
             else:
@@ -61,18 +68,51 @@ def element(node: ET.Element, references: set[str]) -> str:
 
 
 def text(node: ET.Element, references: set[str]) -> str:
-    """A list item or quotation: its paragraphs joined, or its own text."""
+    """A list item or quotation: its paragraphs joined, or its own text. Lists inside keep their numbers and terms."""
     blocks = [child for child in node if child.tag in BLOCKS]
     if not blocks:
         return clean(inline(node, references))
-    return " ".join(clean(inline(child, references)) for child in blocks)
+    out = []
+    for child in blocks:
+        if child.tag in ("ul", "ol"):
+            for index, li in enumerate(child.findall("li"), 1):
+                out.append(f"{marker(child, li, index)} {text(li, references)}" if child.tag == "ol" else text(li, references))
+        elif child.tag == "dl":
+            for term, definition in zip(child.findall("dt"), child.findall("dd")):
+                out.append(f"{clean(inline(term, references))} {text(definition, references)}")
+        elif child.tag in ("sourcecode", "artwork"):
+            out.append(clean(child.text or ""))
+        else:
+            out.append(text(child, references) if child.tag in ("blockquote", "aside") else clean(inline(child, references)))
+    return " ".join(out)
+
+
+def marker(node: ET.Element, li: ET.Element, index: int) -> str:
+    """The number or letter of an item of an ordered list, as the official text shows it."""
+    if counter := li.get("derivedCounter"):
+        return counter
+    number = int(node.get("start", "1")) + index - 1
+    kind = node.get("type", "1")
+    if kind == "1":
+        return f"{number}."
+    if kind in ("a", "A") and number <= 26:
+        letter = chr(ord("a") + number - 1)
+        return f"{letter.upper() if kind == 'A' else letter}."
+    raise Failure(f"{node.get('pn')}: ordered list of type {kind!r}")
 
 
 def items(node: ET.Element, prefix: str, references: set[str]) -> list[dict]:
     parts = []
-    if node.tag in ("ul", "ol"):
+    if node.tag == "ul":
         for index, li in enumerate(node.findall("li"), 1):
             parts.append({"id": f"{prefix}.{index}", "name": "item", "prose": text(li, references)})
+    elif node.tag == "ol":
+        for index, li in enumerate(node.findall("li"), 1):
+            parts.append({
+                "id": f"{prefix}.{index}", "name": "item",
+                "props": [{"name": "label", "value": marker(node, li, index)}],
+                "prose": text(li, references),
+            })
     elif node.tag == "dl":
         for index, (term, definition) in enumerate(zip(node.findall("dt"), node.findall("dd")), 1):
             parts.append({
@@ -80,7 +120,7 @@ def items(node: ET.Element, prefix: str, references: set[str]) -> list[dict]:
                 "props": [{"name": "label", "value": clean(inline(term, references))}],
                 "prose": text(definition, references),
             })
-    elif node.tag == "blockquote":
+    elif node.tag in ("blockquote", "aside"):
         for index, child in enumerate(child for child in node if child.tag in BLOCKS):
             parts.append({"id": f"{prefix}.{index + 1}", "name": "item", "prose": clean(inline(child, references))})
     elif node.tag == "table":
@@ -92,6 +132,24 @@ def items(node: ET.Element, prefix: str, references: set[str]) -> list[dict]:
 
 def control(node: ET.Element, title: str, references: set[str], tables: list[str], rfc: int) -> dict:
     anchor = node.get("pn") or ""
+    if node.tag == "figure":
+        match = re.fullmatch(r"figure-(\d+)", anchor)
+        if not match:
+            raise Failure(f"<figure> without an official anchor: {anchor!r}")
+        label = f"Figure {match[1]}"
+        if (name := node.find("name")) is not None:
+            label += f": {clean(inline(name, references))}"
+        arts = [child for child in node if child.tag in ("artwork", "sourcecode")]
+        if not arts:
+            raise Failure(f"{anchor}: a figure with no artwork")
+        prose = "\n\n".join("```\n" + (art.text or "").strip("\n") + "\n```" for art in arts)
+        return {
+            "id": f"rfc{rfc}-figure-{match[1]}",
+            "title": title,
+            "props": [{"name": "label", "value": label}],
+            "links": [{"href": f"https://www.rfc-editor.org/rfc/rfc{rfc}#{anchor}", "rel": "reference"}],
+            "parts": [{"id": f"rfc{rfc}-figure-{match[1]}_smt", "name": "statement", "prose": prose}],
+        }
     if node.tag == "table":
         tables.append(anchor)
         number = len(tables)
@@ -132,10 +190,13 @@ def groups_of(section: ET.Element, references: set[str], tables: list[str], rfc:
             if below:
                 raise Failure(f"section {number}: text after a subsection")
             result["controls"].append(control(child, name, references, tables, rfc))
-        elif child.tag != "name":
+        elif child.tag not in ("name", "iref"):
             raise Failure(f"section {number}: unexpected <{child.tag}>")
     if not result["controls"]:
-        raise Failure(f"section {number} has no text")
+        if not below:
+            raise Failure(f"section {number} has no text")
+        # A section that is only a heading for its subsections: OSCAL wants no empty list.
+        del result["controls"]
     return [result, *below]
 
 
@@ -160,6 +221,9 @@ def catalog_words(groups: list[dict]) -> list[str]:
         out += words(each["title"])
         for item in each.get("controls", []):
             said = [word for part in item["parts"] for word in spoken(part)]
+            if re.fullmatch(r"rfc\d+-figure-\d+", item["id"]):
+                # The caption follows the artwork.
+                said += words(item["props"][0]["value"])
             if re.fullmatch(r"rfc\d+-table-\d+", item["id"]):
                 # The plain text wraps cells across lines, so a table is compared as a bag of words.
                 said = ["<table>", *sorted(said + words(item["props"][0]["value"]))]
@@ -194,6 +258,19 @@ def body(plain: str, first: str, sections: int) -> list[str]:
     return out
 
 
+def join(official: list[str], broken: list[str]) -> list[str]:
+    """Words the official plain text breaks across two lines, as source.json names them ("Aut|hors"), made whole again.
+
+    Each must be found exactly once, so that a list made for one text says nothing about another."""
+    for each in broken:
+        head, tail = each.split("|")
+        found = [i for i in range(len(official) - 1) if official[i] == head and official[i + 1] == tail]
+        if len(found) != 1:
+            raise Failure(f"the broken word {each!r} is found {len(found)} times in the plain text")
+        official = official[:found[0]] + [head + tail] + official[found[0] + 2:]
+    return official
+
+
 def build(name: str, facts: dict, folder: Path) -> dict:
     root = ET.fromstring(verify(folder / facts["xml"]["file"], facts["xml"]["sha256"]))
     plain = verify(folder / facts["txt"]["file"], facts["txt"]["sha256"]).decode("utf-8")
@@ -207,14 +284,14 @@ def build(name: str, facts: dict, folder: Path) -> dict:
     groups = [each for section in sections for each in groups_of(section, references, tables, facts["rfc"])]
     # Word for word: nothing lost, added or moved between the official plain text and the catalog.
     first = clean(inline(sections[0].find("name"), references))
-    official, ours = body(plain, first, facts["sections"]), catalog_words(groups)
+    official, ours = join(body(plain, first, facts["sections"]), facts.get("broken", [])), catalog_words(groups)
     if official != ours:
         raise Failure(difference(official, ours))
     return {
         "catalog": {
             "uuid": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{NS}/rfc{facts['rfc']}")),
             "metadata": {
-                "title": f"RFC {facts['rfc']} ({facts['series']}) — {facts['title']} — OSCAL Catalog",
+                "title": f"RFC {facts['rfc']}{f" ({facts['series']})" if 'series' in facts else ''} — {facts['title']} — OSCAL Catalog",
                 "last-modified": facts["modified"],
                 "version": f"RFC {facts['rfc']}",
                 "oscal-version": "1.1.2",
@@ -244,4 +321,4 @@ def fetch(name: str, facts: dict, folder: Path) -> None:
 
 
 def summary(catalog: dict) -> str:
-    return f"controls {sum(len(group['controls']) for group in catalog['catalog']['groups'])}, word for word"
+    return f"controls {sum(len(group.get('controls', [])) for group in catalog['catalog']['groups'])}, word for word"

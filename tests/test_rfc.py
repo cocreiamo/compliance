@@ -124,6 +124,42 @@ class Repository(unittest.TestCase):
         tool.run(self.root, "build", [])
         self.assertEqual(first, (self.root / "catalogs/rfc9205/catalog.json").read_bytes())
 
+    def test_numbers_figures_and_inner_references_are_written_as_in_the_plain_text(self):
+        xml = XML.replace(
+            '<ul pn="section-1-2"><li><t pn="section-1-2.1">white,</t></li><li>yellow.</li></ul>',
+            '<ol pn="section-1-2" type="1" start="1"><li derivedCounter="1.">white,</li><li derivedCounter="2.">yellow.</li></ol>'
+            '<figure pn="figure-1"><name>Two lamps</name><artwork pn="section-1-3.1">o  o</artwork></figure>'
+            '<t pn="section-1-4">See <xref target="section-1.1" derivedContent="Section 1.1">Testing</xref>,'
+            ' <xref target="LIGHT" format="none" derivedContent="">the light</xref> and'
+            ' <xref target="LIGHT" section="B.1" sectionFormat="of" derivedContent="LIGHT"/>.</t>',
+        )
+        txt = TXT.replace(
+            "   *  white,\n\n   *  yellow.\n",
+            "   1.  white,\n\n   2.  yellow.\n\n      o  o\n\n                       Figure 1: Two lamps\n\n"
+            "   See Testing (Section 1.1), the light and Appendix B.1 of\n   [LIGHT].\n",
+        )
+        self.save(xml, txt)
+        tool.run(self.root, "build", [])
+        controls = self.controls()
+        self.assertEqual([item["props"][0]["value"] for item in controls["rfc9205-1-2"]["parts"][0]["parts"]], ["1.", "2."])
+        self.assertEqual(controls["rfc9205-figure-1"]["props"][0]["value"], "Figure 1: Two lamps")
+        self.assertEqual(controls["rfc9205-figure-1"]["parts"][0]["prose"], "```\no  o\n```")
+        self.assertEqual(controls["rfc9205-1-4"]["parts"][0]["prose"],
+                         "See Testing (Section 1.1), the light and Appendix B.1 of [LIGHT].")
+
+    def test_a_word_the_plain_text_breaks_is_joined_only_when_named(self):
+        self.save(XML, TXT.replace("Lamps MUST be tested", "Lamps MUST be tes\n   ted"))
+        with self.assertRaisesRegex(Failure, "official"):
+            tool.run(self.root, "build", [])
+        facts = json.loads((self.sources / "source.json").read_text(encoding="utf-8"))
+        facts["broken"] = ["tes|ted"]
+        (self.sources / "source.json").write_text(json.dumps(facts), encoding="utf-8")
+        tool.run(self.root, "build", [])
+        facts["broken"] = ["no|where"]
+        (self.sources / "source.json").write_text(json.dumps(facts), encoding="utf-8")
+        with self.assertRaisesRegex(Failure, "found 0 times"):
+            tool.run(self.root, "build", [])
+
 
 if __name__ == "__main__":
     unittest.main()

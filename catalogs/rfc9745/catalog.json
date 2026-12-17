@@ -1,0 +1,972 @@
+{
+  "catalog": {
+    "uuid": "0c99201f-062b-5d45-a2c0-2ee114d09cdb",
+    "metadata": {
+      "title": "RFC 9745 — The Deprecation HTTP Response Header Field — OSCAL Catalog",
+      "last-modified": "2025-03-17T03:59:11Z",
+      "version": "RFC 9745",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "source-sha256",
+          "value": "cc3cc115bf73b691c2bd0c9791eb71348b1772a541f6bb1fc909198b647b90d0",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "remarks": "rfc9745.xml"
+        },
+        {
+          "name": "source-sha256",
+          "value": "84d1c7e47062f92b08f12e83eee258c59cf6adef970fae938d92c30fa0a0411f",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "remarks": "rfc9745.txt"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.rfc-editor.org/rfc/rfc9745",
+          "rel": "canonical",
+          "text": "RFC 9745 at the RFC Editor"
+        }
+      ],
+      "remarks": "Generated word for word from the official XML of the RFC Editor by tools/build.py and compared with the official plain text. The text is © IETF Trust and the persons identified as the document authors."
+    },
+    "groups": [
+      {
+        "id": "rfc9745-section-1",
+        "title": "1. Introduction",
+        "controls": [
+          {
+            "id": "rfc9745-1-1",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-1-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-1-1_smt",
+                "name": "statement",
+                "prose": "Deprecation of an HTTP resource (Section 3.1 of [HTTP]) communicates information about the lifecycle of a resource. It encourages client applications to migrate away from the resource, discourages applications from forming new dependencies on the resource, and informs applications about the risk of continued dependence upon the resource."
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-1-2",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-1-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-1-2_smt",
+                "name": "statement",
+                "prose": "The act of deprecation does not change any behavior of the resource. It informs client applications of the fact that a resource will be or has been deprecated. The Deprecation HTTP response header field can be used to convey this information at runtime and indicate when the deprecation will be in effect."
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-1-3",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-1-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-1-3_smt",
+                "name": "statement",
+                "prose": "In addition to the Deprecation header field, the resource provider can use other header fields such as the Link header field [LINK] to convey additional information related to deprecation. This can be information such as where to find documentation related to the deprecation, what can be used as a replacement, and when a deprecated resource becomes non-operational."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9745-section-1.1",
+        "title": "1.1. Notational Conventions",
+        "controls": [
+          {
+            "id": "rfc9745-1.1-1",
+            "title": "Notational Conventions",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-1.1-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-1.1-1_smt",
+                "name": "statement",
+                "prose": "The key words \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"NOT RECOMMENDED\", \"MAY\", and \"OPTIONAL\" in this document are to be interpreted as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals, as shown here."
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-1.1-2",
+            "title": "Notational Conventions",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1.1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-1.1-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-1.1-2_smt",
+                "name": "statement",
+                "prose": "This document uses \"[Structured Field Values for HTTP]\" [RFC9651] to specify syntax and parsing of date values."
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-1.1-3",
+            "title": "Notational Conventions",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1.1, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-1.1-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-1.1-3_smt",
+                "name": "statement",
+                "prose": "The term \"resource\" is to be interpreted as defined in Section 3.1 of [HTTP]."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9745-section-2",
+        "title": "2. The Deprecation HTTP Response Header Field",
+        "controls": [
+          {
+            "id": "rfc9745-2-1",
+            "title": "The Deprecation HTTP Response Header Field",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-2-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-2-1_smt",
+                "name": "statement",
+                "prose": "The Deprecation HTTP response header field allows a server to communicate to a client application that the resource in the context of the message will be or has been deprecated."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9745-section-2.1",
+        "title": "2.1. Syntax",
+        "controls": [
+          {
+            "id": "rfc9745-2.1-1",
+            "title": "Syntax",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-2.1-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-2.1-1_smt",
+                "name": "statement",
+                "prose": "The Deprecation HTTP response header field describes the deprecation of the resource identified with the response it occurred within (see Section 6.4.2 of [HTTP]). It conveys the deprecation date, which may be in the future (the resource in context will be deprecated at that date) or in the past (the resource in context was deprecated at that date)."
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-2.1-2",
+            "title": "Syntax",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2.1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-2.1-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-2.1-2_smt",
+                "name": "statement",
+                "prose": "Deprecation is an Item Structured Header Field; its value MUST be a Date as per Section 3.3.7 of [RFC9651]."
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-2.1-3",
+            "title": "Syntax",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2.1, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-2.1-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-2.1-3_smt",
+                "name": "statement",
+                "prose": "The following example shows that the resource in context was deprecated on Friday, June 30, 2023 at 23:59:59 UTC:"
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-2.1-4",
+            "title": "Syntax",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2.1, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-2.1-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-2.1-4_smt",
+                "name": "statement",
+                "prose": "```\nDeprecation: @1688169599\n```"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9745-section-2.2",
+        "title": "2.2. Scope",
+        "controls": [
+          {
+            "id": "rfc9745-2.2-1",
+            "title": "Scope",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2.2, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-2.2-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-2.2-1_smt",
+                "name": "statement",
+                "prose": "The Deprecation header field applies to the resource identified with the response it occurred within (see Section 6.4.2 of [HTTP]), meaning that it announces the upcoming deprecation of that specific resource. However, there may be scenarios where the scope of the announced deprecation is larger than just the single resource where it appears."
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-2.2-2",
+            "title": "Scope",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2.2, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-2.2-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-2.2-2_smt",
+                "name": "statement",
+                "prose": "Resources are free to define such an increased scope, and usually this scope will be documented by the resource so that consumers of the resource know about the increased scope and can behave accordingly. When doing so, it is important to take into account that such increased scoping is invisible for consumers who are unaware of the increased scoping rules. This means that these consumers will not be aware of the increased scope, and they will not interpret deprecation-related information differently from its standard meaning (i.e., it applies to the resource only)."
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-2.2-3",
+            "title": "Scope",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2.2, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-2.2-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-2.2-3_smt",
+                "name": "statement",
+                "prose": "Using such an increased scope still may make sense, as deprecation-related information is only a hint anyway. It is optional information that cannot be depended on, and client applications should always be implemented in ways that allow them to function without deprecation-related information. Increased scope information may help client application developers to glean additional hints from related resources and thus might allow them to implement behavior that enables them to make educated guesses about resources becoming deprecated."
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-2.2-4",
+            "title": "Scope",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2.2, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-2.2-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-2.2-4_smt",
+                "name": "statement",
+                "prose": "For example, an API might not use Deprecation header fields on all of its resources but only on designated resources such as the API's home document. This means that deprecation-related information is available, but in order to get it, client application developers have to periodically inspect the home document. In this example, the extended context of the Deprecation header field would be all resources provided by the API, while the visibility of the information would only be on the home document."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9745-section-3",
+        "title": "3. The Deprecation Link Relation Type",
+        "controls": [
+          {
+            "id": "rfc9745-3-1",
+            "title": "The Deprecation Link Relation Type",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-3-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-3-1_smt",
+                "name": "statement",
+                "prose": "In addition to the Deprecation HTTP response header field, the server can use links with the deprecation link relation type to communicate to the client application developer where to find more information about deprecation of the context. This can happen before the actual deprecation to make a deprecation policy discoverable or after deprecation when there may be documentation about the deprecation and how to manage it."
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-3-2",
+            "title": "The Deprecation Link Relation Type",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-3-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-3-2_smt",
+                "name": "statement",
+                "prose": "This specification places no restrictions on the representation of the linked deprecation policy. In particular, the deprecation policy may be available as human-readable documentation or as a machine-readable description."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9745-section-3.1",
+        "title": "3.1. Documentation",
+        "controls": [
+          {
+            "id": "rfc9745-3.1-1",
+            "title": "Documentation",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-3.1-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-3.1-1_smt",
+                "name": "statement",
+                "prose": "The purpose of the Deprecation header field is to provide a hint about deprecation to the resource consumer. Upon reception of the Deprecation header field, the client application developer can look up the resource's documentation in order to find deprecation-related information. The documentation MAY provide a guide and timeline for migrating away from the deprecated resource to a new resource(s) that replaces the deprecated resource, if applicable. The resource provider can provide a link to the resource's documentation using a Link header field with the relation type deprecation as shown below:"
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-3.1-2",
+            "title": "Documentation",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-3.1-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-3.1-2_smt",
+                "name": "statement",
+                "prose": "```\nLink: <https://developer.example.com/deprecation>;\n      rel=\"deprecation\"; type=\"text/html\"\n```"
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-3.1-3",
+            "title": "Documentation",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-3.1-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-3.1-3_smt",
+                "name": "statement",
+                "prose": "In this example, the linked content provides additional information about deprecation of the resource in context. There is no Deprecation header field in the response; thus, the resource is not (yet) deprecated. However, the resource already exposes a link where information describing how deprecation is managed for the resource is available. This may be the documentation explaining the circumstances in which deprecation might take place and the deprecation policies. For example, a policy may indicate that deprecation of a resource(s) will always be signaled in the dedicated places at least N days ahead of the planned deprecation date and then the resource(s) would be deprecated on the planned date. Or a policy may indicate that the resource(s) would be deprecated first and then be signaled as deprecated at dedicated places. The documentation, in addition to the deprecation policy, may also provide a migration guide explaining to consumers of the resource how to migrate to a new or alternate resource(s) before the deprecation date. Such policy and documentation would be very useful to consumers of the resource to plan ahead and migrate successfully."
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-3.1-4",
+            "title": "Documentation",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-3.1-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-3.1-4_smt",
+                "name": "statement",
+                "prose": "The following example uses the same Link header field but also announces a deprecation date using a Deprecation header field:"
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-3.1-5",
+            "title": "Documentation",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-3.1-5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-3.1-5_smt",
+                "name": "statement",
+                "prose": "```\nDeprecation: @1688169599\nLink: <https://developer.example.com/deprecation>;\n      rel=\"deprecation\"; type=\"text/html\"\n```"
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-3.1-6",
+            "title": "Documentation",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-3.1-6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-3.1-6_smt",
+                "name": "statement",
+                "prose": "Given that the deprecation date is in the past, the linked information resource may have been updated to include information about the deprecation, allowing consumers to discover information about the deprecation and how to best manage it."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9745-section-4",
+        "title": "4. Sunset",
+        "controls": [
+          {
+            "id": "rfc9745-4-1",
+            "title": "Sunset",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-4-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-4-1_smt",
+                "name": "statement",
+                "prose": "In addition to the deprecation-related information, if the resource provider wants to convey to the client application that the deprecated resource is expected to become unresponsive at a specific point in time, the Sunset HTTP header field [RFC8594] can be used in addition to the Deprecation header field."
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-4-2",
+            "title": "Sunset",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-4-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-4-2_smt",
+                "name": "statement",
+                "prose": "The timestamp given in the Sunset HTTP header field MUST NOT be earlier than the one given in the Deprecation header field. If that happens (for example, due to misconfiguration of deployment of the resource or an error), the client application developer SHOULD consult the resource developer to get clarification."
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-4-3",
+            "title": "Sunset",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-4-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-4-3_smt",
+                "name": "statement",
+                "prose": "The following example shows that the resource in context was deprecated on Friday, June 30, 2023 at 23:59:59 UTC and its sunset date is Sunday, June 30, 2024 at 23:59:59 UTC. Please note that for historical reasons the Sunset HTTP header field uses a different data format for date."
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-4-4",
+            "title": "Sunset",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-4-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-4-4_smt",
+                "name": "statement",
+                "prose": "```\nDeprecation: @1688169599\nSunset: Sun, 30 Jun 2024 23:59:59 UTC\n```"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9745-section-5",
+        "title": "5. Resource Behavior",
+        "controls": [
+          {
+            "id": "rfc9745-5-1",
+            "title": "Resource Behavior",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 5, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-5-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-5-1_smt",
+                "name": "statement",
+                "prose": "The act of deprecation does not change any behavior of the resource. The presence of a Deprecation header field in a response is not meant to signal a change in the meaning or function of a resource in the context; consumers can still use the resource in the same way as they did before the resource was declared deprecated."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9745-section-6",
+        "title": "6. IANA Considerations"
+      },
+      {
+        "id": "rfc9745-section-6.1",
+        "title": "6.1. The Deprecation HTTP Response Header Field",
+        "controls": [
+          {
+            "id": "rfc9745-6.1-1",
+            "title": "The Deprecation HTTP Response Header Field",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-6.1-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-6.1-1_smt",
+                "name": "statement",
+                "prose": "The Deprecation HTTP response header field has been added to the \"Hypertext Transfer Protocol (HTTP) Field Name Registry\" (Section 16.3.1 of [HTTP]) as follows:"
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-6.1-2",
+            "title": "The Deprecation HTTP Response Header Field",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-6.1-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-6.1-2_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc9745-6.1-2_smt.1",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Field Name:"
+                      }
+                    ],
+                    "prose": "Deprecation"
+                  },
+                  {
+                    "id": "rfc9745-6.1-2_smt.2",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Status:"
+                      }
+                    ],
+                    "prose": "permanent"
+                  },
+                  {
+                    "id": "rfc9745-6.1-2_smt.3",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Structured Type:"
+                      }
+                    ],
+                    "prose": "Item"
+                  },
+                  {
+                    "id": "rfc9745-6.1-2_smt.4",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Reference:"
+                      }
+                    ],
+                    "prose": "RFC 9745, Section 2: The Deprecation HTTP Response Header Field"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9745-section-6.2",
+        "title": "6.2. The Deprecation Link Relation Type",
+        "controls": [
+          {
+            "id": "rfc9745-6.2-1",
+            "title": "The Deprecation Link Relation Type",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.2, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-6.2-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-6.2-1_smt",
+                "name": "statement",
+                "prose": "The deprecation link relation type has been added to the \"Link Relation Types\" registry (Section 4.2 of [LINK]) as follows:"
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-6.2-2",
+            "title": "The Deprecation Link Relation Type",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.2, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-6.2-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-6.2-2_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc9745-6.2-2_smt.1",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Relation Name:"
+                      }
+                    ],
+                    "prose": "deprecation"
+                  },
+                  {
+                    "id": "rfc9745-6.2-2_smt.2",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Description:"
+                      }
+                    ],
+                    "prose": "Refers to documentation (intended for human consumption) about the deprecation of the link's context."
+                  },
+                  {
+                    "id": "rfc9745-6.2-2_smt.3",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Reference:"
+                      }
+                    ],
+                    "prose": "RFC 9745, Section 3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9745-section-7",
+        "title": "7. Security Considerations",
+        "controls": [
+          {
+            "id": "rfc9745-7-1",
+            "title": "Security Considerations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-7-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-7-1_smt",
+                "name": "statement",
+                "prose": "The Deprecation header field should be treated as a hint, meaning that the resource is indicating (but not guaranteeing with certainty) that it will be or has been deprecated. Deprecated resources function as they would have without sending the Deprecation header field, even though non-functional details may be affected (e.g., they have less efficiency and longer response times)."
+              }
+            ]
+          },
+          {
+            "id": "rfc9745-7-2",
+            "title": "Security Considerations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9745#section-7-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9745-7-2_smt",
+                "name": "statement",
+                "prose": "The resource's documentation should provide additional information about the deprecation, such as recommendations for replacement. Developers of client applications consuming the resource SHOULD always check the referred resource's documentation to verify authenticity and accuracy. In cases where a Link header field is used to provide documentation, one should assume (unless served over HTTPS) that the content of the Link header field may not be secure, private, or integrity-guaranteed, so due caution should be exercised when using it (see Section 5 of [LINK] for more details). In cases where the Deprecation header field value is in the past, the client application developers MUST no longer assume that the behavior of the resource will remain the same as before the deprecation date. In cases where the Deprecation header field value is a date in the future, it informs client application developers about the effective date in the future for deprecation. Therefore, client application developers consuming the resource SHOULD, if possible, consult the resource developer to discuss potential impact due to deprecation and plan for possible transition to a recommended resource(s)."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
