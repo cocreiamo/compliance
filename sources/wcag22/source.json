@@ -1,0 +1,23 @@
+{
+  "kind": "wcag",
+  "version": "2.2",
+  "status": "W3C Recommendation 12 December 2024",
+  "modified": "2024-12-12T00:00:00Z",
+  "canonical": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
+  "copyright": "Copyright © 2020-2024 World Wide Web Consortium. W3C® liability, trademark and document use rules apply.",
+  "normative": [
+    "conformance",
+    "glossary",
+    "input-purposes"
+  ],
+  "html": {
+    "file": "wcag22.html",
+    "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
+    "sha256": "6e3c5fe397257cae509a2fb4752b73062cf8cbeb92c2cec618989b17e4cf7057"
+  },
+  "json": {
+    "file": "wcag.json",
+    "url": "https://www.w3.org/WAI/WCAG22/wcag.json",
+    "sha256": "cc65737864c240abff66b005194c49918258d8baf686e342ca57096b61f2d460"
+  }
+}
