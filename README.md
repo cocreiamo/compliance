@@ -16,6 +16,7 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `wcag22` | [WCAG 2.2](https://www.w3.org/TR/2024/REC-WCAG22-20241212/), Web Content Accessibility Guidelines, with the official profiles Level A, AA and AAA | the W3C Recommendation of 12 December 2024, and its `wcag.json` |
 | `google-aip` | [Google AIPs](https://google.aip.dev/general), API Improvement Proposals, the general ones | Markdown pages of `aip-dev/google.aip.dev`, at a fixed commit |
 | `cloudevents` | [CloudEvents 1.0.2](https://github.com/cloudevents/spec/tree/v1.0.2/cloudevents): the specification, the JSON Event Format and the HTTP Protocol Binding | Markdown of `cloudevents/spec`, tag `v1.0.2` |
+| `odata-v4.01-protocol` | [OData Version 4.01. Part 1: Protocol](https://docs.oasis-open.org/odata/odata/v4.01/os/part1-protocol/odata-v4.01-os-part1-protocol.html), with the official profiles of its six conformance levels (4.0 and 4.01: Minimal, Intermediate, Advanced) | OASIS Standard of 23 April 2020: its HTML, and its authoritative .docx |
 | `owasp-asvs` | [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0/en), Application Security Verification Standard | Markdown pages and requirements JSON of `OWASP/ASVS`, at a fixed commit |
 | `slsa` | [SLSA 1.2](https://slsa.dev/spec/v1.2/), Supply-chain Levels for Software Artifacts | Markdown pages of `slsa-framework/slsa`, at a fixed commit |
 
@@ -46,6 +47,7 @@ the reader in `tools/`. The build stops if one word is lost, added or moved. Onl
 | `rfc` | `tools/rfc.py` | one for each paragraph of the body, named after its official anchor: `rfc9205-4.1-4` is Section 4.1, paragraph 4; the words are also compared with the official plain text, where `broken` in `source.json` names the words it breaks across lines (`Aut\|hors`); tables and figures are `rfc9110-table-1`, `rfc9110-figure-1` |
 | `rfc-text` | `tools/rfctext.py` | for RFCs older than their XML: one for each block of the official plain text, named by section and place, `rfc8594-3-2`, counted here since there is no official anchor; a paragraph cut by a page break is joined again |
 | `wcag` | `tools/wcag.py` | one for each success criterion, `wcag-1.4.3`, with its `level` and a group for each principle and guideline; each section of Conformance, `wcag-5.2.1`, each term of the Glossary, `wcag-term-web-page-s`, and the Input Purposes, `wcag-7`; criteria and terms are also compared with the `wcag.json` of the W3C. The profiles `wcag22-level-a`, `-aa` and `-aaa` are the conformance levels of section 5.2.1 |
+| `oasis-word` | `tools/oasis.py` | one for each paragraph, list, block of code or table of the numbered sections, `odata-13.2.1-2`, counted here; list numbers are labels; the words are also compared with the authoritative .docx. The profiles, `odata-v4.01-protocol-4.01-minimal` and the others, are the conformance levels: each holds the text of its section and of each level it says a service MUST conform to |
 | `asvs` | `tools/markdown.py` | one for each requirement, such as `v15.2.4`, with its `level`; a group for each chapter and section; the requirements are also compared with the JSON that OWASP publishes |
 | `aip` | `tools/markdown.py` | a group for each AIP, `aip-131`, with its `state`, dates and `category`; a control for each section, `aip-131.guidance`, with each `keyword` it sets in bold (**must**, **should not**) |
 | `cloudevents` | `tools/markdown.py` | a group for each document, a control for each section, `spec.id`, `http-protocol-binding.311-…`, named after its anchor on GitHub, with its BCP 14 `keyword`s |
@@ -53,7 +55,8 @@ the reader in `tools/`. The build stops if one word is lost, added or moved. Onl
 
 Left out of laws: footnotes, and the opening and closing formulas. Left out of RFCs: the front matter, the references,
 the index and the authors' addresses. Left out of WCAG: the informative introduction, summaries and appendices, and the
-links to the Understanding documents.
+links to the Understanding documents. Left out of OASIS specifications: the front matter but its Notices, the table
+of contents and the appendices.
 
 This is not legal advice. Only the Official Journal of the European Union is authentic for the laws. None of the
 publishers has any part in this project, nor endorses it.
@@ -62,6 +65,6 @@ publishers has any part in this project, nor endorses it.
 
 Our tools and tests: © Cocreiamo di Bilotta Francesco, all rights reserved. Each text keeps its own licence, and so
 does a catalog that quotes it: `REUSE.toml` says which licence each file has, and `LICENSES/` holds their texts. The
-catalogs of WCAG keep the notice that the W3C Document License asks for. The
+catalogs of WCAG keep the notice that the W3C Document License asks for, and those of OASIS its Notices. The
 catalogs of ASVS (CC BY-SA 4.0), SLSA (Community Specification License 1.0), the AIPs (CC BY 4.0, code samples
 Apache 2.0) and CloudEvents (Apache 2.0) are under the licence of their standard.
