@@ -1,0 +1,21 @@
+{
+  "kind": "oasis-word",
+  "title": "OData Common Schema Definition Language (CSDL) JSON Representation Version 4.01",
+  "status": "OASIS Standard 11 May 2020",
+  "modified": "2020-05-11T00:00:00Z",
+  "prefix": "odata-csdl-json",
+  "first": "Introduction",
+  "last": "Conformance",
+  "levels": {},
+  "html": {
+    "file": "odata-csdl-json-v4.01-os.html",
+    "url": "https://docs.oasis-open.org/odata/odata-csdl-json/v4.01/os/odata-csdl-json-v4.01-os.html",
+    "sha256": "7b5585ea312567598187fbda08a5c0bc35b12765632293819928f093e5dc008b",
+    "encoding": "windows-1252"
+  },
+  "docx": {
+    "file": "odata-csdl-json-v4.01-os.docx",
+    "url": "https://docs.oasis-open.org/odata/odata-csdl-json/v4.01/os/odata-csdl-json-v4.01-os.docx",
+    "sha256": "515479fdb79f507ca099610e16ca7a7040eaa878d7c590e867d6618a8c607202"
+  }
+}

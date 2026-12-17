@@ -120,6 +120,19 @@ class Repository(unittest.TestCase):
         self.assertEqual(ids("minimal"), ["lamps-1.1-1", "lamps-1.1-2"])
         self.assertEqual(ids("advanced"), ["lamps-1.1-1", "lamps-1.1-2", "lamps-1.2-1", "lamps-1.2-2"])
 
+    def test_nested_lists_and_pre_blocks_keep_every_item_and_line(self):
+        html = HTML.replace(
+            "<p class=MsoNormal>Lamps give light.</p>",
+            "<p class=MsoNormal>Lamps give light.</p><ul><ul><li>white</li><li>warm</li></ul></ul><pre>a = 1\nb = 2</pre>",
+        ).replace("Lamps Minimal Conformance Level</h2>", "OData 4.0 Minimal Conformance Level</h2>")
+        paragraphs = list(DOCX)
+        paragraphs[3:3] = [("ListParagraph", "white"), ("ListParagraph", "warm"), ("Code", "a = 1 b = 2")]
+        self.save(html, docx(paragraphs))
+        tool.run(self.root, "build", [])
+        controls = self.controls()
+        self.assertEqual([i["prose"] for i in controls["lamps-1-2"]["parts"][0]["parts"]], ["white", "warm"])
+        self.assertEqual(controls["lamps-1-3"]["parts"][0]["prose"], "```\na = 1\nb = 2\n```")
+
     def test_a_word_not_in_the_authoritative_docx_stops_the_build(self):
         changed = [(style, value.replace("MUST dim", "MUST dim slowly")) for style, value in DOCX]
         html = HTML.replace("Lamps Minimal Conformance Level</h2>", "OData 4.0 Minimal Conformance Level</h2>")

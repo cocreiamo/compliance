@@ -1,0 +1,21 @@
+{
+  "kind": "oasis-word",
+  "title": "OData Version 4.01. Part 2: URL Conventions",
+  "status": "OASIS Standard 23 April 2020",
+  "modified": "2020-04-23T00:00:00Z",
+  "prefix": "odata-url",
+  "first": "Introduction",
+  "last": "Conformance",
+  "levels": {},
+  "html": {
+    "file": "odata-v4.01-os-part2-url-conventions.html",
+    "url": "https://docs.oasis-open.org/odata/odata/v4.01/os/part2-url-conventions/odata-v4.01-os-part2-url-conventions.html",
+    "sha256": "cd15417597750869bd31f7c11b20af23de1c7f6282d4148c9e5c6f033702ad74",
+    "encoding": "windows-1252"
+  },
+  "docx": {
+    "file": "odata-v4.01-os-part2-url-conventions.docx",
+    "url": "https://docs.oasis-open.org/odata/odata/v4.01/os/part2-url-conventions/odata-v4.01-os-part2-url-conventions.docx",
+    "sha256": "e3faf5046e62ff00c3dcac0a4018fdd56a35ececaad6a3a9cf43b1f6cbfb5c5a"
+  }
+}
