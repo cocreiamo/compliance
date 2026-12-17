@@ -1,4 +1,4 @@
-"""Security standards published as Markdown, word for word: OWASP ASVS and SLSA.
+"""Standards published as Markdown, word for word: OWASP ASVS, SLSA and the Google AIPs.
 
 Only the structure is added: groups, controls, identifiers and the levels that the standard gives each requirement.
 No word is written, dropped or changed: every word of a page is in its group as many times as in the page, every
@@ -245,10 +245,72 @@ def slsa_page(name: str, text: str) -> dict:
     return group
 
 
+# ---- Google AIP: a group for each AIP, a control for each section, with the keywords that the AIP sets in bold.
+
+AIP_KEYWORDS = re.compile(r"\*\*(must not|must|should not|should|may|required|recommended|optional)\*\*", re.I)
+AIP_FIELDS = ("id", "state", "created", "updated")
+
+
+def aip_front(name: str, text: str) -> tuple[dict[str, str], str]:
+    """The fields of the AIP, which stand before its text between two lines of dashes, and the text."""
+    match = re.fullmatch(r"---\n(.*?)\n---\n(.*)", text, re.S)
+    if not match:
+        raise Failure(f"{name}: the AIP has no front matter")
+    fields = {key: value.strip() for key, value in re.findall(r"^(\w+): *(.*)$", match[1], re.M) if value.strip()}
+    category = re.search(r"^placement:\n(?:[ \t]+.*\n)*?[ \t]+category: *(.*)$", match[1] + "\n", re.M)
+    if category:
+        fields["category"] = category[1].strip()
+    if fields.get("id") != str(int(name)):
+        raise Failure(f"{name}: the AIP says it is {fields.get('id')}")
+    return fields, match[2]
+
+
+def aip_control(identifier: str, title: str, prose: str) -> dict:
+    keywords = list(dict.fromkeys(word.lower() for word in AIP_KEYWORDS.findall(prose)))
+    control = {"id": identifier, "class": "section", "title": title}
+    if keywords:
+        control["props"] = [{"name": "keyword", "ns": NS, "value": value} for value in keywords]
+    if prose:
+        control["parts"] = [{"id": f"{identifier}_smt", "name": "statement", "prose": prose}]
+    return control
+
+
+def aip_page(name: str, text: str) -> dict:
+    fields, body = aip_front(name, text)
+    found = sections_of(body)
+    if found[0]["lines"] and "\n".join(found[0]["lines"]).strip():
+        raise Failure(f"{name}: text before the title")
+    if len(found) < 2 or found[1]["depth"] != 1:
+        raise Failure(f"{name}: the AIP does not start with its title")
+    identifier = f"aip-{int(name)}"
+    unique = unique_names()
+    group: dict = {
+        "id": identifier,
+        "class": "aip",
+        "title": plain(found[1]["title"]),
+        "props": [{"name": "label", "value": f"AIP-{int(name)}"}]
+        + [{"name": key, "ns": NS, "value": fields[key]} for key in (*AIP_FIELDS[1:], "category") if key in fields],
+        "links": [{"href": f"https://google.aip.dev/{int(name)}", "rel": "reference"}],
+    }
+    introduction = "\n".join(found[1]["lines"]).strip()
+    if introduction:
+        group["parts"] = [{"id": f"{identifier}_int", "name": "overview", "prose": introduction}]
+    controls = []
+    for section in found[2:]:
+        if section["depth"] == 1:
+            raise Failure(f"{name}: a second title, {section['title']}")
+        title = plain(section["title"])
+        controls.append(aip_control(f"{identifier}.{token(unique(slug(title)))}", title, "\n".join(section["lines"]).strip()))
+    if controls:
+        group["controls"] = controls
+    return group
+
+
 # ---- Proof that no word was lost.
 
 def words_of(text: str) -> list[str]:
-    return re.findall(rf"{WORD}+", re.sub(r"<[^>]*>", " ", text))
+    # Only what is a tag: a "<" in the text, such as "less than", does not start one.
+    return re.findall(rf"{WORD}+", re.sub(r"</?[A-Za-z!][^<>]*>", " ", text))
 
 
 def texts_of(group: dict) -> list[str]:
@@ -284,6 +346,8 @@ def check_words(name: str, text: str, group: dict, kind: str) -> None:
     in the page as it is."""
     if kind == "asvs":
         source = "\n".join(ASVS_ROW.sub(r"\2", line, count=1) for line in text.split("\n") if not ASVS_TABLE_HEAD.search(line))
+    elif kind == "aip":
+        source = aip_front(name, text)[1]
     else:
         title, description, body = front_matter(name, text)
         source = f"{title}\n{description}\n{body}"
@@ -330,7 +394,7 @@ def check_against_data(groups: list[dict], data: str) -> None:
 
 
 def convert_page(name: str, text: str, kind: str) -> dict:
-    group = (asvs_page if kind == "asvs" else slsa_page)(name, text)
+    group = {"asvs": asvs_page, "slsa": slsa_page, "aip": aip_page}[kind](name, text)
     check_words(name, text, group, kind)
     return group
 
@@ -403,4 +467,6 @@ def fetch(name: str, facts: dict, folder: Path) -> None:
 
 def summary(catalog: dict) -> str:
     groups = catalog["catalog"]["groups"]
+    if groups and groups[0].get("class") == "aip":
+        return f"AIPs {len(groups)}, sections {sum(len(group.get('controls', [])) for group in groups)}, word for word"
     return f"requirements {sum(len(requirements_of(group)) for group in groups)}, pages {len(groups)}, word for word"

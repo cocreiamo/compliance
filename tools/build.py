@@ -6,7 +6,7 @@
     python3 tools/build.py check          # fail if a source or a catalog was changed alone
 
 Each catalog has a folder in sources/ whose source.json says what kind of text it is, which official files
-it uses and their SHA-256. The kind chooses the reader: eurlex.py for European laws, rfc.py for RFCs, rfctext.py for RFCs older than their XML, markdown.py for ASVS and SLSA, wcag.py for WCAG.
+it uses and their SHA-256. The kind chooses the reader: eurlex.py for European laws, rfc.py for RFCs, rfctext.py for RFCs older than their XML, markdown.py for ASVS, SLSA and AIP, wcag.py for WCAG.
 A reader that has profiles() also gives the official profiles, written to profiles/<id>/profile.json.
 """
 
@@ -24,7 +24,7 @@ import wcag
 from common import Failure, write
 
 ROOT = Path(__file__).resolve().parents[1]
-READERS = {"eur-lex": eurlex, "rfc": rfc, "rfc-text": rfctext, "asvs": markdown, "slsa": markdown, "wcag": wcag}
+READERS = {"eur-lex": eurlex, "rfc": rfc, "rfc-text": rfctext, "asvs": markdown, "slsa": markdown, "aip": markdown, "wcag": wcag}
 
 
 def catalogs(root: Path) -> dict[str, Path]:

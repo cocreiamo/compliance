@@ -59,3 +59,10 @@ path = ["catalogs/wcag*/**", "profiles/wcag*/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["2020-2024 World Wide Web Consortium", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
 SPDX-License-Identifier = "LicenseRef-W3C-Document AND LicenseRef-Cocreiamo"
+
+# Google AIPs: the text is under CC BY 4.0, its code samples under Apache 2.0. The catalog keeps both.
+[[annotations]]
+path = ["sources/google-aip/**", "catalogs/google-aip/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["Google LLC", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-4.0 AND Apache-2.0"

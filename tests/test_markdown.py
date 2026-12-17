@@ -59,8 +59,46 @@ It runs elsewhere.
 After the table.
 """)
 
+AIP = ("0131", """---
+id: 131
+state: approved
+created: 2019-01-22
+placement:
+  category: operations
+  order: 10
+---
+
+# Standard methods: Get
+
+Before the guidance, when a < b and c > d.
+
+## Guidance
+
+APIs **must** provide a get method, and **should not** fail.
+
+### Errors
+
+See [errors][].
+
+[errors]: ./0193.md
+""")
+
 
 class Pages(unittest.TestCase):
+    def test_an_aip_is_a_group_with_a_control_for_each_section_and_its_bold_keywords(self):
+        group = tool.convert_page(*AIP, "aip")
+        self.assertEqual((group["id"], group["title"]), ("aip-131", "Standard methods: Get"))
+        props = {p["name"]: p["value"] for p in group["props"]}
+        self.assertEqual(props, {"label": "AIP-131", "state": "approved", "created": "2019-01-22", "category": "operations"})
+        self.assertEqual(group["parts"][0]["prose"], "Before the guidance, when a < b and c > d.")
+        self.assertEqual([c["id"] for c in group["controls"]], ["aip-131.guidance", "aip-131.errors"])
+        self.assertEqual([p["value"] for p in group["controls"][0]["props"]], ["must", "should not"])
+        self.assertNotIn("props", group["controls"][1])
+
+    def test_an_aip_that_names_another_number_stops_the_conversion(self):
+        with self.assertRaisesRegex(Failure, "says it is 131"):
+            tool.convert_page("0132", AIP[1], "aip")
+
     def test_an_asvs_row_becomes_a_requirement_with_its_level_and_the_text_around_the_table_stays_with_the_section(self):
         section = tool.convert_page(*ASVS, "asvs")["groups"][0]
         self.assertEqual(" ".join(section["parts"][0]["prose"].split()), "About doors. Note: windows too.")
