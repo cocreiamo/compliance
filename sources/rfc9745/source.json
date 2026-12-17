@@ -1,0 +1,18 @@
+{
+  "kind": "rfc",
+  "rfc": 9745,
+  "title": "The Deprecation HTTP Response Header Field",
+  "modified": "2025-03-17T03:59:11Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc9745",
+  "sections": 7,
+  "xml": {
+    "file": "rfc9745.xml",
+    "url": "https://www.rfc-editor.org/rfc/rfc9745.xml",
+    "sha256": "cc3cc115bf73b691c2bd0c9791eb71348b1772a541f6bb1fc909198b647b90d0"
+  },
+  "txt": {
+    "file": "rfc9745.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc9745.txt",
+    "sha256": "84d1c7e47062f92b08f12e83eee258c59cf6adef970fae938d92c30fa0a0411f"
+  }
+}

@@ -1,0 +1,2187 @@
+{
+  "catalog": {
+    "uuid": "9668fab0-c5c6-5a7b-94d1-c84cc81d4e67",
+    "metadata": {
+      "title": "RFC 9457 — Problem Details for HTTP APIs — OSCAL Catalog",
+      "last-modified": "2023-07-31T21:18:23Z",
+      "version": "RFC 9457",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "source-sha256",
+          "value": "142106de6424e9be04be8d1f8ba22db657aadb86fc8f3991c4bee323d20c8589",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "remarks": "rfc9457.xml"
+        },
+        {
+          "name": "source-sha256",
+          "value": "f2b3db92fb0bf3489cb3841a0da0c0d88dff40797b64d40b6123085183886c7b",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "remarks": "rfc9457.txt"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.rfc-editor.org/rfc/rfc9457",
+          "rel": "canonical",
+          "text": "RFC 9457 at the RFC Editor"
+        }
+      ],
+      "remarks": "Generated word for word from the official XML of the RFC Editor by tools/build.py and compared with the official plain text. The text is © IETF Trust and the persons identified as the document authors."
+    },
+    "groups": [
+      {
+        "id": "rfc9457-section-1",
+        "title": "1. Introduction",
+        "controls": [
+          {
+            "id": "rfc9457-1-1",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-1-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-1-1_smt",
+                "name": "statement",
+                "prose": "HTTP status codes (Section 15 of [HTTP]) cannot always convey enough information about errors to be helpful. While humans using web browsers can often understand an HTML [HTML5] response content, non-human consumers of HTTP APIs have difficulty doing so."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-1-2",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-1-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-1-2_smt",
+                "name": "statement",
+                "prose": "To address that shortcoming, this specification defines simple JSON [JSON] and XML [XML] document formats to describe the specifics of a problem encountered -- \"problem details\"."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-1-3",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-1-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-1-3_smt",
+                "name": "statement",
+                "prose": "For example, consider a response indicating that the client's account doesn't have enough credit. The API's designer might decide to use the 403 Forbidden status code to inform generic HTTP software (such as client libraries, caches, and proxies) of the response's general semantics. API-specific problem details (such as why the server refused the request and the applicable account balance) can be carried in the response content so that the client can act upon them appropriately (for example, triggering a transfer of more credit into the account)."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-1-4",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-1-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-1-4_smt",
+                "name": "statement",
+                "prose": "This specification identifies the specific \"problem type\" (e.g., \"out of credit\") with a URI [URI]. HTTP APIs can use URIs under their control to identify problems specific to them or can reuse existing ones to facilitate interoperability and leverage common semantics (see Section 4.2)."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-1-5",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-1-5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-1-5_smt",
+                "name": "statement",
+                "prose": "Problem details can contain other information, such as a URI identifying the problem's specific occurrence (effectively giving an identifier to the concept \"The time Joe didn't have enough credit last Thursday\"), which can be useful for support or forensic purposes."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-1-6",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-1-6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-1-6_smt",
+                "name": "statement",
+                "prose": "The data model for problem details is a JSON [JSON] object; when serialized as a JSON document, it uses the \"application/problem+json\" media type. Appendix B defines an equivalent XML format, which uses the \"application/problem+xml\" media type."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-1-7",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 7"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-1-7",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-1-7_smt",
+                "name": "statement",
+                "prose": "When they are conveyed in an HTTP response, the contents of problem details can be negotiated using proactive negotiation; see Section 12.1 of [HTTP]. In particular, the language used for human-readable strings (such as those in title and description) can be negotiated using the Accept-Language request header field (Section 12.5.4 of [HTTP]), although that negotiation may still result in a non-preferred, default representation being returned."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-1-8",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 8"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-1-8",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-1-8_smt",
+                "name": "statement",
+                "prose": "Problem details can be used with any HTTP status code, but they most naturally fit the semantics of 4xx and 5xx responses. Note that problem details are (naturally) not the only way to convey the details of a problem in HTTP. If the response is still a representation of a resource, for example, it's often preferable to describe the relevant details in that application's format. Likewise, defined HTTP status codes cover many situations with no need to convey extra detail."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-1-9",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 9"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-1-9",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-1-9_smt",
+                "name": "statement",
+                "prose": "This specification's aim is to define common error formats for applications that need one so that they aren't required to define their own or, worse, tempted to redefine the semantics of existing HTTP status codes. Even if an application chooses not to use it to convey errors, reviewing its design can help guide the design decisions faced when conveying errors in an existing format."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-1-10",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 10"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-1-10",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-1-10_smt",
+                "name": "statement",
+                "prose": "See Appendix D for a list of changes from [RFC7807]."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9457-section-2",
+        "title": "2. Requirements Language",
+        "controls": [
+          {
+            "id": "rfc9457-2-1",
+            "title": "Requirements Language",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-2-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-2-1_smt",
+                "name": "statement",
+                "prose": "The key words \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"NOT RECOMMENDED\", \"MAY\", and \"OPTIONAL\" in this document are to be interpreted as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals, as shown here."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9457-section-3",
+        "title": "3. The Problem Details JSON Object",
+        "controls": [
+          {
+            "id": "rfc9457-3-1",
+            "title": "The Problem Details JSON Object",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3-1_smt",
+                "name": "statement",
+                "prose": "The canonical model for problem details is a JSON [JSON] object. When serialized in a JSON document, that format is identified with the \"application/problem+json\" media type."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3-2",
+            "title": "The Problem Details JSON Object",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3-2_smt",
+                "name": "statement",
+                "prose": "For example:"
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3-3",
+            "title": "The Problem Details JSON Object",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3-3_smt",
+                "name": "statement",
+                "prose": "```\nPOST /purchase HTTP/1.1\nHost: store.example.com\nContent-Type: application/json\nAccept: application/json, application/problem+json\n\n{\n  \"item\": 123456,\n  \"quantity\": 2\n}\n```"
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3-4",
+            "title": "The Problem Details JSON Object",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3-4_smt",
+                "name": "statement",
+                "prose": "```\nHTTP/1.1 403 Forbidden\nContent-Type: application/problem+json\nContent-Language: en\n\n{\n \"type\": \"https://example.com/probs/out-of-credit\",\n \"title\": \"You do not have enough credit.\",\n \"detail\": \"Your current balance is 30, but that costs 50.\",\n \"instance\": \"/account/12345/msgs/abc\",\n \"balance\": 30,\n \"accounts\": [\"/account/12345\",\n              \"/account/67890\"]\n}\n```"
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3-5",
+            "title": "The Problem Details JSON Object",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3-5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3-5_smt",
+                "name": "statement",
+                "prose": "Here, the out-of-credit problem (identified by its type) indicates the reason for the 403 in \"title\", identifies the specific problem occurrence with \"instance\", gives occurrence-specific details in \"detail\", and adds two extensions: \"balance\" conveys the account's balance, and \"accounts\" lists links where the account can be topped up."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3-6",
+            "title": "The Problem Details JSON Object",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3-6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3-6_smt",
+                "name": "statement",
+                "prose": "When designed to accommodate it, problem-specific extensions can convey more than one instance of the same problem type. For example:"
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3-7",
+            "title": "The Problem Details JSON Object",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 7"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3-7",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3-7_smt",
+                "name": "statement",
+                "prose": "```\nPOST /details HTTP/1.1\nHost: account.example.com\nAccept: application/json\n\n{\n  \"age\": 42.3,\n  \"profile\": {\n    \"color\": \"yellow\"\n  }\n}\n```"
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3-8",
+            "title": "The Problem Details JSON Object",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 8"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3-8",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3-8_smt",
+                "name": "statement",
+                "prose": "```\nHTTP/1.1 422 Unprocessable Content\nContent-Type: application/problem+json\nContent-Language: en\n\n{\n \"type\": \"https://example.net/validation-error\",\n \"title\": \"Your request is not valid.\",\n \"errors\": [\n             {\n               \"detail\": \"must be a positive integer\",\n               \"pointer\": \"#/age\"\n             },\n             {\n               \"detail\": \"must be 'green', 'red' or 'blue'\",\n               \"pointer\": \"#/profile/color\"\n             }\n          ]\n}\n```"
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3-9",
+            "title": "The Problem Details JSON Object",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 9"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3-9",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3-9_smt",
+                "name": "statement",
+                "prose": "The fictional problem type here defines the \"errors\" extension, an array that describes the details of each validation error. Each member is an object containing \"detail\" to describe the issue and \"pointer\" to locate the problem within the request's content using a JSON Pointer [JSON-POINTER]."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3-10",
+            "title": "The Problem Details JSON Object",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 10"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3-10",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3-10_smt",
+                "name": "statement",
+                "prose": "When an API encounters multiple problems that do not share the same type, it is RECOMMENDED that the most relevant or urgent problem be represented in the response. While it is possible to create generic \"batch\" problem types that convey multiple, disparate types, they do not map well into HTTP semantics."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3-11",
+            "title": "The Problem Details JSON Object",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 11"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3-11",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3-11_smt",
+                "name": "statement",
+                "prose": "Note also that the API has responded with the \"application/problem+json\" type, even though the client did not list it in Accept, as is allowed by HTTP (see Section 12.5.1 of [HTTP])."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9457-section-3.1",
+        "title": "3.1. Members of a Problem Details Object",
+        "controls": [
+          {
+            "id": "rfc9457-3.1-1",
+            "title": "Members of a Problem Details Object",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1-1_smt",
+                "name": "statement",
+                "prose": "Problem detail objects can have the following members. If a member's value type does not match the specified type, the member MUST be ignored -- i.e., processing will continue as if the member had not been present."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9457-section-3.1.1",
+        "title": "3.1.1. \"type\"",
+        "controls": [
+          {
+            "id": "rfc9457-3.1.1-1",
+            "title": "\"type\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.1-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.1-1_smt",
+                "name": "statement",
+                "prose": "The \"type\" member is a JSON string containing a URI reference [URI] that identifies the problem type. Consumers MUST use the \"type\" URI (after resolution, if necessary) as the problem type's primary identifier."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.1-2",
+            "title": "\"type\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.1-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.1-2_smt",
+                "name": "statement",
+                "prose": "When this member is not present, its value is assumed to be \"about:blank\"."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.1-3",
+            "title": "\"type\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.1, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.1-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.1-3_smt",
+                "name": "statement",
+                "prose": "If the type URI is a locator (e.g., those with an \"http\" or \"https\" scheme), dereferencing it SHOULD provide human-readable documentation for the problem type (e.g., using HTML [HTML5]). However, consumers SHOULD NOT automatically dereference the type URI, unless they do so when providing information to developers (e.g., when a debugging tool is in use)."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.1-4",
+            "title": "\"type\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.1, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.1-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.1-4_smt",
+                "name": "statement",
+                "prose": "When \"type\" contains a relative URI, it is resolved relative to the document's base URI, as per [URI], Section 5. However, using relative URIs can cause confusion, and they might not be handled correctly by all implementations."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.1-5",
+            "title": "\"type\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.1, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.1-5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.1-5_smt",
+                "name": "statement",
+                "prose": "For example, if the two resources \"https://api.example.org/foo/bar/123\" and \"https://api.example.org/widget/456\" both respond with a \"type\" equal to the relative URI reference \"example-problem\", when resolved they will identify different resources (\"https://api.example.org/foo/bar/example-problem\" and \"https://api.example.org/widget/example-problem\", respectively). As a result, it is RECOMMENDED that absolute URIs be used in \"type\" when possible and that when relative URIs are used, they include the full path (e.g., \"/types/123\")."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.1-6",
+            "title": "\"type\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.1, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.1-6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.1-6_smt",
+                "name": "statement",
+                "prose": "The type URI is allowed to be a non-resolvable URI. For example, the tag URI scheme [TAG] can be used to uniquely identify problem types:"
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.1-7",
+            "title": "\"type\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.1, paragraph 7"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.1-7",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.1-7_smt",
+                "name": "statement",
+                "prose": "```\ntag:example@example.org,2021-09-17:OutOfLuck\n```"
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.1-8",
+            "title": "\"type\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.1, paragraph 8"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.1-8",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.1-8_smt",
+                "name": "statement",
+                "prose": "However, resolvable type URIs are encouraged by this specification because it might become desirable to resolve the URI in the future. For example, if an API designer used the URI above and later adopted a tool that resolves type URIs to discover information about the error, taking advantage of that capability would require switching to a resolvable URI, creating a new identity for the problem type and thus introducing a breaking change."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9457-section-3.1.2",
+        "title": "3.1.2. \"status\"",
+        "controls": [
+          {
+            "id": "rfc9457-3.1.2-1",
+            "title": "\"status\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.2, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.2-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.2-1_smt",
+                "name": "statement",
+                "prose": "The \"status\" member is a JSON number indicating the HTTP status code ([HTTP], Section 15) generated by the origin server for this occurrence of the problem."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.2-2",
+            "title": "\"status\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.2, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.2-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.2-2_smt",
+                "name": "statement",
+                "prose": "The \"status\" member, if present, is only advisory; it conveys the HTTP status code used for the convenience of the consumer. Generators MUST use the same status code in the actual HTTP response, to assure that generic HTTP software that does not understand this format still behaves correctly. See Section 5 for further caveats regarding its use."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.2-3",
+            "title": "\"status\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.2, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.2-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.2-3_smt",
+                "name": "statement",
+                "prose": "Consumers can use the status member to determine what the original status code used by the generator was when it has been changed (e.g., by an intermediary or cache) and when a message's content is persisted without HTTP information. Generic HTTP software will still use the HTTP status code."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9457-section-3.1.3",
+        "title": "3.1.3. \"title\"",
+        "controls": [
+          {
+            "id": "rfc9457-3.1.3-1",
+            "title": "\"title\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.3, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.3-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.3-1_smt",
+                "name": "statement",
+                "prose": "The \"title\" member is a JSON string containing a short, human-readable summary of the problem type."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.3-2",
+            "title": "\"title\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.3, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.3-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.3-2_smt",
+                "name": "statement",
+                "prose": "It SHOULD NOT change from occurrence to occurrence of the problem, except for localization (e.g., using proactive content negotiation; see [HTTP], Section 12.1)."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.3-3",
+            "title": "\"title\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.3, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.3-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.3-3_smt",
+                "name": "statement",
+                "prose": "The \"title\" string is advisory and is included only for users who are unaware of and cannot discover the semantics of the type URI (e.g., during offline log analysis)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9457-section-3.1.4",
+        "title": "3.1.4. \"detail\"",
+        "controls": [
+          {
+            "id": "rfc9457-3.1.4-1",
+            "title": "\"detail\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.4, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.4-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.4-1_smt",
+                "name": "statement",
+                "prose": "The \"detail\" member is a JSON string containing a human-readable explanation specific to this occurrence of the problem."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.4-2",
+            "title": "\"detail\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.4, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.4-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.4-2_smt",
+                "name": "statement",
+                "prose": "The \"detail\" string, if present, ought to focus on helping the client correct the problem, rather than giving debugging information."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.4-3",
+            "title": "\"detail\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.4, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.4-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.4-3_smt",
+                "name": "statement",
+                "prose": "Consumers SHOULD NOT parse the \"detail\" member for information; extensions are more suitable and less error-prone ways to obtain such information."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9457-section-3.1.5",
+        "title": "3.1.5. \"instance\"",
+        "controls": [
+          {
+            "id": "rfc9457-3.1.5-1",
+            "title": "\"instance\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.5, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.5-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.5-1_smt",
+                "name": "statement",
+                "prose": "The \"instance\" member is a JSON string containing a URI reference that identifies the specific occurrence of the problem."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.5-2",
+            "title": "\"instance\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.5, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.5-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.5-2_smt",
+                "name": "statement",
+                "prose": "When the \"instance\" URI is dereferenceable, the problem details object can be fetched from it. It might also return information about the problem occurrence in other formats through use of proactive content negotiation (see [HTTP], Section 12.5.1)."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.5-3",
+            "title": "\"instance\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.5, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.5-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.5-3_smt",
+                "name": "statement",
+                "prose": "When the \"instance\" URI is not dereferenceable, it serves as a unique identifier for the problem occurrence that may be of significance to the server but is opaque to the client."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.5-4",
+            "title": "\"instance\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.5, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.5-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.5-4_smt",
+                "name": "statement",
+                "prose": "When \"instance\" contains a relative URI, it is resolved relative to the document's base URI, as per [URI], Section 5. However, using relative URIs can cause confusion, and they might not be handled correctly by all implementations."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.1.5-5",
+            "title": "\"instance\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1.5, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.1.5-5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.1.5-5_smt",
+                "name": "statement",
+                "prose": "For example, if the two resources \"https://api.example.org/foo/bar/123\" and \"https://api.example.org/widget/456\" both respond with an \"instance\" equal to the relative URI reference \"example-instance\", when resolved they will identify different resources (\"https://api.example.org/foo/bar/example-instance\" and \"https://api.example.org/widget/example-instance\", respectively). As a result, it is RECOMMENDED that absolute URIs be used in \"instance\" when possible, and that when relative URIs are used, they include the full path (e.g., \"/instances/123\")."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9457-section-3.2",
+        "title": "3.2. Extension Members",
+        "controls": [
+          {
+            "id": "rfc9457-3.2-1",
+            "title": "Extension Members",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.2, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.2-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.2-1_smt",
+                "name": "statement",
+                "prose": "Problem type definitions MAY extend the problem details object with additional members that are specific to that problem type."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.2-2",
+            "title": "Extension Members",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.2, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.2-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.2-2_smt",
+                "name": "statement",
+                "prose": "For example, our out-of-credit problem above defines two such extensions -- \"balance\" and \"accounts\" to convey additional, problem-specific information."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.2-3",
+            "title": "Extension Members",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.2, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.2-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.2-3_smt",
+                "name": "statement",
+                "prose": "Similarly, the \"validation error\" example defines an \"errors\" extension that contains a list of individual error occurrences found, with details and a pointer to the location of each."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.2-4",
+            "title": "Extension Members",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.2, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.2-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.2-4_smt",
+                "name": "statement",
+                "prose": "Clients consuming problem details MUST ignore any such extensions that they don't recognize; this allows problem types to evolve and include additional information in the future."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-3.2-5",
+            "title": "Extension Members",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.2, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-3.2-5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-3.2-5_smt",
+                "name": "statement",
+                "prose": "When creating extensions, problem type authors should choose their names carefully. To be used in the XML format (see Appendix B), they will need to conform to the Name rule in Section 2.3 of [XML]."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9457-section-4",
+        "title": "4. Defining New Problem Types",
+        "controls": [
+          {
+            "id": "rfc9457-4-1",
+            "title": "Defining New Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4-1_smt",
+                "name": "statement",
+                "prose": "When an HTTP API needs to define a response that indicates an error condition, it might be appropriate to do so by defining a new problem type."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4-2",
+            "title": "Defining New Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4-2_smt",
+                "name": "statement",
+                "prose": "Before doing so, it's important to understand what they are good for and what is better left to other mechanisms."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4-3",
+            "title": "Defining New Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4-3_smt",
+                "name": "statement",
+                "prose": "Problem details are not a debugging tool for the underlying implementation; rather, they are a way to expose greater detail about the HTTP interface itself. Designers of new problem types need to carefully take into account the Security Considerations (Section 5), in particular, the risk of exposing attack vectors by exposing implementation internals through error messages."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4-4",
+            "title": "Defining New Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4-4_smt",
+                "name": "statement",
+                "prose": "Likewise, truly generic problems -- i.e., conditions that might apply to any resource on the Web -- are usually better expressed as plain status codes. For example, a \"write access disallowed\" problem is probably unnecessary, since a 403 Forbidden status code in response to a PUT request is self-explanatory."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4-5",
+            "title": "Defining New Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4-5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4-5_smt",
+                "name": "statement",
+                "prose": "Finally, an application might have a more appropriate way to carry an error in a format that it already defines. Problem details are intended to avoid the necessity of establishing new \"fault\" or \"error\" document formats, not to replace existing domain-specific formats."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4-6",
+            "title": "Defining New Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4-6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4-6_smt",
+                "name": "statement",
+                "prose": "That said, it is possible to add support for problem details to existing HTTP APIs using HTTP content negotiation (e.g., using the Accept request header to indicate a preference for this format; see [HTTP], Section 12.5.1)."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4-7",
+            "title": "Defining New Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 7"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4-7",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4-7_smt",
+                "name": "statement",
+                "prose": "New problem type definitions MUST document:"
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4-8",
+            "title": "Defining New Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 8"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4-8",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4-8_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc9457-4-8_smt.1",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "1."
+                      }
+                    ],
+                    "prose": "a type URI (typically, with the \"http\" or \"https\" scheme)"
+                  },
+                  {
+                    "id": "rfc9457-4-8_smt.2",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "2."
+                      }
+                    ],
+                    "prose": "a title that appropriately describes it (think short)"
+                  },
+                  {
+                    "id": "rfc9457-4-8_smt.3",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "3."
+                      }
+                    ],
+                    "prose": "the HTTP status code for it to be used with"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4-9",
+            "title": "Defining New Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 9"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4-9",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4-9_smt",
+                "name": "statement",
+                "prose": "Problem type definitions MAY specify the use of the Retry-After response header ([HTTP], Section 10.2.3) in appropriate circumstances."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4-10",
+            "title": "Defining New Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 10"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4-10",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4-10_smt",
+                "name": "statement",
+                "prose": "A problem type URI SHOULD resolve to HTML [HTML5] documentation that explains how to resolve the problem."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4-11",
+            "title": "Defining New Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 11"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4-11",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4-11_smt",
+                "name": "statement",
+                "prose": "A problem type definition MAY specify additional members on the problem details object. For example, an extension might use typed links [WEB-LINKING] to another resource that machines can use to resolve the problem."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4-12",
+            "title": "Defining New Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 12"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4-12",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4-12_smt",
+                "name": "statement",
+                "prose": "If such additional members are defined, their names SHOULD start with a letter (ALPHA, as per [ABNF], Appendix B.1) and SHOULD comprise characters from ALPHA, DIGIT ([ABNF], Appendix B.1), and \"_\" (so that it can be serialized in formats other than JSON), and they SHOULD be three characters or longer."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9457-section-4.1",
+        "title": "4.1. Example",
+        "controls": [
+          {
+            "id": "rfc9457-4.1-1",
+            "title": "Example",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4.1-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4.1-1_smt",
+                "name": "statement",
+                "prose": "For example, if you are publishing an HTTP API to your online shopping cart, you might need to indicate that the user is out of credit (our example from above) and therefore cannot make the purchase."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4.1-2",
+            "title": "Example",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4.1-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4.1-2_smt",
+                "name": "statement",
+                "prose": "If you already have an application-specific format that can accommodate this information, it's probably best to do that. However, if you don't, you might use one of the problem detail formats -- JSON if your API is JSON-based or XML if it uses that format."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4.1-3",
+            "title": "Example",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4.1-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4.1-3_smt",
+                "name": "statement",
+                "prose": "To do so, you might look in the registry (Section 4.2) for an already-defined type URI that suits your purposes. If one is available, you can reuse that URI."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4.1-4",
+            "title": "Example",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4.1-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4.1-4_smt",
+                "name": "statement",
+                "prose": "If one isn't available, you could mint and document a new type URI (which ought to be under your control and stable over time), an appropriate title and the HTTP status code that it will be used with, along with what it means and how it should be handled."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9457-section-4.2",
+        "title": "4.2. Registered Problem Types",
+        "controls": [
+          {
+            "id": "rfc9457-4.2-1",
+            "title": "Registered Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4.2-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4.2-1_smt",
+                "name": "statement",
+                "prose": "This specification defines the \"HTTP Problem Types\" registry for common, widely used problem type URIs, to promote reuse."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4.2-2",
+            "title": "Registered Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4.2-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4.2-2_smt",
+                "name": "statement",
+                "prose": "The policy for this registry is Specification Required, per [RFC8126], Section 4.6."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4.2-3",
+            "title": "Registered Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4.2-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4.2-3_smt",
+                "name": "statement",
+                "prose": "When evaluating requests, the designated expert(s) should consider community feedback, how well-defined the problem type is, and this specification's requirements. Vendor-specific, application-specific, and deployment-specific values are unable to be registered. Specification documents should be published in a stable, freely available manner (ideally located with a URL) but need not be standards."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4.2-4",
+            "title": "Registered Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4.2-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4.2-4_smt",
+                "name": "statement",
+                "prose": "Registrations MAY use the prefix \"https://iana.org/assignments/http-problem-types#\" for the type URI. Note that those URIs may not be able to be resolved."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4.2-5",
+            "title": "Registered Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4.2-5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4.2-5_smt",
+                "name": "statement",
+                "prose": "The following template should be used for registration requests:"
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4.2-6",
+            "title": "Registered Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4.2-6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4.2-6_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc9457-4.2-6_smt.1",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Type URI:"
+                      }
+                    ],
+                    "prose": "[a URI for the problem type]"
+                  },
+                  {
+                    "id": "rfc9457-4.2-6_smt.2",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Title:"
+                      }
+                    ],
+                    "prose": "[a short description of the problem type]"
+                  },
+                  {
+                    "id": "rfc9457-4.2-6_smt.3",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Recommended HTTP status code:"
+                      }
+                    ],
+                    "prose": "[what status code is most appropriate to use with the type]"
+                  },
+                  {
+                    "id": "rfc9457-4.2-6_smt.4",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Reference:"
+                      }
+                    ],
+                    "prose": "[to a specification defining the type]"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4.2-7",
+            "title": "Registered Problem Types",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2, paragraph 7"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4.2-7",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4.2-7_smt",
+                "name": "statement",
+                "prose": "See the registry at <https://iana.org/assignments/http-problem-types> for details on where to send registration requests."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9457-section-4.2.1",
+        "title": "4.2.1. about:blank",
+        "controls": [
+          {
+            "id": "rfc9457-4.2.1-1",
+            "title": "about:blank",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4.2.1-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4.2.1-1_smt",
+                "name": "statement",
+                "prose": "This specification registers one Problem Type, \"about:blank\", as follows."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4.2.1-2",
+            "title": "about:blank",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2.1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4.2.1-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4.2.1-2_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc9457-4.2.1-2_smt.1",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Type URI:"
+                      }
+                    ],
+                    "prose": "about:blank"
+                  },
+                  {
+                    "id": "rfc9457-4.2.1-2_smt.2",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Title:"
+                      }
+                    ],
+                    "prose": "See HTTP Status Code"
+                  },
+                  {
+                    "id": "rfc9457-4.2.1-2_smt.3",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Recommended HTTP status code:"
+                      }
+                    ],
+                    "prose": "N/A"
+                  },
+                  {
+                    "id": "rfc9457-4.2.1-2_smt.4",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Reference:"
+                      }
+                    ],
+                    "prose": "RFC 9457"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4.2.1-3",
+            "title": "about:blank",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2.1, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4.2.1-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4.2.1-3_smt",
+                "name": "statement",
+                "prose": "The \"about:blank\" URI [ABOUT], when used as a problem type, indicates that the problem has no additional semantics beyond that of the HTTP status code."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4.2.1-4",
+            "title": "about:blank",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2.1, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4.2.1-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4.2.1-4_smt",
+                "name": "statement",
+                "prose": "When \"about:blank\" is used, the title SHOULD be the same as the recommended HTTP status phrase for that code (e.g., \"Not Found\" for 404, and so on), although it MAY be localized to suit client preferences (expressed with the Accept-Language request header)."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-4.2.1-5",
+            "title": "about:blank",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2.1, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-4.2.1-5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-4.2.1-5_smt",
+                "name": "statement",
+                "prose": "Please note that according to how the \"type\" member is defined (Section 3.1), the \"about:blank\" URI is the default value for that member. Consequently, any problem details object not carrying an explicit \"type\" member implicitly uses this URI."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9457-section-5",
+        "title": "5. Security Considerations",
+        "controls": [
+          {
+            "id": "rfc9457-5-1",
+            "title": "Security Considerations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 5, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-5-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-5-1_smt",
+                "name": "statement",
+                "prose": "When defining a new problem type, the information included must be carefully vetted. Likewise, when actually generating a problem -- however it is serialized -- the details given must also be scrutinized."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-5-2",
+            "title": "Security Considerations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 5, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-5-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-5-2_smt",
+                "name": "statement",
+                "prose": "Risks include leaking information that can be exploited to compromise the system, access to the system, or the privacy of users of the system."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-5-3",
+            "title": "Security Considerations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 5, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-5-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-5-3_smt",
+                "name": "statement",
+                "prose": "Generators providing links to occurrence information are encouraged to avoid making implementation details such as a stack dump available through the HTTP interface, since this can expose sensitive details of the server implementation, its data, and so on."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-5-4",
+            "title": "Security Considerations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 5, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-5-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-5-4_smt",
+                "name": "statement",
+                "prose": "The \"status\" member duplicates the information available in the HTTP status code itself, bringing the possibility of disagreement between the two. Their relative precedence is not clear, since a disagreement might indicate that (for example) an intermediary has changed the HTTP status code in transit (e.g., by a proxy or cache). Generic HTTP software (such as proxies, load balancers, firewalls, and virus scanners) are unlikely to know of or respect the status code conveyed in this member."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc9457-section-6",
+        "title": "6. IANA Considerations",
+        "controls": [
+          {
+            "id": "rfc9457-6-1",
+            "title": "IANA Considerations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-6-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-6-1_smt",
+                "name": "statement",
+                "prose": "In the \"application\" registry under the \"Media Types\" registry, IANA has updated the \"application/problem+json\" and \"application/problem+xml\" registrations to refer to this document."
+              }
+            ]
+          },
+          {
+            "id": "rfc9457-6-2",
+            "title": "IANA Considerations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc9457#section-6-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc9457-6-2_smt",
+                "name": "statement",
+                "prose": "IANA has created the \"HTTP Problem Types\" registry as specified in Section 4.2 and populated it with \"about:blank\" as per Section 4.2.1."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

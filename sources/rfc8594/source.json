@@ -1,0 +1,14 @@
+{
+  "kind": "rfc-text",
+  "rfc": 8594,
+  "title": "The Sunset HTTP Header Field",
+  "modified": "2019-05-01T00:00:00Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc8594",
+  "sections": 9,
+  "first": "Introduction",
+  "txt": {
+    "file": "rfc8594.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc8594.txt",
+    "sha256": "1a20d634f9cb1d68295b5c501d32c68f43799dfbdb1e8b4ac21707b8c273aa80"
+  }
+}
