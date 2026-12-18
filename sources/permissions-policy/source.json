@@ -1,0 +1,14 @@
+{
+  "kind": "bikeshed",
+  "prefix": "permissions-policy",
+  "title": "Permissions Policy",
+  "status": "W3C Working Draft 26 October 2026",
+  "modified": "2026-10-26T00:00:00Z",
+  "canonical": "https://www.w3.org/TR/2026/WD-permissions-policy-1-20261026/",
+  "copyright": "Copyright © 2026 World Wide Web Consortium.",
+  "html": {
+    "file": "permissions-policy.html",
+    "url": "https://www.w3.org/TR/2026/WD-permissions-policy-1-20261026/",
+    "sha256": "f7458c1e52ea860043b539742379ab09ced25a6e0b9453aaf55f9e52951b45a7"
+  }
+}

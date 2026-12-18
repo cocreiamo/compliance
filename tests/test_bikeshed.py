@@ -91,6 +91,18 @@ class Repository(unittest.TestCase):
         self.assertEqual(switch["controls"][0]["parts"][0]["parts"][0]["name"], "example")
         self.assertEqual(conformance["parts"][0]["prose"], "Lamps conform.")
 
+    def test_older_pages_with_conformance_after_main_and_informative_sections(self):
+        page = PAGE.replace('<div data-fill-with="conformance">', "").replace(
+            "<p>Lamps conform.</p>\n</div>", "<p>Lamps conform.</p>\n").replace(
+            '<h4 class="heading settled" data-level="1.1.1" id="dim">', '<section class="informative"><h4 class="heading settled" data-level="1.1.1" id="dim">').replace(
+            "<p>Half.</p></div>", "<p>Half.</p></div><section class=\"informative\"><p>Only a hint.</p></section></section>").replace(
+            'id="w3c-conformance"', 'id="conformance"')
+        self.save(page)
+        chapter, conformance = self.groups()
+        self.assertEqual(conformance["parts"][0]["prose"], "Lamps conform.")
+        dim = chapter["controls"][0]["controls"][0]
+        self.assertEqual(dim["parts"][0]["parts"][1]["prose"], "Only a hint.")
+
     def test_a_block_the_reader_does_not_know_stops_the_build(self):
         self.save(PAGE.replace("<p>Half.</p>", "<figure><p>Half.</p></figure>"))
         with self.assertRaisesRegex(Failure, "unexpected <figure"):

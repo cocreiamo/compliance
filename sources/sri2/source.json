@@ -1,0 +1,14 @@
+{
+  "kind": "bikeshed",
+  "prefix": "sri2",
+  "title": "Subresource Integrity Level 2",
+  "status": "W3C Working Draft 20 March 2026",
+  "modified": "2026-03-20T00:00:00Z",
+  "canonical": "https://www.w3.org/TR/2026/WD-sri-2-20260320/",
+  "copyright": "Copyright © 2026 World Wide Web Consortium.",
+  "html": {
+    "file": "sri2.html",
+    "url": "https://www.w3.org/TR/2026/WD-sri-2-20260320/",
+    "sha256": "d6eacb528f89ca8df9b0f6ae602490e102cb3d98ee87c5a9bffb164b4fb5d4ff"
+  }
+}

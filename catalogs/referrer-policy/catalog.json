@@ -1,0 +1,1863 @@
+{
+  "catalog": {
+    "uuid": "960d0a45-5a58-5730-8f89-afa99876414d",
+    "metadata": {
+      "title": "Referrer Policy — OSCAL Catalog",
+      "last-modified": "2017-01-26T00:00:00Z",
+      "version": "W3C Candidate Recommendation 26 January 2017",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "source-sha256",
+          "value": "4e60be213bbe74353fd4be29e519c9dd046f3dc6f012cc1149a7d50234a81e81",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "remarks": "referrer-policy.html"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/",
+          "rel": "canonical",
+          "text": "Referrer Policy, W3C Candidate Recommendation 26 January 2017"
+        }
+      ],
+      "remarks": "Generated word for word from https://www.w3.org/TR/2017/CR-referrer-policy-20170126/ (W3C Candidate Recommendation 26 January 2017) by tools/build.py: 13 chapters and 27 sections. A Working Draft may change. Copyright © 2017 W3C® (MIT, ERCIM, Keio, Beihang). This document includes material copied from Referrer Policy, https://www.w3.org/TR/2017/CR-referrer-policy-20170126/, under the W3C Document License (2015): https://www.w3.org/copyright/document-license-2015/"
+    },
+    "groups": [
+      {
+        "id": "referrer-policy-intro",
+        "title": "1. Introduction",
+        "props": [
+          {
+            "name": "label",
+            "value": "1."
+          }
+        ],
+        "links": [
+          {
+            "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#intro",
+            "rel": "reference"
+          }
+        ],
+        "parts": [
+          {
+            "id": "referrer-policy-intro_ovw",
+            "name": "overview",
+            "prose": "This section is not normative.\n\nRequests made from a document, and for navigations away from that document are associated with a Referer header. While the header can be suppressed for links with the noreferrer link type, authors might wish to control the Referer header more directly for a number of reasons:"
+          }
+        ],
+        "controls": [
+          {
+            "id": "referrer-policy-intro-privacy",
+            "title": "1.1. Privacy",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.1."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#intro-privacy",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-intro-privacy_smt",
+                "name": "statement",
+                "prose": "A social networking site has a profile page for each of its users, and users add hyperlinks from their profile page to their favorite bands. The social networking site might not wish to leak the user’s profile URL to the band web sites when other users follow those hyperlinks (because the profile URLs might reveal the identity of the owner of the profile).\n\nSome social networking sites, however, might wish to inform the band web sites that the links originated from the social networking site but not reveal which specific user’s profile contained the links."
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-intro-security",
+            "title": "1.2. Security",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.2."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#intro-security",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-intro-security_smt",
+                "name": "statement",
+                "prose": "A web application uses HTTPS and a URL-based session identifier. The web application might wish to link to HTTPS resources on other web sites without leaking the user’s session identifier in the URL.\n\nAlternatively, a web application may use URLs which themselves grant some capability. Controlling the referrer can help prevent these capability URLs from leaking via referrer headers. [CAPABILITY-URLS]\n\nNote that there are other ways for capability URLs to leak, and controlling the referrer is not enough to control all those potential leaks."
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-intro-trackback",
+            "title": "1.3. Trackback",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.3."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#intro-trackback",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-intro-trackback_smt",
+                "name": "statement",
+                "prose": "A blog hosted over HTTPS might wish to link to a blog hosted over HTTP and receive trackback links."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "referrer-policy-terms",
+        "title": "2. Key Concepts and Terminology",
+        "props": [
+          {
+            "name": "label",
+            "value": "2."
+          }
+        ],
+        "links": [
+          {
+            "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#terms",
+            "rel": "reference"
+          }
+        ],
+        "parts": [
+          {
+            "id": "referrer-policy-terms_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "referrer-policy-terms_ovw.1",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "referrer policy"
+                  }
+                ],
+                "prose": "A referrer policy modifies the algorithm used to populate the Referer header when fetching subresources, prefetching, or performing navigations. This document defines the various behaviors for each referrer policy.\n\nEvery environment settings object has an algorithm for obtaining a referrer policy, which is used by default for all requests with that environment settings object as their client."
+              },
+              {
+                "id": "referrer-policy-terms_ovw.2",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "same-origin request"
+                  }
+                ],
+                "prose": "A Request request is a same-origin request if request’s origin and the origin of request’s current url are the same."
+              },
+              {
+                "id": "referrer-policy-terms_ovw.3",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "cross-origin request"
+                  }
+                ],
+                "prose": "A Request is a cross-origin request if it is not same-origin."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "referrer-policy-referrer-policies",
+        "title": "3. Referrer Policies",
+        "props": [
+          {
+            "name": "label",
+            "value": "3."
+          }
+        ],
+        "links": [
+          {
+            "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#referrer-policies",
+            "rel": "reference"
+          }
+        ],
+        "parts": [
+          {
+            "id": "referrer-policy-referrer-policies_ovw",
+            "name": "overview",
+            "prose": "A referrer policy is the empty string, \"no-referrer\", \"no-referrer-when-downgrade\", \"same-origin\", \"origin\", \"strict-origin\", \"origin-when-cross-origin\", \"strict-origin-when-cross-origin\", or \"unsafe-url\".",
+            "parts": [
+              {
+                "id": "referrer-policy-referrer-policies_ovw.1",
+                "name": "code",
+                "prose": "```\nenum ReferrerPolicy {\n  \"\",\n  \"no-referrer\",\n  \"no-referrer-when-downgrade\",\n  \"same-origin\",\n  \"origin\",\n  \"strict-origin\",\n  \"origin-when-cross-origin\",\n  \"strict-origin-when-cross-origin\",\n  \"unsafe-url\"\n};\n```"
+              },
+              {
+                "id": "referrer-policy-referrer-policies_ovw.2",
+                "name": "paragraph",
+                "prose": "Each possible referrer policy is explained below. A detailed algorithm for evaluating their effect is given in the §5 Integration with Fetch and §8 Algorithms sections."
+              },
+              {
+                "id": "referrer-policy-referrer-policies_ovw.3",
+                "name": "note",
+                "prose": "Note: The referrer policy for an environment settings object provides a default baseline policy for requests when that environment settings object is used as a request client. This policy may be tightened for specific requests via mechanisms like the noreferrer link type."
+              }
+            ]
+          }
+        ],
+        "controls": [
+          {
+            "id": "referrer-policy-referrer-policy-no-referrer",
+            "title": "3.1. \"no-referrer\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.1."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#referrer-policy-no-referrer",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-referrer-policy-no-referrer_smt",
+                "name": "statement",
+                "prose": "The simplest policy is \"no-referrer\", which specifies that no referrer information is to be sent along with requests made from a particular request client to any origin. The header will be omitted entirely.",
+                "parts": [
+                  {
+                    "id": "referrer-policy-referrer-policy-no-referrer_smt.1",
+                    "name": "example",
+                    "prose": "If a document at https://example.com/page.html sets a policy of \"no-referrer\", then navigations to https://example.com/ (or any other URL) would send no Referer header."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-referrer-policy-no-referrer-when-downgrade",
+            "title": "3.2. \"no-referrer-when-downgrade\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.2."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#referrer-policy-no-referrer-when-downgrade",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-referrer-policy-no-referrer-when-downgrade_smt",
+                "name": "statement",
+                "prose": "The \"no-referrer-when-downgrade\" policy sends a full URL along with requests from a TLS-protected environment settings object to a potentially trustworthy URL, and requests from clients which are not TLS-protected to any origin.\n\nRequests from TLS-protected clients to non- potentially trustworthy URLs, on the other hand, will contain no referrer information. A Referer HTTP header will not be sent.",
+                "parts": [
+                  {
+                    "id": "referrer-policy-referrer-policy-no-referrer-when-downgrade_smt.1",
+                    "name": "example",
+                    "prose": "If a document at https://example.com/page.html sets a policy of \"no-referrer-when-downgrade\", then navigations to https://not.example.com/ would send a Referer HTTP header with a value of https://example.com/page.html, as neither resource’s origin is a non-potentially trustworthy URL.\n\nNavigations from that same page to http://not.example.com/ would send no Referer header."
+                  },
+                  {
+                    "id": "referrer-policy-referrer-policy-no-referrer-when-downgrade_smt.2",
+                    "name": "paragraph",
+                    "prose": "This is a user agent’s default behavior, if no policy is otherwise specified."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-referrer-policy-same-origin",
+            "title": "3.3. \"same-origin\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.3."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#referrer-policy-same-origin",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-referrer-policy-same-origin_smt",
+                "name": "statement",
+                "prose": "The \"same-origin\" policy specifies that a full URL, stripped for use as a referrer, is sent as referrer information when making same-origin requests from a particular client.\n\nCross-origin requests, on the other hand, will contain no referrer information. A Referer HTTP header will not be sent.",
+                "parts": [
+                  {
+                    "id": "referrer-policy-referrer-policy-same-origin_smt.1",
+                    "name": "example",
+                    "prose": "If a document at https://example.com/page.html sets a policy of \"same-origin\", then navigations to https://example.com/not-page.html would send a Referer header with a value of https://example.com/page.html.\n\nNavigations from that same page to https://not.example.com/ would send no Referer header."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-referrer-policy-origin",
+            "title": "3.4. \"origin\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.4."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#referrer-policy-origin",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-referrer-policy-origin_smt",
+                "name": "statement",
+                "prose": "The \"origin\" policy specifies that only the ASCII serialization of the origin of the request client is sent as referrer information when making both same-origin requests and cross-origin requests from a particular client.",
+                "parts": [
+                  {
+                    "id": "referrer-policy-referrer-policy-origin_smt.1",
+                    "name": "note",
+                    "prose": "Note: The serialization of an origin looks like https://example.com. To ensure that a valid URL is sent in the `Referer` header, user agents will append a U+002F SOLIDUS (\"/\") character to the origin (e.g. https://example.com/)."
+                  },
+                  {
+                    "id": "referrer-policy-referrer-policy-origin_smt.2",
+                    "name": "note",
+                    "prose": "Note: The \"origin\" policy causes the origin of HTTPS referrers to be sent over the network as part of unencrypted HTTP requests. The \"strict-origin\" policy addresses this concern."
+                  },
+                  {
+                    "id": "referrer-policy-referrer-policy-origin_smt.3",
+                    "name": "example",
+                    "prose": "If a document at https://example.com/page.html sets a policy of \"origin\", then navigations to any origin would send a Referer header with a value of https://example.com/, even to URLs that are not potentially trustworthy URL."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-referrer-policy-strict-origin",
+            "title": "3.5. \"strict-origin\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.5."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#referrer-policy-strict-origin",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-referrer-policy-strict-origin_smt",
+                "name": "statement",
+                "prose": "The \"strict-origin\" policy sends the ASCII serialization of the origin of the request client when making requests:",
+                "parts": [
+                  {
+                    "id": "referrer-policy-referrer-policy-strict-origin_smt.1",
+                    "name": "item",
+                    "prose": "from a TLS-protected environment settings object to a potentially trustworthy URL, and"
+                  },
+                  {
+                    "id": "referrer-policy-referrer-policy-strict-origin_smt.2",
+                    "name": "item",
+                    "prose": "from non-TLS-protected environment settings objects to any origin."
+                  },
+                  {
+                    "id": "referrer-policy-referrer-policy-strict-origin_smt.3",
+                    "name": "paragraph",
+                    "prose": "Requests from TLS-protected request clients to non- potentially trustworthy URLs, on the other hand, will contain no referrer information. A Referer HTTP header will not be sent."
+                  },
+                  {
+                    "id": "referrer-policy-referrer-policy-strict-origin_smt.4",
+                    "name": "example",
+                    "prose": "If a document at https://example.com/page.html sets a policy of \"strict-origin\", then navigations to https://not.example.com would send a Referer header with a value of https://example.com/.\n\nNavigations from that same page to http://not.example.com would send no Referer header."
+                  },
+                  {
+                    "id": "referrer-policy-referrer-policy-strict-origin_smt.5",
+                    "name": "example",
+                    "prose": "If a document at http://example.com/page.html sets a policy of \"strict-origin\", then navigations to http://not.example.com or https://example.com would send a Referer header with a value of http://example.com/."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-referrer-policy-origin-when-cross-origin",
+            "title": "3.6. \"origin-when-cross-origin\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.6."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#referrer-policy-origin-when-cross-origin",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-referrer-policy-origin-when-cross-origin_smt",
+                "name": "statement",
+                "prose": "The \"origin-when-cross-origin\" policy specifies that a full URL, stripped for use as a referrer, is sent as referrer information when making same-origin requests from a particular request client, and only the ASCII serialization of the origin of the request client is sent as referrer information when making cross-origin requests from a particular client.",
+                "parts": [
+                  {
+                    "id": "referrer-policy-referrer-policy-origin-when-cross-origin_smt.1",
+                    "name": "note",
+                    "prose": "Note: For the \"origin-when-cross-origin\" policy, we also consider protocol upgrades, e.g. requests from http://example.com/ to https://example.com/, to be cross-origin requests."
+                  },
+                  {
+                    "id": "referrer-policy-referrer-policy-origin-when-cross-origin_smt.2",
+                    "name": "note",
+                    "prose": "Note: The \"origin-when-cross-origin\" policy causes the origin of HTTPS referrers to be sent over the network as part of unencrypted HTTP requests. The \"strict-origin-when-cross-origin\" policy addresses this concern."
+                  },
+                  {
+                    "id": "referrer-policy-referrer-policy-origin-when-cross-origin_smt.3",
+                    "name": "example",
+                    "prose": "If a document at https://example.com/page.html sets a policy of \"origin-when-cross-origin\", then navigations to https://example.com/not-page.html would send a Referer header with a value of https://example.com/page.html.\n\nNavigations from that same page to https://not.example.com/ would send a Referer header with a value of https://example.com/, even to URLs that are not potentially trustworthy URLs."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-referrer-policy-strict-origin-when-cross-origin",
+            "title": "3.7. \"strict-origin-when-cross-origin\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.7."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#referrer-policy-strict-origin-when-cross-origin",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-referrer-policy-strict-origin-when-cross-origin_smt",
+                "name": "statement",
+                "prose": "The \"strict-origin-when-cross-origin\" policy specifies that a full URL, stripped for use as a referrer, is sent as referrer information when making same-origin requests from a particular request client, and only the ASCII serialization of the origin of the request client when making cross-origin requests:",
+                "parts": [
+                  {
+                    "id": "referrer-policy-referrer-policy-strict-origin-when-cross-origin_smt.1",
+                    "name": "item",
+                    "prose": "from a TLS-protected environment settings object to a potentially trustworthy URL, and"
+                  },
+                  {
+                    "id": "referrer-policy-referrer-policy-strict-origin-when-cross-origin_smt.2",
+                    "name": "item",
+                    "prose": "from non-TLS-protected environment settings objects to any origin."
+                  },
+                  {
+                    "id": "referrer-policy-referrer-policy-strict-origin-when-cross-origin_smt.3",
+                    "name": "paragraph",
+                    "prose": "Requests from TLS-protected clients to non- potentially trustworthy URLs, on the other hand, will contain no referrer information. A Referer HTTP header will not be sent."
+                  },
+                  {
+                    "id": "referrer-policy-referrer-policy-strict-origin-when-cross-origin_smt.4",
+                    "name": "example",
+                    "prose": "If a document at https://example.com/page.html sets a policy of \"strict-origin-when-cross-origin\", then navigations to https://example.com/not-page.html would send a Referer header with a value of https://example.com/page.html.\n\nNavigations from that same page to https://not.example.com/ would send a Referer header with a value of https://example.com/.\n\nNavigations from that same page to http://not.example.com/ would send no Referer header."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-referrer-policy-unsafe-url",
+            "title": "3.8. \"unsafe-url\"",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.8."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#referrer-policy-unsafe-url",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-referrer-policy-unsafe-url_smt",
+                "name": "statement",
+                "prose": "The \"unsafe-url\" policy specifies that a full URL, stripped for use as a referrer, is sent along with both cross-origin requests and same-origin requests made from a particular client.",
+                "parts": [
+                  {
+                    "id": "referrer-policy-referrer-policy-unsafe-url_smt.1",
+                    "name": "example",
+                    "prose": "If a document at https://example.com/sekrit.html sets a policy of \"unsafe-url\", then navigations to http://not.example.com/ (and every other origin) would send a Referer HTTP header with a value of https://example.com/sekrit.html."
+                  },
+                  {
+                    "id": "referrer-policy-referrer-policy-unsafe-url_smt.2",
+                    "name": "note",
+                    "prose": "Note: The policy’s name doesn’t lie; it is unsafe. This policy will leak origins and paths from TLS-protected resources to insecure origins. Carefully consider the impact of setting such a policy for potentially sensitive documents."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-referrer-policy-empty-string",
+            "title": "3.9. The empty string",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.9."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#referrer-policy-empty-string",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-referrer-policy-empty-string_smt",
+                "name": "statement",
+                "prose": "The empty string \"\" corresponds to no referrer policy, causing a fallback to a referrer policy defined elsewhere, or in the case where no such higher-level policy is available, defaulting to \"no-referrer-when-downgrade\". This defaulting happens in the §8.3 Determine request’s Referrer algorithm.",
+                "parts": [
+                  {
+                    "id": "referrer-policy-referrer-policy-empty-string_smt.1",
+                    "name": "example",
+                    "prose": "Given a HTML a element without any declared referrerpolicy attribute, its referrer policy is the empty string. Thus, navigation requests initiated by clicking on that a element will be sent with the referrer policy of the a element’s node document. If that Document has the empty string as its referrer policy, the §8.3 Determine request’s Referrer algorithm will treat the empty string the same as \"no-referrer-when-downgrade\"."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "referrer-policy-referrer-policy-delivery",
+        "title": "4. Referrer Policy Delivery",
+        "props": [
+          {
+            "name": "label",
+            "value": "4."
+          }
+        ],
+        "links": [
+          {
+            "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#referrer-policy-delivery",
+            "rel": "reference"
+          }
+        ],
+        "parts": [
+          {
+            "id": "referrer-policy-referrer-policy-delivery_ovw",
+            "name": "overview",
+            "prose": "A request’s referrer policy is delivered in one of five ways:",
+            "parts": [
+              {
+                "id": "referrer-policy-referrer-policy-delivery_ovw.1",
+                "name": "item",
+                "prose": "Via the Referrer-Policy HTTP header (defined in §4.1 Delivery via Referrer-Policy header)."
+              },
+              {
+                "id": "referrer-policy-referrer-policy-delivery_ovw.2",
+                "name": "item",
+                "prose": "Via a meta element with a name of referrer."
+              },
+              {
+                "id": "referrer-policy-referrer-policy-delivery_ovw.3",
+                "name": "item",
+                "prose": "Via a referrerpolicy content attribute on an a, area, img, iframe, or link element."
+              },
+              {
+                "id": "referrer-policy-referrer-policy-delivery_ovw.4",
+                "name": "item",
+                "prose": "Via the noreferrer link relation on an a, area, or link element."
+              },
+              {
+                "id": "referrer-policy-referrer-policy-delivery_ovw.5",
+                "name": "item",
+                "prose": "Implicitly, via inheritance."
+              }
+            ]
+          }
+        ],
+        "controls": [
+          {
+            "id": "referrer-policy-referrer-policy-header",
+            "title": "4.1. Delivery via Referrer-Policy header",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.1."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#referrer-policy-header",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-referrer-policy-header_smt",
+                "name": "statement",
+                "prose": "The Referrer-Policy HTTP header specifies the referrer policy that the user agent applies when determining what referrer information should be included with requests made, and with browsing contexts created from the context of the protected resource. The syntax for the name and value of the header are described by the following ABNF grammar:",
+                "parts": [
+                  {
+                    "id": "referrer-policy-referrer-policy-header_smt.1",
+                    "name": "code",
+                    "prose": "```\n\"Referrer-Policy:\" 1#policy-token\n```"
+                  },
+                  {
+                    "id": "referrer-policy-referrer-policy-header_smt.2",
+                    "name": "code",
+                    "prose": "```\npolicy-token   = \"no-referrer\" / \"no-referrer-when-downgrade\" / \"strict-origin\" / \"strict-origin-when-cross-origin\" / \"same-origin\" / \"origin\" / \"origin-when-cross-origin\" / \"unsafe-url\"\n```"
+                  },
+                  {
+                    "id": "referrer-policy-referrer-policy-header_smt.3",
+                    "name": "note",
+                    "prose": "Note: The header name does not share the HTTP Referer header’s misspelling."
+                  },
+                  {
+                    "id": "referrer-policy-referrer-policy-header_smt.4",
+                    "name": "paragraph",
+                    "prose": "§5 Integration with Fetch and §6 Integration with HTML describe how the Referrer-Policy header is processed."
+                  }
+                ]
+              }
+            ],
+            "controls": [
+              {
+                "id": "referrer-policy-referrer-usage",
+                "title": "4.1.1. Usage",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4.1.1."
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#referrer-usage",
+                    "rel": "reference"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "referrer-policy-referrer-usage_smt",
+                    "name": "statement",
+                    "prose": "This section is not normative.\n\nA protected resource can prevent referrer leakage by specifying no-referrer as the value of its Referrer-Policy header:",
+                    "parts": [
+                      {
+                        "id": "referrer-policy-referrer-usage_smt.1",
+                        "name": "code",
+                        "prose": "```\nReferrer-Policy: no-referrer\n```"
+                      },
+                      {
+                        "id": "referrer-policy-referrer-usage_smt.2",
+                        "name": "paragraph",
+                        "prose": "This will cause all requests made from the protected resource’s context to have an empty Referer [sic] header."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-referrer-policy-delivery-meta",
+            "title": "4.2. Delivery via meta",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.2."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#referrer-policy-delivery-meta",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-referrer-policy-delivery-meta_smt",
+                "name": "statement",
+                "prose": "This section is not normative.\n\nThe HTML Standard defines the referrer keyword for the meta element, which allows setting the referrer policy via markup."
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-referrer-policy-delivery-referrer-attribute",
+            "title": "4.3. Delivery via a referrerpolicy content attribute",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.3."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#referrer-policy-delivery-referrer-attribute",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-referrer-policy-delivery-referrer-attribute_smt",
+                "name": "statement",
+                "prose": "This section is not normative.\n\nThe HTML Standard defines the concept of referrer policy attributes which applies to several of its elements, for example:",
+                "parts": [
+                  {
+                    "id": "referrer-policy-referrer-policy-delivery-referrer-attribute_smt.1",
+                    "name": "example",
+                    "prose": "<a href=\"http://example.com\" referrerpolicy=\"origin\">"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-referrer-policy-delivery-nested",
+            "title": "4.4. Nested browsing contexts",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.4."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#referrer-policy-delivery-nested",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-referrer-policy-delivery-nested_smt",
+                "name": "statement",
+                "prose": "This section is not normative.\n\nThe HTML Standard and Fetch Standard define how nested browsing contexts that are not created from responses, such as iframe elements with their srcdoc attribute set, or created from a blob URL, inherit their referrer policy from the creator browsing context or blob URL."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "referrer-policy-integration-with-fetch",
+        "title": "5. Integration with Fetch",
+        "props": [
+          {
+            "name": "label",
+            "value": "5."
+          }
+        ],
+        "links": [
+          {
+            "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#integration-with-fetch",
+            "rel": "reference"
+          }
+        ],
+        "parts": [
+          {
+            "id": "referrer-policy-integration-with-fetch_ovw",
+            "name": "overview",
+            "prose": "This section is not normative.\n\nThe Fetch specification calls out to §8.2 Set request’s referrer policy on redirect before Step 13 of the HTTP-redirect fetch, so that a request’s referrer policy can be updated before following a redirect.\n\nThe Fetch specification calls out to §8.3 Determine request’s Referrer as Step 8 of the Main fetch algorithm, and uses the result to set the request’s referrer property. Fetch is responsible for serializing the URL provided, and setting the `Referer` header on request."
+          }
+        ]
+      },
+      {
+        "id": "referrer-policy-integration-with-html",
+        "title": "6. Integration with HTML",
+        "props": [
+          {
+            "name": "label",
+            "value": "6."
+          }
+        ],
+        "links": [
+          {
+            "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#integration-with-html",
+            "rel": "reference"
+          }
+        ],
+        "parts": [
+          {
+            "id": "referrer-policy-integration-with-html_ovw",
+            "name": "overview",
+            "prose": "This section is not normative.\n\nThe HTML Standard determines the referrer policy of any response received during navigation or while running a worker, and uses the result to set the resulting Document or WorkerGlobalScope's referrer policy. This is later used by the corresponding environment settings object, which serves as a request client for fetches it initiates.",
+            "parts": [
+              {
+                "id": "referrer-policy-integration-with-html_ovw.1",
+                "name": "note",
+                "prose": "Note: W3C HTML5 does not define the referrerpolicy content attributes, or referrerPolicy IDL attributes, or the referrer keyword for meta, or the integration with navigation or running a worker. For this spec to make sense with W3C HTML5, those would need to be copied from [HTML]."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "referrer-policy-integration-with-css",
+        "title": "7. Integration with CSS",
+        "props": [
+          {
+            "name": "label",
+            "value": "7."
+          }
+        ],
+        "links": [
+          {
+            "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#integration-with-css",
+            "rel": "reference"
+          }
+        ],
+        "parts": [
+          {
+            "id": "referrer-policy-integration-with-css_ovw",
+            "name": "overview",
+            "prose": "The CSS Standard does not specify how it fetches resources referenced from stylesheets. However, implementations should be sure to set the referrer-related properties of any requests initiated by stylesheets as follows:",
+            "parts": [
+              {
+                "id": "referrer-policy-integration-with-css_ovw.1",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "marker",
+                    "value": "1."
+                  }
+                ],
+                "prose": "If a CSS declaration block is responsible for the request, set the referrer to the block’s owner node’s node document’s URL, and the referrer policy to the block’s owner node’s node document’s referrer policy."
+              },
+              {
+                "id": "referrer-policy-integration-with-css_ovw.2",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "marker",
+                    "value": "2."
+                  }
+                ],
+                "prose": "If a CSS style sheet is responsible for the request, and its location is non-null, set the referrer to its location, and the referrer policy to its referrer policy.",
+                "parts": [
+                  {
+                    "id": "referrer-policy-integration-with-css_ovw.2.1",
+                    "name": "issue",
+                    "prose": "This requires that CSS style sheets process `Referrer-Policy` headers, and store a referrer policy in the same way that Documents do."
+                  }
+                ]
+              },
+              {
+                "id": "referrer-policy-integration-with-css_ovw.3",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "marker",
+                    "value": "3."
+                  }
+                ],
+                "prose": "Otherwise, a CSS style sheet with a null location is responsible for the request: set the referrer to its owner node’s node document’s URL, and the referrer policy to the block’s owner node’s node document’s referrer policy."
+              },
+              {
+                "id": "referrer-policy-integration-with-css_ovw.4",
+                "name": "note",
+                "prose": "Note: Both the value of the request’s referrer and referrer policy are set based on the values at the time a given request is created. If a document’s referrer policy changes during its lifetime, the policy associated with inline stylesheet requests will also change."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "referrer-policy-algorithms",
+        "title": "8. Algorithms",
+        "props": [
+          {
+            "name": "label",
+            "value": "8."
+          }
+        ],
+        "links": [
+          {
+            "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#algorithms",
+            "rel": "reference"
+          }
+        ],
+        "controls": [
+          {
+            "id": "referrer-policy-parse-referrer-policy-from-header",
+            "title": "8.1. Parse a referrer policy from a Referrer-Policy header",
+            "props": [
+              {
+                "name": "label",
+                "value": "8.1."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#parse-referrer-policy-from-header",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-parse-referrer-policy-from-header_smt",
+                "name": "statement",
+                "prose": "Given a Response response, the following steps return a referrer policy according to response’s `Referrer-Policy` header:",
+                "parts": [
+                  {
+                    "id": "referrer-policy-parse-referrer-policy-from-header_smt.1",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "1."
+                      }
+                    ],
+                    "prose": "Let policy-tokens be the result of parsing `Referrer-Policy` in response’s header list."
+                  },
+                  {
+                    "id": "referrer-policy-parse-referrer-policy-from-header_smt.2",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "2."
+                      }
+                    ],
+                    "prose": "Let policy be the empty string."
+                  },
+                  {
+                    "id": "referrer-policy-parse-referrer-policy-from-header_smt.3",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "3."
+                      }
+                    ],
+                    "prose": "For each token in policy-tokens, if token is a referrer policy and token is not the empty string, then set policy to token.",
+                    "parts": [
+                      {
+                        "id": "referrer-policy-parse-referrer-policy-from-header_smt.3.1",
+                        "name": "note",
+                        "prose": "Note: This algorithm loops over multiple policy values to allow deployment of new policy values with fallbacks for older user agents, as described in §11.1 Unknown Policy Values."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "referrer-policy-parse-referrer-policy-from-header_smt.4",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "4."
+                      }
+                    ],
+                    "prose": "Return policy."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-set-requests-referrer-policy-on-redirect",
+            "title": "8.2. Set request’s referrer policy on redirect",
+            "props": [
+              {
+                "name": "label",
+                "value": "8.2."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#set-requests-referrer-policy-on-redirect",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-set-requests-referrer-policy-on-redirect_smt",
+                "name": "statement",
+                "prose": "Given a request request and a response actualResponse, this algorithm updates request’s associated referrer policy according to the Referrer-Policy header (if any) in actualResponse.",
+                "parts": [
+                  {
+                    "id": "referrer-policy-set-requests-referrer-policy-on-redirect_smt.1",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "1."
+                      }
+                    ],
+                    "prose": "Let policy be the result of executing §8.1 Parse a referrer policy from a Referrer-Policy header on actualResponse."
+                  },
+                  {
+                    "id": "referrer-policy-set-requests-referrer-policy-on-redirect_smt.2",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "2."
+                      }
+                    ],
+                    "prose": "If policy is not the empty string, then set request’s associated referrer policy to policy."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-determine-requests-referrer",
+            "title": "8.3. Determine request’s Referrer",
+            "props": [
+              {
+                "name": "label",
+                "value": "8.3."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#determine-requests-referrer",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-determine-requests-referrer_smt",
+                "name": "statement",
+                "prose": "Given a Request request, we can determine the correct referrer information to send by examining the referrer policy associated with it, as detailed in the following steps, which return either no referrer or a URL:",
+                "parts": [
+                  {
+                    "id": "referrer-policy-determine-requests-referrer_smt.1",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "1."
+                      }
+                    ],
+                    "prose": "Let policy be request’s associated referrer policy."
+                  },
+                  {
+                    "id": "referrer-policy-determine-requests-referrer_smt.2",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "2."
+                      }
+                    ],
+                    "prose": "Let environment be request’s client."
+                  },
+                  {
+                    "id": "referrer-policy-determine-requests-referrer_smt.3",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "3."
+                      }
+                    ],
+                    "prose": "Switch on request’s referrer:",
+                    "parts": [
+                      {
+                        "id": "referrer-policy-determine-requests-referrer_smt.3.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "\"client\""
+                          }
+                        ],
+                        "parts": [
+                          {
+                            "id": "referrer-policy-determine-requests-referrer_smt.3.1.1",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "marker",
+                                "value": "1."
+                              }
+                            ],
+                            "prose": "If environment’s global object is a Window object, then",
+                            "parts": [
+                              {
+                                "id": "referrer-policy-determine-requests-referrer_smt.3.1.1.1",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "marker",
+                                    "value": "1."
+                                  }
+                                ],
+                                "prose": "Let document be the associated Document of environment’s global object."
+                              },
+                              {
+                                "id": "referrer-policy-determine-requests-referrer_smt.3.1.1.2",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "marker",
+                                    "value": "2."
+                                  }
+                                ],
+                                "prose": "If document’s origin is an opaque origin, return no referrer."
+                              },
+                              {
+                                "id": "referrer-policy-determine-requests-referrer_smt.3.1.1.3",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "marker",
+                                    "value": "3."
+                                  }
+                                ],
+                                "prose": "While document is an iframe srcdoc document, let document be document’s browsing context’s browsing context container’s node document."
+                              },
+                              {
+                                "id": "referrer-policy-determine-requests-referrer_smt.3.1.1.4",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "marker",
+                                    "value": "4."
+                                  }
+                                ],
+                                "prose": "Let referrerSource be document’s URL."
+                              }
+                            ]
+                          },
+                          {
+                            "id": "referrer-policy-determine-requests-referrer_smt.3.1.2",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "marker",
+                                "value": "2."
+                              }
+                            ],
+                            "prose": "Otherwise, let referrerSource be environment’s creation URL."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "referrer-policy-determine-requests-referrer_smt.3.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "a URL"
+                          }
+                        ],
+                        "prose": "Let referrerSource be request’s referrer."
+                      },
+                      {
+                        "id": "referrer-policy-determine-requests-referrer_smt.3.3",
+                        "name": "note",
+                        "prose": "Note: If request’s referrer is \"no-referrer\", Fetch will not call into this algorithm."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "referrer-policy-determine-requests-referrer_smt.4",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "4."
+                      }
+                    ],
+                    "prose": "Let referrerURL be the result of stripping referrerSource for use as a referrer."
+                  },
+                  {
+                    "id": "referrer-policy-determine-requests-referrer_smt.5",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "5."
+                      }
+                    ],
+                    "prose": "Let referrerOrigin be the result of stripping referrerSource for use as a referrer, with the origin-only flag set to true."
+                  },
+                  {
+                    "id": "referrer-policy-determine-requests-referrer_smt.6",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "6."
+                      }
+                    ],
+                    "prose": "Execute the statements corresponding to the value of policy:",
+                    "parts": [
+                      {
+                        "id": "referrer-policy-determine-requests-referrer_smt.6.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "\"no-referrer\""
+                          }
+                        ],
+                        "prose": "Return no referrer"
+                      },
+                      {
+                        "id": "referrer-policy-determine-requests-referrer_smt.6.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "\"origin\""
+                          }
+                        ],
+                        "prose": "Return referrerOrigin"
+                      },
+                      {
+                        "id": "referrer-policy-determine-requests-referrer_smt.6.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "\"unsafe-url\""
+                          }
+                        ],
+                        "prose": "Return referrerURL."
+                      },
+                      {
+                        "id": "referrer-policy-determine-requests-referrer_smt.6.4",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "\"strict-origin\""
+                          }
+                        ],
+                        "parts": [
+                          {
+                            "id": "referrer-policy-determine-requests-referrer_smt.6.4.1",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "marker",
+                                "value": "1."
+                              }
+                            ],
+                            "prose": "If environment is not null:",
+                            "parts": [
+                              {
+                                "id": "referrer-policy-determine-requests-referrer_smt.6.4.1.1",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "marker",
+                                    "value": "1."
+                                  }
+                                ],
+                                "prose": "If environment is TLS-protected and request’s current URL is not a potentially trustworthy URL, then return no referrer."
+                              }
+                            ]
+                          },
+                          {
+                            "id": "referrer-policy-determine-requests-referrer_smt.6.4.2",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "marker",
+                                "value": "2."
+                              }
+                            ],
+                            "prose": "Return referrerOrigin."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "referrer-policy-determine-requests-referrer_smt.6.5",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "\"strict-origin-when-cross-origin\""
+                          }
+                        ],
+                        "parts": [
+                          {
+                            "id": "referrer-policy-determine-requests-referrer_smt.6.5.1",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "marker",
+                                "value": "1."
+                              }
+                            ],
+                            "prose": "If request is a same-origin request, then return referrerURL."
+                          },
+                          {
+                            "id": "referrer-policy-determine-requests-referrer_smt.6.5.2",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "marker",
+                                "value": "2."
+                              }
+                            ],
+                            "prose": "If environment is not null:",
+                            "parts": [
+                              {
+                                "id": "referrer-policy-determine-requests-referrer_smt.6.5.2.1",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "marker",
+                                    "value": "1."
+                                  }
+                                ],
+                                "prose": "If environment is TLS-protected and request’s current URL is not a potentially trustworthy URL",
+                                "parts": [
+                                  {
+                                    "id": "referrer-policy-determine-requests-referrer_smt.6.5.2.1.1",
+                                    "name": "item",
+                                    "props": [
+                                      {
+                                        "name": "marker",
+                                        "value": "1."
+                                      }
+                                    ],
+                                    "prose": "Return no referrer."
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "referrer-policy-determine-requests-referrer_smt.6.5.3",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "marker",
+                                "value": "3."
+                              }
+                            ],
+                            "prose": "Return referrerOrigin."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "referrer-policy-determine-requests-referrer_smt.6.6",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "\"same-origin\""
+                          }
+                        ],
+                        "parts": [
+                          {
+                            "id": "referrer-policy-determine-requests-referrer_smt.6.6.1",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "marker",
+                                "value": "1."
+                              }
+                            ],
+                            "prose": "If request is a same-origin request, then return referrerURL."
+                          },
+                          {
+                            "id": "referrer-policy-determine-requests-referrer_smt.6.6.2",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "marker",
+                                "value": "2."
+                              }
+                            ],
+                            "prose": "Otherwise, return no referrer."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "referrer-policy-determine-requests-referrer_smt.6.7",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "\"origin-when-cross-origin\""
+                          }
+                        ],
+                        "parts": [
+                          {
+                            "id": "referrer-policy-determine-requests-referrer_smt.6.7.1",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "marker",
+                                "value": "1."
+                              }
+                            ],
+                            "prose": "If request is a cross-origin request, then return referrerOrigin."
+                          },
+                          {
+                            "id": "referrer-policy-determine-requests-referrer_smt.6.7.2",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "marker",
+                                "value": "2."
+                              }
+                            ],
+                            "prose": "Otherwise, return referrerURL."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "referrer-policy-determine-requests-referrer_smt.6.8",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "\"no-referrer-when-downgrade\""
+                          }
+                        ],
+                        "parts": [
+                          {
+                            "id": "referrer-policy-determine-requests-referrer_smt.6.8.1",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "marker",
+                                "value": "1."
+                              }
+                            ],
+                            "prose": "If environment is not null:",
+                            "parts": [
+                              {
+                                "id": "referrer-policy-determine-requests-referrer_smt.6.8.1.1",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "marker",
+                                    "value": "1."
+                                  }
+                                ],
+                                "prose": "If environment is TLS-protected and request’s current URL is not a potentially trustworthy URL, then return no referrer."
+                              }
+                            ]
+                          },
+                          {
+                            "id": "referrer-policy-determine-requests-referrer_smt.6.8.2",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "marker",
+                                "value": "2."
+                              }
+                            ],
+                            "prose": "Return referrerURL."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "referrer-policy-determine-requests-referrer_smt.6.9",
+                        "name": "note",
+                        "prose": "Note: Fetch will ensure request’s referrer policy is not the empty string before calling this algorithm."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-strip-url",
+            "title": "8.4. Strip url for use as a referrer",
+            "props": [
+              {
+                "name": "label",
+                "value": "8.4."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#strip-url",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-strip-url_smt",
+                "name": "statement",
+                "prose": "Certain portions of URLs MUST not be included when sending a URL as the value of a `Referer` header: a URLs fragment, username, and password components should be stripped from the URL before it’s sent out. This algorithm accepts a origin-only flag, which defaults to false. If set to true, the algorithm will additionally remove the URL’s path and query components, leaving only the scheme, host, and port.",
+                "parts": [
+                  {
+                    "id": "referrer-policy-strip-url_smt.1",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "1."
+                      }
+                    ],
+                    "prose": "If url is null, return no referrer."
+                  },
+                  {
+                    "id": "referrer-policy-strip-url_smt.2",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "2."
+                      }
+                    ],
+                    "prose": "If url’s scheme is a local scheme, then return no referrer."
+                  },
+                  {
+                    "id": "referrer-policy-strip-url_smt.3",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "3."
+                      }
+                    ],
+                    "prose": "Set url’s username to the empty string."
+                  },
+                  {
+                    "id": "referrer-policy-strip-url_smt.4",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "4."
+                      }
+                    ],
+                    "prose": "Set url’s password to null."
+                  },
+                  {
+                    "id": "referrer-policy-strip-url_smt.5",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "5."
+                      }
+                    ],
+                    "prose": "Set url’s fragment to null."
+                  },
+                  {
+                    "id": "referrer-policy-strip-url_smt.6",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "6."
+                      }
+                    ],
+                    "prose": "If the origin-only flag is true, then:",
+                    "parts": [
+                      {
+                        "id": "referrer-policy-strip-url_smt.6.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "marker",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Set url’s path to null."
+                      },
+                      {
+                        "id": "referrer-policy-strip-url_smt.6.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "marker",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Set url’s query to null."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "referrer-policy-strip-url_smt.7",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "marker",
+                        "value": "7."
+                      }
+                    ],
+                    "prose": "Return url."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "referrer-policy-privacy",
+        "title": "9. Privacy Considerations",
+        "props": [
+          {
+            "name": "label",
+            "value": "9."
+          }
+        ],
+        "links": [
+          {
+            "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#privacy",
+            "rel": "reference"
+          }
+        ],
+        "controls": [
+          {
+            "id": "referrer-policy-user-controls",
+            "title": "9.1. User Controls",
+            "props": [
+              {
+                "name": "label",
+                "value": "9.1."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#user-controls",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-user-controls_smt",
+                "name": "statement",
+                "prose": "Nothing in this specification should be interpreted as preventing user agents from offering options to users which would change the information sent out via a `Referer` header. For instance, user agents MAY allow users to suppress the referrer header entirely, regardless of the active referrer policy on a page."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "referrer-policy-security",
+        "title": "10. Security Considerations",
+        "props": [
+          {
+            "name": "label",
+            "value": "10."
+          }
+        ],
+        "links": [
+          {
+            "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#security",
+            "rel": "reference"
+          }
+        ],
+        "controls": [
+          {
+            "id": "referrer-policy-information-leakage",
+            "title": "10.1. Information Leakage",
+            "props": [
+              {
+                "name": "label",
+                "value": "10.1."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#information-leakage",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-information-leakage_smt",
+                "name": "statement",
+                "prose": "The referrer policies \"origin\", \"origin-when-cross-origin\" and \"unsafe-url\" might leak the origin and the URL of a secure site respectively via insecure transport.\n\nThose three policies are included in the spec nevertheless to lower the friction of sites adopting secure transport.\n\nAuthors wanting to ensure that they do not leak any more information than the default policy should instead use the policy states \"same-origin\", \"strict-origin\", \"strict-origin-when-cross-origin\" or \"no-referrer\"."
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-downgrade",
+            "title": "10.2. Downgrade to less strict policies",
+            "props": [
+              {
+                "name": "label",
+                "value": "10.2."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#downgrade",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-downgrade_smt",
+                "name": "statement",
+                "prose": "The spec does not forbid downgrading to less strict policies, e.g., from \"no-referrer\" to \"unsafe-url\".\n\nOn the one hand, it is not clear which policy is more strict for all possible pairs of policies: While \"no-referrer-when-downgrade\" will not leak any information over insecure transport, and \"origin\" will, the latter reveals less information across cross-origin navigations.\n\nOn the other hand, allowing for setting less strict policies enables authors to define safe fallbacks as described in §11.1 Unknown Policy Values."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "referrer-policy-authoring",
+        "title": "11. Authoring Considerations",
+        "props": [
+          {
+            "name": "label",
+            "value": "11."
+          }
+        ],
+        "links": [
+          {
+            "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#authoring",
+            "rel": "reference"
+          }
+        ],
+        "controls": [
+          {
+            "id": "referrer-policy-unknown-policy-values",
+            "title": "11.1. Unknown Policy Values",
+            "props": [
+              {
+                "name": "label",
+                "value": "11.1."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#unknown-policy-values",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-unknown-policy-values_smt",
+                "name": "statement",
+                "prose": "As described in §8.1 Parse a referrer policy from a Referrer-Policy header and in the meta referrer algorithm, unknown policy values will be ignored, and when multiple sources specify a referrer policy, the value of the latest one will be used. This makes it possible to deploy new policy values.",
+                "parts": [
+                  {
+                    "id": "referrer-policy-unknown-policy-values_smt.1",
+                    "name": "example",
+                    "prose": "Suppose older user agents don’t understand the \"unsafe-url\" policy. A site can specify an \"origin\" policy followed by an \"unsafe-url\" policy: older user agents will ignore the unknown \"unsafe-url\" value and use \"origin\", while newer user agents will use \"unsafe-url\" because it is the last to be processed."
+                  },
+                  {
+                    "id": "referrer-policy-unknown-policy-values_smt.2",
+                    "name": "paragraph",
+                    "prose": "This behavior does not, however, apply to the referrerpolicy attribute. Authors may dynamically set and get the referrerpolicy attribute to detect whether a particular policy value is supported."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "referrer-policy-acknowledgements",
+        "title": "12. Acknowledgements",
+        "props": [
+          {
+            "name": "label",
+            "value": "12."
+          }
+        ],
+        "links": [
+          {
+            "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#acknowledgements",
+            "rel": "reference"
+          }
+        ],
+        "parts": [
+          {
+            "id": "referrer-policy-acknowledgements_ovw",
+            "name": "overview",
+            "prose": "This specification is based in large part on Adam Barth and Jochen Eisinger’s Meta referrer document."
+          }
+        ]
+      },
+      {
+        "id": "referrer-policy-conformance",
+        "title": "Conformance",
+        "links": [
+          {
+            "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#conformance",
+            "rel": "reference"
+          }
+        ],
+        "controls": [
+          {
+            "id": "referrer-policy-conventions",
+            "title": "Document conventions",
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#conventions",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-conventions_smt",
+                "name": "statement",
+                "prose": "Conformance requirements are expressed with a combination of descriptive assertions and RFC 2119 terminology. The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in the normative parts of this document are to be interpreted as described in RFC 2119. However, for readability, these words do not appear in all uppercase letters in this specification.\n\nAll of the text of this specification is normative except sections explicitly marked as non-normative, examples, and notes. [RFC2119]\n\nExamples in this specification are introduced with the words “for example” or are set apart from the normative text with class=\"example\", like this:",
+                "parts": [
+                  {
+                    "id": "referrer-policy-conventions_smt.1",
+                    "name": "example",
+                    "prose": "This is an example of an informative example."
+                  },
+                  {
+                    "id": "referrer-policy-conventions_smt.2",
+                    "name": "paragraph",
+                    "prose": "Informative notes begin with the word “Note” and are set apart from the normative text with class=\"note\", like this:"
+                  },
+                  {
+                    "id": "referrer-policy-conventions_smt.3",
+                    "name": "note",
+                    "prose": "Note, this is an informative note."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "referrer-policy-conformant-algorithms",
+            "title": "Conformant Algorithms",
+            "links": [
+              {
+                "href": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/#conformant-algorithms",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "referrer-policy-conformant-algorithms_smt",
+                "name": "statement",
+                "prose": "Requirements phrased in the imperative as part of algorithms (such as \"strip any leading space characters\" or \"return false and abort these steps\") are to be interpreted with the meaning of the key word (\"must\", \"should\", \"may\", etc) used in introducing the algorithm.\n\nConformance requirements phrased as algorithms or specific steps can be implemented in any manner, so long as the end result is equivalent. In particular, the algorithms defined in this specification are intended to be easy to understand and are not intended to be performant. Implementers are encouraged to optimize."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

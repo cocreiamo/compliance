@@ -1,0 +1,18 @@
+{
+  "kind": "bikeshed",
+  "prefix": "referrer-policy",
+  "title": "Referrer Policy",
+  "status": "W3C Candidate Recommendation 26 January 2017",
+  "modified": "2017-01-26T00:00:00Z",
+  "canonical": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/",
+  "copyright": "Copyright © 2017 W3C® (MIT, ERCIM, Keio, Beihang).",
+  "licence": {
+    "name": "the W3C Document License (2015)",
+    "url": "https://www.w3.org/copyright/document-license-2015/"
+  },
+  "html": {
+    "file": "referrer-policy.html",
+    "url": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/",
+    "sha256": "4e60be213bbe74353fd4be29e519c9dd046f3dc6f012cc1149a7d50234a81e81"
+  }
+}

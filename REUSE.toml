@@ -111,13 +111,26 @@ SPDX-License-Identifier = "CC-BY-SA-4.0"
 # W3C specifications made with Bikeshed: under the W3C Software and Document License; a catalog quotes them in an
 # arrangement of ours, with the notice the licence asks for.
 [[annotations]]
-path = ["sources/csp3/**", "sources/trusted-types/**"]
+path = ["sources/csp3/**", "sources/trusted-types/**", "sources/fetch-metadata/**", "sources/sri2/**", "sources/permissions-policy/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 World Wide Web Consortium"
 SPDX-License-Identifier = "LicenseRef-W3C-Software-Document"
 
 [[annotations]]
-path = ["catalogs/csp3/**", "catalogs/trusted-types/**"]
+path = ["catalogs/csp3/**", "catalogs/trusted-types/**", "catalogs/fetch-metadata/**", "catalogs/sri2/**", "catalogs/permissions-policy/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["2026 World Wide Web Consortium", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
 SPDX-License-Identifier = "LicenseRef-W3C-Software-Document AND LicenseRef-Cocreiamo"
+
+# Referrer Policy (2017) is under the W3C Document License of 2015.
+[[annotations]]
+path = "sources/referrer-policy/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2017 W3C (MIT, ERCIM, Keio, Beihang)"
+SPDX-License-Identifier = "LicenseRef-W3C-Document-2015"
+
+[[annotations]]
+path = "catalogs/referrer-policy/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["2017 W3C (MIT, ERCIM, Keio, Beihang)", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-W3C-Document-2015 AND LicenseRef-Cocreiamo"
