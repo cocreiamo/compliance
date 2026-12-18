@@ -297,3 +297,16 @@ path = ["sources/openfeature/**", "catalogs/openfeature/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["OpenFeature Maintainers", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "Apache-2.0"
+
+# WAI-ARIA 1.2 (2023) is under the W3C Software and Document License of 2015, which its copyright notice names.
+[[annotations]]
+path = "sources/wai-aria-*/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2013-2023 World Wide Web Consortium"
+SPDX-License-Identifier = "LicenseRef-W3C-Software-Document-2015"
+
+[[annotations]]
+path = "catalogs/wai-aria-*/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["2013-2023 World Wide Web Consortium", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-W3C-Software-Document-2015 AND LicenseRef-Cocreiamo"
