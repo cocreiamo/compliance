@@ -52,6 +52,9 @@ def element(node: ET.Element, references: set[str]) -> str:
             elif form == "parens":
                 cite = f"{cite} ({where})"
             elif form == "bare":
+                if own:
+                    # Words of its own with a bare section: the number, then the words.
+                    return f"{section} ({own})"
                 cite = section
             else:
                 raise Failure(f"unknown sectionFormat {form!r}")
@@ -59,11 +62,17 @@ def element(node: ET.Element, references: set[str]) -> str:
     if node.tag == "eref":
         own = inline(node, references).strip()
         target = node.get("target", "")
+        if own and own != target and node.get("brackets") == "none":
+            # A link with words of its own: the plain text gives its address after them.
+            return f"{own} ({target})"
         if own:
             return own
         return f"<{target}>" if node.get("brackets") == "angle" else target
     if node.tag in BLOCKS:
         raise Failure(f"block <{node.tag}> inside text at {node.get('pn')}")
+    if node.tag == "sup":
+        # The plain text writes a power as 2^31.
+        return "^" + inline(node, references)
     return inline(node, references)
 
 
@@ -121,8 +130,13 @@ def items(node: ET.Element, prefix: str, references: set[str]) -> list[dict]:
                 "prose": text(definition, references),
             })
     elif node.tag in ("blockquote", "aside"):
-        for index, child in enumerate(child for child in node if child.tag in BLOCKS):
-            parts.append({"id": f"{prefix}.{index + 1}", "name": "item", "prose": clean(inline(child, references))})
+        for child in (child for child in node if child.tag in BLOCKS):
+            identifier = f"{prefix}.{len(parts) + 1}"
+            if child.tag in ("ul", "ol", "dl"):
+                # A list in a quotation: one part for the list, its items inside.
+                parts.append({"id": identifier, "name": "item", "parts": items(child, identifier, references)})
+            else:
+                parts.append({"id": identifier, "name": "item", "prose": clean(inline(child, references))})
         if not parts and clean(inline(node, references)):
             # A quotation of words alone, with no paragraph around them.
             parts.append({"id": f"{prefix}.1", "name": "item", "prose": clean(inline(node, references))})
@@ -160,6 +174,8 @@ def control(node: ET.Element, title: str, references: set[str], tables: list[str
         tables.append(anchor)
         number = len(tables)
         identifier, label = f"rfc{rfc}-table-{number}", f"Table {number}"
+        if (name := node.find("name")) is not None:
+            label += f": {clean(inline(name, references))}"
     else:
         match = re.fullmatch(r"section-([\d.]+)-(\d+)", anchor)
         if not match:
@@ -250,16 +266,21 @@ def body(plain: str, first: str, sections: int) -> list[str]:
         raise Failure("cannot find the body in the plain text")
     out: list[str] = []
     table: list[str] | None = None
+    caption = False
     for line in lines[starts[-1]:ends[-1]]:
         if table is None and re.match(r"^\s*\+=+\+", line):
             table = []
         if table is None:
             out += words(line)
             continue
-        table += words(line)
-        if re.match(r"^\s*Table \d+$", line):
+        if caption and not line.strip():
+            # The caption ends at the first blank line; it may wrap.
             out += ["<table>", *sorted(table)]
-            table = None
+            table, caption = None, False
+            continue
+        table += words(line)
+        if re.match(r"^\s*Table \d+(?::.*)?$", line):
+            caption = True
     if table is not None:
         raise Failure("a table in the plain text has no caption")
     return out

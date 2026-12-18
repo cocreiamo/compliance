@@ -70,9 +70,11 @@ def groups_of(lines: list[str], rfc: int) -> list[dict]:
     for block in blocks(lines):
         heading = HEADING.match(block[0]) if not block[0].startswith(" ") else None
         if heading:
-            if len(block) != 1:
-                raise Failure(f"section {heading[1]}: a heading of more than one line")
-            groups.append({"id": f"rfc{rfc}-section-{heading[1]}", "title": f"{heading[1]}. {clean(heading[2])}", "controls": []})
+            # A long heading wraps onto lines indented under its words.
+            if any(not line.startswith(" ") for line in block[1:]):
+                raise Failure(f"section {heading[1]}: a heading followed by text with no blank line")
+            title = clean(" ".join([heading[2], *block[1:]]))
+            groups.append({"id": f"rfc{rfc}-section-{heading[1]}", "title": f"{heading[1]}. {title}", "controls": []})
             continue
         if not groups:
             raise Failure("text before the first section")

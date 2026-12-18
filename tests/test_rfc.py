@@ -164,6 +164,33 @@ class Repository(unittest.TestCase):
         self.assertEqual(controls["rfc9205-figure-1"]["parts"][0]["prose"], "```\no  o\n```")
         self.assertEqual(controls["rfc9205-1-3"]["parts"][0]["parts"][0]["prose"], "keep the lamp_light on")
 
+    def test_powers_links_named_tables_and_lists_in_quotations_are_written_as_in_the_plain_text(self):
+        xml = XML.replace(
+            '<ul pn="section-1-2"><li><t pn="section-1-2.1">white,</t></li><li>yellow.</li></ul>',
+            '<t pn="section-1-2">Up to 2<sup>31</sup> lamps; see <eref target="https://example.org/" brackets="none">the shop</eref>'
+            ' and Section <xref target="LIGHT" section="5" sectionFormat="bare" derivedContent="LIGHT">"colours"</xref> of'
+            ' <xref target="LIGHT" derivedContent="LIGHT"/>.</t>'
+            '<table pn="table-1"><name>Two Lamps</name><thead><tr><th>Name</th></tr></thead><tbody><tr><td>Red</td></tr></tbody></table>'
+            '<blockquote pn="section-1-4"><t pn="section-1-4.1">Rules:</t><ol pn="section-1-4.2" type="A">'
+            '<li derivedCounter="A.">dim</li></ol></blockquote>',
+        )
+        txt = TXT.replace(
+            "   *  white,\n\n   *  yellow.\n",
+            "   Up to 2^31 lamps; see the shop (https://example.org/) and Section 5\n   (\"colours\") of [LIGHT].\n\n"
+            "                              +======+\n                              | Name |\n"
+            "                              +======+\n                              | Red  |\n"
+            "                              +------+\n\n                         Table 1: Two\n                         Lamps\n\n"
+            "      Rules:\n\n      A.  dim\n",
+        )
+        self.save(xml, txt)
+        tool.run(self.root, "build", [])
+        controls = self.controls()
+        self.assertEqual(controls["rfc9205-1-2"]["parts"][0]["prose"],
+                         'Up to 2^31 lamps; see the shop (https://example.org/) and Section 5 ("colours") of [LIGHT].')
+        self.assertEqual(controls["rfc9205-table-1"]["props"][0]["value"], "Table 1: Two Lamps")
+        quoted = controls["rfc9205-1-4"]["parts"][0]["parts"]
+        self.assertEqual(quoted[1]["parts"][0]["props"][0]["value"], "A.")
+
     def test_a_word_the_plain_text_breaks_is_joined_only_when_named(self):
         self.save(XML, TXT.replace("Lamps MUST be tested", "Lamps MUST be tes\n   ted"))
         with self.assertRaisesRegex(Failure, "official"):

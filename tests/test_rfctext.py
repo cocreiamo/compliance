@@ -90,6 +90,11 @@ class Repository(unittest.TestCase):
         self.assertEqual(self.controls()["rfc8594-1-2"]["parts"][0]["prose"], "Colour: white or yellow. so that a test can be")
         self.assertEqual(self.controls()["rfc8594-1-3"]["parts"][0]["prose"], "repeated.")
 
+    def test_a_heading_that_wraps_is_one_title(self):
+        self.save(TXT.replace("1.1.  Testing\n", "1.1.  Testing the Lamps Before They\n      Are Sold\n"))
+        tool.run(self.root, "build", [])
+        self.assertEqual(self.catalog()["groups"][1]["title"], "1.1. Testing the Lamps Before They Are Sold")
+
     def test_a_source_changed_alone_stops_the_build(self):
         self.save(TXT.replace("white", "red"), register=False)
         with self.assertRaisesRegex(Failure, "SHA-256"):

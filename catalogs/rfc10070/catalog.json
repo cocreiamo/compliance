@@ -1,0 +1,2129 @@
+{
+  "catalog": {
+    "uuid": "960ffefa-0add-501d-9d06-670e8ff5c02d",
+    "metadata": {
+      "title": "RFC 10070 — Updates to OAuth 2.0 JSON Web Token (JWT) Client Authentication and Assertion-Based Authorization Grants — OSCAL Catalog",
+      "last-modified": "2026-11-06T23:59:08Z",
+      "version": "RFC 10070",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "source-sha256",
+          "value": "f0a962cb0ae756db49d67e6651b4f2b927dfe4d8b2ecb16d2c97ed084fe77740",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "remarks": "rfc10070.xml"
+        },
+        {
+          "name": "source-sha256",
+          "value": "bca193c44b10f864396706e29192a091256d9c15a66c1549b01e75866165e163",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "remarks": "rfc10070.txt"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.rfc-editor.org/rfc/rfc10070",
+          "rel": "canonical",
+          "text": "RFC 10070 at the RFC Editor"
+        }
+      ],
+      "remarks": "Generated word for word from the official XML of the RFC Editor by tools/build.py and compared with the official plain text. The text is © IETF Trust and the persons identified as the document authors."
+    },
+    "groups": [
+      {
+        "id": "rfc10070-section-1",
+        "title": "1. Introduction",
+        "controls": [
+          {
+            "id": "rfc10070-1-1",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-1-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-1-1_smt",
+                "name": "statement",
+                "prose": "Multiple OAuth 2.0 specifications use tokens (also known as \"assertions\") that are sent to authorization servers. These tokens contain audience value(s) that identify the intended recipient(s). When the token is a JSON Web Token (JWT) [RFC7519], the audience value(s) are contained in the \"aud\" (audience) claim."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-1-2",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-1-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-1-2_smt",
+                "name": "statement",
+                "prose": "When performing a security analysis of a pre-final version of the OpenID Federation specification [OpenID.Federation], University of Stuttgart security researchers Pedram Hosseyni, Dr. Ralf Küsters, and Tim Würtele discovered a vulnerability affecting multiple OpenID and OAuth specifications caused by ambiguities in the audience values of tokens sent to authorization servers. The vulnerability was disclosed to the OAuth Working Group in an interim meeting in January 2025 called for that purpose and a description of the vulnerability [private_key_jwt.Disclosure] was provided. A paper they published describing the attack is [Audience.Injection]."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-1-3",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-1-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-1-3_smt",
+                "name": "statement",
+                "prose": "This specification updates the affected OAuth specifications to address the security vulnerability that was identified. Specifically, it eliminates former choices in the audience values of tokens sent to OAuth 2.0 authorization servers. Section 3.3 of [RFC8414] requires that the client having retrieved the metadata validates the returned issuer value. Other endpoint values of the metadata cannot be directly validated and, if used as the audience when sent to a different endpoint, can open an attack vector."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-1-4",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-1-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-1-4_smt",
+                "name": "statement",
+                "prose": "A general description of the updates made is to require that the issuer identifier URL of the authorization server, as defined in [RFC8414], be used as the sole value of the audience of the JWT client authentication assertion. Furthermore, the authorization server rejects any JWT client authentication assertion that does not contain its own issuer identifier as the sole audience value. An explicit type for the JWT client authentication assertion, as defined in [RFC8725], is also defined to facilitate distinguishing between tokens produced in accordance with specifications published prior to these updates and those incorporating them. Specific updates made to each affected specification follow."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc10070-section-1.1",
+        "title": "1.1. Notational Conventions",
+        "controls": [
+          {
+            "id": "rfc10070-1.1-1",
+            "title": "Notational Conventions",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-1.1-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-1.1-1_smt",
+                "name": "statement",
+                "prose": "The key words \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"NOT RECOMMENDED\", \"MAY\", and \"OPTIONAL\" in this document are to be interpreted as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals, as shown here."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc10070-section-1.2",
+        "title": "1.2. Terminology",
+        "controls": [
+          {
+            "id": "rfc10070-1.2-1",
+            "title": "Terminology",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1.2, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-1.2-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-1.2-1_smt",
+                "name": "statement",
+                "prose": "All terms are as defined in the following specifications: \"The OAuth 2.0 Authorization Framework\" [RFC6749], \"Assertion Framework for OAuth 2.0 Client Authentication and Authorization Grants\" [RFC7521], and \"JSON Web Token (JWT)\" [RFC7519]."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc10070-section-2",
+        "title": "2. Updates to RFC 7521",
+        "controls": [
+          {
+            "id": "rfc10070-2-1",
+            "title": "Updates to RFC 7521",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-2-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-2-1_smt",
+                "name": "statement",
+                "prose": "This section updates \"Assertion Framework for OAuth 2.0 Client Authentication and Authorization Grants\" [RFC7521] to tighten its audience requirements."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-2-2",
+            "title": "Updates to RFC 7521",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-2-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-2-2_smt",
+                "name": "statement",
+                "prose": "The description of the Audience parameter in Section 5.1 of [RFC7521] (Assertion Metamodel) is replaced as follows."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-2-3",
+            "title": "Updates to RFC 7521",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-2-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-2-3_smt",
+                "name": "statement",
+                "prose": "OLD:"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-2-4",
+            "title": "Updates to RFC 7521",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-2-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-2-4_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-2-4_smt.1",
+                    "name": "item",
+                    "parts": [
+                      {
+                        "id": "rfc10070-2-4_smt.1.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "Audience"
+                          }
+                        ],
+                        "prose": "A value that identifies the party or parties intended to process the assertion. The URL of the token endpoint, as defined in Section 3.2 of OAuth 2.0 [RFC6749], can be used to indicate that the authorization server is a valid intended audience of the assertion. In the absence of an application profile specifying otherwise, compliant applications MUST compare the Audience values using the Simple String Comparison method defined in Section 6.2.1 of RFC 3986 [RFC3986]."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-2-5",
+            "title": "Updates to RFC 7521",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-2-5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-2-5_smt",
+                "name": "statement",
+                "prose": "NEW:"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-2-6",
+            "title": "Updates to RFC 7521",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-2-6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-2-6_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-2-6_smt.1",
+                    "name": "item",
+                    "parts": [
+                      {
+                        "id": "rfc10070-2-6_smt.1.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "Audience"
+                          }
+                        ],
+                        "prose": "A value that identifies the party intended to process the assertion. The issuer identifier of the authorization server, as defined in [RFC8414], can be used to indicate that the authorization server is a valid intended audience of the assertion."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc10070-section-3",
+        "title": "3. Updates to RFC 7522",
+        "controls": [
+          {
+            "id": "rfc10070-3-1",
+            "title": "Updates to RFC 7522",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-3-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-3-1_smt",
+                "name": "statement",
+                "prose": "This section updates \"Security Assertion Markup Language (SAML) 2.0 Profile for OAuth 2.0 Client Authentication and Authorization Grants\" [RFC7522]. It tightens its audience requirements for SAML authorization grants and it deprecates the use of SAML assertions for client authentication."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-3-2",
+            "title": "Updates to RFC 7522",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-3-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-3-2_smt",
+                "name": "statement",
+                "prose": "The text and example in Section 2.2 of [RFC7522] (Using SAML Assertions for Client Authentication) is replaced as follows."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-3-3",
+            "title": "Updates to RFC 7522",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-3-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-3-3_smt",
+                "name": "statement",
+                "prose": "OLD:"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-3-4",
+            "title": "Updates to RFC 7522",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-3-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-3-4_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-3-4_smt.1",
+                    "name": "item",
+                    "prose": "To use a SAML Bearer Assertion for client authentication, the client uses the following parameter values and encodings."
+                  },
+                  {
+                    "id": "rfc10070-3-4_smt.2",
+                    "name": "item",
+                    "prose": "The value of the \"client_assertion_type\" parameter is \"urn:ietf:params:oauth:client-assertion-type:saml2-bearer\"."
+                  },
+                  {
+                    "id": "rfc10070-3-4_smt.3",
+                    "name": "item",
+                    "prose": "The value of the \"client_assertion\" parameter MUST contain a single SAML 2.0 Assertion. The SAML Assertion XML data MUST be encoded using base64url, where the encoding adheres to the definition in Section 5 of RFC 4648 [RFC4648] and where the padding bits are set to zero. To avoid the need for subsequent encoding steps (by \"application/x-www-form-urlencoded\" [W3C.REC-html401-19991224], for example), the base64url-encoded data SHOULD NOT be line wrapped and pad characters (\"=\") SHOULD NOT be included."
+                  },
+                  {
+                    "id": "rfc10070-3-4_smt.4",
+                    "name": "item",
+                    "prose": "The following example demonstrates a client authenticating using an Assertion during the presentation of an authorization code grant in an access token request (with extra line breaks for display purposes only):"
+                  },
+                  {
+                    "id": "rfc10070-3-4_smt.5",
+                    "name": "item",
+                    "prose": "POST /token.oauth2 HTTP/1.1 Host: as.example.com Content-Type: application/x-www-form-urlencoded grant_type=authorization_code& code=n0esc3NRze7LTCu7iYzS6a5acc3f0ogp4& client_assertion_type=urn%3Aietf%3Aparams%3Aoauth %3Aclient-assertion-type%3Asaml2-bearer& client_assertion=PHNhbW...[omitted for brevity]...ZT"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-3-5",
+            "title": "Updates to RFC 7522",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-3-5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-3-5_smt",
+                "name": "statement",
+                "prose": "NEW:"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-3-6",
+            "title": "Updates to RFC 7522",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-3-6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-3-6_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-3-6_smt.1",
+                    "name": "item",
+                    "prose": "SAML Bearer Assertions MUST NOT be used for client authentication for any new applications. Should any applications already be doing this in the manner described in Section 2.2 of [RFC7522], it is left to the discretion of their implementers and deployers whether to migrate away from this feature and/or potentially tighten the audience values used in a manner parallel to the changes being made to RFC 7523 by this specification."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-3-7",
+            "title": "Updates to RFC 7522",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 7"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-3-7",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-3-7_smt",
+                "name": "statement",
+                "prose": "The description of the Audience element in Item 2 of Section 3 of [RFC7522] (Assertion Format and Processing Requirements) is replaced as follows."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-3-8",
+            "title": "Updates to RFC 7522",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 8"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-3-8",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-3-8_smt",
+                "name": "statement",
+                "prose": "OLD:"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-3-9",
+            "title": "Updates to RFC 7522",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 9"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-3-9",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-3-9_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-3-9_smt.1",
+                    "name": "item",
+                    "prose": "The Assertion MUST contain a <Conditions> element with an <AudienceRestriction> element with an <Audience> element that identifies the authorization server as an intended audience. Section 2.5.1.4 of \"Assertions and Protocols for the OASIS Security Assertion Markup Language (SAML) V2.0\" [OASIS.saml-core-2.0-os] defines the <AudienceRestriction> and <Audience> elements and, in addition to the URI references discussed there, the token endpoint URL of the authorization server MAY be used as a URI that identifies the authorization server as an intended audience. The authorization server MUST reject any Assertion that does not contain its own identity as the intended audience. In the absence of an application profile specifying otherwise, compliant applications MUST compare the Audience values using the Simple String Comparison method defined in Section 6.2.1 of RFC 3986 [RFC3986]. As noted in Section 5, the precise strings to be used as the Audience for a given authorization server must be configured out of band by the authorization server and the issuer of the Assertion."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-3-10",
+            "title": "Updates to RFC 7522",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 10"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-3-10",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-3-10_smt",
+                "name": "statement",
+                "prose": "NEW:"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-3-11",
+            "title": "Updates to RFC 7522",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 11"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-3-11",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-3-11_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-3-11_smt.1",
+                    "name": "item",
+                    "prose": "The Assertion MUST contain a <Conditions> element with an <AudienceRestriction> element with an <Audience> element that identifies the authorization server as the intended audience. The client is responsible for ensuring that the audience of the Assertion is appropriate for the authorization server to which it is sent. This MAY be the issuer identifier of the authorization server, the token endpoint URL of the authorization server, or a SAML Entity ID. Section 2.5.1.4 of \"Assertions and Protocols for the OASIS Security Assertion Markup Language (SAML) V2.0\" [OASIS.saml-core-2.0-os] defines the <AudienceRestriction> and <Audience> elements. The authorization server MUST reject any assertion that does not contain its own identity as the intended audience."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc10070-section-4",
+        "title": "4. Updates to RFC 7523",
+        "controls": [
+          {
+            "id": "rfc10070-4-1",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-1_smt",
+                "name": "statement",
+                "prose": "This section updates \"JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication and Authorization Grants\" [RFC7523] to tighten its audience requirements."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-2",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-2_smt",
+                "name": "statement",
+                "prose": "In Section 3 of [RFC7523] (JWT Format and Processing Requirements), Item 3, which describes the audience value, is replaced as follows."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-3",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-3_smt",
+                "name": "statement",
+                "prose": "OLD:"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-4",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-4_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-4-4_smt.1",
+                    "name": "item",
+                    "prose": "The JWT MUST contain an \"aud\" (audience) claim containing a value that identifies the authorization server as an intended audience. The token endpoint URL of the authorization server MAY be used as a value for an \"aud\" element to identify the authorization server as an intended audience of the JWT. The authorization server MUST reject any JWT that does not contain its own identity as the intended audience. In the absence of an application profile specifying otherwise, compliant applications MUST compare the audience values using the Simple String Comparison method defined in Section 6.2.1 of RFC 3986 [RFC3986]. As noted in Section 5, the precise strings to be used as the audience for a given authorization server must be configured out of band by the authorization server and the issuer of the JWT."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-5",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-5_smt",
+                "name": "statement",
+                "prose": "NEW:"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-6",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-6_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-4-6_smt.1",
+                    "name": "item",
+                    "prose": "The JWT MUST contain an \"aud\" (audience) claim containing a value that identifies the authorization server as the intended audience. Two cases are differentiated:"
+                  },
+                  {
+                    "id": "rfc10070-4-6_smt.2",
+                    "name": "item",
+                    "parts": [
+                      {
+                        "id": "rfc10070-4-6_smt.2.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "A."
+                          }
+                        ],
+                        "prose": "For the authorization grant, the client is responsible for ensuring that the audience of the JWT assertion is appropriate for the authorization server to which it is sent. An authorization server MAY be identified by either its issuer identifier or its token endpoint URL."
+                      },
+                      {
+                        "id": "rfc10070-4-6_smt.2.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "B."
+                          }
+                        ],
+                        "prose": "For client authentication, the \"aud\" (audience) claim value MUST use the issuer identifier [RFC8414] of the authorization server as its sole value. The authorization server MUST have an issuer identifier to be used with this specification. The \"aud\" claim value MUST indicate only the issuer identifier of the intended authorization server as the audience of the JWT; this includes that the token endpoint URL of the authorization server MUST NOT be used as an audience value. The authorization server MUST reject any JWT that does not contain its issuer identifier as its sole audience value."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "rfc10070-4-6_smt.3",
+                    "name": "item",
+                    "prose": "In the absence of an application profile specifying otherwise, applications MUST compare the audience values using the Simple String Comparison method defined in Section 6.2.1 of [RFC3986]."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-7",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 7"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-7",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-7_smt",
+                "name": "statement",
+                "prose": "In Section 3.2 of [RFC7523] (Client Authentication Processing), the following requirement is added:"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-8",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 8"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-8",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-8_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-4-8_smt.1",
+                    "name": "item",
+                    "prose": "Client authentication JWTs SHOULD be explicitly typed by using the \"typ\" header parameter value \"client-authentication+jwt\" or another more specific explicit type value defined by a specification profiling this specification."
+                  },
+                  {
+                    "id": "rfc10070-4-8_smt.2",
+                    "name": "item",
+                    "prose": "The introduction of strong typing for JWTs (using explicit \"typ\" values) serves as a signal to distinguish between tokens produced in accordance with specifications published prior to these updates and those incorporating them. However, the primary security protection comes from the tightened audience requirements. The use of explicit typing enables clients to signal their compliance with the requirements herein. However, since strong typing alone does not prevent the attacks described in [private_key_jwt.Disclosure] and [Audience.Injection], it is NOT RECOMMENDED for servers to reject JWTs that do not have explicit types. Such rejection would cause interoperability issues with clients that already conform to the tightened audience requirements but have not yet adopted explicit typing. This approach balances security signaling with practical deployment considerations, avoiding disruption to client deployments that already conform to the tightened audience requirements but have not yet adopted explicit typing."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-9",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 9"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-9",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-9_smt",
+                "name": "statement",
+                "prose": "In Section 4 of [RFC7523] (Authorization Grant Example), the sentence below is replaced as follows."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-10",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 10"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-10",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-10_smt",
+                "name": "statement",
+                "prose": "OLD:"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-11",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 11"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-11",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-11_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-4-11_smt.1",
+                    "name": "item",
+                    "prose": "The intended audience of the JWT is \"https://jwt-rp.example.net\", which is an identifier with which the authorization server identifies itself."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-12",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 12"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-12",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-12_smt",
+                "name": "statement",
+                "prose": "NEW:"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-13",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 13"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-13",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-13_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-4-13_smt.1",
+                    "name": "item",
+                    "prose": "The intended audience of the JWT is \"https://authz.example.net\", which is the authorization server's issuer identifier."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-14",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 14"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-14",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-14_smt",
+                "name": "statement",
+                "prose": "In the same section, the JWT Claims Set example is replaced as follows."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-15",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 15"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-15",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-15_smt",
+                "name": "statement",
+                "prose": "OLD:"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-16",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 16"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-16",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-16_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-4-16_smt.1",
+                    "name": "item",
+                    "prose": "{\"iss\":\"https://jwt-idp.example.com\", \"sub\":\"mailto:mike@example.com\", \"aud\":\"https://jwt-rp.example.net\", \"nbf\":1300815780, \"exp\":1300819380, \"http://claims.example.com/member\":true}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-17",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 17"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-17",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-17_smt",
+                "name": "statement",
+                "prose": "NEW:"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-18",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 18"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-18",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-18_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-4-18_smt.1",
+                    "name": "item",
+                    "prose": "{ \"iss\": \"https://jwt-idp.example.com\", \"sub\": \"mailto:mike@example.com\", \"aud\": \"https://authz.example.net\", \"iat\": 1731721541, \"exp\": 1731725141, \"http://claims.example.com/member\": true }"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-19",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 19"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-19",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-19_smt",
+                "name": "statement",
+                "prose": "In the list of agreements required by participants in Section 5 of [RFC7523] (Interoperability Considerations), an agreement on \"audience identifiers\" is no longer needed for client authentication JWTs."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4-20",
+            "title": "Updates to RFC 7523",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4, paragraph 20"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4-20",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4-20_smt",
+                "name": "statement",
+                "prose": "The additional example in the following subsection is added after Section 4 of [RFC7523]."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc10070-section-4.1",
+        "title": "4.1. Client Authentication JWT Example",
+        "controls": [
+          {
+            "id": "rfc10070-4.1-1",
+            "title": "Client Authentication JWT Example",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4.1-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4.1-1_smt",
+                "name": "statement",
+                "prose": "The following example illustrates what a client authentication JWT and token request using it would look like."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4.1-2",
+            "title": "Client Authentication JWT Example",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4.1-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4.1-2_smt",
+                "name": "statement",
+                "prose": "The example shows a JWT issued and signed by the OAuth client identified as \"https://client.example\". The intended audience of the JWT is \"https://authz.example.net\", which is the authorization server's issuer identifier. The JWT is sent as part of a token request to the authorization server's token endpoint at \"https://authz.example.net/token.oauth2\"."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4.1-3",
+            "title": "Client Authentication JWT Example",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4.1-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4.1-3_smt",
+                "name": "statement",
+                "prose": "Below is an example JSON object that could be encoded to produce the JWT Claims Set for a client authentication JWT:"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4.1-4",
+            "title": "Client Authentication JWT Example",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4.1-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4.1-4_smt",
+                "name": "statement",
+                "prose": "```\n  {\n    \"iss\": \"https://client.example\",\n    \"sub\": \"https://client.example\",\n    \"aud\": \"https://authz.example.net\",\n    \"iat\": 1752702206,\n    \"exp\": 1752705806\n  }\n```"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4.1-5",
+            "title": "Client Authentication JWT Example",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4.1-5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4.1-5_smt",
+                "name": "statement",
+                "prose": "The following example JSON object, used as the header parameters of a JWT, declares that the JWT is a client authentication JWT, is signed with the Elliptic Curve Digital Signature Algorithm (ECDSA) P-256 with SHA-256, and was signed with a key identified by the \"kid\" value \"16\"."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4.1-6",
+            "title": "Client Authentication JWT Example",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4.1-6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4.1-6_smt",
+                "name": "statement",
+                "prose": "```\n  {\n    \"typ\": \"client-authentication+jwt\",\n    \"alg\": \"ES256\",\n    \"kid\": \"16\"\n  }\n```"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4.1-7",
+            "title": "Client Authentication JWT Example",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 7"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4.1-7",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4.1-7_smt",
+                "name": "statement",
+                "prose": "To present the JWT with the claims and header parameters shown above as part of an access token request, for example, the client might make the following HTTPS request (with extra line breaks for display purposes only):"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-4.1-8",
+            "title": "Client Authentication JWT Example",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 8"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-4.1-8",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-4.1-8_smt",
+                "name": "statement",
+                "prose": "```\n POST /token.oauth2 HTTP/1.1\n Host: authz.example.net\n Content-Type: application/x-www-form-urlencoded\n\n grant_type=authorization_code&\n code=n0esc3NRze7LTCu7iYzS6a5acc3f0ogp4&\n client_assertion_type=urn%3Aietf%3Aparams%3Aoauth%3A\n   client-assertion-type%3Ajwt-bearer&\n client_assertion=eyJ0eXAiOiJjbGllbnQtYXV0aGVudGljYXRpb24rand0IiwiYWx\n   nIjoiRVMyNTYiLCJraWQiOiIxNiJ9.eyJhdWQiOiJodHRwczovL2F1dGh6LmV4YW1w\n   bGUubmV0IiwiaXNzIjoiaHR0cHM6Ly9jbGllbnQuZXhhbXBsZSIsInN1YiI6Imh0dH\n   BzOi8vY2xpZW50LmV4YW1wbGUiLCJpYXQiOjE3NTI3MDIyMDYsImV4cCI6MTc1Mjcw\n   NTgwNn0.6KrSQUxdl9ehs[...omitted for brevity...]bwc0ZOJw\n```"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc10070-section-5",
+        "title": "5. Updates to RFC 9126",
+        "controls": [
+          {
+            "id": "rfc10070-5-1",
+            "title": "Updates to RFC 9126",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 5, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-5-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-5-1_smt",
+                "name": "statement",
+                "prose": "This section updates \"OAuth 2.0 Pushed Authorization Requests\" [RFC9126] to tighten its audience requirements."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-5-2",
+            "title": "Updates to RFC 9126",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 5, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-5-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-5-2_smt",
+                "name": "statement",
+                "prose": "The last paragraph in Section 2 of [RFC9126] (Pushed Authorization Request Endpoint), which describes the audience value, is replaced as follows."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-5-3",
+            "title": "Updates to RFC 9126",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 5, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-5-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-5-3_smt",
+                "name": "statement",
+                "prose": "OLD:"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-5-4",
+            "title": "Updates to RFC 9126",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 5, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-5-4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-5-4_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-5-4_smt.1",
+                    "name": "item",
+                    "prose": "Due to historical reasons, there is potential ambiguity regarding the appropriate audience value to use when employing JWT client assertion-based authentication (defined in Section 2.2 of [RFC7523] with private_key_jwt or client_secret_jwt authentication method names per Section 9 of [OpenID.Core]). To address that ambiguity, the issuer identifier URL of the authorization server according to [RFC8414] SHOULD be used as the value of the audience. In order to facilitate interoperability, the authorization server MUST accept its issuer identifier, token endpoint URL, or pushed authorization request endpoint URL as values that identify it as an intended audience."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-5-5",
+            "title": "Updates to RFC 9126",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 5, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-5-5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-5-5_smt",
+                "name": "statement",
+                "prose": "NEW:"
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-5-6",
+            "title": "Updates to RFC 9126",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 5, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-5-6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-5-6_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-5-6_smt.1",
+                    "name": "item",
+                    "prose": "Due to historical reasons, there is potential ambiguity regarding the appropriate audience value to use when employing JWT client assertion-based authentication (as defined in Section 2.2 of [RFC7523] and as updated by Section 4 with the \"private_key_jwt\" or \"client_secret_jwt\" authentication method names per Section 9 of [OpenID.Core]). To address that ambiguity, the issuer identifier URL of the authorization server according to [RFC8414] MUST be used as the sole value of the audience. The authorization server MUST reject any such JWT that does not contain its own issuer identifier as the sole audience value."
+                  },
+                  {
+                    "id": "rfc10070-5-6_smt.2",
+                    "name": "item",
+                    "prose": "Client authentication JWTs SHOULD be explicitly typed by using the \"typ\" header parameter value \"client-authentication+jwt\" or another more specific explicit type value defined by a specification profiling this specification."
+                  },
+                  {
+                    "id": "rfc10070-5-6_smt.3",
+                    "name": "item",
+                    "prose": "The introduction of strong typing for JWTs (using explicit \"typ\" values) serves as a signal to distinguish between tokens produced in accordance with specifications published prior to these updates and those incorporating them. However, the primary security protection comes from the tightened audience requirements. The use of explicit typing enables clients to signal their compliance with the requirements herein. However, since strong typing alone does not prevent the attacks described in [private_key_jwt.Disclosure] and [Audience.Injection], it is NOT RECOMMENDED for servers to reject JWTs that do not have explicit types. Such rejection would cause interoperability issues with clients that already conform to the tightened audience requirements but have not yet adopted explicit typing. This approach balances security signaling with practical deployment considerations, avoiding disruption to client deployments that already conform to the tightened audience requirements but have not yet adopted explicit typing."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc10070-section-6",
+        "title": "6. Operational Considerations",
+        "controls": [
+          {
+            "id": "rfc10070-6-1",
+            "title": "Operational Considerations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-6-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-6-1_smt",
+                "name": "statement",
+                "prose": "Changes in this specification affect interoperability between clients and authorization servers that implement different versions. In particular, the resulting compatibility is not entirely symmetric. A client implementing this specification will interoperate with both authorization servers conforming to the updates herein as well as authorization servers implementing earlier versions. However, some clients implementing earlier versions may not interoperate with authorization servers that strictly enforce the updated requirements in this specification. Deployments upgrading to this specification should consider this asymmetry when planning rollouts or migrations, as it may be necessary to ensure that clients are updated before, or in coordination with, authorization servers that enforce the updated behavior."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc10070-section-7",
+        "title": "7. Security Considerations",
+        "controls": [
+          {
+            "id": "rfc10070-7-1",
+            "title": "Security Considerations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-7-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-7-1_smt",
+                "name": "statement",
+                "prose": "The security considerations described within the following specifications are all applicable to this document: \"Assertion Framework for OAuth 2.0 Client Authentication and Authorization Grants\" [RFC7521], \"Security Assertion Markup Language (SAML) 2.0 Profile for OAuth 2.0 Client Authentication and Authorization Grants\" [RFC7522], \"JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication and Authorization Grants\" [RFC7523], \"OAuth 2.0 Pushed Authorization Requests\" [RFC9126], \"The OAuth 2.0 Authorization Framework\" [RFC6749], and \"JSON Web Token (JWT)\" [RFC7519]."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-7-2",
+            "title": "Security Considerations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-7-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-7-2_smt",
+                "name": "statement",
+                "prose": "This specification tightens treatment of assertion audience values to prevent attacks that could result from exploiting audience ambiguities previously allowed by [RFC7521], [RFC7522], [RFC7523], and [RFC9126]. These attacks are described in [private_key_jwt.Disclosure] and [Audience.Injection]."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc10070-section-8",
+        "title": "8. IANA Considerations"
+      },
+      {
+        "id": "rfc10070-section-8.1",
+        "title": "8.1. Media Type Registration",
+        "controls": [
+          {
+            "id": "rfc10070-8.1-1",
+            "title": "Media Type Registration",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 8.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-8.1-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-8.1-1_smt",
+                "name": "statement",
+                "prose": "IANA has registered the following media type [RFC2046] in the \"Media Types\" registry [IANA.MediaTypes] in the manner described in [RFC6838]."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc10070-section-8.1.1",
+        "title": "8.1.1. Registry Contents",
+        "controls": [
+          {
+            "id": "rfc10070-8.1.1-1",
+            "title": "Registry Contents",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 8.1.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-8.1.1-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-8.1.1-1_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.1",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Type name:"
+                      }
+                    ],
+                    "prose": "application"
+                  },
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.2",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Subtype name:"
+                      }
+                    ],
+                    "prose": "client-authentication+jwt"
+                  },
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.3",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Required parameters:"
+                      }
+                    ],
+                    "prose": "N/A"
+                  },
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.4",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Optional parameters:"
+                      }
+                    ],
+                    "prose": "N/A"
+                  },
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.5",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Encoding considerations:"
+                      }
+                    ],
+                    "prose": "binary; A client authentication JWT is a JWT; JWT values are encoded as a series of base64url-encoded values (some of which may be the empty string) separated by period ('.') characters."
+                  },
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.6",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Security considerations:"
+                      }
+                    ],
+                    "prose": "See Section 7 of RFC 10070"
+                  },
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.7",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Interoperability considerations:"
+                      }
+                    ],
+                    "prose": "N/A"
+                  },
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.8",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Published specification:"
+                      }
+                    ],
+                    "prose": "Section 4 of RFC 10070"
+                  },
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.9",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Applications that use this media type:"
+                      }
+                    ],
+                    "prose": "Applications that use RFC 10070"
+                  },
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.10",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Fragment identifier considerations:"
+                      }
+                    ],
+                    "prose": "N/A"
+                  },
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.11",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Additional information:"
+                      }
+                    ],
+                    "prose": " Magic number(s): N/A File extension(s): N/A Macintosh file type code(s): N/A"
+                  },
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.12",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Person & email address to contact for further information:"
+                      }
+                    ],
+                    "prose": "IETF OAuth Working Group <oauth@ietf.org>"
+                  },
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.13",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Intended usage:"
+                      }
+                    ],
+                    "prose": "COMMON"
+                  },
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.14",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Restrictions on usage:"
+                      }
+                    ],
+                    "prose": "none"
+                  },
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.15",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Author:"
+                      }
+                    ],
+                    "prose": "Michael B. Jones <michael_b_jones@hotmail.com>"
+                  },
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.16",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Change controller:"
+                      }
+                    ],
+                    "prose": "IETF"
+                  },
+                  {
+                    "id": "rfc10070-8.1.1-1_smt.17",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Provisional registration?"
+                      }
+                    ],
+                    "prose": "No"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc10070-section-8.2",
+        "title": "8.2. OAuth Token Endpoint Authentication Methods",
+        "controls": [
+          {
+            "id": "rfc10070-8.2-1",
+            "title": "OAuth Token Endpoint Authentication Methods",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 8.2, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-8.2-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-8.2-1_smt",
+                "name": "statement",
+                "prose": "IANA has updated the following entries in the \"OAuth Token Endpoint Authentication Methods\" registry of [IANA.OAuthParameters]."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc10070-section-8.2.1",
+        "title": "8.2.1. Registry Contents",
+        "controls": [
+          {
+            "id": "rfc10070-8.2.1-1",
+            "title": "Registry Contents",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 8.2.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-8.2.1-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-8.2.1-1_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-8.2.1-1_smt.1",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Token Endpoint Authentication Method Name:"
+                      }
+                    ],
+                    "prose": "private_key_jwt"
+                  },
+                  {
+                    "id": "rfc10070-8.2.1-1_smt.2",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Change Controller:"
+                      }
+                    ],
+                    "prose": "IESG"
+                  },
+                  {
+                    "id": "rfc10070-8.2.1-1_smt.3",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Reference:"
+                      }
+                    ],
+                    "prose": "Section 9 of [OpenID.Core], RFC 10070"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-8.2.1-2",
+            "title": "Registry Contents",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 8.2.1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-8.2.1-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-8.2.1-2_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-8.2.1-2_smt.1",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Token Endpoint Authentication Method Name:"
+                      }
+                    ],
+                    "prose": "client_secret_jwt"
+                  },
+                  {
+                    "id": "rfc10070-8.2.1-2_smt.2",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Change Controller:"
+                      }
+                    ],
+                    "prose": "IESG"
+                  },
+                  {
+                    "id": "rfc10070-8.2.1-2_smt.3",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "Reference:"
+                      }
+                    ],
+                    "prose": "Section 9 of [OpenID.Core], RFC 10070"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc10070-section-8.3",
+        "title": "8.3. OAuth URI Registration Updates",
+        "controls": [
+          {
+            "id": "rfc10070-8.3-1",
+            "title": "OAuth URI Registration Updates",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 8.3, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-8.3-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-8.3-1_smt",
+                "name": "statement",
+                "prose": "IANA has updated the following entries in the \"OAuth URI\" registry of [IANA.OAuthParameters] to list RFC 10070 as an additional reference."
+              }
+            ]
+          },
+          {
+            "id": "rfc10070-8.3-2",
+            "title": "OAuth URI Registration Updates",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 8.3, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc10070#section-8.3-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc10070-8.3-2_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "rfc10070-8.3-2_smt.1",
+                    "name": "item",
+                    "prose": "urn:ietf:params:oauth:grant-type:jwt-bearer"
+                  },
+                  {
+                    "id": "rfc10070-8.3-2_smt.2",
+                    "name": "item",
+                    "prose": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"
+                  },
+                  {
+                    "id": "rfc10070-8.3-2_smt.3",
+                    "name": "item",
+                    "prose": "urn:ietf:params:oauth:grant-type:saml2-bearer"
+                  },
+                  {
+                    "id": "rfc10070-8.3-2_smt.4",
+                    "name": "item",
+                    "prose": "urn:ietf:params:oauth:client-assertion-type:saml2-bearer"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

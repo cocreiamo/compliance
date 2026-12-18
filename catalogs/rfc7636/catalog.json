@@ -1,0 +1,2498 @@
+{
+  "catalog": {
+    "uuid": "dd9bade5-eddd-52c6-9d7a-a77fc7035151",
+    "metadata": {
+      "title": "RFC 7636 — Proof Key for Code Exchange by OAuth Public Clients — OSCAL Catalog",
+      "last-modified": "2015-09-01T00:00:00Z",
+      "version": "RFC 7636",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "source-sha256",
+          "value": "1972e5d81cbaba7066cfd46374207bc2b4546b085ed5dd9b034e79e023e0ca31",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "remarks": "rfc7636.txt"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.rfc-editor.org/rfc/rfc7636",
+          "rel": "canonical",
+          "text": "RFC 7636 at the RFC Editor"
+        }
+      ],
+      "remarks": "Generated word for word from the official plain text of the RFC Editor by tools/build.py; this RFC has no official XML. Paragraph numbers are counted here, not official. The text is © IETF Trust and the persons identified as the document authors."
+    },
+    "groups": [
+      {
+        "id": "rfc7636-section-1",
+        "title": "1. Introduction",
+        "controls": [
+          {
+            "id": "rfc7636-1-1",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1-1_smt",
+                "name": "statement",
+                "prose": "OAuth 2.0 [RFC6749] public clients are susceptible to the authorization code interception attack."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1-2",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1-2_smt",
+                "name": "statement",
+                "prose": "In this attack, the attacker intercepts the authorization code returned from the authorization endpoint within a communication path not protected by Transport Layer Security (TLS), such as inter- application communication within the client's operating system."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1-3",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1-3_smt",
+                "name": "statement",
+                "prose": "Once the attacker has gained access to the authorization code, it can use it to obtain the access token."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1-4",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1-4_smt",
+                "name": "statement",
+                "prose": "Figure 1 shows the attack graphically. In step (1), the native application running on the end device, such as a smartphone, issues an OAuth 2.0 Authorization Request via the browser/operating system. The Redirection Endpoint URI in this case typically uses a custom URI scheme. Step (1) happens through a secure API that cannot be intercepted, though it may potentially be observed in advanced attack scenarios. The request then gets forwarded to the OAuth 2.0 authorization server in step (2). Because OAuth requires the use of TLS, this communication is protected by TLS and cannot be intercepted. The authorization server returns the authorization code in step (3). In step (4), the Authorization Code is returned to the requester via the Redirection Endpoint URI that was provided in step (1)."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1-5",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1-5_smt",
+                "name": "statement",
+                "prose": "Note that it is possible for a malicious app to register itself as a handler for the custom scheme in addition to the legitimate OAuth 2.0 app. Once it does so, the malicious app is now able to intercept the authorization code in step (4). This allows the attacker to request and obtain an access token in steps (5) and (6), respectively."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1-6",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1-6_smt",
+                "name": "statement",
+                "prose": "+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~+ | End Device (e.g., Smartphone) | | | | +-------------+ +----------+ | (6) Access Token +----------+ | |Legitimate | | Malicious|<--------------------| | | |OAuth 2.0 App| | App |-------------------->| | | +-------------+ +----------+ | (5) Authorization | | | | ^ ^ | Grant | | | | \\ | | | | | | \\ (4) | | | | | (1) | \\ Authz| | | | | Authz| \\ Code | | | Authz | | Request| \\ | | | Server | | | \\ | | | | | | \\ | | | | | v \\ | | | | | +----------------------------+ | | | | | | | (3) Authz Code | | | | Operating System/ |<--------------------| | | | Browser |-------------------->| | | | | | (2) Authz Request | | | +----------------------------+ | +----------+ +~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~+"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1-7",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 7"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1-7_smt",
+                "name": "statement",
+                "prose": "Figure 1: Authorization Code Interception Attack"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1-8",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 8"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1-8_smt",
+                "name": "statement",
+                "prose": "A number of pre-conditions need to hold for this attack to work:"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1-9",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 9"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1-9_smt",
+                "name": "statement",
+                "prose": "1. The attacker manages to register a malicious application on the client device and registers a custom URI scheme that is also used by another application. The operating systems must allow a custom URI scheme to be registered by multiple applications."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1-10",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 10"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1-10_smt",
+                "name": "statement",
+                "prose": "2. The OAuth 2.0 authorization code grant is used."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1-11",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 11"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1-11_smt",
+                "name": "statement",
+                "prose": "3. The attacker has access to the OAuth 2.0 [RFC6749] \"client_id\" and \"client_secret\" (if provisioned). All OAuth 2.0 native app client-instances use the same \"client_id\". Secrets provisioned in client binary applications cannot be considered confidential."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1-12",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 12"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1-12_smt",
+                "name": "statement",
+                "prose": "4. Either one of the following condition is met:"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1-13",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 13"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1-13_smt",
+                "name": "statement",
+                "prose": "4a. The attacker (via the installed application) is able to observe only the responses from the authorization endpoint. When \"code_challenge_method\" value is \"plain\", only this attack is mitigated."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1-14",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 14"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1-14_smt",
+                "name": "statement",
+                "prose": "4b. A more sophisticated attack scenario allows the attacker to observe requests (in addition to responses) to the authorization endpoint. The attacker is, however, not able to act as a man in the middle. This was caused by leaking http log information in the OS. To mitigate this, \"code_challenge_method\" value must be set either to \"S256\" or a value defined by a cryptographically secure \"code_challenge_method\" extension."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1-15",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 15"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1-15_smt",
+                "name": "statement",
+                "prose": "While this is a long list of pre-conditions, the described attack has been observed in the wild and has to be considered in OAuth 2.0 deployments. While the OAuth 2.0 threat model (Section 4.4.1 of [RFC6819]) describes mitigation techniques, they are, unfortunately, not applicable since they rely on a per-client instance secret or a per-client instance redirect URI."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1-16",
+            "title": "Introduction",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1, paragraph 16"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1-16_smt",
+                "name": "statement",
+                "prose": "To mitigate this attack, this extension utilizes a dynamically created cryptographically random key called \"code verifier\". A unique code verifier is created for every authorization request, and its transformed value, called \"code challenge\", is sent to the authorization server to obtain the authorization code. The authorization code obtained is then sent to the token endpoint with the \"code verifier\", and the server compares it with the previously received request code so that it can perform the proof of possession of the \"code verifier\" by the client. This works as the mitigation since the attacker would not know this one-time key, since it is sent over TLS and cannot be intercepted."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-1.1",
+        "title": "1.1. Protocol Flow",
+        "controls": [
+          {
+            "id": "rfc7636-1.1-1",
+            "title": "Protocol Flow",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1.1-1_smt",
+                "name": "statement",
+                "prose": "+-------------------+ | Authz Server | +--------+ | +---------------+ | | |--(A)- Authorization Request ---->| | | | | + t(code_verifier), t_m | | Authorization | | | | | | Endpoint | | | |<-(B)---- Authorization Code -----| | | | | | +---------------+ | | Client | | | | | | +---------------+ | | |--(C)-- Access Token Request ---->| | | | | + code_verifier | | Token | | | | | | Endpoint | | | |<-(D)------ Access Token ---------| | | +--------+ | +---------------+ | +-------------------+"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1.1-2",
+            "title": "Protocol Flow",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1.1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1.1-2_smt",
+                "name": "statement",
+                "prose": "Figure 2: Abstract Protocol Flow"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1.1-3",
+            "title": "Protocol Flow",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1.1, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1.1-3_smt",
+                "name": "statement",
+                "prose": "This specification adds additional parameters to the OAuth 2.0 Authorization and Access Token Requests, shown in abstract form in Figure 2."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1.1-4",
+            "title": "Protocol Flow",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1.1, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1.1-4_smt",
+                "name": "statement",
+                "prose": "A. The client creates and records a secret named the \"code_verifier\" and derives a transformed version \"t(code_verifier)\" (referred to as the \"code_challenge\"), which is sent in the OAuth 2.0 Authorization Request along with the transformation method \"t_m\"."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1.1-5",
+            "title": "Protocol Flow",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1.1, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1.1-5_smt",
+                "name": "statement",
+                "prose": "B. The Authorization Endpoint responds as usual but records \"t(code_verifier)\" and the transformation method."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1.1-6",
+            "title": "Protocol Flow",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1.1, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1.1-6_smt",
+                "name": "statement",
+                "prose": "C. The client then sends the authorization code in the Access Token Request as usual but includes the \"code_verifier\" secret generated at (A)."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1.1-7",
+            "title": "Protocol Flow",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1.1, paragraph 7"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1.1-7_smt",
+                "name": "statement",
+                "prose": "D. The authorization server transforms \"code_verifier\" and compares it to \"t(code_verifier)\" from (B). Access is denied if they are not equal."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-1.1-8",
+            "title": "Protocol Flow",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 1.1, paragraph 8"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-1.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-1.1-8_smt",
+                "name": "statement",
+                "prose": "An attacker who intercepts the authorization code at (B) is unable to redeem it for an access token, as they are not in possession of the \"code_verifier\" secret."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-2",
+        "title": "2. Notational Conventions",
+        "controls": [
+          {
+            "id": "rfc7636-2-1",
+            "title": "Notational Conventions",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-2-1_smt",
+                "name": "statement",
+                "prose": "The key words \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"NOT RECOMMENDED\", \"MAY\", and \"OPTIONAL\" in this document are to be interpreted as described in \"Key words for use in RFCs to Indicate Requirement Levels\" [RFC2119]. If these words are used without being spelled in uppercase, then they are to be interpreted with their natural language meanings."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-2-2",
+            "title": "Notational Conventions",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-2-2_smt",
+                "name": "statement",
+                "prose": "This specification uses the Augmented Backus-Naur Form (ABNF) notation of [RFC5234]."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-2-3",
+            "title": "Notational Conventions",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-2-3_smt",
+                "name": "statement",
+                "prose": "STRING denotes a sequence of zero or more ASCII [RFC20] characters."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-2-4",
+            "title": "Notational Conventions",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-2-4_smt",
+                "name": "statement",
+                "prose": "OCTETS denotes a sequence of zero or more octets."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-2-5",
+            "title": "Notational Conventions",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-2-5_smt",
+                "name": "statement",
+                "prose": "ASCII(STRING) denotes the octets of the ASCII [RFC20] representation of STRING where STRING is a sequence of zero or more ASCII characters."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-2-6",
+            "title": "Notational Conventions",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-2-6_smt",
+                "name": "statement",
+                "prose": "BASE64URL-ENCODE(OCTETS) denotes the base64url encoding of OCTETS, per Appendix A, producing a STRING."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-2-7",
+            "title": "Notational Conventions",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2, paragraph 7"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-2-7_smt",
+                "name": "statement",
+                "prose": "BASE64URL-DECODE(STRING) denotes the base64url decoding of STRING, per Appendix A, producing a sequence of octets."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-2-8",
+            "title": "Notational Conventions",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 2, paragraph 8"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-2-8_smt",
+                "name": "statement",
+                "prose": "SHA256(OCTETS) denotes a SHA2 256-bit hash [RFC6234] of OCTETS."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-3",
+        "title": "3. Terminology",
+        "controls": [
+          {
+            "id": "rfc7636-3-1",
+            "title": "Terminology",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-3-1_smt",
+                "name": "statement",
+                "prose": "In addition to the terms defined in OAuth 2.0 [RFC6749], this specification defines the following terms:"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-3-2",
+            "title": "Terminology",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-3-2_smt",
+                "name": "statement",
+                "prose": "code verifier A cryptographically random string that is used to correlate the authorization request to the token request."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-3-3",
+            "title": "Terminology",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-3-3_smt",
+                "name": "statement",
+                "prose": "code challenge A challenge derived from the code verifier that is sent in the authorization request, to be verified against later."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-3-4",
+            "title": "Terminology",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-3-4_smt",
+                "name": "statement",
+                "prose": "code challenge method A method that was used to derive code challenge."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-3-5",
+            "title": "Terminology",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-3-5_smt",
+                "name": "statement",
+                "prose": "Base64url Encoding Base64 encoding using the URL- and filename-safe character set defined in Section 5 of [RFC4648], with all trailing '=' characters omitted (as permitted by Section 3.2 of [RFC4648]) and without the inclusion of any line breaks, whitespace, or other additional characters. (See Appendix A for notes on implementing base64url encoding without padding.)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-3.1",
+        "title": "3.1. Abbreviations",
+        "controls": [
+          {
+            "id": "rfc7636-3.1-1",
+            "title": "Abbreviations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-3.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-3.1-1_smt",
+                "name": "statement",
+                "prose": "ABNF Augmented Backus-Naur Form"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-3.1-2",
+            "title": "Abbreviations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-3.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-3.1-2_smt",
+                "name": "statement",
+                "prose": "Authz Authorization"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-3.1-3",
+            "title": "Abbreviations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-3.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-3.1-3_smt",
+                "name": "statement",
+                "prose": "PKCE Proof Key for Code Exchange"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-3.1-4",
+            "title": "Abbreviations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-3.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-3.1-4_smt",
+                "name": "statement",
+                "prose": "MITM Man-in-the-middle"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-3.1-5",
+            "title": "Abbreviations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 3.1, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-3.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-3.1-5_smt",
+                "name": "statement",
+                "prose": "MTI Mandatory To Implement"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-4",
+        "title": "4. Protocol"
+      },
+      {
+        "id": "rfc7636-section-4.1",
+        "title": "4.1. Client Creates a Code Verifier",
+        "controls": [
+          {
+            "id": "rfc7636-4.1-1",
+            "title": "Client Creates a Code Verifier",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.1-1_smt",
+                "name": "statement",
+                "prose": "The client first creates a code verifier, \"code_verifier\", for each OAuth 2.0 [RFC6749] Authorization Request, in the following manner:"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.1-2",
+            "title": "Client Creates a Code Verifier",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.1-2_smt",
+                "name": "statement",
+                "prose": "code_verifier = high-entropy cryptographic random STRING using the unreserved characters [A-Z] / [a-z] / [0-9] / \"-\" / \".\" / \"_\" / \"~\" from Section 2.3 of [RFC3986], with a minimum length of 43 characters and a maximum length of 128 characters."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.1-3",
+            "title": "Client Creates a Code Verifier",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.1-3_smt",
+                "name": "statement",
+                "prose": "ABNF for \"code_verifier\" is as follows."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.1-4",
+            "title": "Client Creates a Code Verifier",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.1-4_smt",
+                "name": "statement",
+                "prose": "code-verifier = 43*128unreserved unreserved = ALPHA / DIGIT / \"-\" / \".\" / \"_\" / \"~\" ALPHA = %x41-5A / %x61-7A DIGIT = %x30-39"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.1-5",
+            "title": "Client Creates a Code Verifier",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.1, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.1-5_smt",
+                "name": "statement",
+                "prose": "NOTE: The code verifier SHOULD have enough entropy to make it impractical to guess the value. It is RECOMMENDED that the output of a suitable random number generator be used to create a 32-octet sequence. The octet sequence is then base64url-encoded to produce a 43-octet URL safe string to use as the code verifier."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-4.2",
+        "title": "4.2. Client Creates the Code Challenge",
+        "controls": [
+          {
+            "id": "rfc7636-4.2-1",
+            "title": "Client Creates the Code Challenge",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.2-1_smt",
+                "name": "statement",
+                "prose": "The client then creates a code challenge derived from the code verifier by using one of the following transformations on the code verifier:"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.2-2",
+            "title": "Client Creates the Code Challenge",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.2-2_smt",
+                "name": "statement",
+                "prose": "plain code_challenge = code_verifier"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.2-3",
+            "title": "Client Creates the Code Challenge",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.2-3_smt",
+                "name": "statement",
+                "prose": "S256 code_challenge = BASE64URL-ENCODE(SHA256(ASCII(code_verifier)))"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.2-4",
+            "title": "Client Creates the Code Challenge",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.2-4_smt",
+                "name": "statement",
+                "prose": "If the client is capable of using \"S256\", it MUST use \"S256\", as \"S256\" is Mandatory To Implement (MTI) on the server. Clients are permitted to use \"plain\" only if they cannot support \"S256\" for some technical reason and know via out-of-band configuration that the server supports \"plain\"."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.2-5",
+            "title": "Client Creates the Code Challenge",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.2-5_smt",
+                "name": "statement",
+                "prose": "The plain transformation is for compatibility with existing deployments and for constrained environments that can't use the S256 transformation."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.2-6",
+            "title": "Client Creates the Code Challenge",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.2-6_smt",
+                "name": "statement",
+                "prose": "ABNF for \"code_challenge\" is as follows."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.2-7",
+            "title": "Client Creates the Code Challenge",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.2, paragraph 7"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.2-7_smt",
+                "name": "statement",
+                "prose": "code-challenge = 43*128unreserved unreserved = ALPHA / DIGIT / \"-\" / \".\" / \"_\" / \"~\" ALPHA = %x41-5A / %x61-7A DIGIT = %x30-39"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-4.3",
+        "title": "4.3. Client Sends the Code Challenge with the Authorization Request",
+        "controls": [
+          {
+            "id": "rfc7636-4.3-1",
+            "title": "Client Sends the Code Challenge with the Authorization Request",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.3, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.3-1_smt",
+                "name": "statement",
+                "prose": "The client sends the code challenge as part of the OAuth 2.0 Authorization Request (Section 4.1.1 of [RFC6749]) using the following additional parameters:"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.3-2",
+            "title": "Client Sends the Code Challenge with the Authorization Request",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.3, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.3-2_smt",
+                "name": "statement",
+                "prose": "code_challenge REQUIRED. Code challenge."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.3-3",
+            "title": "Client Sends the Code Challenge with the Authorization Request",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.3, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.3-3_smt",
+                "name": "statement",
+                "prose": "code_challenge_method OPTIONAL, defaults to \"plain\" if not present in the request. Code verifier transformation method is \"S256\" or \"plain\"."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-4.4",
+        "title": "4.4. Server Returns the Code",
+        "controls": [
+          {
+            "id": "rfc7636-4.4-1",
+            "title": "Server Returns the Code",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.4, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.4-1_smt",
+                "name": "statement",
+                "prose": "When the server issues the authorization code in the authorization response, it MUST associate the \"code_challenge\" and \"code_challenge_method\" values with the authorization code so it can be verified later."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.4-2",
+            "title": "Server Returns the Code",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.4, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.4-2_smt",
+                "name": "statement",
+                "prose": "Typically, the \"code_challenge\" and \"code_challenge_method\" values are stored in encrypted form in the \"code\" itself but could alternatively be stored on the server associated with the code. The server MUST NOT include the \"code_challenge\" value in client requests in a form that other entities can extract."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.4-3",
+            "title": "Server Returns the Code",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.4, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.4-3_smt",
+                "name": "statement",
+                "prose": "The exact method that the server uses to associate the \"code_challenge\" with the issued \"code\" is out of scope for this specification."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-4.4.1",
+        "title": "4.4.1. Error Response",
+        "controls": [
+          {
+            "id": "rfc7636-4.4.1-1",
+            "title": "Error Response",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.4.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.4.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.4.1-1_smt",
+                "name": "statement",
+                "prose": "If the server requires Proof Key for Code Exchange (PKCE) by OAuth public clients and the client does not send the \"code_challenge\" in the request, the authorization endpoint MUST return the authorization error response with the \"error\" value set to \"invalid_request\". The \"error_description\" or the response of \"error_uri\" SHOULD explain the nature of error, e.g., code challenge required."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.4.1-2",
+            "title": "Error Response",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.4.1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.4.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.4.1-2_smt",
+                "name": "statement",
+                "prose": "If the server supporting PKCE does not support the requested transformation, the authorization endpoint MUST return the authorization error response with \"error\" value set to \"invalid_request\". The \"error_description\" or the response of \"error_uri\" SHOULD explain the nature of error, e.g., transform algorithm not supported."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-4.5",
+        "title": "4.5. Client Sends the Authorization Code and the Code Verifier to the Token Endpoint",
+        "controls": [
+          {
+            "id": "rfc7636-4.5-1",
+            "title": "Client Sends the Authorization Code and the Code Verifier to the Token Endpoint",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.5, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.5-1_smt",
+                "name": "statement",
+                "prose": "Upon receipt of the Authorization Code, the client sends the Access Token Request to the token endpoint. In addition to the parameters defined in the OAuth 2.0 Access Token Request (Section 4.1.3 of [RFC6749]), it sends the following parameter:"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.5-2",
+            "title": "Client Sends the Authorization Code and the Code Verifier to the Token Endpoint",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.5, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.5-2_smt",
+                "name": "statement",
+                "prose": "code_verifier REQUIRED. Code verifier"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.5-3",
+            "title": "Client Sends the Authorization Code and the Code Verifier to the Token Endpoint",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.5, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.5-3_smt",
+                "name": "statement",
+                "prose": "The \"code_challenge_method\" is bound to the Authorization Code when the Authorization Code is issued. That is the method that the token endpoint MUST use to verify the \"code_verifier\"."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-4.6",
+        "title": "4.6. Server Verifies code_verifier before Returning the Tokens",
+        "controls": [
+          {
+            "id": "rfc7636-4.6-1",
+            "title": "Server Verifies code_verifier before Returning the Tokens",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.6, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.6-1_smt",
+                "name": "statement",
+                "prose": "Upon receipt of the request at the token endpoint, the server verifies it by calculating the code challenge from the received \"code_verifier\" and comparing it with the previously associated \"code_challenge\", after first transforming it according to the \"code_challenge_method\" method specified by the client."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.6-2",
+            "title": "Server Verifies code_verifier before Returning the Tokens",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.6, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.6-2_smt",
+                "name": "statement",
+                "prose": "If the \"code_challenge_method\" from Section 4.3 was \"S256\", the received \"code_verifier\" is hashed by SHA-256, base64url-encoded, and then compared to the \"code_challenge\", i.e.:"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.6-3",
+            "title": "Server Verifies code_verifier before Returning the Tokens",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.6, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.6-3_smt",
+                "name": "statement",
+                "prose": "BASE64URL-ENCODE(SHA256(ASCII(code_verifier))) == code_challenge"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.6-4",
+            "title": "Server Verifies code_verifier before Returning the Tokens",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.6, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.6-4_smt",
+                "name": "statement",
+                "prose": "If the \"code_challenge_method\" from Section 4.3 was \"plain\", they are compared directly, i.e.:"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.6-5",
+            "title": "Server Verifies code_verifier before Returning the Tokens",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.6, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.6-5_smt",
+                "name": "statement",
+                "prose": "code_verifier == code_challenge."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-4.6-6",
+            "title": "Server Verifies code_verifier before Returning the Tokens",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 4.6, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-4.6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-4.6-6_smt",
+                "name": "statement",
+                "prose": "If the values are equal, the token endpoint MUST continue processing as normal (as defined by OAuth 2.0 [RFC6749]). If the values are not equal, an error response indicating \"invalid_grant\" as described in Section 5.2 of [RFC6749] MUST be returned."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-5",
+        "title": "5. Compatibility",
+        "controls": [
+          {
+            "id": "rfc7636-5-1",
+            "title": "Compatibility",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 5, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-5-1_smt",
+                "name": "statement",
+                "prose": "Server implementations of this specification MAY accept OAuth2.0 clients that do not implement this extension. If the \"code_verifier\" is not received from the client in the Authorization Request, servers supporting backwards compatibility revert to the OAuth 2.0 [RFC6749] protocol without this extension."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-5-2",
+            "title": "Compatibility",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 5, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-5-2_smt",
+                "name": "statement",
+                "prose": "As the OAuth 2.0 [RFC6749] server responses are unchanged by this specification, client implementations of this specification do not need to know if the server has implemented this specification or not and SHOULD send the additional parameters as defined in Section 4 to all servers."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-6",
+        "title": "6. IANA Considerations",
+        "controls": [
+          {
+            "id": "rfc7636-6-1",
+            "title": "IANA Considerations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-6",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-6-1_smt",
+                "name": "statement",
+                "prose": "IANA has made the following registrations per this document."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-6.1",
+        "title": "6.1. OAuth Parameters Registry",
+        "controls": [
+          {
+            "id": "rfc7636-6.1-1",
+            "title": "OAuth Parameters Registry",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-6.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-6.1-1_smt",
+                "name": "statement",
+                "prose": "This specification registers the following parameters in the IANA \"OAuth Parameters\" registry defined in OAuth 2.0 [RFC6749]."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-6.1-2",
+            "title": "OAuth Parameters Registry",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-6.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-6.1-2_smt",
+                "name": "statement",
+                "prose": "o Parameter name: code_verifier o Parameter usage location: token request o Change controller: IESG o Specification document(s): RFC 7636 (this document)"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-6.1-3",
+            "title": "OAuth Parameters Registry",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.1, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-6.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-6.1-3_smt",
+                "name": "statement",
+                "prose": "o Parameter name: code_challenge o Parameter usage location: authorization request o Change controller: IESG o Specification document(s): RFC 7636 (this document)"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-6.1-4",
+            "title": "OAuth Parameters Registry",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.1, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-6.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-6.1-4_smt",
+                "name": "statement",
+                "prose": "o Parameter name: code_challenge_method o Parameter usage location: authorization request o Change controller: IESG o Specification document(s): RFC 7636 (this document)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-6.2",
+        "title": "6.2. PKCE Code Challenge Method Registry",
+        "controls": [
+          {
+            "id": "rfc7636-6.2-1",
+            "title": "PKCE Code Challenge Method Registry",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.2, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-6.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-6.2-1_smt",
+                "name": "statement",
+                "prose": "This specification establishes the \"PKCE Code Challenge Methods\" registry. The new registry should be a sub-registry of the \"OAuth Parameters\" registry."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-6.2-2",
+            "title": "PKCE Code Challenge Method Registry",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.2, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-6.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-6.2-2_smt",
+                "name": "statement",
+                "prose": "Additional \"code_challenge_method\" types for use with the authorization endpoint are registered using the Specification Required policy [RFC5226], which includes review of the request by one or more Designated Experts (DEs). The DEs will ensure that there is at least a two-week review of the request on the oauth-ext- review@ietf.org mailing list and that any discussion on that list converges before they respond to the request. To allow for the allocation of values prior to publication, the Designated Expert(s) may approve registration once they are satisfied that an acceptable specification will be published."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-6.2-3",
+            "title": "PKCE Code Challenge Method Registry",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.2, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-6.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-6.2-3_smt",
+                "name": "statement",
+                "prose": "Registration requests and discussion on the oauth-ext-review@ietf.org mailing list should use an appropriate subject, such as \"Request for PKCE code_challenge_method: example\")."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-6.2-4",
+            "title": "PKCE Code Challenge Method Registry",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.2, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-6.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-6.2-4_smt",
+                "name": "statement",
+                "prose": "The Designated Expert(s) should consider the discussion on the mailing list, as well as the overall security properties of the challenge method when evaluating registration requests. New methods should not disclose the value of the code_verifier in the request to the Authorization endpoint. Denials should include an explanation and, if applicable, suggestions as to how to make the request successful."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-6.2.1",
+        "title": "6.2.1. Registration Template",
+        "controls": [
+          {
+            "id": "rfc7636-6.2.1-1",
+            "title": "Registration Template",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.2.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-6.2.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-6.2.1-1_smt",
+                "name": "statement",
+                "prose": "Code Challenge Method Parameter Name: The name requested (e.g., \"example\"). Because a core goal of this specification is for the resulting representations to be compact, it is RECOMMENDED that the name be short -- not to exceed 8 characters without a compelling reason to do so. This name is case-sensitive. Names may not match other registered names in a case-insensitive manner unless the Designated Expert(s) states that there is a compelling reason to allow an exception in this particular case."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-6.2.1-2",
+            "title": "Registration Template",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.2.1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-6.2.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-6.2.1-2_smt",
+                "name": "statement",
+                "prose": "Change Controller: For Standards Track RFCs, state \"IESG\". For others, give the name of the responsible party. Other details (e.g., postal address, email address, and home page URI) may also be included."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-6.2.1-3",
+            "title": "Registration Template",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.2.1, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-6.2.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-6.2.1-3_smt",
+                "name": "statement",
+                "prose": "Specification Document(s): Reference to the document(s) that specifies the parameter, preferably including URI(s) that can be used to retrieve copies of the document(s). An indication of the relevant sections may also be included but is not required."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-6.2.2",
+        "title": "6.2.2. Initial Registry Contents",
+        "controls": [
+          {
+            "id": "rfc7636-6.2.2-1",
+            "title": "Initial Registry Contents",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.2.2, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-6.2.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-6.2.2-1_smt",
+                "name": "statement",
+                "prose": "Per this document, IANA has registered the Code Challenge Method Parameter Names defined in Section 4.2 in this registry."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-6.2.2-2",
+            "title": "Initial Registry Contents",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.2.2, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-6.2.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-6.2.2-2_smt",
+                "name": "statement",
+                "prose": "o Code Challenge Method Parameter Name: plain o Change Controller: IESG o Specification Document(s): Section 4.2 of RFC 7636 (this document)"
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-6.2.2-3",
+            "title": "Initial Registry Contents",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 6.2.2, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-6.2.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-6.2.2-3_smt",
+                "name": "statement",
+                "prose": "o Code Challenge Method Parameter Name: S256 o Change Controller: IESG o Specification Document(s): Section 4.2 of RFC 7636 (this document)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-7",
+        "title": "7. Security Considerations"
+      },
+      {
+        "id": "rfc7636-section-7.1",
+        "title": "7.1. Entropy of the code_verifier",
+        "controls": [
+          {
+            "id": "rfc7636-7.1-1",
+            "title": "Entropy of the code_verifier",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7.1, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-7.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-7.1-1_smt",
+                "name": "statement",
+                "prose": "The security model relies on the fact that the code verifier is not learned or guessed by the attacker. It is vitally important to adhere to this principle. As such, the code verifier has to be created in such a manner that it is cryptographically random and has high entropy that it is not practical for the attacker to guess."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-7.1-2",
+            "title": "Entropy of the code_verifier",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7.1, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-7.1",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-7.1-2_smt",
+                "name": "statement",
+                "prose": "The client SHOULD create a \"code_verifier\" with a minimum of 256 bits of entropy. This can be done by having a suitable random number generator create a 32-octet sequence. The octet sequence can then be base64url-encoded to produce a 43-octet URL safe string to use as a \"code_challenge\" that has the required entropy."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-7.2",
+        "title": "7.2. Protection against Eavesdroppers",
+        "controls": [
+          {
+            "id": "rfc7636-7.2-1",
+            "title": "Protection against Eavesdroppers",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7.2, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-7.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-7.2-1_smt",
+                "name": "statement",
+                "prose": "Clients MUST NOT downgrade to \"plain\" after trying the \"S256\" method. Servers that support PKCE are required to support \"S256\", and servers that do not support PKCE will simply ignore the unknown \"code_verifier\". Because of this, an error when \"S256\" is presented can only mean that the server is faulty or that a MITM attacker is trying a downgrade attack."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-7.2-2",
+            "title": "Protection against Eavesdroppers",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7.2, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-7.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-7.2-2_smt",
+                "name": "statement",
+                "prose": "The \"S256\" method protects against eavesdroppers observing or intercepting the \"code_challenge\", because the challenge cannot be used without the verifier. With the \"plain\" method, there is a chance that \"code_challenge\" will be observed by the attacker on the device or in the http request. Since the code challenge is the same as the code verifier in this case, the \"plain\" method does not protect against the eavesdropping of the initial request."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-7.2-3",
+            "title": "Protection against Eavesdroppers",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7.2, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-7.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-7.2-3_smt",
+                "name": "statement",
+                "prose": "The use of \"S256\" protects against disclosure of the \"code_verifier\" value to an attacker."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-7.2-4",
+            "title": "Protection against Eavesdroppers",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7.2, paragraph 4"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-7.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-7.2-4_smt",
+                "name": "statement",
+                "prose": "Because of this, \"plain\" SHOULD NOT be used and exists only for compatibility with deployed implementations where the request path is already protected. The \"plain\" method SHOULD NOT be used in new implementations, unless they cannot support \"S256\" for some technical reason."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-7.2-5",
+            "title": "Protection against Eavesdroppers",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7.2, paragraph 5"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-7.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-7.2-5_smt",
+                "name": "statement",
+                "prose": "The \"S256\" code challenge method or other cryptographically secure code challenge method extension SHOULD be used. The \"plain\" code challenge method relies on the operating system and transport security not to disclose the request to an attacker."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-7.2-6",
+            "title": "Protection against Eavesdroppers",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7.2, paragraph 6"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-7.2",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-7.2-6_smt",
+                "name": "statement",
+                "prose": "If the code challenge method is \"plain\" and the code challenge is to be returned inside authorization \"code\" to achieve a stateless server, it MUST be encrypted in such a manner that only the server can decrypt and extract it."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-7.3",
+        "title": "7.3. Salting the code_challenge",
+        "controls": [
+          {
+            "id": "rfc7636-7.3-1",
+            "title": "Salting the code_challenge",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7.3, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-7.3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-7.3-1_smt",
+                "name": "statement",
+                "prose": "To reduce implementation complexity, salting is not used in the production of the code challenge, as the code verifier contains sufficient entropy to prevent brute-force attacks. Concatenating a publicly known value to a code verifier (containing 256 bits of entropy) and then hashing it with SHA256 to produce a code challenge would not increase the number of attempts necessary to brute force a valid value for code verifier."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-7.3-2",
+            "title": "Salting the code_challenge",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7.3, paragraph 2"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-7.3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-7.3-2_smt",
+                "name": "statement",
+                "prose": "While the \"S256\" transformation is like hashing a password, there are important differences. Passwords tend to be relatively low-entropy words that can be hashed offline and the hash looked up in a dictionary. By concatenating a unique though public value to each password prior to hashing, the dictionary space that an attacker needs to search is greatly expanded."
+              }
+            ]
+          },
+          {
+            "id": "rfc7636-7.3-3",
+            "title": "Salting the code_challenge",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7.3, paragraph 3"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-7.3",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-7.3-3_smt",
+                "name": "statement",
+                "prose": "Modern graphics processors now allow attackers to calculate hashes in real time faster than they could be looked up from a disk. This eliminates the value of the salt in increasing the complexity of a brute-force attack for even low-entropy passwords."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-7.4",
+        "title": "7.4. OAuth Security Considerations",
+        "controls": [
+          {
+            "id": "rfc7636-7.4-1",
+            "title": "OAuth Security Considerations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7.4, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-7.4",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-7.4-1_smt",
+                "name": "statement",
+                "prose": "All the OAuth security analysis presented in [RFC6819] applies, so readers SHOULD carefully follow it."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rfc7636-section-7.5",
+        "title": "7.5. TLS Security Considerations",
+        "controls": [
+          {
+            "id": "rfc7636-7.5-1",
+            "title": "TLS Security Considerations",
+            "props": [
+              {
+                "name": "label",
+                "value": "Section 7.5, paragraph 1"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7636#section-7.5",
+                "rel": "reference"
+              }
+            ],
+            "parts": [
+              {
+                "id": "rfc7636-7.5-1_smt",
+                "name": "statement",
+                "prose": "Current security considerations can be found in \"Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)\" [BCP195]. This supersedes the TLS version recommendations in OAuth 2.0 [RFC6749]."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

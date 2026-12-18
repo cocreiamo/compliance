@@ -1,0 +1,19 @@
+{
+  "kind": "rfc",
+  "rfc": 9111,
+  "series": "STD 98",
+  "title": "HTTP Caching",
+  "modified": "2022-06-06T11:43:05Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc9111",
+  "sections": 8,
+  "xml": {
+    "file": "rfc9111.xml",
+    "url": "https://www.rfc-editor.org/rfc/rfc9111.xml",
+    "sha256": "c45ce3a24ebebfcb5de7a8f0b5a647112641211ef1c215f7e54d99d637b2c09c"
+  },
+  "txt": {
+    "file": "rfc9111.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc9111.txt",
+    "sha256": "aeb52adb3279d5f23dae34f68af11bd5cef0a0aff7ffcd014c9ca93c5302cf3e"
+  }
+}
