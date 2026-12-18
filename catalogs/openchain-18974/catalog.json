@@ -1,0 +1,1132 @@
+{
+  "catalog": {
+    "uuid": "52843eb7-8820-51d7-b9bf-ee430ce81aae",
+    "metadata": {
+      "title": "OpenChain Security Assurance Specification (ISO/IEC 18974:2023) — OSCAL Catalog",
+      "last-modified": "2024-01-29T00:00:00Z",
+      "version": "ISO/IEC 18974:2023",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "source-commit",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "5bb0a024ce967720301bfa0e1d4d9e834690066d"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "180f48d5690267b60be7f2ae8a1c8e8a2b27af300f1873497000e897bbc2f568",
+          "remarks": "ISO-18974.md"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://github.com/OpenChain-Project/Security-Assurance-Specification/blob/5bb0a024ce967720301bfa0e1d4d9e834690066d/Security-Assurance-Specification/ISO-18974/en/ISO-18974.md",
+          "rel": "canonical"
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/",
+          "rel": "license"
+        }
+      ],
+      "remarks": "Material: the OpenChain Security Assurance Specification as the OpenChain Project publishes it for ISO/IEC 18974:2023, from https://github.com/OpenChain-Project/Security-Assurance-Specification (Security-Assurance-Specification/ISO-18974/en/ISO-18974.md), licensed under CC BY 4.0. The OpenChain Project says it contains the same requirements as ISO/IEC 18974:2023 and is functionally identical, with small differences of formatting; this is the OpenChain Project's text, not ISO's. Changes: converted from Markdown to OSCAL, words unchanged. This catalog is under CC BY 4.0 too. The specification defines no levels, so there are no profiles. Not made or endorsed by the OpenChain Project."
+    },
+    "groups": [
+      {
+        "id": "openchain-18974-front",
+        "class": "front-matter",
+        "title": "ISO/IEC 18974:2023, OpenChain security assurance specification",
+        "parts": [
+          {
+            "id": "openchain-18974-front_1",
+            "name": "overview",
+            "title": "ISO/IEC 18974:2023, OpenChain security assurance specification"
+          },
+          {
+            "id": "openchain-18974-front_2",
+            "name": "overview",
+            "title": "Note 1: this document is designed to closely follow the formatting used for the JTC-1 PAS Transposition Process submission of the OpenChain Security Assurance Specification 1.1 by the Joint Development Foundation."
+          },
+          {
+            "id": "openchain-18974-front_3",
+            "name": "overview",
+            "title": "Note 2: the outcome of the JTC-1 PAS Transposition Process is a new ISO/IEC standard."
+          },
+          {
+            "id": "openchain-18974-front_4",
+            "name": "overview",
+            "title": "Note 3: the ISO/IEC standard is 'ISO/IEC 18974:2023, OpenChain security assurance specification.'"
+          },
+          {
+            "id": "openchain-18974-front_5",
+            "name": "overview",
+            "title": "Note 4: this document may have some small differences in formatting with ISO/IEC 18974:2023 due to editorial handover between OpenChain Project to Joint Development Foundation and then onward to ISO, but it contains the same requirements and is functionally identical."
+          },
+          {
+            "id": "openchain-18974-front_6",
+            "name": "overview",
+            "title": "Note 5: this document will be updated to improve the formatting alignment with ISO/IEC 18974:2023 if necessary."
+          },
+          {
+            "id": "openchain-18974-front_7",
+            "name": "overview",
+            "title": "Introduction",
+            "prose": "The OpenChain Project (see [4]) is working towards a supply chain where open source is delivered with trusted and consistent compliance information. As part of this mission, the OpenChain Project maintains ISO/IEC 5230 (see [1]), the International Standard for open source license compliance. A natural next step in support of the broader mission was to develop a guide to identify and present the minimum core set of requirements every security assurance program should satisfy with respect to the use of open source software.\n\r\nFor context, ISO/IEC 5230 is a process management specification that identifies inbound, internal and outbound inflection points where a process, policy or training should exist. The identification and tracking of software used and deployed is an inherent part of getting this right, and this allows the approach to also be useful for security or export control.\n\r\nThe OpenChain Project community noticed ISO/IEC 5230 being used in the security domain and decided to develop this security specification to satisfy market demand. This specification is intended to identify and describe the key requirements of a quality security assurance program in the context of using open source Software. It focuses on a narrow subset of primary concern: checking open source Software against publicly known security vulnerabilities like CVEs, GitHub/GitLab vulnerability reports, and so on.\n\r\nThis specification focuses on the “what” and “why” aspects of a quality security assurance program rather than delving into to “how” and “when.” This was a conscious decision to ensure flexibility for organizations of any size and in any market to use this specification. This approach, along with the types of processes identified, is built on more than five years of practical, global feedback around the creation and management of such programs. The result is that a company can frame a program that precisely fits their supply chain requirements, scoped to a single product or a complete legal entity, and take this solution to market quickly and effectively.\n\r\nThis specification was derived from [5] . That reference document went through a final approval process via the OpenChain Project’s normal voting practice to transform into this published security specification. The scope of this specification may expand over time based on community feedback.\n\r\nClause 4 defines the requirements that a program must satisfy to achieve a core level of security assurance. Each requirement consists of one or more verification materials (i.e., records) that must be produced to satisfy the requirement. Verification materials are not required to be made public, though an organization may choose to provide them to others, potentially under a Non-Disclosure Agreement (NDA).\n\r\nThis specification is maintained by the OpenChain Project. Information about participation in that maintenance is available at https://www.openchainproject.org/community.\n\nThis specification is licensed under Creative Commons Attribution License 4.0 (CC-BY-4.0). Because it takes the form of a Specification, it is not designed to be modified outside of the formal editing track. This specification is maintained by the OpenChain Project. Information about participation in that maintenance is available at https://www.openchainproject.org/community."
+          },
+          {
+            "id": "openchain-18974-front_8",
+            "name": "overview",
+            "title": "Information technology — OpenChain security assurance specification"
+          }
+        ]
+      },
+      {
+        "id": "openchain-18974-1-group",
+        "class": "single",
+        "title": "Scope",
+        "props": [
+          {
+            "name": "label",
+            "value": "1"
+          }
+        ],
+        "controls": [
+          {
+            "id": "openchain-18974-1",
+            "class": "clause",
+            "title": "Scope",
+            "props": [
+              {
+                "name": "label",
+                "value": "1"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-18974-1_smt",
+                "name": "statement",
+                "prose": "This specification contains the key requirements of a quality open source software security assurance program that establishes trust between organizations exchanging software solutions comprised of open source software."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "openchain-18974-2-group",
+        "class": "single",
+        "title": "Normative references",
+        "props": [
+          {
+            "name": "label",
+            "value": "2"
+          }
+        ],
+        "controls": [
+          {
+            "id": "openchain-18974-2",
+            "class": "clause",
+            "title": "Normative references",
+            "props": [
+              {
+                "name": "label",
+                "value": "2"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-18974-2_smt",
+                "name": "statement",
+                "prose": "The following documents are referred to in the text in such a way that some or all of their content constitutes requirements of this document. For dated references, only the edition cited applies. For undated references, the latest edition of the referenced document (including any amendments) applies.\n\r\nFree Software Definition, Free Software Foundation, www.gnu.org/philosophy/free-sw.html\n\r\nThe Minimum Elements For a Software Bill of Materials (SBOM), The United States Department of Commerce, July 12, 2021, https://www.ntia.doc.gov/files/ntia/publications/sbom_minimum_elements_report.pdf\n\r\nOpen Source Definition, Open Source Software Initiative, www.opensource.org/osd"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "openchain-18974-3",
+        "class": "clause",
+        "title": "Terms and definitions",
+        "props": [
+          {
+            "name": "label",
+            "value": "3"
+          }
+        ],
+        "parts": [
+          {
+            "id": "openchain-18974-3_ovw",
+            "name": "overview",
+            "prose": "For the purposes of this document, the following terms and definitions apply.\n\r\nISO and IEC maintain terminology databases for use in standardization at the following addresses:\r\n—\tISO Online browsing platform: available at https://www.iso.org/obp\r\n—\tIEC Electropedia: available at https://www.electropedia.org/"
+          }
+        ],
+        "controls": [
+          {
+            "id": "openchain-18974-3.1",
+            "class": "clause",
+            "title": "component record",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.1"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-18974-3.1_smt",
+                "name": "statement",
+                "prose": "data set containing supplier name, component name, version of the component, other unique identifiers, dependency relationship, author of SBOM data and timestamp, as defined by NTIA minimum elements for SBoM"
+              }
+            ]
+          },
+          {
+            "id": "openchain-18974-3.2",
+            "class": "clause",
+            "title": "customer agreement",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.2"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-18974-3.2_smt",
+                "name": "statement",
+                "prose": "agreement that the processes used to find, track or fix security issues are regarded as sufficient and correct by relevant customers or user organizations if applicable"
+              }
+            ]
+          },
+          {
+            "id": "openchain-18974-3.3",
+            "class": "clause",
+            "title": "common vulnerabilities and exposures; CVE",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-18974-3.3_smt",
+                "name": "statement",
+                "prose": "disclosed computer software security issues and flaws in a public database\n\nNote 1 to entry: When someone refers to a CVE, they mean a security flaw that has been assigned a CVE ID number within the database. The CVE database is sponsored by the US Department of Homeland Security (DHS) and the Cybersecurity and Infrastructure Security Agency (CISA)."
+              }
+            ]
+          },
+          {
+            "id": "openchain-18974-3.4",
+            "class": "clause",
+            "title": "documented evidence",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.4"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-18974-3.4_smt",
+                "name": "statement",
+                "prose": "explicitly stored data that outlines, explains or records information related to activities and actions referred to in this specification"
+              }
+            ]
+          },
+          {
+            "id": "openchain-18974-3.5",
+            "class": "clause",
+            "title": "known vulnerability",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.5"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-18974-3.5_smt",
+                "name": "statement",
+                "prose": "security vulnerability previously discovered in open source software (3.7) components that are publicly available, including any publicly published vulnerabilities including, but not limited to, CVEs, GitHub/GitLab vulnerability alerts, and package manager alerts"
+              }
+            ]
+          },
+          {
+            "id": "openchain-18974-3.6",
+            "class": "clause",
+            "title": "newly discovered vulnerability",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.6"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-18974-3.6_smt",
+                "name": "statement",
+                "prose": "security vulnerability just discovered in open source software (3.7) components that are publicly available, including any publicly published vulnerabilities including, but not limited to, CVEs (3.3), GitHub/GitLab vulnerability alerts, and package manager alerts"
+              }
+            ]
+          },
+          {
+            "id": "openchain-18974-3.7",
+            "class": "clause",
+            "title": "open source software",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.7"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-18974-3.7_smt",
+                "name": "statement",
+                "prose": "software subject to one or more licenses that meet the Open Source Definition published by the Open Source Software Initiative or the Free Software Definition published by the Free Software Foundation"
+              }
+            ]
+          },
+          {
+            "id": "openchain-18974-3.8",
+            "class": "clause",
+            "title": "program",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.8"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-18974-3.8_smt",
+                "name": "statement",
+                "prose": "the set of policies, processes and personnel that comprise an organization’s security assurance activities"
+              }
+            ]
+          },
+          {
+            "id": "openchain-18974-3.9",
+            "class": "clause",
+            "title": "program participant",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.9"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-18974-3.9_smt",
+                "name": "statement",
+                "prose": "any employee or contractor that defines, contributes to or has responsibility for preparing supplied software\n\r\nNote 1 to entry: Depending on the organization, that may include, but is not limited to, a software developer, a release engineer, a quality engineer, or someone in product marketing, product management or procurement."
+              }
+            ]
+          },
+          {
+            "id": "openchain-18974-3.10",
+            "class": "clause",
+            "title": "security assurance",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.10"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-18974-3.10_smt",
+                "name": "statement",
+                "prose": "the confidence that a system meets the requirements for security best practices and is resilient against known vulnerabilities (3.5)"
+              }
+            ]
+          },
+          {
+            "id": "openchain-18974-3.11",
+            "class": "clause",
+            "title": "security testing",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.11"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-18974-3.11_smt",
+                "name": "statement",
+                "prose": "process for the analysis of software (or other components) that allows for understanding their current and potential future management in the context of known vulnerabilities (3.5)"
+              }
+            ]
+          },
+          {
+            "id": "openchain-18974-3.12",
+            "class": "clause",
+            "title": "software bill of materials; SBOM",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.12"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-18974-3.12_smt",
+                "name": "statement",
+                "prose": "information in a structured format such as SPDX (see [2]) that allows the exchange of information for a software package, which might usefully include name, version, origin, license, copyright and known vulnerabilities (3.5) in a manner useful to third parties"
+              }
+            ]
+          },
+          {
+            "id": "openchain-18974-3.13",
+            "class": "clause",
+            "title": "supplied software",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.13"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-18974-3.13_smt",
+                "name": "statement",
+                "prose": "software that an organization distributes or makes available to third parties (e.g., other organizations or individuals)"
+              }
+            ]
+          },
+          {
+            "id": "openchain-18974-3.14",
+            "class": "clause",
+            "title": "verification materials",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.14"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-18974-3.14_smt",
+                "name": "statement",
+                "prose": "materials that demonstrate that a given requirement of the specification is satisfied"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "openchain-18974-4",
+        "class": "clause",
+        "title": "Requirements",
+        "props": [
+          {
+            "name": "label",
+            "value": "4"
+          }
+        ],
+        "groups": [
+          {
+            "id": "openchain-18974-4.1",
+            "class": "clause",
+            "title": "Program foundation",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.1"
+              }
+            ],
+            "controls": [
+              {
+                "id": "openchain-18974-4.1.1",
+                "class": "requirement",
+                "title": "Policy",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4.1.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-18974-4.1.1_smt",
+                    "name": "statement",
+                    "prose": "A written policy shall be created that governs open source software security assurance of supplied software. The policy shall be internally communicated. The policy and its method of communication shall have a review process to ensure they are current and relevant."
+                  },
+                  {
+                    "id": "openchain-18974-4.1.1_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-18974-4.1.1_vrf.4.1.1.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.1.1.1"
+                          }
+                        ],
+                        "prose": "A documented open source software security assurance policy;"
+                      },
+                      {
+                        "id": "openchain-18974-4.1.1_vrf.4.1.1.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.1.1.2"
+                          }
+                        ],
+                        "prose": "A documented procedure to make program participants aware of the security assurance policy."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-18974-4.1.1_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "This is to make sure a process exists to create, record, and make program participants aware of the existence of an open source software security assurance policy. Although no requirements are provided here on what should be included in the policy, other sections may impose additional requirements."
+                  }
+                ]
+              },
+              {
+                "id": "openchain-18974-4.1.2",
+                "class": "requirement",
+                "title": "Competence",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4.1.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-18974-4.1.2_smt",
+                    "name": "statement",
+                    "prose": "The organization shall:\n\n- Identify the roles and responsibilities that impact the performance and effectiveness of the program;\n\n- Determine the necessary competence of program participants fulfilling each role;\n\n- Ensure that program participants have appropriate education, training, and/or experience;\n\n- Where applicable, ensure program participants take actions to acquire the necessary competence;\n\n- Retain appropriate documented information as evidence of competence as well as who is currently a participant in the program."
+                  },
+                  {
+                    "id": "openchain-18974-4.1.2_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-18974-4.1.2_vrf.4.1.2.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.1.2.1"
+                          }
+                        ],
+                        "prose": "A documented list of roles with corresponding responsibilities for the different program participants;"
+                      },
+                      {
+                        "id": "openchain-18974-4.1.2_vrf.4.1.2.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.1.2.2"
+                          }
+                        ],
+                        "prose": "A document that identifies the competencies for each role;"
+                      },
+                      {
+                        "id": "openchain-18974-4.1.2_vrf.4.1.2.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.1.2.3"
+                          }
+                        ],
+                        "prose": "List of participants and their roles;"
+                      },
+                      {
+                        "id": "openchain-18974-4.1.2_vrf.4.1.2.4",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.1.2.4"
+                          }
+                        ],
+                        "prose": "Documented evidence of assessed competence for each program participant;"
+                      },
+                      {
+                        "id": "openchain-18974-4.1.2_vrf.4.1.2.5",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.1.2.5"
+                          }
+                        ],
+                        "prose": "Documented evidence of periodic reviews and changes made to the process;"
+                      },
+                      {
+                        "id": "openchain-18974-4.1.2_vrf.4.1.2.6",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.1.2.6"
+                          }
+                        ],
+                        "prose": "Documented verification that these processes are current with company internal best practices and who is assigned to accomplish them."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-18974-4.1.2_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure that program participants have a sufficient level of competence for their respective roles and responsibilities."
+                  }
+                ]
+              },
+              {
+                "id": "openchain-18974-4.1.3",
+                "class": "requirement",
+                "title": "Awareness",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4.1.3"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-18974-4.1.3_smt",
+                    "name": "statement",
+                    "prose": "The organization shall ensure that the program participants are aware of:\n\n- The open source software security assurance policy;\n\n- Relevant program objectives;\n\n- Their contribution to the effectiveness of the program;\n\n- The implications of not following the program’s requirements."
+                  },
+                  {
+                    "id": "openchain-18974-4.1.3_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-18974-4.1.3_vrf.4.1.3.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.1.3.1"
+                          }
+                        ],
+                        "prose": "Documented evidence of assessed awareness for the program participants - which should include the program’s objectives, one’s contribution within the program, and implications of program non-conformance."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-18974-4.1.3_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure the program participants have obtained a sufficient level of awareness for their respective roles and responsibilities within the program."
+                  }
+                ]
+              },
+              {
+                "id": "openchain-18974-4.1.4",
+                "class": "requirement",
+                "title": "Program scope",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4.1.4"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-18974-4.1.4_smt",
+                    "name": "statement",
+                    "prose": "A program should have defined guiding principles and scope that match the risk management policy of the entire organization. It should be clear whether the program applies to a product line, a department, or the entire organization. It should also be understood that this scope may change over time and metrics may be used to assess its ongoing effectiveness."
+                  },
+                  {
+                    "id": "openchain-18974-4.1.4_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-18974-4.1.4_vrf.4.1.4.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.1.4.1"
+                          }
+                        ],
+                        "prose": "A written statement that clearly defines the scope and limits of the program;"
+                      },
+                      {
+                        "id": "openchain-18974-4.1.4_vrf.4.1.4.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.1.4.2"
+                          }
+                        ],
+                        "prose": "A set of metrics the program shall achieve to improve;"
+                      },
+                      {
+                        "id": "openchain-18974-4.1.4_vrf.4.1.4.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.1.4.3"
+                          }
+                        ],
+                        "prose": "Documented evidence from each review, update, or audit to demonstrate continuous improvement."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-18974-4.1.4_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To provide the flexibility to construct a program that best fits the scope of an organization’s needs. Some organizations could choose to maintain a program for a specific product line while others could implement a program to govern the supplied software of the entire organization."
+                  }
+                ]
+              },
+              {
+                "id": "openchain-18974-4.1.5",
+                "class": "requirement",
+                "title": "Standard practice implementation",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4.1.5"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-18974-4.1.5_smt",
+                    "name": "statement",
+                    "prose": "The program shall demonstrate sound and robust handling procedures of known vulnerabilities and secure software development by defining and implementing following procedures:\n\n- Method to identify structural and technical threats to the supplied software;\n\n- Method for detecting existence of known vulnerabilities in supplied software;\n\n- Method for following up on identified known vulnerabilities;\n\n- Method to communicate identified known vulnerabilities to customer base when warranted;\n\n- Method for analyzing supplied software for newly published known vulnerabilities post release of the supplied software;\n\n- Method for continuous and repeated security testing to be applied for all supplied software before release;\n\n- Method to verify that identified risks will have been addressed before release of supplied software;\n\n- Method to export information about identified risks to third parties as appropriate.\n\nA process shall exist for the security assurance methods listed above."
+                  },
+                  {
+                    "id": "openchain-18974-4.1.5_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-18974-4.1.5_vrf.4.1.5.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.1.5.1"
+                          }
+                        ],
+                        "prose": "A documented procedure exists for each of the methods identified above."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-18974-4.1.5_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure appropriate processes exist for detecting and following up on known vulnerabilities in the supplied software."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "openchain-18974-4.2",
+            "class": "clause",
+            "title": "Relevant tasks defined and supported",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.2"
+              }
+            ],
+            "controls": [
+              {
+                "id": "openchain-18974-4.2.1",
+                "class": "requirement",
+                "title": "Access",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4.2.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-18974-4.2.1_smt",
+                    "name": "statement",
+                    "prose": "The program shall maintain a process to effectively respond to external known vulnerability inquiries. To accomplish this, it shall publicly identify a means for third parties to inquire about how a known vulnerability impacts a software offering."
+                  },
+                  {
+                    "id": "openchain-18974-4.2.1_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-18974-4.2.1_vrf.4.2.1.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.2.1.1"
+                          }
+                        ],
+                        "prose": "Publicly visible method to allow third parties to make known vulnerability or newly discovered vulnerability enquires (e.g., via an email address or web portal that is monitored by program participants);"
+                      },
+                      {
+                        "id": "openchain-18974-4.2.1_vrf.4.2.1.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.2.1.2"
+                          }
+                        ],
+                        "prose": "An internal documented procedure for responding to third party known vulnerability or newly discovered vulnerability inquiries."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-18974-4.2.1_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure there is a reasonable way for third parties to contact securely the organization regarding security vulnerability inquiries and that the organization is prepared to respond."
+                  }
+                ]
+              },
+              {
+                "id": "openchain-18974-4.2.2",
+                "class": "requirement",
+                "title": "Effectively resourced",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4.2.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-18974-4.2.2_smt",
+                    "name": "statement",
+                    "prose": "Ensure the following tasks relevant to the program are identified and resourced to meet the process requirements of this document:\n\n- Assign accountable personnel to  ensure the successful execution of program tasks;\n\n- Program tasks are sufficiently resourced;\n\n- Sufficient time to perform the tasks have been allocated;\n\n- Adequate funding has been allocated;\n\n- A process exists for reviewing and updating the policy and supporting tasks;\n\n- Technical expertise pertaining to known vulnerabilities is accessible to those who may need such guidance."
+                  },
+                  {
+                    "id": "openchain-18974-4.2.2_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-18974-4.2.2_vrf.4.2.2.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.2.2.1"
+                          }
+                        ],
+                        "prose": "Document with name of persons, group or function in program role(s) identified;"
+                      },
+                      {
+                        "id": "openchain-18974-4.2.2_vrf.4.2.2.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.2.2.2"
+                          }
+                        ],
+                        "prose": "The identified program roles have been properly staffed and adequate funding provided;"
+                      },
+                      {
+                        "id": "openchain-18974-4.2.2_vrf.4.2.2.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.2.2.3"
+                          }
+                        ],
+                        "prose": "Identification of expertise available to address identified known vulnerabilities;"
+                      },
+                      {
+                        "id": "openchain-18974-4.2.2_vrf.4.2.2.4",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.2.2.4"
+                          }
+                        ],
+                        "prose": "A documented procedure that assigns internal responsibilities for security assurance."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-18974-4.2.2_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure: i) program responsibilities are effectively supported and resourced and ii) policies and supporting processes are regularly updated to accommodate changes in security assurance best practices."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "openchain-18974-4.3",
+            "class": "clause",
+            "title": "Open source software content review and approval",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.3"
+              }
+            ],
+            "controls": [
+              {
+                "id": "openchain-18974-4.3.1",
+                "class": "requirement",
+                "title": "Software bill of materials",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4.3.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-18974-4.3.1_smt",
+                    "name": "statement",
+                    "prose": "A process shall exist for creating and maintaining a bill of materials that includes each open source software component from which the supplied software is comprised."
+                  },
+                  {
+                    "id": "openchain-18974-4.3.1_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-18974-4.3.1_vrf.4.3.1.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.3.1.1"
+                          }
+                        ],
+                        "prose": "A documented procedure ensuring all open source software used in the supplied software is continuously recorded across the lifecycle of the supplied software. This includes an archive of all open source software used in the supplied software;"
+                      },
+                      {
+                        "id": "openchain-18974-4.3.1_vrf.4.3.1.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.3.1.2"
+                          }
+                        ],
+                        "prose": "open source software component records for the supplied software that demonstrates the documented procedure was properly followed."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-18974-4.3.1_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure a process exists for creating and managing a software bill of materials used to construct the supplied software. A bill of materials is needed to support the systematic review of each component to understand if any known vulnerabilities exist."
+                  }
+                ]
+              },
+              {
+                "id": "openchain-18974-4.3.2",
+                "class": "requirement",
+                "title": "Security assurance",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4.3.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-18974-4.3.2_smt",
+                    "name": "statement",
+                    "prose": "A process shall exist to ensure each open source software component to be included in the software bill of materials for the supplied software will have some security assurance activities applied.\n\n- Apply method for detecting existence of known vulnerabilities;\n\n- For each identified known vulnerability assign a risk/impact score;\n\n- For each detection and assigned score determine and document necessary remediation or mitigation steps suitable for the use-case of the software\n\n- Obtain Customer Agreement that the proposed resolution is acceptable if necessary; at or above a previously determined level (i.e., all severity scores above 4.5 …);\n\r\n— Depending on the risk/impact score take the appropriate action (e.g., contact customers if necessary, upgrade software component, no further action, …);\n\r\n— If a newly discovered vulnerability is present in previously distributed supplied software, depending on the risk/impact score take the appropriate action (e.g., contact customers if warranted);\n\r\n— An ability to monitor supplied software after its release to market and to respond to known vulnerability or newly discovered vulnerability disclosures."
+                  },
+                  {
+                    "id": "openchain-18974-4.3.2_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-18974-4.3.2_vrf.4.3.2.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.3.2.1"
+                          }
+                        ],
+                        "prose": "A documented procedure for handling detection and resolution of known vulnerabilities for the open source software components of the supplied software;"
+                      },
+                      {
+                        "id": "openchain-18974-4.3.2_vrf.4.3.2.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.3.2.2"
+                          }
+                        ],
+                        "prose": "For each open source software component a record is maintained of the identified known vulnerabilities and action(s) taken (including even if no action was required)."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-18974-4.3.2_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure the program is sufficiently robust to handle the identified known vulnerabilities for the open source software from which the supplied software is comprised. That a procedure exists to support this activity and that the procedure is followed."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "openchain-18974-4.4",
+            "class": "clause",
+            "title": "Adherence to the specification requirements",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.4"
+              }
+            ],
+            "controls": [
+              {
+                "id": "openchain-18974-4.4.1",
+                "class": "requirement",
+                "title": "Completeness",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4.4.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-18974-4.4.1_smt",
+                    "name": "statement",
+                    "prose": "For a program to conform with this specification, the organization shall affirm that the program satisfies the requirements presented in this document."
+                  },
+                  {
+                    "id": "openchain-18974-4.4.1_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-18974-4.4.1_vrf.4.4.1.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.4.1.1"
+                          }
+                        ],
+                        "prose": "Documented evidence affirming the program specified in 4.1.4 satisfies all the requirements of this document."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-18974-4.4.1_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure that if an organization declares that it has a program that is conforming, that the program has met all the requirements of this document. The mere meeting of a subset of these requirements is not considered sufficient."
+                  }
+                ]
+              },
+              {
+                "id": "openchain-18974-4.4.2",
+                "class": "requirement",
+                "title": "Duration",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4.4.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-18974-4.4.2_smt",
+                    "name": "statement",
+                    "prose": "A program that is OpenChain conformant with this version of the specification shall last 18 months from the date conformance validation was obtained. The conformance validation registration procedure can be found on the OpenChain project's website."
+                  },
+                  {
+                    "id": "openchain-18974-4.4.2_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-18974-4.4.2_vrf.4.4.2.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4.4.2.1"
+                          }
+                        ],
+                        "prose": "A document affirming the program meets all the requirements of this specification, within the past 18 months of obtaining conformance validation."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-18974-4.4.2_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "It is vital for a program to remain current with the specification requirements if an organization wants to assert conformance over time. This requirement ensures that the program’s supporting processes and controls do not erode if an organization continues to assert program conformance over time."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "openchain-18974-bibliography",
+        "class": "back-matter",
+        "title": "Bibliography",
+        "parts": [
+          {
+            "id": "openchain-18974-bibliography_1",
+            "name": "item",
+            "prose": "[1]\tISO/IEC 5230, Information technology — OpenChain Specification"
+          },
+          {
+            "id": "openchain-18974-bibliography_2",
+            "name": "item",
+            "prose": "[2]\tISO/IEC 5962, Information technology — SPDX® Specification V2.2.1"
+          },
+          {
+            "id": "openchain-18974-bibliography_3",
+            "name": "item",
+            "prose": "[3]\tKnown Exploited Vulnerabilities Catalog, US Department of Homeland Security (DHS) and the Cybersecurity and Infrastructure Security Agency (CISA), https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+          },
+          {
+            "id": "openchain-18974-bibliography_4",
+            "name": "item",
+            "prose": "[4]\tOPENCHAIN PROJECT https://www.openchainproject.org/"
+          },
+          {
+            "id": "openchain-18974-bibliography_5",
+            "name": "item",
+            "prose": "[5]\tSecurity Assurance Reference Guide 2.0 (Release Candidate 1), 2022-03-28, https://www.openchainproject.org/featured/2022/04/11/security-reference-specification and https://github.com/OpenChain-Project/Security-Assurance-Specification/tree/main/Security-Assurance-Guide-Depreciated/2.0"
+          }
+        ]
+      }
+    ]
+  }
+}

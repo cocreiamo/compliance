@@ -56,6 +56,8 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `cyclonedx-1.7` | [CycloneDX 1.7](https://cyclonedx.org/specification/overview/) JSON Schema (specification 1.7.2): every field, its title, description and what is asked of it | `schema/bom-1.7.schema.json` at tag 1.7.2 of CycloneDX/specification |
 | `spdx-3` | [SPDX Specification 3.0.1](https://spdx.github.io/spdx-spec/v3.0.1/): scope, conformance, serializations and annexes | `docs/` at tag 3.0.1 of spdx/spdx-spec |
 | `spdx-3-model` | The SPDX 3.0.1 model: profiles, classes, properties, vocabularies | `model/` at tag 3.0.1 of spdx/spdx-3-model |
+| `openchain-5230` | [OpenChain License Compliance Specification 2.1](https://github.com/OpenChain-Project/License-Compliance-Specification), which the OpenChain Project says has the same requirements as ISO/IEC 5230:2020 | its Markdown, `Official/en/ISO-5230-2020/ISO-5230-2020.md`, at a commit of OpenChain-Project/License-Compliance-Specification |
+| `openchain-18974` | [OpenChain Security Assurance Specification](https://github.com/OpenChain-Project/Security-Assurance-Specification), the OpenChain Project's text of ISO/IEC 18974:2023 | its Markdown, `Security-Assurance-Specification/ISO-18974/en/ISO-18974.md`, at a commit of OpenChain-Project/Security-Assurance-Specification |
 | `openvex` | [OpenVEX Specification v0.2.0](https://github.com/openvex/spec) | `OPENVEX-SPEC.md` at tag v0.2.0 |
 | `in-toto` | [in-toto Specification 1.0.0](https://in-toto.io/) | `in-toto-spec.md` at tag v1.0 |
 | `in-toto-attestation` | [in-toto Attestation Framework v1.2.0](https://github.com/in-toto/attestation) | `spec/v1/` at tag v1.2.0 |
@@ -99,6 +101,7 @@ the reader in `tools/`. The build stops if one word is lost, added or moved. Onl
 | `spdx-model` | `tools/spdxmodel.py` | one for each class, property, vocabulary, datatype and individual, `spdx-core-class-element`: summary as statement, description as guidance, Metadata as properties, other sections as parts; a group for each profile |
 | `json-schema` | `tools/jsonspec.py` | one for the document and one for each definition, `cdx-hash`; each field a part with title, description, type, constraints, allowed values and examples; references to definitions are links |
 | `opengroup` | `tools/opengroup.py` | The Open Group's HTML pages, such as a chapter of POSIX: the text between the page's `top` anchor and its link back, read as a Bikeshed page; a control for each section, numbered items and labelled terms as parts |
+| `openchain` | `tools/openchain.py` | a group for each clause with clauses inside it, a control for each one without: a requirement, `openchain-5230-3.1.1`, with its statement, its verification materials as items labelled with their numbers, and its rationale as guidance; or a term, `openchain-18974-3.12`. The numbers give the structure, not the depth of the headings; the Contents is left out |
 | `pdf-clauses` | `tools/pdfclauses.py` | standards published only as PDF, through `pdftotext -layout` at the version `source.json` names: the headings of the table of contents found in order, and the numbered headings and terms it leaves out; paragraphs, notes, list items, and tables as the PDF lays them out |
 | `aip` | `tools/markdown.py` | a group for each AIP, `aip-131`, with its `state`, dates and `category`; a control for each section, `aip-131.guidance`, with each `keyword` it sets in bold (**must**, **should not**) |
 | `cloudevents`, `spec-markdown` | `tools/markdown.py` | a group for each document, a control for each section, `spec.id`, `http-protocol-binding.311-…`, named after its anchor on GitHub, with its BCP 14 `keyword`s |
@@ -119,5 +122,5 @@ publishers has any part in this project, nor endorses it.
 Our tools and tests: © Cocreiamo di Bilotta Francesco, all rights reserved. Each text keeps its own licence, and so
 does a catalog that quotes it: `REUSE.toml` says which licence each file has, and `LICENSES/` holds their texts. The
 catalogs of WCAG keep the notice that the W3C Document License asks for, and those of OASIS its Notices. The
-catalogs of ASVS (CC BY-SA 4.0), SLSA (Community Specification License 1.0), the AIPs (CC BY 4.0, code samples
+catalogs of ASVS (CC BY-SA 4.0), SLSA (Community Specification License 1.0), the AIPs and OpenChain (CC BY 4.0, AIP code samples
 Apache 2.0), CloudEvents and OpenSSF Scorecard (Apache 2.0) are under the licence of their standard.
