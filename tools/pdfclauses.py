@@ -515,6 +515,22 @@ def kind(line: str) -> str:
     return "I" + match[9]
 
 
+class Line(str):
+    """A line of text that knows the number of its page."""
+
+    page = 0
+
+
+def roman(token: str) -> int:
+    """The value of a Roman number in lower case, such as iv."""
+    values = {"i": 1, "v": 5, "x": 10}
+    total = 0
+    for index, letter in enumerate(token):
+        value = values[letter]
+        total += -value if index + 1 < len(token) and values[token[index + 1]] > value else value
+    return total
+
+
 def laid_out(chunk: list[str]) -> bool:
     """A block with columns, not counting the space after a list mark or after the number of a paragraph."""
     return any(COLUMNS.search(MARKED.sub("", LEAD.sub("", line)).strip()) for line in chunk)
@@ -522,34 +538,51 @@ def laid_out(chunk: list[str]) -> bool:
 
 def nested(body: list[str], footnote: str | None) -> list[dict]:
     """Paragraphs, footnotes, tables and list items, at the blank lines between them; an item may hold a list."""
-    chunks, current = [], []
+    # Each line with the number of its page: the indents of two pages cannot be compared, as a page may be laid out
+    # further in than the one before it.
+    chunks, current, page = [], [], 0
     for line in body + [""]:
         if line == "\f":
             # A page ends: so does a footnote at its foot; any other text may go on.
             if current and footnote and any(re.match(footnote, each.strip()) for each in current):
                 chunks.append(current)
                 current = []
+            page += 1
             continue
         if line.strip():
+            line = Line(line)
+            line.page = page
             current.append(line)
         elif current:
             chunks.append(current)
             current = []
+
+    def same_page(one: str, other: str) -> bool:
+        return getattr(one, "page", 0) == getattr(other, "page", 0)
     # A list item, a footnote or a numbered paragraph starts a block of its own, even with no blank line before it, as
     # where a page ends; but not in a table.
     # A letter is the mark of an item only if it starts a list, a or i, or comes after the letter of an item before it:
     # "n. 445" at the start of a line is text. A line less indented than the item it follows starts a paragraph.
     pieces: list[list[str]] = []
     letters: set[str] = set()
+    romans: set[int] = set()
 
     def item(line: str) -> bool:
         match = MARKED.match(line)
         if not match:
             return False
+        if match[6]:
+            romans.add(roman(match[6]))
         if match[2]:
+            # v. after iv. is a Roman number.
+            if match[2] in "vx" and roman(match[2]) - 1 in romans:
+                romans.add(roman(match[2]))
+                return True
             if match[2] not in "ai" and chr(ord(match[2]) - 1) not in letters:
                 return False
             letters.add(match[2])
+            if match[2] == "i":
+                romans.add(1)
         return True
 
     for chunk in chunks:
@@ -559,13 +592,13 @@ def nested(body: list[str], footnote: str | None) -> list[dict]:
         for line in chunk:
             marked = item(line)
             if (line is chunk[0] or marked or NUMBERED_PARAGRAPH.match(line) or (footnote and re.match(footnote, line.strip()))
-                    or (MARKED.match(pieces[-1][0]) and indent(line) < indent(pieces[-1][0]))):
+                    or (MARKED.match(pieces[-1][0]) and indent(line) < indent(pieces[-1][0]) and same_page(line, pieces[-1][0]))):
                 pieces.append([line])
             else:
                 pieces[-1].append(line)
     chunks = pieces
     parts: list[dict] = []
-    stack: list[tuple[str, dict, str, int]] = []  # the open lists: the kind of mark of each, its last item, its last mark and its indent
+    stack: list[tuple[str, dict, str, str]] = []  # the open lists: the kind of mark of each, its last item, its last mark and its line
     for chunk in chunks:
         if footnote and re.match(footnote, chunk[0].strip()):
             parts.append({"name": "footnote", "prose": prose(chunk)})  # a footnote does not end a list
@@ -582,15 +615,15 @@ def nested(body: list[str], footnote: str | None) -> list[dict]:
         for each in [chunk]:  # each item is a block of its own
             mark = kind(each[0])
             token = each[0].strip().split()[0][:-1]
-            # i. after h. is a letter, in a list of letters.
-            if mark[0] == "i" and len(token) == 1 and any(k == "a" + mark[1] and last == chr(ord(token) - 1) for k, _, last, _ in stack):
-                mark = "a" + mark[1]
-            # ii. after i. is a Roman number, and so was the i.
-            if mark[0] == "i" and token == "ii":
-                mark = next((k for k, _, last, _ in stack if k == "a" + mark[1] and last == "i"), mark)
+            # i. is a Roman number, but after h. in a list of letters; v. and x. are Roman numbers after iv. and ix.
+            if mark[0] == "a" and token == "i" and not any(k == mark and last == "h" for k, _, last, _ in stack):
+                mark = "i" + mark[1]
+            if mark[0] == "a" and token in ("v", "x") and any(
+                    k == "i" + mark[1] and roman(last) + 1 == roman(token) for k, _, last, _ in stack):
+                mark = "i" + mark[1]
             item = {"name": "item", "prose": prose(each)}
-            # An item less indented than an open one is not inside it.
-            while stack and stack[-1][3] > indent(each[0]):
+            # An item less indented than an open one on the same page is not inside it.
+            while stack and indent(stack[-1][3]) > indent(each[0]) and same_page(stack[-1][3], each[0]):
                 stack.pop()
             kinds = [k for k, _, _, _ in stack]
             if mark in kinds:
@@ -599,7 +632,7 @@ def nested(body: list[str], footnote: str | None) -> list[dict]:
                 stack[-1][1].setdefault("parts", []).append(item)
             else:
                 parts.append(item)
-            stack.append((mark, item, token, indent(each[0])))
+            stack.append((mark, item, token, each[0]))
     return parts
 
 

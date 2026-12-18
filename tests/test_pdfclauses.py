@@ -281,5 +281,44 @@ class ChaptersTest(unittest.TestCase):
         self.assertEqual(pdfclauses.said(groups), pdfclauses.words("\n".join(CHAPTERS[after:])))
 
 
+class ListsAcrossPagesTest(unittest.TestCase):
+    # A made-up text whose second page is laid out further in, then further out, than the first.
+    BODY = """   The lamps are:
+
+       i. white,
+          for the day;
+
+       ii. yellow;
+
+       iii. red;
+
+       iv. green;
+
+       v. blue,
+\f
+                  vi. violet;
+
+                  vii. grey.
+
+   Each lamp:
+
+                      •   Has a switch, which turns it on
+                          and off.
+\f
+                 It turns easily.
+
+                      •   Has a cord.
+""".split("\n")
+
+    def test_roman_numbers_stay_one_list_and_an_item_goes_on_across_a_page(self):
+        parts = pdfclauses.nested(self.BODY, None)
+        self.assertEqual([(p["name"], p["prose"].split()[0]) for p in parts],
+                         [("paragraph", "The"), ("item", "i."), ("item", "ii."), ("item", "iii."), ("item", "iv."),
+                          ("item", "v."), ("item", "vi."), ("item", "vii."), ("paragraph", "Each"), ("item", "•"),
+                          ("item", "•")])
+        self.assertTrue(all("parts" not in p for p in parts))
+        self.assertEqual(parts[9]["prose"], "• Has a switch, which turns it on and off. It turns easily.")
+
+
 if __name__ == "__main__":
     unittest.main()

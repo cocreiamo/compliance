@@ -5783,80 +5783,80 @@
                     "id": "agid-acc-allegato-3_ovw.13.2",
                     "name": "item",
                     "prose": "○ 22 33 06 Computer portatile e personal digital assistants (PDA)"
+                  },
+                  {
+                    "id": "agid-acc-allegato-3_ovw.13.3",
+                    "name": "item",
+                    "prose": "○ 22 33 15 Browser software"
                   }
                 ]
               },
               {
                 "id": "agid-acc-allegato-3_ovw.14",
                 "name": "item",
-                "prose": "○ 22 33 15 Browser software"
-              },
-              {
-                "id": "agid-acc-allegato-3_ovw.15",
-                "name": "item",
                 "prose": "● 22 36 Strumenti di input per computer",
                 "parts": [
                   {
-                    "id": "agid-acc-allegato-3_ovw.15.1",
+                    "id": "agid-acc-allegato-3_ovw.14.1",
                     "name": "item",
                     "prose": "○ 22 36 03 Tastiere"
                   },
                   {
-                    "id": "agid-acc-allegato-3_ovw.15.2",
+                    "id": "agid-acc-allegato-3_ovw.14.2",
                     "name": "item",
                     "prose": "○ 22 36 12 Strumenti alternativi di input"
                   },
                   {
-                    "id": "agid-acc-allegato-3_ovw.15.3",
+                    "id": "agid-acc-allegato-3_ovw.14.3",
                     "name": "item",
                     "prose": "○ 22 36 15 Accessori di input"
                   },
                   {
-                    "id": "agid-acc-allegato-3_ovw.15.4",
+                    "id": "agid-acc-allegato-3_ovw.14.4",
                     "name": "item",
                     "prose": "○ 22 36 18 Software di input"
                   },
                   {
-                    "id": "agid-acc-allegato-3_ovw.15.5",
+                    "id": "agid-acc-allegato-3_ovw.14.5",
                     "name": "item",
                     "prose": "○ 22 36 21 Strumenti di puntamento ad una posizione sullo schermo per selezionare campi sul display del computer"
                   }
                 ]
               },
               {
-                "id": "agid-acc-allegato-3_ovw.16",
+                "id": "agid-acc-allegato-3_ovw.15",
                 "name": "item",
                 "prose": "● 22 39 Strumenti di output per computer",
                 "parts": [
                   {
-                    "id": "agid-acc-allegato-3_ovw.16.1",
+                    "id": "agid-acc-allegato-3_ovw.15.1",
                     "name": "item",
                     "prose": "○ 22 39 04 Display visuali e accessori"
                   },
                   {
-                    "id": "agid-acc-allegato-3_ovw.16.2",
+                    "id": "agid-acc-allegato-3_ovw.15.2",
                     "name": "item",
                     "prose": "○ 22 39 05 Display tattile"
                   },
                   {
-                    "id": "agid-acc-allegato-3_ovw.16.3",
+                    "id": "agid-acc-allegato-3_ovw.15.3",
                     "name": "item",
                     "prose": "○ 22 39 06 Stampanti"
                   },
                   {
-                    "id": "agid-acc-allegato-3_ovw.16.4",
+                    "id": "agid-acc-allegato-3_ovw.15.4",
                     "name": "item",
                     "prose": "○ 22 39 07 Display udibili"
                   },
                   {
-                    "id": "agid-acc-allegato-3_ovw.16.5",
+                    "id": "agid-acc-allegato-3_ovw.15.5",
                     "name": "item",
                     "prose": "○ 22 39 12 Software di output speciali"
                   }
                 ]
               },
               {
-                "id": "agid-acc-allegato-3_ovw.17",
+                "id": "agid-acc-allegato-3_ovw.16",
                 "name": "item",
                 "prose": "● 22 42 Strumenti interattivi per computer (ad esempio le Smart Boards)"
               }
