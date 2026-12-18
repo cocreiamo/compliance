@@ -1,0 +1,18 @@
+{
+  "kind": "rfc",
+  "rfc": 9126,
+  "title": "OAuth 2.0 Pushed Authorization Requests",
+  "modified": "2021-09-15T12:07:18Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc9126",
+  "sections": 9,
+  "xml": {
+    "file": "rfc9126.xml",
+    "url": "https://www.rfc-editor.org/rfc/rfc9126.xml",
+    "sha256": "7fe995d41795392f5d5c9a84852dc3baa1d5bf6157c2bd9b94cd3f2ee4c233fe"
+  },
+  "txt": {
+    "file": "rfc9126.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc9126.txt",
+    "sha256": "a79d0e30fcc24a22b79c8e18aa82362f6e63a7b8a5d58b480e746360e97388db"
+  }
+}

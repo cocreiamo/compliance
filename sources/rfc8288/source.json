@@ -1,0 +1,14 @@
+{
+  "kind": "rfc-text",
+  "rfc": 8288,
+  "title": "Web Linking",
+  "modified": "2017-10-01T00:00:00Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc8288",
+  "sections": 6,
+  "first": "Introduction",
+  "txt": {
+    "file": "rfc8288.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc8288.txt",
+    "sha256": "820f624e0b0884af5c732e8087a65182452e49f2f49cd784ad7c30e16a4fc35d"
+  }
+}

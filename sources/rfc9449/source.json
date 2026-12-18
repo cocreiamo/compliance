@@ -1,0 +1,18 @@
+{
+  "kind": "rfc",
+  "rfc": 9449,
+  "title": "OAuth 2.0 Demonstrating Proof of Possession (DPoP)",
+  "modified": "2023-09-07T16:18:25Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc9449",
+  "sections": 12,
+  "xml": {
+    "file": "rfc9449.xml",
+    "url": "https://www.rfc-editor.org/rfc/rfc9449.xml",
+    "sha256": "58877de3e8c7a42f0dc373505c895f5c2cf228f2f1c402571a5b5603675903f1"
+  },
+  "txt": {
+    "file": "rfc9449.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc9449.txt",
+    "sha256": "3842c58e1f6043389416023b9bb8d765048266024982fbbd90640e05943f4e13"
+  }
+}

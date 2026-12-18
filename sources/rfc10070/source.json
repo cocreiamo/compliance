@@ -1,0 +1,18 @@
+{
+  "kind": "rfc",
+  "rfc": 10070,
+  "title": "Updates to OAuth 2.0 JSON Web Token (JWT) Client Authentication and Assertion-Based Authorization Grants",
+  "modified": "2026-11-06T23:59:08Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc10070",
+  "sections": 8,
+  "xml": {
+    "file": "rfc10070.xml",
+    "url": "https://www.rfc-editor.org/rfc/rfc10070.xml",
+    "sha256": "f0a962cb0ae756db49d67e6651b4f2b927dfe4d8b2ecb16d2c97ed084fe77740"
+  },
+  "txt": {
+    "file": "rfc10070.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc10070.txt",
+    "sha256": "bca193c44b10f864396706e29192a091256d9c15a66c1549b01e75866165e163"
+  }
+}

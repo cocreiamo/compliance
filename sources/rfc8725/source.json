@@ -1,0 +1,19 @@
+{
+  "kind": "rfc",
+  "rfc": 8725,
+  "series": "BCP 225",
+  "title": "JSON Web Token Best Current Practices",
+  "modified": "2020-02-19T14:38:29Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc8725",
+  "sections": 5,
+  "xml": {
+    "file": "rfc8725.xml",
+    "url": "https://www.rfc-editor.org/rfc/rfc8725.xml",
+    "sha256": "7d27b52c53a6392f39356d02b1e588175cfcfd129ba27fb46c53c9789c5b8f1a"
+  },
+  "txt": {
+    "file": "rfc8725.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc8725.txt",
+    "sha256": "737b7013a2495dcfd5481cf4c57c87e2455d537c4cec1140c9096a71fcef0812"
+  }
+}

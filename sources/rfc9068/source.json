@@ -1,0 +1,18 @@
+{
+  "kind": "rfc",
+  "rfc": 9068,
+  "title": "JSON Web Token (JWT) Profile for OAuth 2.0 Access Tokens",
+  "modified": "2021-10-21T16:35:26Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc9068",
+  "sections": 7,
+  "xml": {
+    "file": "rfc9068.xml",
+    "url": "https://www.rfc-editor.org/rfc/rfc9068.xml",
+    "sha256": "30b50d4247da8b0b63f0b7a376bd01595d4b55a78028d8730145f3a9cc29e376"
+  },
+  "txt": {
+    "file": "rfc9068.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc9068.txt",
+    "sha256": "68d3ff3910c0f2340fd7b93b430e00053da845b6eebe095ebef0c8bfda5e14c5"
+  }
+}

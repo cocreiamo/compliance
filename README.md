@@ -14,6 +14,16 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `rfc9745` | [RFC 9745](https://www.rfc-editor.org/rfc/rfc9745), The Deprecation HTTP Response Header Field | XML and plain text of the RFC Editor |
 | `rfc9700` | [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) (BCP 240), Best Current Practice for OAuth 2.0 Security | XML and plain text of the RFC Editor |
 | `rfc10017` | [RFC 10017](https://www.rfc-editor.org/rfc/rfc10017) (BCP 212), OAuth 2.0 for Browser-Based Applications | XML and plain text of the RFC Editor |
+| `rfc7636` | [RFC 7636](https://www.rfc-editor.org/rfc/rfc7636), Proof Key for Code Exchange by OAuth Public Clients (PKCE) | plain text of the RFC Editor: it has no XML v3 |
+| `rfc9126` | [RFC 9126](https://www.rfc-editor.org/rfc/rfc9126), OAuth 2.0 Pushed Authorization Requests | XML and plain text of the RFC Editor |
+| `rfc10070` | [RFC 10070](https://www.rfc-editor.org/rfc/rfc10070), Updates to OAuth 2.0 JWT Client Authentication and Assertion-Based Authorization Grants (updates RFC 9126) | XML and plain text of the RFC Editor |
+| `rfc9449` | [RFC 9449](https://www.rfc-editor.org/rfc/rfc9449), OAuth 2.0 Demonstrating Proof of Possession (DPoP) | XML and plain text of the RFC Editor |
+| `rfc8725` | [RFC 8725](https://www.rfc-editor.org/rfc/rfc8725) (BCP 225), JSON Web Token Best Current Practices | XML and plain text of the RFC Editor |
+| `rfc9068` | [RFC 9068](https://www.rfc-editor.org/rfc/rfc9068), JSON Web Token (JWT) Profile for OAuth 2.0 Access Tokens | XML and plain text of the RFC Editor |
+| `rfc9111` | [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111) (STD 98), HTTP Caching | XML and plain text of the RFC Editor |
+| `rfc8288` | [RFC 8288](https://www.rfc-editor.org/rfc/rfc8288), Web Linking | plain text of the RFC Editor: it has no XML v3 |
+| `rfc9651` | [RFC 9651](https://www.rfc-editor.org/rfc/rfc9651), Structured Field Values for HTTP | XML and plain text of the RFC Editor |
+| `rfc9421` | [RFC 9421](https://www.rfc-editor.org/rfc/rfc9421), HTTP Message Signatures | XML and plain text of the RFC Editor |
 | `rfc8594` | [RFC 8594](https://www.rfc-editor.org/rfc/rfc8594), The Sunset HTTP Header Field | plain text of the RFC Editor, its only official form |
 | `wcag22` | [WCAG 2.2](https://www.w3.org/TR/2024/REC-WCAG22-20241212/), Web Content Accessibility Guidelines, with the official profiles Level A, AA and AAA | the W3C Recommendation of 12 December 2024, and its `wcag.json` |
 | `csp3` | [Content Security Policy Level 3](https://www.w3.org/TR/2026/WD-CSP3-20261208/) | W3C Working Draft of 8 December 2026, at its dated address: a draft, which may change |

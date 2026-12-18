@@ -1,0 +1,18 @@
+{
+  "kind": "rfc",
+  "rfc": 9421,
+  "title": "HTTP Message Signatures",
+  "modified": "2024-02-14T10:01:44Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc9421",
+  "sections": 8,
+  "xml": {
+    "file": "rfc9421.xml",
+    "url": "https://www.rfc-editor.org/rfc/rfc9421.xml",
+    "sha256": "9cd75504ddfab6a7c452214bf533236714c7ecabb2185659afdf0e36c62926fd"
+  },
+  "txt": {
+    "file": "rfc9421.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc9421.txt",
+    "sha256": "612655786bf4293bfc486e4177571467fbb3de6e6f0eea90cb74c346a34fdf3c"
+  }
+}
