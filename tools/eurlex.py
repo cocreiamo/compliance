@@ -1,4 +1,5 @@
-"""European laws, word for word from the consolidated texts of the Publications Office of the European Union.
+"""European laws, word for word from the consolidated texts of the Publications Office of the European Union, or from
+the act as the Official Journal printed it when there is no consolidated text.
 
 One control for each paragraph; points and subparagraphs are parts of it. Recitals come from the original acts.
 Nothing is rewritten, so nothing here says who an obligation applies to.
@@ -143,11 +144,13 @@ def article(law: str, node: ET.Element) -> dict:
             target = paragraphs[-1][1] if paragraphs else rest
             target.extend(blocks(wrapper))
     controls = []
+    # Some articles have no heading of their own, such as the one on entry into force: their number is their title.
+    named = title or f"Article {number}"
     if rest:
-        controls.append(control(f"{law}-{number}", title, f"Article {number}", rest))
+        controls.append(control(f"{law}-{number}", named, f"Article {number}", rest))
     for paragraph, items in paragraphs:
-        controls.append(control(f"{law}-{number}.{paragraph}", title, f"Article {number}({paragraph})", items))
-    return {"id": f"{law}-article-{number}", "title": f"Article {number} — {title}", "controls": controls}
+        controls.append(control(f"{law}-{number}.{paragraph}", named, f"Article {number}({paragraph})", items))
+    return {"id": f"{law}-article-{number}", "title": f"Article {number} — {title}" if title else f"Article {number}", "controls": controls}
 
 
 def annex(law: str, node: ET.Element) -> dict:
@@ -199,10 +202,61 @@ def spoken(value) -> list[str]:
     return out
 
 
+POINT = re.compile(r"\(?[a-z0-9]+\)|[ivx]+\)|—|-|•")
+PARAGRAPH = re.compile(r"(\d+[a-z]*)\.\s+")
+
+
+def from_journal(root: ET.Element) -> None:
+    """Give an act as the Official Journal printed it the shape of a consolidated text, which the reader knows: the
+    heading of an article, its numbered paragraphs, and points laid out as tables of a label and a text."""
+    for node in root.iter():
+        kind = classes(node)
+        if "oj-ti-art" in kind:
+            node.set("class", "title-article-norm")
+        elif "oj-sti-art" in kind:
+            node.set("class", "stitle-article-norm")
+    for node in list(root.iter()):
+        if re.fullmatch(r"\d{3}\.\d{3}", node.get("id") or ""):
+            first = next(iter(node), None)
+            match = PARAGRAPH.match(first.text or "") if first is not None else None
+            if match:
+                first.text = first.text[match.end():]
+                number = ET.Element(X + "span", {"class": "no-parag"})
+                number.text = f"{match[1]}."
+                # The rest of the paragraph in one block, as a consolidated text has it.
+                body = ET.Element(X + "div")
+                for child in list(node):
+                    node.remove(child)
+                    body.append(child)
+                node.extend([number, body])
+    # Innermost tables first, so that a point inside a point is already a point.
+    for parent in reversed(list(root.iter())):
+        for index, table in reversed(list(enumerate(parent))):
+            if table.tag != X + "table":
+                continue
+            rows = [row for section in table for row in ([section] if section.tag == X + "tr" else section) if row.tag == X + "tr"]
+            cells = [[cell for cell in row if cell.tag == X + "td"] for row in rows]
+            if not rows or any(len(each) != 2 or not POINT.fullmatch(clean(text(each[0]))) for each in cells):
+                continue
+            grids = []
+            for label, body in cells:
+                grid = ET.Element(X + "div", {"class": "grid-container"})
+                grid.append(label)
+                grid.append(body)
+                label.tag = body.tag = X + "div"
+                grids.append(grid)
+            grids[-1].tail = table.tail
+            parent.remove(table)
+            for offset, grid in enumerate(grids):
+                parent.insert(index + offset, grid)
+
+
 def build(law: str, facts: dict, folder: Path) -> dict:
     source = verify(folder / f"{law}.xhtml", facts["sha256"])
     reasons = [recitals(law, act, verify(folder / act["file"], act["sha256"])) for act in facts["acts"]]
     root = ET.fromstring(source)
+    if facts.get("format") == "oj":
+        from_journal(root)
     nodes = {node.get("id"): node for node in root.iter() if re.fullmatch(r"(art|anx)_[0-9IVXLC]+[a-z]*", node.get("id") or "")}
     articles = [article(law, node) for key, node in nodes.items() if key.startswith("art_")]
     annexes = [annex(law, node) for key, node in nodes.items() if key.startswith("anx_")]

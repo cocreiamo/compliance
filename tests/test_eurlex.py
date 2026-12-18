@@ -86,6 +86,37 @@ class Repository(unittest.TestCase):
         self.assertEqual(statement["prose"], "A seller shall:")
         self.assertEqual([part["prose"] for part in statement["parts"]], ["test each lamp;", "keep the result."])
 
+    def test_an_act_as_the_official_journal_printed_it_gives_the_same_shape(self):
+        journal = """<html xmlns="http://www.w3.org/1999/xhtml"><body>
+<div class="eli-subdivision" id="art_1"><p class="oj-ti-art">Article 1</p>
+<div class="eli-title"><p class="oj-sti-art">Lamps</p></div>
+<div id="001.001"><p class="oj-normal">1.   A seller shall:</p>
+<table><col/><col/><tbody><tr><td><p class="oj-normal">(a)</p></td><td><p class="oj-normal">test each lamp:</p>
+<table><tbody><tr><td><p class="oj-normal">(i)</p></td><td><p class="oj-normal">by day;</p></td></tr></tbody></table></td></tr></tbody></table>
+<table><tbody><tr><td><p class="oj-normal">(b)</p></td><td><p class="oj-normal">keep the result.</p></td></tr></tbody></table>
+<p class="oj-normal">Candles are not lamps.</p></div>
+<div id="001.002"><p class="oj-normal">2.   Lamps are goods.</p></div>
+</div>
+<div class="eli-subdivision" id="art_1a"><p class="oj-ti-art">Article 1a</p>
+<div id="001a.001"><p class="oj-normal">This applies now.</p></div></div>
+<div id="anx_I"><p class="oj-doc-ti">ANNEX I</p>
+<p class="oj-doc-ti">COLOURS</p>
+<p class="oj-normal">White.</p></div>
+</body></html>"""
+        self.save(journal)
+        facts = json.loads((self.sources / "source.json").read_text(encoding="utf-8"))
+        facts["format"] = "oj"
+        (self.sources / "source.json").write_text(json.dumps(facts), encoding="utf-8")
+        self.run_tool("build")
+        controls = self.controls()
+        self.assertEqual(list(controls), ["lamps-recital-1", "lamps-1.1", "lamps-1.2", "lamps-1a", "lamps-annex-i"])
+        statement = controls["lamps-1.1"]["parts"][0]
+        self.assertEqual(statement["prose"], "A seller shall:")
+        points = statement["parts"]
+        self.assertEqual([(p.get("props", [{}])[0].get("value"), p["prose"]) for p in points],
+                         [("(a)", "test each lamp:"), ("(b)", "keep the result."), (None, "Candles are not lamps.")])
+        self.assertEqual(points[0]["parts"][0]["prose"], "by day;")
+
     def test_a_paragraph_quoted_from_another_law_stays_inside_its_article(self):
         self.run_tool("build")
         self.assertIn("‘5. Lamps are goods.’", json.dumps(self.controls()["lamps-1a"], ensure_ascii=False))

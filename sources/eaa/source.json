@@ -1,0 +1,21 @@
+{
+  "kind": "eur-lex",
+  "celex": "32019L0882",
+  "format": "oj",
+  "regulation": "Directive (EU) 2019/882",
+  "title": "European Accessibility Act",
+  "modified": "2019-06-07T00:00:00Z",
+  "eli": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng",
+  "articles": 35,
+  "sha256": "f1047e0732b744f5e7bd0e01c69d1db54a461de693ab375aa5b39a0c212fa50d",
+  "acts": [
+    {
+      "id": "recital",
+      "celex": "32019L0882",
+      "regulation": "Directive (EU) 2019/882",
+      "recitals": 104,
+      "file": "eaa-original.xhtml",
+      "sha256": "f1047e0732b744f5e7bd0e01c69d1db54a461de693ab375aa5b39a0c212fa50d"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "eur-lex",
+  "celex": "02024L2853-20241118",
+  "regulation": "Directive (EU) 2024/2853",
+  "title": "Product Liability Directive",
+  "modified": "2024-11-18T00:00:00Z",
+  "eli": "https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng",
+  "articles": 24,
+  "sha256": "29de5708b0c99ed4ddb338e12b01f0274d5f6e7cb9fb2af7954cf39a844ec0e1",
+  "acts": [
+    {
+      "id": "recital",
+      "celex": "32024L2853",
+      "regulation": "Directive (EU) 2024/2853",
+      "recitals": 64,
+      "file": "pld-original.xhtml",
+      "sha256": "5f20d9d33eb307683419f481f0e661e1be9d2daf186780a65c20d7690bf940b5"
+    }
+  ]
+}
