@@ -107,6 +107,13 @@ precedence = "override"
 SPDX-FileCopyrightText = ["OpenSSF Scorecard Authors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "Apache-2.0"
 
+# MITRE ATLAS: its data is under the Apache License 2.0, and so is its OSCAL version.
+[[annotations]]
+path = ["sources/mitre-atlas/**", "catalogs/mitre-atlas/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2021-2026 MITRE", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
 # OpenChain specifications: under CC BY 4.0, and so are their OSCAL versions.
 [[annotations]]
 path = ["sources/openchain-*/**", "catalogs/openchain-*/**"]
