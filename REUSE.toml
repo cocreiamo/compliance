@@ -9,13 +9,13 @@ SPDX-License-Identifier = "LicenseRef-Cocreiamo"
 
 # European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
 [[annotations]]
-path = ["sources/gdpr/**", "sources/ai-act/**", "sources/cra/**", "sources/eaa/**", "sources/nis2/**", "sources/pld/**"]
+path = ["sources/gdpr/**", "sources/ai-act/**", "sources/cra/**", "sources/eaa/**", "sources/nis2/**", "sources/pld/**", "sources/data-act/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "European Union, 1998-2026"
 SPDX-License-Identifier = "LicenseRef-EUR-Lex"
 
 [[annotations]]
-path = ["catalogs/gdpr/**", "catalogs/ai-act/**", "catalogs/cra/**", "catalogs/eaa/**", "catalogs/nis2/**", "catalogs/pld/**"]
+path = ["catalogs/gdpr/**", "catalogs/ai-act/**", "catalogs/cra/**", "catalogs/eaa/**", "catalogs/nis2/**", "catalogs/pld/**", "catalogs/data-act/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
 SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"

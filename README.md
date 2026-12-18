@@ -11,6 +11,7 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `eaa` | European Accessibility Act, [Directive (EU) 2019/882](https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng) | the act as the Official Journal printed it, CELEX 32019L0882: it has no consolidated text |
 | `nis2` | NIS 2 Directive, [Directive (EU) 2022/2555](https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng) | consolidated text CELEX 02022L2555-20221227 |
 | `pld` | Product Liability Directive, [Directive (EU) 2024/2853](https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng) | consolidated text CELEX 02024L2853-20241118 |
+| `data-act` | Data Act, [Regulation (EU) 2023/2854](https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng) | the act as the Official Journal printed it, CELEX 32023R2854: its consolidated text has no English version |
 | `rfc9205` | [RFC 9205](https://www.rfc-editor.org/rfc/rfc9205), Building Protocols with HTTP (BCP 56) | XML and plain text of the RFC Editor |
 | `rfc9110` | [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110), HTTP Semantics (STD 97) | XML and plain text of the RFC Editor |
 | `rfc9457` | [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457), Problem Details for HTTP APIs | XML and plain text of the RFC Editor |
