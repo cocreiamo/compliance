@@ -132,7 +132,7 @@ def sections(lines: list[str], entries: list[dict]) -> list[tuple[dict, list[str
             position += 1
             continue
         inner = INNER.match(line)
-        # Below the clause, or beside it: some contents leave out a clause, as EN 301 549 V4.1.1 leaves out C.9.7.
+        # Below the clause, or beside it: the contents of a standard may leave out a clause by mistake.
         if (out and inner and inner[1] not in listed and clause and inner[1].startswith(clause.rsplit(".", 1)[0] + ".")
                 and follows(numbers(inner[1]), numbers(last))):
             column = line.index(inner[2], len(inner[1]))
