@@ -4,9 +4,10 @@
     python3 tools/build.py fetch gdpr     # download the official texts of a catalog into its sources/
     python3 tools/build.py build          # generate every catalog from its sources/
     python3 tools/build.py check          # fail if a source or a catalog was changed alone
+    python3 tools/build.py --root ../other build   # the same for the sources/ and catalogs/ of another folder
 
 Each catalog has a folder in sources/ whose source.json says what kind of text it is, which official files
-it uses and their SHA-256. The kind chooses the reader: eurlex.py for European laws, rfc.py for RFCs, rfctext.py for RFCs older than their XML, markdown.py for ASVS, SCVS, SLSA, AIP, CloudEvents, other specifications in Markdown and the CLI Guidelines, wcag.py for WCAG, bikeshed.py for W3C specifications made with Bikeshed, zalando.py for the Zalando API guidelines, oasis.py for OASIS specifications made in Word, yamlmodel.py for MASVS and SAMM, spdxmodel.py for the SPDX 3 model, jsonspec.py for specifications published as a JSON Schema (CycloneDX).
+it uses and their SHA-256. The kind chooses the reader: eurlex.py for European laws, rfc.py for RFCs, rfctext.py for RFCs older than their XML, markdown.py for ASVS, SCVS, SLSA, AIP, CloudEvents, other specifications in Markdown and the CLI Guidelines, wcag.py for WCAG, bikeshed.py for W3C specifications made with Bikeshed, zalando.py for the Zalando API guidelines, oasis.py for OASIS specifications made in Word, yamlmodel.py for MASVS and SAMM, spdxmodel.py for the SPDX 3 model, jsonspec.py for specifications published as a JSON Schema (CycloneDX), opengroup.py for The Open Group's HTML pages, pdfclauses.py for standards published only as PDF, with numbered clauses.
 A reader that has profiles() also gives the official profiles, written to profiles/<id>/profile.json.
 """
 
@@ -24,13 +25,15 @@ import rfc
 import rfctext
 import wcag
 import jsonspec
+import opengroup
+import pdfclauses
 import spdxmodel
 import yamlmodel
 import zalando
 from common import Failure, write
 
 ROOT = Path(__file__).resolve().parents[1]
-READERS = {"eur-lex": eurlex, "rfc": rfc, "rfc-text": rfctext, "asvs": markdown, "slsa": markdown, "aip": markdown, "cloudevents": markdown, "spec-markdown": markdown, "clig": markdown, "scvs": markdown, "oasis-word": oasis, "wcag": wcag, "zalando": zalando, "bikeshed": bikeshed, "masvs": yamlmodel, "samm": yamlmodel, "spdx-model": spdxmodel, "json-schema": jsonspec}
+READERS = {"eur-lex": eurlex, "rfc": rfc, "rfc-text": rfctext, "asvs": markdown, "slsa": markdown, "aip": markdown, "cloudevents": markdown, "spec-markdown": markdown, "clig": markdown, "scvs": markdown, "oasis-word": oasis, "wcag": wcag, "zalando": zalando, "bikeshed": bikeshed, "masvs": yamlmodel, "samm": yamlmodel, "spdx-model": spdxmodel, "json-schema": jsonspec, "opengroup": opengroup, "pdf-clauses": pdfclauses}
 
 
 def catalogs(root: Path) -> dict[str, Path]:
@@ -78,9 +81,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=["fetch", "build", "check"])
     parser.add_argument("catalog", nargs="*", help="folders of sources/; all of them if none is given")
+    parser.add_argument("--root", type=Path, default=ROOT,
+                        help="the folder that holds sources/ and catalogs/: by default this repository; another one may use these tools too")
     arguments = parser.parse_args()
     try:
-        print("\n".join(run(ROOT, arguments.command, arguments.catalog)))
+        print("\n".join(run(arguments.root.resolve(), arguments.command, arguments.catalog)))
     except Failure as failure:
         raise SystemExit(f"FAIL: {failure}") from None
 

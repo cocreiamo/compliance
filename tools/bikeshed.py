@@ -19,7 +19,8 @@ from wcag import Node, clean, inline_all, parse, spaced, words
 
 HEADING = re.compile(r"h([2-6])")
 INLINE = {"a", "abbr", "b", "bdi", "br", "c-", "cite", "code", "data", "dfn", "em", "i", "img", "kbd", "mark", "q", "s",
-          "samp", "small", "span", "strong", "sub", "sup", "time", "u", "var", "wbr", "del", "ins"}
+          "samp", "small", "span", "strong", "sub", "sup", "time", "u", "var", "wbr", "del", "ins",
+          "tt", "font"}  # tt and font: inline elements of older HTML, as The Open Group still writes it
 NAMED = ("note", "example", "issue")
 # Sections the page marks as not normative: their text says so, so they are read as plain wrappers.
 WRAPPERS = {"non-normative", "informative"}
