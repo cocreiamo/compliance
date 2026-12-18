@@ -62,6 +62,7 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `in-toto` | [in-toto Specification 1.0.0](https://in-toto.io/) | `in-toto-spec.md` at tag v1.0 |
 | `in-toto-attestation` | [in-toto Attestation Framework v1.2.0](https://github.com/in-toto/attestation) | `spec/v1/` at tag v1.2.0 |
 | `slsa` | [SLSA 1.2](https://slsa.dev/spec/v1.2/), Supply-chain Levels for Software Artifacts, with the official profiles of its levels, Build L1–L3 and Source L1–L4 | Markdown pages of `slsa-framework/slsa`, at a fixed commit |
+| `nist-sp800-63b-4` | [NIST SP 800-63B-4](https://doi.org/10.6028/NIST.SP.800-63b-4), Digital Identity Guidelines: Authentication and Authenticator Management (August 2025) | the page of the whole volume that NIST serves on [pages.nist.gov](https://pages.nist.gov/800-63-4/sp800-63b.html), at a commit of usnistgov/800-63-4; NIST says the PDF is the official version and the HTML a faithful representation of it |
 
 ## Rules
 
@@ -104,6 +105,7 @@ the reader in `tools/`. The build stops if one word is lost, added or moved. Onl
 | `opengroup` | `tools/opengroup.py` | The Open Group's HTML pages, such as a chapter of POSIX: the text between the page's `top` anchor and its link back, read as a Bikeshed page; a control for each section, numbered items and labelled terms as parts |
 | `openchain` | `tools/openchain.py` | a group for each clause with clauses inside it, a control for each one without: a requirement, `openchain-5230-3.1.1`, with its statement, its verification materials as items labelled with their numbers, and its rationale as guidance; or a term, `openchain-18974-3.12`. The numbers give the structure, not the depth of the headings; the Contents is left out |
 | `pdf-clauses` | `tools/pdfclauses.py` | standards published only as PDF, through `pdftotext -layout` at the version `source.json` names: the headings of the table of contents found in order, and the numbered headings and terms it leaves out; paragraphs, notes, list items, and tables as the PDF lays them out; where the PDF spaces out the letters of words (`joins` in `source.json`), they are joined again by the gaps that `pdftotext -bbox-layout` gives, and the letters are checked |
+| `nist-pages` | `tools/nistpages.py` | NIST publications that NIST also serves as HTML on pages.nist.gov: a group for each chapter, a control for each section, numbered as the PDF numbers them, `sp800-63b-3.1.1`, with each `keyword` its text sets in bold capitals (**SHALL**, **SHOULD NOT**, **MAY**); lists, tables, definitions and footnotes as parts. Left out: the build date and the instructions to LaTeX |
 | `aip` | `tools/markdown.py` | a group for each AIP, `aip-131`, with its `state`, dates and `category`; a control for each section, `aip-131.guidance`, with each `keyword` it sets in bold (**must**, **should not**) |
 | `cloudevents`, `spec-markdown` | `tools/markdown.py` | a group for each document, a control for each section, `spec.id`, `http-protocol-binding.311-…`, named after its anchor on GitHub, with its BCP 14 `keyword`s |
 | `slsa` | `tools/markdown.py` | one for each requirement, such as `build-requirements.hosted`, with each `level` that needs it, such as `build-l2`, and its BCP 14 keywords; a group for each page |
@@ -124,4 +126,5 @@ Our tools and tests: © Cocreiamo di Bilotta Francesco, all rights reserved. Eac
 does a catalog that quotes it: `REUSE.toml` says which licence each file has, and `LICENSES/` holds their texts. The
 catalogs of WCAG keep the notice that the W3C Document License asks for, and those of OASIS its Notices. The
 catalogs of ASVS (CC BY-SA 4.0), SLSA (Community Specification License 1.0), the AIPs and OpenChain (CC BY 4.0, AIP code samples
-Apache 2.0), CloudEvents and OpenSSF Scorecard (Apache 2.0) are under the licence of their standard.
+Apache 2.0), CloudEvents and OpenSSF Scorecard (Apache 2.0) are under the licence of their standard. Works of NIST are not subject to copyright in the United States; NIST says that what it publishes is public
+information and may be distributed or copied.
