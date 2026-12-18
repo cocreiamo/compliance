@@ -30,6 +30,13 @@ For white papers: "contents" may be the first entry of contents that have no tit
 they stop, such as "List of Tables"; "body", the first line of the text, so that what lies between, such as lists of
 figures or acknowledgments, is left out as front matter. "entry-tables": tables whose rows are the entries of a
 framework, such as its functions, categories and subcategories, read by pdftable.py into groups and controls.
+
+For documents laid out in chapters: "chapters", the word that opens a chapter, such as "Capitolo": the entry of the
+contents "Capitolo 1 Introduzione" is clause 1, at the first level, and its heading may stand anywhere on its line; an
+entry that is only "Capitolo 3" takes its title from the next entry. "lettered": entries marked with a letter, as "a)",
+below a numbered one, are its clauses: 3.2.2.1.a, labelled "a)". "indent": how far in from the margin a numbered heading
+may stand. "annexes": annexes published as PDFs of their own, each a group after the clauses (see annex()). "urls":
+where each file is published, for fetch.
 """
 
 from __future__ import annotations
@@ -40,17 +47,19 @@ import subprocess
 import uuid
 from pathlib import Path
 
+import urllib.request
+
 import pdftable
-from common import NS, Failure, verify
+from common import NS, Failure, sha256, verify
 
 # Pages in Arabic or Roman numbers, after leader dots, or after a leader that the PDF draws with a glyph pdftotext cannot
 # name (U+FFFD), or after a wide space.
 LEADER = re.compile(r"\s*[.\ufffd]{2,}\s*(?:\d+|[ivxlc]+)\s*$|\s{2,}(?:\d+|[ivxlc]+)\s*$")
 NUMBERED = re.compile(r"^((?:Annex|Appendix) [A-Z]{1,2}\b|[A-Z]{1,2}\.\d+(?:\.\d+)*|\d+(?:\.\d+)*)\.?\s+(.*)$")  # "1 Scope" or "1. Scope"
-BULLET = re.compile(r"^\s*(?:[•\-–—]|[a-z]\)|\d+\)|[ivx]+\))\s+")
+BULLET = re.compile(r"^\s*(?:[•●○▪◦\-–—]|[a-z]\)|\d+\)|[ivx]+\))\s+")
 LEAD = re.compile(r"^\s*\.?\d+\s+")  # the number of a paragraph, such as .12, and the space after it
 NUMBERED_PARAGRAPH = re.compile(r"^\s*\.\d+\s")  # a paragraph that starts with its number, as .12, starts a block
-MARKED = re.compile(r"^\s*(?:([•\-–—])|([a-z])([.)])|(\d+)([.)])|([ivx]+)([.)]))\s+")  # the marks of nested lists
+MARKED = re.compile(r"^\s*(?:([•●○▪◦\-–—])|([a-z])([.)])|(\d+)([.)])|([ivx]+)([.)])|([IVX]+)([.)]))\s+")  # the marks of nested lists
 NOTE = re.compile(r"^\s*(?:NOTE(?:\s+\d+)?\s*:?|Note \d+ to entry:|EXAMPLE(?:\s+\d+)?\s*:?)\s")
 COLUMNS = re.compile(r"\S {3,}\S")
 # A heading the contents do not list: its number at the margin, perhaps with a dot after it, then its title after a wide
@@ -222,6 +231,41 @@ def contents(lines: list[str], start: str, end: str | None = None) -> tuple[list
     return entries, index
 
 
+LETTERED = re.compile(r"([a-z])\)\s")
+
+
+def chaptered(entries: list[dict], word: str) -> list[dict]:
+    """Entries of contents that open each chapter with a word and its number, "Capitolo 1 Introduzione": the chapter is
+    clause 1, at the first level. An entry that is only the word and the number, "Capitolo 3", takes its title from the
+    entry after it, which has no number: the contents put the title on a line of its own."""
+    opening = re.compile(rf"{re.escape(word)}\s+(\d+)\b")
+    out: list[dict] = []
+    for entry in entries:
+        match = opening.match(entry["text"])
+        if match:
+            out.append({**entry, "number": match[1], "chapter": True})
+        elif out and out[-1].get("chapter") and opening.fullmatch(out[-1]["text"]) and not entry["number"]:
+            out[-1] = {**out[-1], "text": f"{out[-1]['text']} {entry['text']}"}
+        else:
+            out.append(entry)
+    return out
+
+
+def lettered(entries: list[dict]) -> list[dict]:
+    """Entries marked with a letter, "a) Analisi", below a numbered one, 3.2.2.1: its clauses, 3.2.2.1.a, labelled "a)"."""
+    out: list[dict] = []
+    above = ""
+    for entry in entries:
+        match = LETTERED.match(entry["text"])
+        if match and above and not entry["number"]:
+            out.append({**entry, "number": f"{above}.{match[1]}", "label": f"{match[1]})"})
+            continue
+        out.append(entry)
+        if entry["number"]:
+            above = entry["number"]
+    return out
+
+
 def named(lines: list[str], start: str, headings: list[dict]) -> tuple[list[dict], int]:
     """The headings that source.json names, for a PDF with no table of contents, and the index of the first line."""
     begin = next((i for i, line in enumerate(lines) if re.fullmatch(start, line.strip())), None)
@@ -347,12 +391,13 @@ def heading(lines: list[str], position: int, wanted: list[str], letters: bool = 
 
 
 def sections(lines: list[str], entries: list[dict], letters: bool = False, clauses: list[dict] | None = None,
-             tables: list[str] = (), moved: dict | None = None) -> list[tuple[dict, list[str]]]:
+             tables: list[str] = (), moved: dict | None = None, margin: int = 0) -> list[tuple[dict, list[str]]]:
     """Each heading of the contents with the lines of its text, found in order; and the headings the contents do not
     list: a numbered line at the margin, in or beside the clause or annex the contents name last, whose number comes
     next. With `letters`, a heading is found by its letters (see heading()). And the numbered headings that the
     patterns of `clauses` find, each number once; and the rows of the tables of clauses that `tables` names, where
-    `moved` gets, for the first line of each row, the position after it and its lines read column by column."""
+    `moved` gets, for the first line of each row, the position after it and its lines read column by column. A numbered
+    heading may stand up to `margin` spaces in from the margin; the heading of a chapter anywhere on its line."""
     out: list[tuple[dict, list[str]]] = []
     index, position = 0, 0
     listed = {entry["number"] for entry in entries}
@@ -408,7 +453,7 @@ def sections(lines: list[str], entries: list[dict], letters: bool = False, claus
         if index < len(entries):
             number = entries[index]["number"]
             # A numbered clause starts at the margin: a row of a table that lists clauses is further in.
-            at_margin = not number or bool(ANNEX.match(number)) or not line[:1].isspace()
+            at_margin = not number or bool(ANNEX.match(number)) or entries[index].get("chapter") or indent(line) <= margin
             end = heading(lines, position, words(entries[index]["text"]), letters) if at_margin else None
             if end is not None:
                 position = end
@@ -450,7 +495,9 @@ def kind(line: str) -> str:
         return "a" + match[3]
     if match[4]:
         return "1" + match[5]
-    return "i" + match[7]
+    if match[6]:
+        return "i" + match[7]
+    return "I" + match[9]
 
 
 def laid_out(chunk: list[str]) -> bool:
@@ -475,53 +522,69 @@ def nested(body: list[str], footnote: str | None) -> list[dict]:
             current = []
     # A list item, a footnote or a numbered paragraph starts a block of its own, even with no blank line before it, as
     # where a page ends; but not in a table.
+    # A letter is the mark of an item only if it starts a list, a or i, or comes after the letter of an item before it:
+    # "n. 445" at the start of a line is text. A line less indented than the item it follows starts a paragraph.
     pieces: list[list[str]] = []
+    letters: set[str] = set()
+
+    def item(line: str) -> bool:
+        match = MARKED.match(line)
+        if not match:
+            return False
+        if match[2]:
+            if match[2] not in "ai" and chr(ord(match[2]) - 1) not in letters:
+                return False
+            letters.add(match[2])
+        return True
+
     for chunk in chunks:
         if laid_out(chunk):
             pieces.append(chunk)
             continue
         for line in chunk:
-            if line is chunk[0] or MARKED.match(line) or NUMBERED_PARAGRAPH.match(line) or (footnote and re.match(footnote, line.strip())):
+            marked = item(line)
+            if (line is chunk[0] or marked or NUMBERED_PARAGRAPH.match(line) or (footnote and re.match(footnote, line.strip()))
+                    or (MARKED.match(pieces[-1][0]) and indent(line) < indent(pieces[-1][0]))):
                 pieces.append([line])
             else:
                 pieces[-1].append(line)
     chunks = pieces
     parts: list[dict] = []
-    stack: list[tuple[str, dict, str]] = []  # the open lists: the kind of mark of each, its last item and its last mark
+    stack: list[tuple[str, dict, str, int]] = []  # the open lists: the kind of mark of each, its last item, its last mark and its indent
     for chunk in chunks:
         if footnote and re.match(footnote, chunk[0].strip()):
             parts.append({"name": "footnote", "prose": prose(chunk)})  # a footnote does not end a list
             continue
         if laid_out(chunk):
-            indent = min(len(line) - len(line.lstrip()) for line in chunk)
-            parts.append({"name": "table", "prose": "```\n" + "\n".join(line[indent:] for line in chunk) + "\n```"})
+            least = min(len(line) - len(line.lstrip()) for line in chunk)
+            parts.append({"name": "table", "prose": "```\n" + "\n".join(line[least:] for line in chunk) + "\n```"})
             stack = []
             continue
         if not MARKED.match(chunk[0]):
             parts.append({"name": "note" if NOTE.match(chunk[0]) else "paragraph", "prose": prose(chunk)})
             stack = []
             continue
-        items: list[list[str]] = []
-        for line in chunk:
-            if MARKED.match(line) or not items:
-                items.append([line])
-            else:
-                items[-1].append(line)
-        for each in items:
+        for each in [chunk]:  # each item is a block of its own
             mark = kind(each[0])
             token = each[0].strip().split()[0][:-1]
             # i. after h. is a letter, in a list of letters.
-            if mark[0] == "i" and len(token) == 1 and any(k == "a" + mark[1] and last == chr(ord(token) - 1) for k, _, last in stack):
+            if mark[0] == "i" and len(token) == 1 and any(k == "a" + mark[1] and last == chr(ord(token) - 1) for k, _, last, _ in stack):
                 mark = "a" + mark[1]
+            # ii. after i. is a Roman number, and so was the i.
+            if mark[0] == "i" and token == "ii":
+                mark = next((k for k, _, last, _ in stack if k == "a" + mark[1] and last == "i"), mark)
             item = {"name": "item", "prose": prose(each)}
-            kinds = [k for k, _, _ in stack]
+            # An item less indented than an open one is not inside it.
+            while stack and stack[-1][3] > indent(each[0]):
+                stack.pop()
+            kinds = [k for k, _, _, _ in stack]
             if mark in kinds:
                 del stack[kinds.index(mark):]
             if stack:
                 stack[-1][1].setdefault("parts", []).append(item)
             else:
                 parts.append(item)
-            stack.append((mark, item, token))
+            stack.append((mark, item, token, indent(each[0])))
     return parts
 
 
@@ -678,6 +741,10 @@ def build(name: str, facts: dict, folder: Path) -> dict:
         entries, after = contents(lines, facts["contents"], facts.get("contents-end"))
     else:
         entries, after = named(lines, facts["start"], facts.get("headings", []))
+    if facts.get("chapters"):
+        entries = chaptered(entries, facts["chapters"])
+    if facts.get("lettered"):
+        entries = lettered(entries)
     after = start_of_body(lines, after, facts.get("body"))
     text = lines[after:]
     # Tables whose rows are entries, read by pdftable.py: they leave the text, and come back as groups or controls.
@@ -687,7 +754,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
         laid_out.append((spec, text[begin:end]))
         text = text[:begin] + text[end:]
     moved: dict = {}
-    found = sections(text, entries, "joins" in facts, facts.get("clauses"), facts.get("tables", []), moved)
+    found = sections(text, entries, "joins" in facts, facts.get("clauses"), facts.get("tables", []), moved, facts.get("indent", 0))
     groups = tree(found, facts["prefix"], facts.get("lists", ""), facts.get("footnote"), facts.get("subheads", []))
     official = words("\n".join(reading(text, moved)))
     ours = said(groups)
@@ -717,6 +784,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
         ordered = {key: clause[key] for key in ("id", "class", "title", "props", "links", "parts", "groups", "controls") if key in clause}
         clause.clear()
         clause.update(ordered)
+    groups += [annex(spec, facts, folder) for spec in facts.get("annexes", [])]
     return {
         "catalog": {
             "uuid": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{NS}/{name}")),
@@ -734,8 +802,63 @@ def build(name: str, facts: dict, folder: Path) -> dict:
     }
 
 
+def annex(spec: dict, facts: dict, folder: Path) -> dict:
+    """An annex published as a PDF of its own: a group, whose title is its lines up to the one that `title` matches.
+
+    `frame` lists the lines of its page frame; `header`, the lines that head every page and are also its title, kept on
+    the first page only. With `contents`, the line that opens its own table of contents, the text before the contents is
+    its overview, and the headings they list are groups inside it, read as the clauses are; without, its text is read
+    into paragraphs, lists and tables. The words of the annex, but its contents, are the words of the group."""
+    file = spec["file"]
+    verify(folder / file, facts["sha256"][file])
+    pages = layout(folder / file, facts["pdftotext"]).split("\f")
+    heads = [re.compile(each) for each in spec.get("header", [])]
+    pages = pages[:1] + ["\n".join(line for line in page.split("\n") if not any(h.search(line) for h in heads)) for page in pages[1:]]
+    nested_notes = facts.get("lists") == "nested" and bool(facts.get("footnote"))
+    lines = lines_of("\f".join(pages), spec.get("frame", []), nested_notes)
+    end = next((i for i, line in enumerate(lines) if re.fullmatch(spec["title"], line.strip())), None)
+    if end is None:
+        raise Failure(f"{file}: no line is {spec['title']!r}, the end of the title of the annex")
+    ident = f"{facts['prefix']}-{spec['id']}"
+    title = prose([line for line in lines[:end + 1] if line.strip() and line != "\f"])
+    rest = lines[end + 1:]
+    lists, footnote = facts.get("lists", ""), facts.get("footnote")
+    inner: list[dict] = []
+    if "contents" in spec:
+        begin = next((i for i, line in enumerate(rest) if re.fullmatch(spec["contents"], line.strip())), None)
+        if begin is None:
+            raise Failure(f"{file}: no table of contents: no line is {spec['contents']!r}")
+        entries, after = contents(rest, spec["contents"])
+        intro, body = rest[:begin], rest[after:]
+        inner = tree(sections(body, entries), ident, lists, footnote, facts.get("subheads", []))
+        official = words("\n".join(intro + body))
+    else:
+        intro = rest
+        official = words("\n".join(rest))
+    group: dict = {"id": ident, "class": "annex", "title": title}
+    if parts := blocks(intro, f"{ident}_ovw", lists, footnote, facts.get("subheads", [])):
+        group["parts"] = [{"id": f"{ident}_ovw", "name": "overview", "parts": parts}]
+    if inner:
+        group["groups"] = inner
+    ours = words(title) + said([{"parts": group.get("parts", [])}] + inner)
+    if ours != words(title) + official:
+        at = next((i for i, (a, b) in enumerate(zip(ours, words(title) + official)) if a != b), min(len(ours), len(words(title) + official)))
+        raise Failure(f"{file}: lost or added words near {' '.join((words(title) + official)[max(0, at - 8):at + 8])!r}")
+    return group
+
+
 def fetch(name: str, facts: dict, folder: Path) -> None:
-    raise Failure("the PDF is not downloaded by this tool: put the file in the folder and record its SHA-256 in source.json")
+    """Download each file from the address that `urls` gives it, and record its SHA-256."""
+    if not facts.get("urls"):
+        raise Failure("the PDF is not downloaded by this tool: put the file in the folder and record its SHA-256 in source.json")
+    for file, url in facts["urls"].items():
+        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; oscal-catalog-fetch)"})
+        with urllib.request.urlopen(request, timeout=120) as response:
+            content = response.read()
+        if not content.startswith(b"%PDF"):
+            raise Failure(f"{url} did not give a PDF")
+        (folder / file).write_bytes(content)
+        facts["sha256"][file] = sha256(content)
 
 
 def summary(catalog: dict) -> str:
@@ -745,6 +868,8 @@ def summary(catalog: dict) -> str:
     def rows(items: list[dict]) -> int:
         return sum(rows(item.get("groups", [])) + count(item.get("groups", [])) + rows(item.get("controls", [])) for item in items)
 
-    groups = catalog["catalog"]["groups"]
+    annexes = [group for group in catalog["catalog"]["groups"] if group.get("class") == "annex"]
+    groups = [group for group in catalog["catalog"]["groups"] if group.get("class") != "annex"]
     entries = rows(groups)
-    return f"clauses {count(groups)}, top level {len(groups)}{f', entries of tables {entries}' if entries else ''}, word for word"
+    return (f"clauses {count(groups)}, top level {len(groups)}{f', entries of tables {entries}' if entries else ''}"
+            f"{f', annexes {len(annexes)}' if annexes else ''}, word for word")
