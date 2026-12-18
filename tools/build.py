@@ -28,6 +28,7 @@ import normattiva
 import oasis
 import rfc
 import rfctext
+import seicert
 import wcag
 import jsonspec
 import openchain
@@ -40,7 +41,7 @@ import zalando
 from common import Failure, write
 
 ROOT = Path(__file__).resolve().parents[1]
-READERS = {"acn-misure": acn, "eur-lex": eurlex, "normattiva": normattiva, "gazzetta": gazzetta, "rfc": rfc, "rfc-text": rfctext, "asvs": markdown, "slsa": markdown, "aip": markdown, "cloudevents": markdown, "spec-markdown": markdown, "clig": markdown, "scvs": markdown, "aisvs": markdown, "oasis-word": oasis, "wcag": wcag, "zalando": zalando, "bikeshed": bikeshed, "masvs": yamlmodel, "samm": yamlmodel, "scorecard": yamlmodel, "atlas": yamlmodel, "spdx-model": spdxmodel, "json-schema": jsonspec, "opengroup": opengroup, "pdf-clauses": pdfclauses, "openchain": openchain, "nist-pages": nistpages, "nist-ai-pdf": nistai, "oscal-archive": oscalarchive}
+READERS = {"acn-misure": acn, "eur-lex": eurlex, "normattiva": normattiva, "gazzetta": gazzetta, "rfc": rfc, "rfc-text": rfctext, "asvs": markdown, "slsa": markdown, "aip": markdown, "cloudevents": markdown, "spec-markdown": markdown, "clig": markdown, "scvs": markdown, "aisvs": markdown, "oasis-word": oasis, "wcag": wcag, "zalando": zalando, "bikeshed": bikeshed, "masvs": yamlmodel, "samm": yamlmodel, "scorecard": yamlmodel, "atlas": yamlmodel, "spdx-model": spdxmodel, "json-schema": jsonspec, "opengroup": opengroup, "pdf-clauses": pdfclauses, "openchain": openchain, "nist-pages": nistpages, "nist-ai-pdf": nistai, "oscal-archive": oscalarchive, "sei-cert": seicert}
 
 
 def catalogs(root: Path) -> dict[str, Path]:

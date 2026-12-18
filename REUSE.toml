@@ -277,3 +277,10 @@ path = ["sources/mcp-*/**", "catalogs/mcp-*/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["Model Context Protocol a Series of LF Projects, LLC", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "Apache-2.0 AND MIT"
+
+# The SEI CERT coding standards: the text under CC BY 4.0 and the code examples under MIT, and so are their OSCAL versions.
+[[annotations]]
+path = ["sources/sei-cert-*/**", "catalogs/sei-cert-*/**", "profiles/sei-cert-*/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Carnegie Mellon University", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-4.0 AND MIT"
