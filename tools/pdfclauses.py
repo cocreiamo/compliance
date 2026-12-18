@@ -18,12 +18,16 @@ from pathlib import Path
 
 from common import NS, Failure, verify
 
-LEADER = re.compile(r"\s*\.{2,}\s*(?:\d+|[ivxlc]+)\s*$|\s{2,}(?:\d+|[ivxlc]+)\s*$")  # pages in Arabic or Roman numbers
-NUMBERED = re.compile(r"^(Annex [A-Z]{1,2}\b|[A-Z]{1,2}\.\d+(?:\.\d+)*|\d+(?:\.\d+)*)\s+(.*)$")
+# Pages in Arabic or Roman numbers, after leader dots, or after a leader that the PDF draws with a glyph pdftotext cannot
+# name (U+FFFD), or after a wide space.
+LEADER = re.compile(r"\s*[.\ufffd]{2,}\s*(?:\d+|[ivxlc]+)\s*$|\s{2,}(?:\d+|[ivxlc]+)\s*$")
+NUMBERED = re.compile(r"^(Annex [A-Z]{1,2}\b|[A-Z]{1,2}\.\d+(?:\.\d+)*|\d+(?:\.\d+)*)\.?\s+(.*)$")  # "1 Scope" or "1. Scope"
 BULLET = re.compile(r"^\s*(?:[•\-–—]|[a-z]\)|\d+\)|[ivx]+\))\s+")
 NOTE = re.compile(r"^\s*(?:NOTE(?:\s+\d+)?\s*:?|Note \d+ to entry:|EXAMPLE(?:\s+\d+)?\s*:?)\s")
 COLUMNS = re.compile(r"\S {3,}\S")
-INNER = re.compile(r"^((?:[A-Z]{1,2}\.)?\d+(?:\.\d+)+)\s{2,}(\S.*)$")
+# A heading the contents do not list: its number at the margin, then its title after a wide space, or after one space
+# when the title starts with a capital.
+INNER = re.compile(r"^((?:[A-Z]{1,2}|\d+)(?:\.\d+)+)(?:\s{2,}|\s(?=[A-Z]))(\S.*)$")
 TERM = re.compile(r"^((?:[A-Z]{1,2}\.)?\d+(?:\.\d+)+)$")  # an entry of terms and definitions: its number alone, the term below
 WORD = re.compile(r"\w+")
 INVISIBLE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f\u200b-\u200f\u2060\ufeff]")
@@ -163,7 +167,8 @@ def sections(lines: list[str], entries: list[dict]) -> list[tuple[dict, list[str
                     position += 1
                 out.append((entries[index], []))
                 number = entries[index]["number"]
-                clause = last = number if number and not number.startswith("Annex ") else ""
+                # Below an annex, its clauses are numbered with its letter: A.1, A.2.
+                clause = last = number[6:] if number.startswith("Annex ") else number
                 index += 1
                 continue
         if not out:
@@ -181,6 +186,11 @@ def prose(chunk: list[str]) -> str:
     return re.sub(r"\s+", " ", " ".join(line.strip() for line in chunk)).strip()
 
 
+def columned(line: str) -> bool:
+    """A line with columns: wide spaces between its words, not counting the space after a list mark or a note label."""
+    return bool(COLUMNS.search(BULLET.sub("", NOTE.sub("", line)).strip()))
+
+
 def blocks(body: list[str], prefix: str) -> list[dict]:
     """Paragraphs, notes, list items and tables, at the blank lines between them."""
     chunks, current = [], []
@@ -190,9 +200,15 @@ def blocks(body: list[str], prefix: str) -> list[dict]:
         elif current:
             chunks.append(current)
             current = []
-    # A note or a list item starts a block of its own, even with no blank line before it.
+    # A note or a list item starts a block of its own, even with no blank line before it; but not in a table, where a
+    # cell may start with a list mark: a block with columns is kept whole.
     pieces: list[list[str]] = []
+    tables: list[list[str]] = []
     for chunk in chunks:
+        if any(columned(line) for line in chunk):
+            pieces.append(chunk)
+            tables.append(chunk)
+            continue
         for line in chunk:
             if not pieces or line is chunk[0] or NOTE.match(line) or (BULLET.match(line) and not BULLET.match(pieces[-1][0])):
                 pieces.append([line])
@@ -201,7 +217,10 @@ def blocks(body: list[str], prefix: str) -> list[dict]:
     chunks = pieces
     parts: list[dict] = []
     for chunk in chunks:
-        if NOTE.match(chunk[0]):
+        if any(chunk is table for table in tables):
+            indent = min(len(line) - len(line.lstrip()) for line in chunk)
+            parts.append({"name": "table", "prose": "```\n" + "\n".join(line[indent:] for line in chunk) + "\n```"})
+        elif NOTE.match(chunk[0]):
             parts.append({"name": "note", "prose": prose(chunk)})
         elif BULLET.match(chunk[0]):
             items: list[list[str]] = []
@@ -211,9 +230,6 @@ def blocks(body: list[str], prefix: str) -> list[dict]:
                 else:
                     items[-1].append(line)
             parts += [{"name": "item", "prose": prose(item)} for item in items]
-        elif any(COLUMNS.search(line.strip()) for line in chunk):
-            indent = min(len(line) - len(line.lstrip()) for line in chunk)
-            parts.append({"name": "table", "prose": "```\n" + "\n".join(line[indent:] for line in chunk) + "\n```"})
         else:
             parts.append({"name": "paragraph", "prose": prose(chunk)})
     return [{"id": f"{prefix}.{index}", **part} for index, part in enumerate(parts, 1)]
