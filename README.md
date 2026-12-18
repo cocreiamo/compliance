@@ -131,6 +131,7 @@ the reader in `tools/`. The build stops if one word is lost, added or moved. Onl
 | `slsa` | `tools/markdown.py` | one for each requirement, such as `build-requirements.hosted`, with each `level` that needs it, such as `build-l2`, and its BCP 14 keywords; a group for each page |
 | `clig` | `tools/markdown.py` | a group for each chapter and for each section of Guidelines, `clig-output`; a control for each guideline that opens in bold, `clig-output.use-color-with-intention`, and for each principle of Philosophy, `clig-empathy` |
 | `zalando` | `tools/zalando.py` | one for each numbered rule, `zalando-104`, labelled `#104`, with its `keyword` (MUST, SHOULD, MAY); one for each other section, `zalando-status-code-205`, nested as the page nests them; a group for each chapter, and one for the footnotes |
+| `oscal-archive` | `tools/oscalarchive.py` | a catalog its authors publish as OSCAL only inside an archive they serve for download, not in a repository Copybara could copy: taken out of the archive (`member` in `source.json`, a path through archives inside archives) and kept as it is, with nothing added or taken away |
 
 Left out of laws: footnotes, and the opening and closing formulas; of Italian laws also the notes the administration
 writes to help the reading ("N O T E") and the brackets (( )) with which Normattiva marks changed words. Left out of RFCs: the front matter, the references,
