@@ -36,7 +36,7 @@ contents "Capitolo 1 Introduzione" is clause 1, at the first level, and its head
 entry that is only "Capitolo 3" takes its title from the next entry. "lettered": entries marked with a letter, as "a)",
 below a numbered one, are its clauses: 3.2.2.1.a, labelled "a)". "indent": how far in from the margin a numbered heading
 may stand. "annexes": annexes published as PDFs of their own, each a group after the clauses (see annex()). "urls":
-where each file is published, for fetch.
+where each file is published, for fetch. "references": other documents to link, such as the act that adopted the text.
 """
 
 from __future__ import annotations
@@ -794,7 +794,8 @@ def build(name: str, facts: dict, folder: Path) -> dict:
                 "version": facts["version"],
                 "oscal-version": "1.1.2",
                 "props": [{"name": "source-sha256", "ns": NS, "value": value, "remarks": file} for file, value in facts["sha256"].items()],
-                "links": [{"href": facts["url"], "rel": "canonical"}],
+                "links": [{"href": facts["url"], "rel": "canonical"}]
+                + [{"href": href, "rel": "reference", "text": text} for text, href in facts.get("references", {}).items()],
                 "remarks": facts["remarks"],
             },
             "groups": groups,
