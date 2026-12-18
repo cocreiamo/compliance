@@ -1,0 +1,16 @@
+{
+  "kind": "atlas",
+  "title": "MITRE ATLAS 2026.11, Adversarial Threat Landscape for AI Systems",
+  "version": "2026.11",
+  "format-version": "6.2.0",
+  "modified": "2026-11-27",
+  "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+  "download": "https://github.com/mitre-atlas/atlas-data/releases/download/v2026.11/ATLAS-2026.11.yaml",
+  "commit": "1d789c03d4a76db50bad63c0cd7a1a7e79e23e0e",
+  "file": "ATLAS-2026.11.yaml",
+  "licence": "https://www.apache.org/licenses/LICENSE-2.0",
+  "remarks": "Copyright 2021-2026 MITRE, licensed under the Apache License 2.0; this catalog has the same licence. Source: ATLAS-2026.11.yaml of release v2026.11 of mitre-atlas/atlas-data, the same file as dist/ATLAS-latest.yaml at that tag. Changes: converted from YAML to OSCAL, words unchanged; each tactic is a group, in the order of the ATLAS matrix; each technique is a control in the group of the first tactic it achieves, with every tactic it achieves as a property and its sub-techniques inside it; its description is its statement, its maturity and platforms properties. Mitigations are a group of their own: the description of each is its statement, and what it does for each technique a part that links to that technique. The references are resources of the back matter, and the link to each carries the name with which the descriptions cite it ([[name]]); links in the descriptions are kept as the source writes them, relative to atlas.mitre.org. Case studies, entities and software are not controls and are not here. ATLAS defines no levels, so there are no profiles. Not made or endorsed by MITRE.",
+  "sha256": {
+    "ATLAS-2026.11.yaml": "e35c866d6a8758643a81c0bb78b83516d96d60eb4f0a7044379ea9e4d500d3ce"
+  }
+}

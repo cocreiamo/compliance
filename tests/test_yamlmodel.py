@@ -57,6 +57,83 @@ SCORECARD = """checks:
       - Keep it on.
 """
 
+ATLAS = """format-version: 6.2.0
+collection:
+  name: LAMP
+  version: '1.0'
+matrix:
+  id: LAMP-matrix
+tactics:
+  AML.TA0001:
+    name: Darken
+    description: The adversary darkens.
+    references: []
+    id: AML.TA0001
+    object-type: tactic
+  AML.TA0002:
+    name: Break
+    description: The adversary breaks.
+    references: []
+    attack-reference:
+      id: TA0040
+      url: https://example.org/TA0040/
+    id: AML.TA0002
+    object-type: tactic
+techniques:
+  AML.T0000:
+    name: Cut the Wire
+    description: Adversaries may cut the wire.[[pliers]]
+    references:
+    - id: pliers
+      title: On pliers
+      url: https://example.org/pliers
+    platforms:
+    - Cyber
+    id: AML.T0000
+    maturity: Feasible
+    object-type: technique
+  AML.T0000.000:
+    name: 'Cut the Wire: Twice'
+    description: No
+    references: []
+    platforms: []
+    id: AML.T0000.000
+    maturity: Realized
+    object-type: technique
+mitigations:
+  AML.M0000:
+    name: Hide the Wire
+    description: Keep the wire out of reach.
+    references: []
+    lifecycle-phases:
+    - Deployment
+    categories:
+    - Policy
+    id: AML.M0000
+    object-type: mitigation
+case-studies: {}
+entities: {}
+software: {}
+relationships:
+  LAMP-matrix:
+    sequences:
+    - {source: LAMP-matrix, target: AML.TA0002, relationship-type: sequences, position: 1}
+    - {source: LAMP-matrix, target: AML.TA0001, relationship-type: sequences, position: 2}
+  AML.T0000:
+    achieves:
+    - {source: AML.T0000, target: AML.TA0001, relationship-type: achieves}
+    - {source: AML.T0000, target: AML.TA0002, relationship-type: achieves}
+  AML.T0000.000:
+    achieves:
+    - {source: AML.T0000.000, target: AML.TA0001, relationship-type: achieves}
+    - {source: AML.T0000.000, target: AML.TA0002, relationship-type: achieves}
+    specializes:
+    - {source: AML.T0000.000, target: AML.T0000, relationship-type: specializes}
+  AML.M0000:
+    mitigates:
+    - {source: AML.M0000, target: AML.T0000, relationship-type: mitigates, description: Bury it.}
+"""
+
 
 class Repository(unittest.TestCase):
     def setUp(self):
@@ -106,6 +183,30 @@ class Repository(unittest.TestCase):
         self.assertEqual(statement["prose"], "Determines if the lamp is lit.")
         self.assertEqual(guidance["prose"], "Risk: `High` (darkness)\n\nThis check looks at the lamp.")
         self.assertEqual([p["prose"] for p in remediation["parts"]], ["Switch it on.", "Keep it on."])
+
+    def test_an_atlas_technique_sits_under_its_first_tactic_with_its_sub_techniques(self):
+        self.save("lamp-atlas", "atlas", {"ATLAS.yaml": ATLAS}, file="ATLAS.yaml", version="1.0", **{"format-version": "6.2.0"})
+        tool.run(self.root, "build", [])
+        catalog = json.loads((self.root / "catalogs" / "lamp-atlas" / "catalog.json").read_text(encoding="utf-8"))["catalog"]
+        brk, darken, mitigations = catalog["groups"]
+        self.assertEqual((brk["id"], brk["title"], brk["parts"][0]["prose"]), ("aml.ta0002", "Break", "The adversary breaks."))
+        self.assertEqual(darken["controls"], [])
+        technique = brk["controls"][0]
+        self.assertEqual((technique["id"], technique["parts"][0]["prose"]), ("aml.t0000", "Adversaries may cut the wire.[[pliers]]"))
+        self.assertEqual([p["value"] for p in technique["props"] if p["name"] == "tactic"], ["AML.TA0002", "AML.TA0001"])
+        self.assertEqual(technique["controls"][0]["parts"][0]["prose"], "No")
+        resource = catalog["back-matter"]["resources"][0]
+        self.assertEqual(resource["title"], "On pliers")
+        self.assertIn({"href": f"#{resource['uuid']}", "rel": "reference", "text": "pliers"}, technique["links"])
+        mitigation = mitigations["controls"][0]
+        self.assertEqual([p["prose"] for p in mitigation["parts"]], ["Keep the wire out of reach.", "Bury it."])
+        self.assertEqual(mitigation["parts"][1]["links"], [{"href": "#aml.t0000", "rel": "mitigates"}])
+
+    def test_an_atlas_relationship_the_reader_does_not_know_stops_the_build(self):
+        self.save("lamp-atlas", "atlas", {"ATLAS.yaml": ATLAS + "  AML.M0001:\n    blocks: []\n"}, file="ATLAS.yaml", version="1.0",
+                  **{"format-version": "6.2.0"})
+        with self.assertRaisesRegex(Failure, "relationships the reader does not know"):
+            tool.run(self.root, "build", [])
 
     def test_a_field_the_reader_does_not_know_stops_the_build(self):
         files = dict(SAMM)
