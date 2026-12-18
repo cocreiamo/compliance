@@ -1,0 +1,25 @@
+{
+  "kind": "spec-markdown",
+  "uuid": "48e6c805-776a-548e-bd0c-dfe7bc92af1b",
+  "title": "in-toto Specification 1.0.0 — OSCAL Catalog",
+  "version": "1.0.0",
+  "modified": "2023-06-05",
+  "url": "https://github.com/in-toto/specification/tree/926031f40be8db78f992f02f3e50e97a09db5320",
+  "repository": "https://github.com/in-toto/specification.git",
+  "commit": "926031f40be8db78f992f02f3e50e97a09db5320",
+  "folder": "",
+  "path": {
+    "in-toto-spec.md": "in-toto-spec.md"
+  },
+  "links": {
+    "in-toto-spec.md": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md"
+  },
+  "licence": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/LICENSE",
+  "remarks": "Material: the in-toto Specification 1.0.0, by the in-toto developers, from https://github.com/in-toto/specification (in-toto-spec.md) at tag v1.0, under the MIT License. Changes: converted from Markdown to OSCAL, words unchanged; a control for each section, with the BCP 14 keywords it uses as properties. Not made or endorsed by its authors.",
+  "pages": [
+    "in-toto-spec"
+  ],
+  "sha256": {
+    "in-toto-spec.md": "17d3326e4cf58234619dbfe821cdc5187e55e2c89f7b63f03699c46588322097"
+  }
+}

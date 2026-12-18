@@ -1,0 +1,1192 @@
+{
+  "catalog": {
+    "uuid": "17115e5c-eb84-5e52-bc7f-f8ffda0517b3",
+    "metadata": {
+      "title": "in-toto Attestation Framework v1.2.0 — OSCAL Catalog",
+      "last-modified": "2026-03-18T00:00:00Z",
+      "version": "v1.2.0",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "source-commit",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "df02077bf97218a8860a5c534eff1f1381f56984"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "2c1b2b94b23a10783f7c3a7f69e092f1dd704f1bb9b54e0c36174612ec5653c3",
+          "remarks": "attestation-README.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "cbe684a18b812b8b613d9202eb43b2ea24477f91a2ad6ca5be935185a455ebea",
+          "remarks": "attestation-statement.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "bee71bedd6a957771233cbbe6494144157b865992e53cc91d607a8e02a34c58a",
+          "remarks": "attestation-resource_descriptor.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "0b1889fdea7f6d623b41555632aedf04ee4398cf02a32002060608c75ebb038e",
+          "remarks": "attestation-digest_set.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "7c14b278a5d14191b7284bac3b05565b91940ca619fedd5f08f3a3498e9a37aa",
+          "remarks": "attestation-field_types.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "e8bbe65af30d7a94ed9c5eabd698cf3781ca5bbb66377a584eed8e64d52d0a99",
+          "remarks": "attestation-predicate.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "c02c65880ccc117bbdecc6c916d5108541c1a864de67f8f9082efbaf15265d11",
+          "remarks": "attestation-envelope.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "e90a4419c8913f91ad8ec34ce810404130400faf8f22866607c5083bcacee690",
+          "remarks": "attestation-bundle.md"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://github.com/in-toto/attestation/tree/df02077bf97218a8860a5c534eff1f1381f56984",
+          "rel": "canonical"
+        },
+        {
+          "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/LICENSE",
+          "rel": "license"
+        }
+      ],
+      "remarks": "Material: the in-toto Attestation Framework specification v1.2.0, by the in-toto developers, from https://github.com/in-toto/attestation (spec/v1) at tag v1.2.0, under the Apache License 2.0. Changes: converted from Markdown to OSCAL, words unchanged; a group for each page and a control for each section, with the BCP 14 keywords it uses as properties. Left out: the predicate types, the language bindings and the changelog. Not made or endorsed by its authors."
+    },
+    "groups": [
+      {
+        "id": "attestation-README",
+        "class": "document",
+        "title": "Specification for in-toto attestation layers",
+        "parts": [
+          {
+            "id": "attestation-README_int",
+            "name": "overview",
+            "prose": "Version: v1.2\n\nIndex:\n\n-   [Envelope]: Handles authentication and serialization.\n-   [Statement]: Binds the attestation to a particular subject and\n    unambiguously identifies the types of the predicate.\n-   [Predicate]: Contains arbitrary metadata about a subject artifact, with a\n    type-specific schema.\n-   [Bundle]: Defines a method of grouping multiple attestations together."
+          }
+        ],
+        "controls": [
+          {
+            "id": "attestation-README.common-field-types",
+            "class": "section",
+            "title": "Common field types",
+            "parts": [
+              {
+                "id": "attestation-README.common-field-types_smt",
+                "name": "statement",
+                "prose": "As part of this specification, we also define a set of common [field\ntypes] for any layer of an in-toto attestation."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/README.md#common-field-types",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-README.parsing-rules",
+            "class": "section",
+            "title": "Parsing rules",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST NOT"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-README.parsing-rules_smt",
+                "name": "statement",
+                "prose": "The following rules apply to [Statement] and any [Predicate] that opt into\nthis model.\n\n-   **Unrecognized fields:** Consumers MUST ignore unrecognized fields unless\n    otherwise noted in the predicate specification. This is to allow minor\n    version upgrades and extension fields. Ignoring fields is safe due to the\n    monotonic principle.\n\n-   **Versioning:** Each type has a [SemVer2](https://semver.org) version\n    number and the [TypeURI] reflects the major version number. A message is\n    always semantically correct, but possibly incomplete, when parsed as any\n    other version with the same major version number and thus the same\n    [TypeURI]. Minor version changes always follow the monotonic principle.\n    NOTE: 0.X versions are considered major versions.\n\n-   **Extension fields:** Producers MAY add extension fields to any JSON\n    object. Extension fields SHOULD use names that are unlikely to collide\n    with names used by other orgs. Producers MAY file an issue/PR to document\n    extension fields they're using. Any consumer MAY parse and use these\n    extensions if desired.\n\n    Field names SHOULD avoid special characters like `.` and `$` as these\n    can make querying these fields in some databases more difficult.\n\n    The presence or absence of the extension field MUST NOT influence the\n    meaning of any other field, and the field MUST follow the monotonic\n    principle.\n\n-   **Monotonic principle:** A policy is considered monotonic if ignoring an\n    attestation, or a field within an attestation, will never turn a DENY\n    decision into an ALLOW. A predicate or field follows the monotonic\n    principle if the expected policy that consumes it is monotonic.\n    Consumers SHOULD design policies to be monotonic. Example: instead of\n    \"deny if a 'has vulnerabilities' attestation exists\", prefer \"deny\n    unless a 'no vulnerabilities' attestation exists\".\n\nSee [versioning rules](../versioning.md) for details and examples.\n\n[Bundle]: bundle.md\n[Envelope]: envelope.md\n[Predicate]: predicate.md\n[Statement]: statement.md\n[TypeURI]: field_types.md#TypeURI\n[field types]: field_types.md"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/README.md#parsing-rules",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "attestation-statement",
+        "class": "document",
+        "title": "Statement layer specification",
+        "parts": [
+          {
+            "id": "attestation-statement_int",
+            "name": "overview",
+            "prose": "The Statement is the middle layer of the attestation, binding it to a\nparticular subject and unambiguously identifying the types of the\n[Predicate]."
+          }
+        ],
+        "controls": [
+          {
+            "id": "attestation-statement.schema",
+            "class": "section",
+            "title": "Schema",
+            "parts": [
+              {
+                "id": "attestation-statement.schema_smt",
+                "name": "statement",
+                "prose": "```jsonc\n{\n  \"_type\": \"https://in-toto.io/Statement/v1\",\n  \"subject\": [\n    {\n      \"name\": \"<NAME>\",\n      \"digest\": {\"<ALGORITHM>\": \"<HEX_VALUE>\"}\n    },\n    ...\n  ],\n  \"predicateType\": \"<URI>\",\n  \"predicate\": { ... }\n}\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/statement.md#schema",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-statement.fields",
+            "class": "section",
+            "title": "Fields",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD NOT"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-statement.fields_smt",
+                "name": "statement",
+                "prose": "The Statement is represented as a [JSON] object with the following fields.\nAdditional [parsing rules] apply.\n\n`_type` _string ([TypeURI]), required_\n\n> Identifier for the schema of the Statement. Always\n> `https://in-toto.io/Statement/v1` for this version of the spec.\n\n`subject` _array of [ResourceDescriptor] objects, required_\n\n> Set of software artifacts that the attestation applies to. Each element\n> represents a single software artifact. Each element MUST have `digest` set.\n>\n> Subjects are assumed to be _immutable_, i.e. the artifacts identified by the\n> subject SHOULD NOT change.\n>\n> The `name` field may be used as an identifier to distinguish this artifact\n> from others within the `subject`. Similarly, other ResourceDescriptor fields\n> may be used as required by the context. The semantics are up to the producer\n> and consumer and they MAY use them when evaluating policy. If the name is not\n> meaningful, leave the field unset or use \"\\_\". For example, a\n> [SLSA Provenance] attestation might use the name to specify output filename,\n> expecting the consumer to only consider entries with a particular name.\n> Alternatively, a vulnerability scan attestation might leave name unset because\n> the results apply regardless of what the artifact is named.\n>\n> If set, `name` and `uri` SHOULD be unique within subject.\n>\n> IMPORTANT: Subject artifacts are matched purely by digest, regardless of\n> content type. If this matters to you, please comment on\n> [GitHub Issue #28](https://github.com/in-toto/attestation/issues/28)\n\n`predicateType` _string ([TypeURI]), required_\n\n> URI identifying the type of the [Predicate].\n\n`predicate` _object, optional_\n\n> Additional parameters of the [Predicate]. Unset is treated the same as\n> set-but-empty. MAY be omitted if `predicateType` fully describes the\n> predicate.\n\n[ResourceDescriptor]: resource_descriptor.md\n[JSON]: https://www.json.org/json-en.html\n[Predicate]: predicate.md\n[SLSA Provenance]: https://slsa.dev/provenance\n[TypeURI]: field_types.md#TypeURI\n[parsing rules]: README.md#parsing-rules"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/statement.md#fields",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "attestation-resource_descriptor",
+        "class": "document",
+        "title": "ResourceDescriptor field type specification",
+        "parts": [
+          {
+            "id": "attestation-resource_descriptor_int",
+            "name": "overview",
+            "prose": "A size-efficient description of any software artifact or resource (mutable\nor immutable)."
+          }
+        ],
+        "controls": [
+          {
+            "id": "attestation-resource_descriptor.schema",
+            "class": "section",
+            "title": "Schema",
+            "parts": [
+              {
+                "id": "attestation-resource_descriptor.schema_smt",
+                "name": "statement",
+                "prose": "```json\n{\n  \"name\": \"<NAME>\",\n  \"uri\": \"<RESOURCE URI>\",\n  \"digest\": { \"<ALGORITHM>\": \"<HEX VALUE>\", ... },\n  \"content\": \"<BASE64 VALUE>\", // converted from bytes for JSON \n  \"downloadLocation\": \"<RESOURCE URI>\",\n  \"mediaType\": \"<MIME TYPE>\",\n  \"annotations\": {\n    \"<FIELD_1>\": /* value */,\n    \"<FIELD_2>\": /* value */,\n    ...\n  }\n}\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/resource_descriptor.md#schema",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-resource_descriptor.fields",
+            "class": "section",
+            "title": "Fields",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "REQUIRED"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-resource_descriptor.fields_smt",
+                "name": "statement",
+                "prose": "Though all fields are optional, a ResourceDescriptor MUST specify one of `uri`,\n`digest` or `content` at a minimum. Further, a context that uses the\nResourceDescriptor can require one or more fields. For example, a predicate may\nrequire the `name` and `digest` fields. Note that those requirements cannot\noverride the minimum requirement of one of `uri`, `digest`, or `content`\nspecified here.\n\n`name` _string, optional_\n\n> Machine-readable identifier for distinguishing between descriptors.\n>\n> The semantics are up to the producer and consumer. The `name` SHOULD be\n> stable, such as a filename, to allow consumers to reliably use the `name`\n> as part of their policy.\n\n`uri` _[ResourceURI], optional_\n\n> A URI used to identify the resource or artifact globally.\n> This field is REQUIRED unless either `digest` or `content` is set.\n\n`digest` _[DigestSet], optional_\n\n> A set of cryptographic digests of the contents of the resource or artifact.\n> This field is REQUIRED unless either `uri` or `content` is set.\n>\n> When known, the producer SHOULD set this field to denote an immutable\n> artifact or resource. The producer and consumer SHOULD agree on acceptable\n> algorithms.\n\n`content` _bytes, optional_\n\n> The contents of the resource or artifact.\n> This field is REQUIRED unless either `uri` or `digest` is set.\n>\n> The producer MAY use this field in scenarios where including the contents\n> of the resource/artifact directly in the attestation is deemed more\n> efficient for consumers than providing a pointer to another location. To\n> maintain size efficiency, the size of `content` SHOULD be less than 1KB.\n>\n> The semantics are up to the producer and consumer. The `uri` or\n> `mediaType` MAY be used by the producer as hints for how consumers should\n> parse `content`.\n\n`downloadLocation` _[ResourceURI], optional_\n\n> The location of the described resource or artifact, if different from the\n> `uri`.\n>\n> To enable automated downloads by consumers, the specified location SHOULD\n> be resolvable.\n\n`mediaType` _string, optional_\n\n> The [MIME Type][] (i.e., media type) of the described resource or artifact.\n>\n> For resources or artifacts that do not have a standardized MIME type,\n> producers SHOULD follow [RFC 6838][] (Sections 3.2-3.4) conventions of\n> prefixing types with `x.`, `prs.`, or `vnd.` to avoid collisions with other\n> producers.\n\n`annotations` _map <string, value>, optional_\n\n> This field MAY be used to provide additional information or metadata about\n> the resource or artifact that may be useful to the consumer when evaluating\n> the attestation against a policy.\n>\n> For maximum flexibility annotations may be any mapping from a field name to\n> any JSON value (string, number, object, array, boolean or _null_).\n>\n> The producer and consumer SHOULD agree on the semantics, and acceptable\n> fields and values in the `annotations` map. Producers SHOULD follow the\n> same naming conventions for annotation fields as for [extension fields]."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/resource_descriptor.md#fields",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-resource_descriptor.semantics",
+            "class": "section",
+            "title": "Semantics",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-resource_descriptor.semantics_smt",
+                "name": "statement",
+                "prose": "Though the ResourceDescriptor allows for a high degree of flexibility,\ncertain field combinations typically have specific semantics.\nFor consistency, we RECOMMEND the following:\n\n-   A descriptor that specifies a `digest` is assumed to refer to an\nimmutable resource or artifact. The `digest` SHOULD match the resource or\nartifact specified in one of the `name`, `uri`, `content` or\n`downloadLocation` fields. The field that consumers are expected to match\nthe `digest` against is ultimately determined by the predicate type, and\nSHOULD be documented by the predicate specification.\n-   A descriptor without a `content` field, is assumed to serve as a\npointer to the resource/artifact.\n-   When `uri` and `name` are specified, the scope of `name` is assumed to be\nlocal to the attestation. The `name` SHOULD be compared to the `uri` to match\nthe descriptor against the resource or artifact referenced universally."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/resource_descriptor.md#semantics",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-resource_descriptor.examples",
+            "class": "section",
+            "title": "Examples",
+            "parts": [
+              {
+                "id": "attestation-resource_descriptor.examples_smt",
+                "name": "statement",
+                "prose": "Pointer to a file:\n\n```jsonc\n{\n  \"name\": \"Foo.apk\",\n  \"uri\": \"git+https://android.googlesource.com/platform/vendor/foo/bar@16244f4e7524d44a8f3060905eaf9190e96e9fb0#prebuilts/Foo/Foo.apk\",\n  \"digest\": { \"sha256\": \"7f4714fd...\" }\n}\n```\n\nPointer to a git repo (with annotations):\n\n```jsonc\n{\n  \"uri\": \"git+https://github.com/actions/runner\",\n  \"digest\": { \"sha1\": \"d61b27b8395512...\" },\n  \"annotations\": { \"twoPartyReview\": false }\n}\n```\n\nPointer to another in-toto attestation:\n  \n```jsonc\n { \n   \"name\": \"gcc_9.3.0-1ubuntu2_amd64.intoto.json\",\n   \"digest\": { \"sha256\": \"abcdabcde...\" },\n   \"downloadLocation\": \"http://example.com/rebuilderd-instance/gcc_9.3.0-1ubuntu2_amd64.intoto.json\",\n   \"mediaType\": \"application/x.dsse+json\"\n }\n```\n\nPointer to build service:\n\n```jsonc\n{\n  \"uri\": \"https://cloudbuild.googleapis.com/GoogleHostedWorker@v1\"\n}\n```\n\nDescriptor for Tekton TaskRun:\n\n```jsonc\n{\n  \"uri\": \"https://tekton.dev/TaskRun/check/result/report\",\n  \"digest\": {\n    \"sha256\": \"ec87961dbfe8e7d8a73890c602ac7bd407b80b9e31c326beb9110bdd255f12e6\"\n  },\n  \"content\": \"eyAicmVzdWx0IjogIlNVQ0NFU1MiLCAidGltZXN0YW1wIjogIjE2Nzc4NzIyMzYiLCAic3VjY2Vzc2VzIjogMjIsICJmYWlsdXJlcyI6IDAsICJ3YXJuaW5ncyI6MCB9\",\n  \"mediaType\": \"application/json\"\n}\n```\n\n[DigestSet]: digest_set.md\n[MIME Type]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types\n[RFC 6838]: https://www.rfc-editor.org/rfc/rfc6838.html#section-3.2\n[ResourceURI]: field_types.md#ResourceURI\n[extension fields]: ./#parsing-rules"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/resource_descriptor.md#examples",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "attestation-digest_set",
+        "class": "document",
+        "title": "DigestSet field type specification",
+        "parts": [
+          {
+            "id": "attestation-digest_set_int",
+            "name": "overview",
+            "prose": "Set of one or more cryptographic digests, or other immutable references,\nfor a single software artifact or metadata object."
+          }
+        ],
+        "controls": [
+          {
+            "id": "attestation-digest_set.schema",
+            "class": "section",
+            "title": "Schema",
+            "parts": [
+              {
+                "id": "attestation-digest_set.schema_smt",
+                "name": "statement",
+                "prose": "```json\n{\n  \"<ALGORITHM_1>\": \"<VALUE>\",\n  \"<ALGORITHM_2>\": \"<VALUE>\",\n  ... \n}\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/digest_set.md#schema",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-digest_set.fields",
+            "class": "section",
+            "title": "Fields",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "RECOMMENDED"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-digest_set.fields_smt",
+                "name": "statement",
+                "prose": "A DigestSet is represented as a _JSON object_ mapping algorithm name to\na string encoding of the digest using that algorithm. The named standard\nalgorithms below use lowercase hex encoding. Usually there is just a\nsingle key/value pair, but multiple entries MAY be used for algorithm\nagility.\n\nEach entry in a DigestSet MUST be an immutable reference to an artifact. It is\nSTRONGLY RECOMMENDED to use a commonly accepted, cryptographically secure digest\nalgorithm to achieve this immutability. See [Use cases for non-cryptographic,\nimmutable, digests](#use-cases-for-non-cryptographic-immutable-digests) for\nfurther guidance."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/digest_set.md#fields",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-digest_set.supported-algorithms",
+            "class": "section",
+            "title": "Supported algorithms",
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/digest_set.md#supported-algorithms",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-digest_set.sha256-sha224-sha384-sha512-sha512_224-sha512_256-sha3_224-sha3_256-sha3_384-sha3_512-shake128-shake256-blake2b-blake2s-ripemd160-sm3-gost-sha1-md5",
+            "class": "section",
+            "title": "`sha256`, `sha224`, `sha384`, `sha512`, `sha512_224`, `sha512_256`, `sha3_224`, `sha3_256`, `sha3_384`, `sha3_512`, `shake128`, `shake256`, `blake2b`, `blake2s`, `ripemd160`, `sm3`, `gost`, `sha1`, `md5`",
+            "parts": [
+              {
+                "id": "attestation-digest_set.sha256-sha224-sha384-sha512-sha512_224-sha512_256-sha3_224-sha3_256-sha3_384-sha3_512-shake128-shake256-blake2b-blake2s-ripemd160-sm3-gost-sha1-md5_smt",
+                "name": "statement",
+                "prose": "Standard cryptographic hash algorithms using [the NIST names][] (converting to\nlowercase and replacing `-` with `_`) as keys and lowercase hex-encoded values,\nfor cases when the method of serialization is obvious or well known."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/digest_set.md#sha256-sha224-sha384-sha512-sha512_224-sha512_256-sha3_224-sha3_256-sha3_384-sha3_512-shake128-shake256-blake2b-blake2s-ripemd160-sm3-gost-sha1-md5",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-digest_set.dirhash",
+            "class": "section",
+            "title": "`dirHash`",
+            "parts": [
+              {
+                "id": "attestation-digest_set.dirhash_smt",
+                "name": "statement",
+                "prose": "The [directory Hash1][] function, omitting the \"h1:\" prefix\nand output in lowercase hexadecimal instead of base64. This algorithm was\ndesigned for go modules but can be used to digest the _contents_ of an\narbitrary archive or file tree. Equivalent to extracting the archive to an\nempty directory and running the following command in that directory:\n\n```bash\nfind . -type f | cut -c3- | LC_ALL=C sort | xargs -r sha256sum | sha256sum | cut -f1 -d' '\n```\n\nFor example, the module dirhash\n`h1:Khu2En+0gcYPZ2kuIihfswbzxv/mIHXgzPZ018Oty48=` would be encoded as\n`{\"dirHash1\": \"2a1bb6127fb481c60f67692e22285fb306f3c6ffe62075e0ccf674d7c3adcb8f\"}`.\n\n<details>\n<summary>Detailed example</summary>\n\nThe go module `github.com/marklodato/go-hello-world@v0.0.1` has module\ndirhash `h1:Khu2En+0gcYPZ2kuIihfswbzxv/mIHXgzPZ018Oty48=`:\n\n```bash\n$ curl https://sum.golang.org/lookup/github.com/marklodato/go-hello-world@v0.0.1\n...\ngithub.com/marklodato/go-hello-world v0.0.1 h1:Khu2En+0gcYPZ2kuIihfswbzxv/mIHXgzPZ018Oty48=\n...\n```\n\nTo compute the dirhash by hand, first fetch the module archive and extract\nit to an empty directory:\n\n```bash\ncurl -O https://proxy.golang.org/github.com/marklodato/go-hello-world/@v/v0.0.1.zip\nmkdir tmp\ncd tmp\nunzip ../v0.0.1.zip\n```\n\nWe can see all of the files in the directory using the first part of the\ncommand above:\n\n```bash\n$ find . -type f | cut -c3- | LC_ALL=C sort | xargs -r sha256sum\n3a137eef6458bfb76bb2c63fc29ffc7166604d2d2e09ed9d8250a534122a8364  github.com/marklodato/go-hello-world@v0.0.1/README.md\n28e7c942a036902d981759d0bf5704d2bfc7cb500caf68b84711b234af01c6a5  github.com/marklodato/go-hello-world@v0.0.1/go.mod\nddc4da627d9a9f45fb29641a1b185d6f53287ecfd921aacbf4fe54b7a86fe8d1  github.com/marklodato/go-hello-world@v0.0.1/main.go\n```\n\nThe dirhash is the sha256 sum over the output of the previous command:\n\n```bash\n$ find . -type f | cut -c3- | LC_ALL=C sort | xargs -r sha256sum | sha256sum | cut -f1 -d' '\n2a1bb6127fb481c60f67692e22285fb306f3c6ffe62075e0ccf674d7c3adcb8f\n```\n\nThis is equivalent to the base64 encoded version:\n\n```bash\n$ echo '2a1bb6127fb481c60f67692e22285fb306f3c6ffe62075e0ccf674d7c3adcb8f' | xxd -r -p | {printf 'h1:'; base64}\nh1:Khu2En+0gcYPZ2kuIihfswbzxv/mIHXgzPZ018Oty48=\n```\n\n</details>"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/digest_set.md#dirhash",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-digest_set.gitcommit-gittree-gitblob-gittag",
+            "class": "section",
+            "title": "`gitCommit`, `gitTree`, `gitBlob`, `gitTag`",
+            "parts": [
+              {
+                "id": "attestation-digest_set.gitcommit-gittree-gitblob-gittag_smt",
+                "name": "statement",
+                "prose": "The lowercase hex SHA-1 (40 character) or SHA-256 (64 character) of a git\ncommit, tree, blob, or tag object, respectively. The `gitTree` and `gitBlob` in\nparticular can be used for arbitrary trees or files, even outside git.\n\nThis hash is computed over `<type> SP <size> NUL <content>`, where:\n\n-   `<type>` is one of `commit`, `tree`, `blob`, `tag`\n-   `SP` is the ASCII space character, 0x20\n-   `<size>` is the number of bytes in `<content>`, represented as a decimal\n    ASCII number with no leading zeros\n-   `NUL` is the ASCII NUL character, 0x00\n-   `<content>` is git representation of the object:\n    -   For `commit`, the raw commit object ([more info][so-commit][^git-docs])\n    -   For `tree`,  the raw tree object, which is a series of\n        `<unix-octal-mode> <name> NUL <binary-digest>` entries, sorted by\n        `<name>` in the C locale ([more info][so-tree][^git-docs])\n    -   For `blob`, the raw file contents\n    -   For `tag`, the raw tag object\n\nFor more information, see [Git Objects] in the Git Book.[^git-docs]\n\nExample of `gitBlob` for the file containing the 5 bytes `Hello` (no newline):\n\n```bash\n$ printf 'blob 5\\0Hello' | sha1sum | cut -f1 -d' '\n5ab2f8a4323abafb10abb68657d9d39f1a775057\n$ printf 'Hello' | git hash-object -t blob --stdin\n5ab2f8a4323abafb10abb68657d9d39f1a775057\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/digest_set.md#gitcommit-gittree-gitblob-gittag",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-digest_set.guidelines",
+            "class": "section",
+            "title": "Guidelines",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "RECOMMENDED"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD NOT"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-digest_set.guidelines_smt",
+                "name": "statement",
+                "prose": "It is RECOMMENDED to use at least `sha256` for compatibility between\nproducers and consumers, unless a different hash algorithm is more\nconventional (e.g. `gitCommit` for git).\n\nConsumers MUST only accept algorithms that they consider secure and MUST\nignore unrecognized or unaccepted algorithms. For example, most\napplications SHOULD NOT accept \"md5\" because it lacks collision resistance.\n\nTwo DigestSets SHOULD be considered matching if ANY acceptable field\nmatches.\n\n**New algorithms MUST document how the value is encoded, e.g. URL-safe base64,\nlowercase hex, etc.**"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/digest_set.md#guidelines",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-digest_set.use-cases-for-non-cryptographic-immutable-digests",
+            "class": "section",
+            "title": "Use cases for non-cryptographic, immutable, digests",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-digest_set.use-cases-for-non-cryptographic-immutable-digests_smt",
+                "name": "statement",
+                "prose": "While cryptographic digests are the strongly recommended immutable identifier,\nusers might have need to refer to an artifact by some other means. For example,\nit might be technically infeasible to compute a digest over the content, or\nthe user might interact with the content through an interface that doesn't\nexpose them to the entirety of the content.\n\nIn these situations, users MAY use a non-cryptographic identifier in a DigestSet\nso long as the risk of the object being mutated is acceptable for the\napplication.\n\nOne concrete example of where a non-cryptographic hash can be useful is when\nreferring to Virtual Machine images. Often these images are very large\n(impractical to run a cryptographic hash over) and users often interact with\nthem via APIs that the platform provides that don't involve the user having\ncomplete custody of the content. Platforms like AWS and GCP provide 'ids' for\nusers to use when referring to these images. A user may say something like\n\"create an instance with image 123\". In that case the user doesn't actually have\nthe bits that correspond to 'image 123' so they cannot digest it themselves. And\nby the time the image has started it can be difficult, if not impossible, to\ndigest the original content that was used to boot the instance.\n\nThese IDs can often be treated as immutable and may be perfectly suited to users\nthreat profiles. Allowing DigestSets to use these types of identifiers allows\nproviders to make statements about the content of these VM images using the\nidentifiers their users have ready access to.\n\nIn addition, using an ID like this does not preclude including a cryptographic\nhash in the DigestSet as well. If possible including both may provide the most\nflexibility for the user's various use cases.\n\nPer the specification [guidelines](#guidelines), the value encoding for\nnon-cryptographic digests is identifier-specific. See the `subject` [field\ndetails](statement.md#fields) for Statement `subject`-specific requirements."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/digest_set.md#use-cases-for-non-cryptographic-immutable-digests",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-digest_set.examples",
+            "class": "section",
+            "title": "Examples",
+            "parts": [
+              {
+                "id": "attestation-digest_set.examples_smt",
+                "name": "statement",
+                "prose": "-   `{\"sha256\": \"abcd\", \"sha512\": \"1234\"}` matches `{\"sha256\": \"abcd\"}`\n-   `{\"sha256\": \"abcd\"}` does not match `{\"sha256\": \"fedb\", \"sha512\": \"abcd\"}`\n-   `{\"somecoolhash\": \"abcd\"}` uses a non-predefined algorithm\n-   `{\"arn\": \"arn:aws:ec2:region:123:image/ami-123abcd\"}` for a non-cryptographic VM image digest using an Amazon Resource Name (ARN) in the `subject` field of a Statement\n\n<!-- Add a horizontal rule to separate footnotes -->\n\n---\n\n[^git-docs]: At the time of writing (2023-03), git has no official documentation\n    of the internal object format used for hashing. The [Git Objects]\n    chapter of the Git Book is the closest thing to official documentation, but\n    it lacks many details, such as the raw tree object format. The best\n    documentation we have found are the linked Stack Overflow articles. If you\n    can find a better, more official reference, please open an issue.\n\n[Git Objects]: https://git-scm.com/book/en/v2/Git-Internals-Git-Objects\n[directory Hash1]: https://cs.opensource.google/go/x/mod/+/refs/tags/v0.5.0:sumdb/dirhash/hash.go\n[so-commit]: https://stackoverflow.com/a/37438460\n[so-tree]: https://stackoverflow.com/a/35902553\n[the NIST names]: https://csrc.nist.gov/projects/hash-functions"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/digest_set.md#examples",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "attestation-field_types",
+        "class": "document",
+        "title": "Field type specifications",
+        "parts": [
+          {
+            "id": "attestation-field_types_int",
+            "name": "overview",
+            "prose": "The in-toto Attestation Framework defines several field types that may be of\ncommon interest:\n\n-   [DigestSet]\n-   [ResourceURI]\n-   [TypeURI]\n-   [Timestamp]\n-   [ResourceDescriptor]"
+          }
+        ],
+        "controls": [
+          {
+            "id": "attestation-field_types.resourceuri",
+            "class": "section",
+            "title": "ResourceURI",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "RECOMMENDED"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-field_types.resourceuri_smt",
+                "name": "statement",
+                "prose": "Uniform Resource Identifier as specified in [RFC 3986][], used to identify\nand locate any resource, service, or software artifact.\n\n**Format:**\n\nA ResourceURI is represented as a case sensitive _string_ and MUST be case\nnormalized as per section 6.2.2.1 of RFC 3986, meaning that the scheme and\nauthority MUST be in lowercase.\n\n> SHOULD resolve to the artifact, but MAY be unresolvable. It is RECOMMENDED\n> to use [Package URL][] (`pkg:`) or [SPDX Download Location][] (e.g.\n> `git+https:`).\n\n**Example:**\n\n`\"pkg:deb/debian/stunnel@5.50-3?arch=amd64\"`."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/field_types.md#resourceuri",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-field_types.typeuri",
+            "class": "section",
+            "title": "TypeURI",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-field_types.typeuri_smt",
+                "name": "statement",
+                "prose": "Uniform Resource Identifier as specified in [RFC 3986][], used as a\ncollision-resistant type identifier.\n\n**Format:**\n\nA TypeURI is represented as a case sensitive _string_ and MUST be case\nnormalized as per section 6.2.2.1 of RFC 3986, meaning that the scheme and\nauthority MUST be in lowercase.\n\n> SHOULD resolve to a human-readable description, but MAY be unresolvable.\n> SHOULD include a version number to allow for revisions.\n>\n> TypeURIs are not registered. The natural namespacing of URIs is sufficient\n> to prevent collisions.\n\n**Example:**\n\n`\"https://in-toto.io/Statement/v1\"`."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/field_types.md#typeuri",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-field_types.timestamp",
+            "class": "section",
+            "title": "Timestamp",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-field_types.timestamp_smt",
+                "name": "statement",
+                "prose": "A point in time.\n\n**Format:**\n\nA timestamp is represented as a _string_ and MUST be in [RFC 3339][] format\nin the UTC timezone (\"Z\").\n\n**Example:**\n\n`\"1985-04-12T23:20:50.52Z\"`.\n\n[DigestSet]: digest_set.md\n[Package URL]: https://github.com/package-url/purl-spec/\n[RFC 3339]: https://tools.ietf.org/html/rfc3339\n[RFC 3986]: https://tools.ietf.org/html/rfc3986\n[ResourceDescriptor]: resource_descriptor.md\n[ResourceURI]: #resourceuri\n[SPDX Download Location]: https://spdx.github.io/spdx-spec/v2.3/package-information/#77-package-download-location-field\n[Timestamp]: #timestamp\n[TypeURI]: #typeuri"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/field_types.md#timestamp",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "attestation-predicate",
+        "class": "document",
+        "title": "Predicate layer specification",
+        "parts": [
+          {
+            "id": "attestation-predicate_int",
+            "name": "overview",
+            "prose": "The Predicate is the innermost layer of the attestation, containing arbitrary\nmetadata about the [Statement]'s `subject`."
+          }
+        ],
+        "controls": [
+          {
+            "id": "attestation-predicate.schema",
+            "class": "section",
+            "title": "Schema",
+            "parts": [
+              {
+                "id": "attestation-predicate.schema_smt",
+                "name": "statement",
+                "prose": "```jsonc\n\"predicateType\": \"<URI>\",\n\"predicate\": {\n    // arbitrary object\n}\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/predicate.md#schema",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-predicate.fields",
+            "class": "section",
+            "title": "Fields",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-predicate.fields_smt",
+                "name": "statement",
+                "prose": "A predicate has a required `predicateType` ([TypeURI]) identifying what the\npredicate means, plus an optional `predicate` [JSON] object containing\nadditional, type-dependent parameters.\n\nUsers are expected to choose an [existing predicate type] that\nfits their needs, or develop a new one if no existing one satisfies.\nNew predicate types MAY be vetted by the in-toto attestation maintainers.\n\nAdditional [parsing rules] apply.\n\n[JSON]: https://www.json.org\n[Statement]: statement.md\n[TypeURI]: field_types.md#TypeURI\n[parsing rules]: README.md#parsing-rules\n[existing predicate type]: ../predicates"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/predicate.md#fields",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "attestation-envelope",
+        "class": "document",
+        "title": "Envelope layer specification",
+        "parts": [
+          {
+            "id": "attestation-envelope_int",
+            "name": "overview",
+            "prose": "The Envelope is the outermost layer of the attestation, handling serialization\nand authentication (via digital signatures)."
+          }
+        ],
+        "controls": [
+          {
+            "id": "attestation-envelope.schema",
+            "class": "section",
+            "title": "Schema",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "RECOMMENDED"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD NOT"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-envelope.schema_smt",
+                "name": "statement",
+                "prose": "The RECOMMENDED format and protocol for Envelopes are defined per [DSSE v1.0].\nProducers MAY use other signature methods and formats that meet the [ITE-5]\nspecification:\n\n-   MUST support the inclusion of multiple signatures in a single envelope\n-   SHOULD include an authenticated payload type\n-   SHOULD avoid depending on canonicalization for security\n-   SHOULD support a hint indicating what signing key was used, i.e., a KEYID\n-   SHOULD NOT require the verifier to parse the payload before verifying\n-   SHOULD NOT require the inclusion of signing key algorithms in the signature"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/envelope.md#schema",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-envelope.alternative-envelope-schemas",
+            "class": "section",
+            "title": "Alternative Envelope schemas",
+            "parts": [
+              {
+                "id": "attestation-envelope.alternative-envelope-schemas_smt",
+                "name": "statement",
+                "prose": "-   The [Sigstore Bundle], while [supporting DSSE], is not currently [ITE-5]\n    compliant because it requires a _single signature_ in the envelope.[^1]\n-   The [COSE_Sign] structure is [ITE-5] compliant, whereas the `COSE_Sign1`\n    format that supports only one signer is NOT compliant."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/envelope.md#alternative-envelope-schemas",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-envelope.fields",
+            "class": "section",
+            "title": "Fields",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "REQUIRED"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD NOT"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-envelope.fields_smt",
+                "name": "statement",
+                "prose": "The in-toto Attestation Framework has the following general field requirements\nfor an Envelope:\n\n-   `signatures` (or equivalent) is REQUIRED and MUST be defined as an array of\n    digital signatures. The encoding of the signature bytes is determined by the\n    envelope schema.\n-   A `keyid` (or equivalent) SHOULD be included for each signing key used. The\n    envelope schema MAY nest this field within the signature array.\n-   `payload` (or equivalent) SHOULD be included and contain the in-toto\n    [Statement] that was signed.\n-   `payloadType` (or equivalent) MUST be signed along with the `payload`.\n    It MUST take the form `application/vnd.in-toto+<encoding>` to indicate\n    an in-toto [Statement] payload and its serialized `<encoding>` format.\n\nIn addition, the Envelope spec has the following specific requirements for the\nstandard [DSSE][DSSE v1.0] fields.\n\n-   `payloadType` MUST be set to `application/vnd.in-toto.<predicate>+json` or to\n    `application/vnd.in-toto+json`. This indicates that the Envelope contains\n    a JSON object with a `_type` field specifying its schema. If the\n    predicate-specific media type is used, the following requirements apply:\n    -   `<predicate>` MUST match the [predicate specification filename] without\n        the file extension.\n    -   Consumers SHOULD NOT rely upon the media type for individual attestations\n        as faithful indicators of predicate type. Consumer SHOULD only rely on the\n        `predicateType` field in the [Statement] layer.\n    -   To obtain predicate information that is authenticated, consumers MUST\n        parse the Envelope's `payload`, and verify it against its `signatures`.\n    -   The predicate version is not specified in the media type; it is handled\n        in the [Statement] layer.\n-   `payload` MUST be a base64-encoded JSON [Statement]."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/envelope.md#fields",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-envelope.file-naming-convention",
+            "class": "section",
+            "title": "File naming convention",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-envelope.file-naming-convention_smt",
+                "name": "statement",
+                "prose": "If stored in a dedicated file by itself, and not as part of a [Bundle], an\nEnvelope SHOULD use the suffix `.json`.\n\n-   For attestations intended for consumption by [in-toto-verify], an\n    Envelope containing an attestation about a particular software supply\n    chain step `<step-name>` SHOULD be named `<step-name>.json`.\n-   For other verifiers, or cases in which a step name cannot be easily\n    determined, the attestation producer and consumer MAY agree on an\n    arbitrary filename: `<env-name>.json`.\n-   If multiple Envelopes are produced for the same step by different\n    [functionaries] uniquely identified by a public key, an Envelope name\n    SHOULD include the truncated [KEYID] of the public key `<keyid[0:8]>` of\n    the signing functionary: `<step/env-name>.<keyid[0:8]>.json`."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/envelope.md#file-naming-convention",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-envelope.storage-convention",
+            "class": "section",
+            "title": "Storage convention",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD NOT"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-envelope.storage-convention_smt",
+                "name": "statement",
+                "prose": "The media type `application/vnd.in-toto.<predicate>+dsse` SHOULD\nbe used to denote an individual attestation in arbitrary storage systems.\n\n-   The `<predicate>` MUST match the [predicate specification filename]\n    without the file extension. Predicate versioning is handled in the\n    [Statement] layer.\n-   Consumers SHOULD NOT rely upon the media type for individual attestations\n    as faithful indicators of predicate type. Consumer SHOULD only rely on the\n    `predicateType` field in the [Statement] layer.\n-   To obtain predicate information that is authenticated, consumers MUST\n    parse the Envelope's `payload`, and verify it against its `signatures`."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/envelope.md#storage-convention",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-envelope.examples",
+            "class": "section",
+            "title": "Examples",
+            "parts": [
+              {
+                "id": "attestation-envelope.examples_smt",
+                "name": "statement",
+                "prose": "Example media types for single DSSE-signed attestation predicates include:\n\n-   SLSA Provenance: `application/vnd.in-toto.provenance+dsse`\n-   SPDX: `application/vnd.in-toto.spdx+dsse`\n-   VSA: `application/vnd.in-toto.vsa+dsse`\n\n[^1]: There is an [ongoing discussion](https://github.com/sigstore/sig-clients/issues/9) about supporting [DSSE Signature Extensions](https://github.com/secure-systems-lab/dsse/blob/devel/envelope.md#signature-extensions-experimental) to extend the current features of Sigstore Bundles.\n\n[Bundle]: bundle.md\n[COSE_Sign]: https://datatracker.ietf.org/doc/html/rfc8152#section-4.1\n[DSSE v1.0]: https://github.com/secure-systems-lab/dsse/blob/v1.0.2/envelope.md\n[ITE-5]: https://github.com/in-toto/ITE/tree/master/ITE/5#specification\n[KEYID]: https://github.com/in-toto/docs/blob/v1.0/in-toto-spec.md#421-key-formats\n[Sigstore Bundle]: https://docs.sigstore.dev/about/bundle/\n[Statement]: statement.md\n[in-toto-verify]: https://github.com/in-toto/in-toto#verification\n[functionaries]: https://github.com/in-toto/docs/blob/v1.0/in-toto-spec.md#212-functionaries\n[predicate specification filename]: ../predicates\n[supporting DSSE]: https://docs.sigstore.dev/about/bundle/#dsse"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/envelope.md#examples",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "attestation-bundle",
+        "class": "document",
+        "title": "Bundle layer specification",
+        "parts": [
+          {
+            "id": "attestation-bundle_int",
+            "name": "overview",
+            "prose": "An attestation Bundle is a collection of multiple attestations in a single\nfile. This allows attestations from multiple different points in the software\nsupply chain (e.g. Provenance, Code Review, Test Result, vuln scan, ...) to\nbe grouped together, allowing users to make decisions based on all available\ninformation.\n\n**NOTE**: The Bundle is not authenticated as a whole. Instead each individual\nattestation is authenticated using signature formats like [DSSE]. As such,\nan attacker might be able to delete valid attestations, replay obsolete\nattestations, and/or inject invalid or irrelevant attestations in a Bundle\nwithout being detected.\n\nOur Bundle specification aims to reduce the risks of such attacks.\nIn addition, predicates that follow the [monotonic principle] should not\nhave any issues with deletion attacks."
+          }
+        ],
+        "controls": [
+          {
+            "id": "attestation-bundle.data-structure",
+            "class": "section",
+            "title": "Data structure",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST NOT"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-bundle.data-structure_smt",
+                "name": "statement",
+                "prose": "Attestation Bundles use [JSON Lines] to store multiple attestations.\n\n-   Each attestation within a Bundle MAY have different signing keys,\n    `_type`, `subject`, and/or `predicateType`.\n-   Each line within a Bundle SHOULD be an [Envelope]. Consumers MUST ignore\n    unrecognized lines.\n-   Consumers MUST ignore attestations with unrecognized keys, types,\n    subjects, or predicates.\n-   Processing of a Bundle MUST NOT depend on the order of the attestations."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/bundle.md#data-structure",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-bundle.file-naming-convention",
+            "class": "section",
+            "title": "File naming convention",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-bundle.file-naming-convention_smt",
+                "name": "statement",
+                "prose": "Bundles SHOULD use the suffix `.intoto.jsonl`.\n\n-   A Bundle of attestations relevant for `<filename>` SHOULD be named\n    `<filename>.intoto.jsonl`.\n-   Attestations in the Bundle MAY have different subjects, but they SHOULD\n    all be relevant to that file or its dependencies."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/bundle.md#file-naming-convention",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-bundle.example",
+            "class": "section",
+            "title": "Example",
+            "parts": [
+              {
+                "id": "attestation-bundle.example_smt",
+                "name": "statement",
+                "prose": "A package named `foo-1.2.3.tar.gz` with hash `abcd` that was built from git\ncommit `1234` could have a Bundle name `foo-1.2.3.tar.gz.intoto.jsonl` with\ntwo attestations, one with subject `abcd` and one with subject `1234`."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/bundle.md#example",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-bundle.storage-convention",
+            "class": "section",
+            "title": "Storage convention",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD NOT"
+              }
+            ],
+            "parts": [
+              {
+                "id": "attestation-bundle.storage-convention_smt",
+                "name": "statement",
+                "prose": "The media type `application/vnd.in-toto.bundle` SHOULD be used to denote\na Bundle in arbitrary storage systems.\n\n-   The media type for a Bundle does not indicate an encoding since Bundles\n    MUST be encoded as JSON lines, and the encoding of each attestation\n    within the Bundle SHOULD be indicated at the [Envelope] layer.\n-   The predicate type of individual attestations within the stored Bundle\n    SHOULD NOT be indicated in the media type for the Bundle, as a bundle may\n    contain attestations with different predicate types.\n-   To obtain predicate information that is authenticated, consumers MUST\n    download and parse each line in a Bundle separately."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/bundle.md#storage-convention",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-bundle.example-use-case",
+            "class": "section",
+            "title": "Example use case",
+            "parts": [
+              {
+                "id": "attestation-bundle.example-use-case_smt",
+                "name": "statement",
+                "prose": "The Fooly app has a CI/CD system which builds the application from source,\nruns a NoVulnz vulnerability scan on the results, produces an SPDX SBOM, and\nthen deploys the app to an app store."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/bundle.md#example-use-case",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-bundle.build",
+            "class": "section",
+            "title": "Build",
+            "parts": [
+              {
+                "id": "attestation-bundle.build_smt",
+                "name": "statement",
+                "prose": "The Fooly builder builds the app (`fooly.apk` with hash `aaa...`) and\nproduces a generic [SLSA Provenance].  The Fooly builder also produces a more\ndetailed attestation that contains all the logs of the build as an in-toto\n[Statement] with `predicateType=https://fooly.app/Builder/v1`. The builder\nplaces _both_ of these signed attestations in a new file named\n`fooly.apk.intoto.jsonl`.\n\n```jsonl\n{ \"payloadType\": \"application/vnd.in-toto.provenance+json\", \"payload\": \"a...\", \"signatures\": [w...] }\n{ \"payloadType\": \"application/vnd.in-toto+json\", \"payload\": \"b...\", \"signatures\": [w...] }\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/bundle.md#build",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-bundle.vulnerability-scanning",
+            "class": "section",
+            "title": "Vulnerability scanning",
+            "parts": [
+              {
+                "id": "attestation-bundle.vulnerability-scanning_smt",
+                "name": "statement",
+                "prose": "The CI/CD system then requests a third-party vulnerability scan on\n`fooly.apk`. The vulnerability scanner doesn't use in-toto Statements but\ninstead uses their own custom `payloadType=application/vnd.novulz+cbor`,\nwhich they put in a [DSSE] envelope. This attestation indicates `fooly.apk`\nwith hash `aaa...` has 0 critical vulnerabilities and 3 medium\nvulnerabilities.\n\nThe TestResult is then appended to the contents of `fooly.apk.intoto.jsonl`\n\n```jsonl\n{ \"payloadType\": \"application/vnd.in-toto.provenance+json\", \"payload\": \"a...\", \"signatures\": [w...] }\n{ \"payloadType\": \"application/vnd.in-toto+json\", \"payload\": \"b...\", \"signatures\": [w...] }\n{ \"payloadType\": \"application/vnd.novulz+cbor\", \"payload\": \"c...\", \"signatures\": [x...] }\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/bundle.md#vulnerability-scanning",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-bundle.sbom-generation",
+            "class": "section",
+            "title": "SBOM generation",
+            "parts": [
+              {
+                "id": "attestation-bundle.sbom-generation_smt",
+                "name": "statement",
+                "prose": "The CI/CD system then generates an SPDX SBOM attestation for `fooly.apk`\nwith hash `aaa...` using an in-toto Statement with\n[`predicateType=https://spdx.dev/Document`](https://github.com/in-toto/attestation/blob/main/spec/predicates/spdx3.md)\nand appending that to the contents of `fooly.apk.intoto.jsonl`.\n\n```jsonl\n{ \"payloadType\": \"application/vnd.in-toto.provenance+json\", \"payload\": \"a...\", \"signatures\": [w...] }\n{ \"payloadType\": \"application/vnd.in-toto+json\", \"payload\": \"b...\", \"signatures\": [w...] }\n{ \"payloadType\": \"application/vnd.novulz+cbor\", \"payload\": \"c...\", \"signatures\": [x...] }\n{ \"payloadType\": \"application/vnd.in-toto.spdx+json\", \"payload\": \"d...\", \"signatures\": [y...] }\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/bundle.md#sbom-generation",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-bundle.deployment",
+            "class": "section",
+            "title": "Deployment",
+            "parts": [
+              {
+                "id": "attestation-bundle.deployment_smt",
+                "name": "statement",
+                "prose": "Just prior to deployment the CI/CD system checks `fooly.apk` with a policy\nengine (providing `fooly.apk.intoto.jsonl` as it does so) to ensure the app\nis safe to publish. The policy engine used doesn't understand\n`predicateType=https://spdx.dev/Document`, so it is ignored.\n\nSatisfied with the result CI/CD system now deploys `fooly.apk` to the app\nstore."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/bundle.md#deployment",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-bundle.attestation-publishing",
+            "class": "section",
+            "title": "Attestation publishing",
+            "parts": [
+              {
+                "id": "attestation-bundle.attestation-publishing_smt",
+                "name": "statement",
+                "prose": "Fooly Inc. wants to publish all of the accumulated attestations for evey\npublished app _except for_ the internal build attestation. The CI/CD system\nthen iterates through all the attestations, removing the attestation with\n`predicateType=https://fooly.app/Builder/v1` and publishes to their website:\n\n```jsonl\n{ \"payloadType\": \"application/vnd.in-toto+json\", \"payload\": \"a...\", \"signatures\": [w...] }\n{ \"payloadType\": \"application/vnd.novulz+cbor\", \"payload\": \"c...\", \"signatures\": [x...] }\n{ \"payloadType\": \"application/vnd.in-toto+json\", \"payload\": \"d...\", \"signatures\": [y...] }\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/bundle.md#attestation-publishing",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "attestation-bundle.viewing-bundles",
+            "class": "section",
+            "title": "Viewing bundles",
+            "parts": [
+              {
+                "id": "attestation-bundle.viewing-bundles_smt",
+                "name": "statement",
+                "prose": "Large attestations might wind up being difficult for a person to read if\nthey're serialized to a single line each.  An easy way to make it more\nlegible for people is to use the `jq` command.\n\nExample:\n\n```shell\n$ grep . ~/multiple.intoto.jsonl | jq\n{\n  \"payloadType\": \"application/vnd.in-toto+json\",\n  \"payload\": \"a...\",\n  \"signatures\": []\n}\n{\n  \"payloadType\": \"application/vnd.in-toto+json\",\n  \"payload\": \"b...\",\n  \"signatures\": []\n}\n{\n  \"payloadType\": \"application/vnd.novulz+cbor\",\n  \"payload\": \"c...\",\n  \"signatures\": []\n}\n{\n  \"payloadType\": \"application/vnd.in-toto+json\",\n  \"payload\": \"d...\",\n  \"signatures\": []\n}\n```\n\n[DSSE]: https://github.com/secure-systems-lab/dsse\n[Envelope]: envelope.md\n[JSON Lines]: https://jsonlines.org/\n[SLSA Provenance]: https://slsa.dev/provenance\n[monotonic principle]: https://github.com/in-toto/attestation/tree/main/spec/v1#parsing-rules"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/bundle.md#viewing-bundles",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

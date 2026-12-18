@@ -1,0 +1,25 @@
+{
+  "kind": "spec-markdown",
+  "uuid": "ec0f10b8-9801-5b74-a841-387577ac6861",
+  "title": "OpenVEX Specification v0.2.0 — OSCAL Catalog",
+  "version": "v0.2.0",
+  "modified": "2023-08-22",
+  "url": "https://github.com/openvex/spec/tree/7667061835da09300f913e26be10ee03c05e784d",
+  "repository": "https://github.com/openvex/spec.git",
+  "commit": "7667061835da09300f913e26be10ee03c05e784d",
+  "folder": "",
+  "path": {
+    "openvex-spec.md": "OPENVEX-SPEC.md"
+  },
+  "links": {
+    "openvex-spec.md": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md"
+  },
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "remarks": "Material: the OpenVEX Specification v0.2.0, by the OpenVEX project, from https://github.com/openvex/spec (OPENVEX-SPEC.md) at tag v0.2.0, dedicated to the public domain under CC0 1.0. Changes: converted from Markdown to OSCAL, words unchanged; a control for each section, with the BCP 14 keywords it uses as properties. Not made or endorsed by its authors.",
+  "pages": [
+    "openvex-spec"
+  ],
+  "sha256": {
+    "openvex-spec.md": "2abdc5d06f2254fea39830e23e482c65d1631e9564a259dd884559a4a21ce330"
+  }
+}

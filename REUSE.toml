@@ -146,3 +146,34 @@ path = ["sources/asyncapi-*/**", "catalogs/asyncapi-*/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["The Linux Foundation, on behalf of the AsyncAPI Initiative", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "Apache-2.0"
+
+# Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.
+[[annotations]]
+path = ["sources/cyclonedx-*/**", "catalogs/cyclonedx-*/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["sources/spdx-3/**", "catalogs/spdx-3/**", "sources/spdx-3-model/**", "catalogs/spdx-3-model/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["The Linux Foundation and its Contributors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Community-Spec-1.0 AND CC-BY-3.0"
+
+[[annotations]]
+path = ["sources/openvex/**", "catalogs/openvex/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OpenVEX Authors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["sources/in-toto/**", "catalogs/in-toto/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["The in-toto Developers", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["sources/in-toto-attestation/**", "catalogs/in-toto-attestation/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2021 in-toto Developers", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
