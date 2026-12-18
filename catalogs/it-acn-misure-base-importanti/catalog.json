@@ -1,0 +1,2884 @@
+{
+  "catalog": {
+    "uuid": "30184016-7629-5ba0-8445-5f3d06d9e3a0",
+    "metadata": {
+      "title": "ACN — Misure di sicurezza di base per i soggetti importanti (Allegato 1 alla determinazione ACN 379907/2025) — OSCAL Catalog",
+      "last-modified": "2025-12-23T00:00:00Z",
+      "version": "Allegato 1 v2",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "260acba9d8f948bb97e977ee71b7dd77cdac93ba2b74d0d42e5da81ceb8f3afb",
+          "remarks": "allegato-1.pdf"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.acn.gov.it/portale/documents/d/guest/allegato-1-v2",
+          "rel": "canonical"
+        },
+        {
+          "href": "https://www.acn.gov.it/portale/documents/d/guest/detacn_obblighi_2511-v3_signed",
+          "rel": "reference",
+          "text": "Determinazione del Direttore Generale dell'ACN n. 379907/2025"
+        }
+      ],
+      "remarks": "Allegato 1 of the determination of the Director General of the Agenzia per la cybersicurezza nazionale n. 379907/2025, adopted under articles 31, 40(5)(l) and 42(1)(c) of D.Lgs. 138/2024, as ACN publishes it at https://www.acn.gov.it/portale/documents/d/guest/allegato-1-v2. Official acts of a public administration have no copyright (art. 5, L. 633/1941). Converted from the PDF to OSCAL word for word; the page frame, the title at the top and the numbers of the footnotes in the text are left out, the footnotes are kept apart. Not legal advice; not made or endorsed by ACN."
+    },
+    "groups": [
+      {
+        "id": "acn-importanti-1",
+        "class": "function",
+        "title": "GOVERNO (GOVERN)",
+        "props": [
+          {
+            "name": "label",
+            "value": "1"
+          }
+        ],
+        "groups": [
+          {
+            "id": "acn-importanti-gv.oc",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.1"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-gv.oc-04",
+                "class": "measure",
+                "title": "GV.OC-04",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1.1.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-gv.oc-04_smt",
+                    "name": "statement",
+                    "prose": "Gli obiettivi, le capacità e i servizi critici dai quali gli stakeholder dipendono o che si aspettano dall'organizzazione sono compresi e comunicati.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-gv.oc-04_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "È mantenuto un elenco aggiornato dei sistemi informativi e di rete rilevanti."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Contesto organizzativo (GV.OC)",
+            "parts": [
+              {
+                "id": "acn-importanti-gv.oc_ovw",
+                "name": "overview",
+                "prose": "Il contesto – missione, aspettative degli stakeholder, dipendenze e requisiti legali, normativi e contrattuali – che influisce sulle decisioni di gestione del rischio di cybersecurity dell'organizzazione è compreso."
+              }
+            ]
+          },
+          {
+            "id": "acn-importanti-gv.rm",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.2"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-gv.rm-03",
+                "class": "measure",
+                "title": "GV.RM-03",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1.2.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-gv.rm-03_smt",
+                    "name": "statement",
+                    "prose": "Le attività e gli esiti della gestione del rischio di cybersecurity sono parte integrante dei processi di gestione del rischio dell'organizzazione.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-gv.rm-03_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Nell'ambito dei processi di gestione del rischio del soggetto NIS e nel rispetto delle politiche di cui alla misura GV.PO-01, è definito, attuato, aggiornato e documentato un piano di gestione dei rischi per la sicurezza informatica per identificare, analizzare, valutare, trattare e monitorare i rischi."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Strategia di gestione del rischio (GV.RM)",
+            "parts": [
+              {
+                "id": "acn-importanti-gv.rm_ovw",
+                "name": "overview",
+                "prose": "Le priorità, i vincoli, le dichiarazioni sulla tolleranza e la propensione al rischio, e le assunzioni dell'organizzazione sono stabilite, comunicate e utilizzate per supportare le decisioni sul rischio operativo."
+              }
+            ]
+          },
+          {
+            "id": "acn-importanti-gv.rr",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.3"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-gv.rr-02",
+                "class": "measure",
+                "title": "GV.RR-02",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1.3.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-gv.rr-02_smt",
+                    "name": "statement",
+                    "prose": "I ruoli, le responsabilità e i correlati poteri relativi alla gestione del rischio di cybersecurity sono stabiliti, comunicati, compresi e applicati.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-gv.rr-02_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "È definita, approvata dagli organi di amministrazione e direttivi, e resa nota alle articolazioni competenti del soggetto NIS, l'organizzazione per la sicurezza informatica e ne sono stabiliti ruoli e responsabilità."
+                      },
+                      {
+                        "id": "acn-importanti-gv.rr-02_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "È mantenuto un elenco aggiornato del personale dell'organizzazione di cui al punto 1 avente specifici ruoli e responsabilità ed è reso noto alle articolazioni competenti del soggetto NIS."
+                      },
+                      {
+                        "id": "acn-importanti-gv.rr-02_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "All’interno dell’organizzazione per la sicurezza informatica di cui al punto 1, sono inclusi il punto di contatto e il suo sostituto, il referente CSIRT e gli eventuali suoi sostituti, di cui alla determinazione adottata ai sensi dell’articolo 7, comma 6 del decreto NIS."
+                      },
+                      {
+                        "id": "acn-importanti-gv.rr-02_smt.4",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4."
+                          }
+                        ],
+                        "prose": "I ruoli e le responsabilità di cui al punto 1 sono riesaminati e, se opportuno, aggiornati periodicamente e comunque almeno ogni due anni, nonché qualora si verifichino incidenti significativi, variazioni organizzative o mutamenti dell’esposizione alle minacce e ai relativi rischi."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-gv.rr-04",
+                "class": "measure",
+                "title": "GV.RR-04",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1.3.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-gv.rr-04_smt",
+                    "name": "statement",
+                    "prose": "La cybersecurity è incluso nelle pratiche delle risorse umane.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-gv.rr-04_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Per almeno i sistemi informativi e di rete rilevanti, il personale autorizzato ad accedervi è individuato previa valutazione dell’esperienza, capacità e affidabilità e deve fornire idonea garanzia del pieno rispetto della normativa in materia di sicurezza informatica."
+                      },
+                      {
+                        "id": "acn-importanti-gv.rr-04_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Gli amministratori di sistema dei sistemi informativi e di rete sono individuati previa valutazione dell’esperienza, capacità e affidabilità e devono fornire idonea garanzia del pieno rispetto della normativa in materia di sicurezza informatica."
+                      },
+                      {
+                        "id": "acn-importanti-gv.rr-04_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "Nel rispetto delle politiche di cui alla misura GV.PO-01, sono adottate e documentate le procedure in relazione ai punti 1 e 2."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Ruoli, responsabilità e correlati poteri (GV.RR)",
+            "parts": [
+              {
+                "id": "acn-importanti-gv.rr_ovw",
+                "name": "overview",
+                "prose": "Sono stabiliti e comunicati i ruoli, le responsabilità e i correlati poteri in materia di cybersecurity per promuovere l'accountability, la valutazione delle prestazioni e il miglioramento continuo."
+              }
+            ]
+          },
+          {
+            "id": "acn-importanti-gv.po",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.4"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-gv.po-01",
+                "class": "measure",
+                "title": "GV.PO-01",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1.4.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-gv.po-01_smt",
+                    "name": "statement",
+                    "prose": "La politica per la gestione del rischio di cybersecurity è stabilita in base al contesto organizzativo, alla strategia di cybersecurity e alle priorità, ed è comunicata e applicata.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-gv.po-01_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Sono adottate e documentate politiche di sicurezza informatica per almeno i seguenti ambiti:",
+                        "parts": [
+                          {
+                            "id": "acn-importanti-gv.po-01_smt.1.a",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "a)"
+                              }
+                            ],
+                            "prose": "gestione del rischio;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.po-01_smt.1.b",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "b)"
+                              }
+                            ],
+                            "prose": "ruoli e responsabilità;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.po-01_smt.1.c",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "c)"
+                              }
+                            ],
+                            "prose": "affidabilità delle risorse umane;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.po-01_smt.1.d",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "d)"
+                              }
+                            ],
+                            "prose": "conformità e audit di sicurezza;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.po-01_smt.1.e",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "e)"
+                              }
+                            ],
+                            "prose": "gestione dei rischi per la sicurezza informatica della catena di approvvigionamento;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.po-01_smt.1.f",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "f)"
+                              }
+                            ],
+                            "prose": "gestione degli asset;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.po-01_smt.1.g",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "g)"
+                              }
+                            ],
+                            "prose": "gestione delle vulnerabilità;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.po-01_smt.1.h",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "h)"
+                              }
+                            ],
+                            "prose": "continuità operativa, ripristino in caso di disastro e gestione delle crisi informatiche;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.po-01_smt.1.i",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "i)"
+                              }
+                            ],
+                            "prose": "gestione dell'autenticazione, delle identità digitali e del controllo accessi;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.po-01_smt.1.j",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "j)"
+                              }
+                            ],
+                            "prose": "sicurezza fisica;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.po-01_smt.1.k",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "k)"
+                              }
+                            ],
+                            "prose": "formazione del personale e consapevolezza;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.po-01_smt.1.l",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "l)"
+                              }
+                            ],
+                            "prose": "sicurezza dei dati;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.po-01_smt.1.m",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "m)"
+                              }
+                            ],
+                            "prose": "sviluppo, configurazione, manutenzione e dismissione dei sistemi informativi e di rete;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.po-01_smt.1.n",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "n)"
+                              }
+                            ],
+                            "prose": "protezione delle reti e delle comunicazioni;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.po-01_smt.1.o",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "o)"
+                              }
+                            ],
+                            "prose": "monitoraggio degli eventi di sicurezza;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.po-01_smt.1.p",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "p)"
+                              }
+                            ],
+                            "prose": "risposta agli incidenti e ripristino."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "acn-importanti-gv.po-01_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Per gli ambiti di cui al punto 1 sono incluse almeno le politiche in relazione ai requisiti indicati nella tabella 1 in appendice al presente allegato."
+                      },
+                      {
+                        "id": "acn-importanti-gv.po-01_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "Le politiche di cui al punto 1 sono approvate dagli organi di amministrazione e direttivi e rese note alle articolazioni competenti del soggetto NIS tenuto anche conto della necessità di conoscere (need to know)."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-gv.po-02",
+                "class": "measure",
+                "title": "GV.PO-02",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1.4.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-gv.po-02_smt",
+                    "name": "statement",
+                    "prose": "La politica per la gestione del rischio di cybersecurity è revisionata, aggiornata, comunicata e applicata per riflettere i cambiamenti nei requisiti, nelle minacce, nella tecnologia e nella missione dell'organizzazione.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-gv.po-02_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Le politiche di cui alla misura GV.PO-01 sono riesaminate e, se opportuno, aggiornate periodicamente e comunque almeno con cadenza annuale, nonché qualora si verifichino evoluzioni del contesto normativo in materia di sicurezza informatica, incidenti significativi, variazioni organizzative o mutamenti dell’esposizione alle minacce e ai relativi rischi."
+                      },
+                      {
+                        "id": "acn-importanti-gv.po-02_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Ai fini del riesame di cui al punto 1, è verificata almeno la conformità delle politiche di cui alla misura GV.PO-01 alla normativa in materia di sicurezza informatica."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Politica (GV.PO)",
+            "parts": [
+              {
+                "id": "acn-importanti-gv.po_ovw",
+                "name": "overview",
+                "prose": "La politica di cybersecurity dell'organizzazione è stabilita, comunicata e applicata."
+              }
+            ]
+          },
+          {
+            "id": "acn-importanti-gv.sc",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.5"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-gv.sc-01",
+                "class": "measure",
+                "title": "GV.SC-01",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1.5.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-gv.sc-01_smt",
+                    "name": "statement",
+                    "prose": "Sono stabiliti e accettati dagli stakeholder dell'organizzazione il programma, la strategia, obiettivi, politiche e processi di gestione del rischio di cybersecurity della catena di approvvigionamento.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-gv.sc-01_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "In merito all’affidamento di forniture con potenziali impatti sulla sicurezza dei sistemi informativi e di rete, anche mediante ricorso agli strumenti delle centrali di committenza di cui all’allegato I.1, articolo 1, comma 1, lettera i), del decreto legislativo 31 marzo 2023, n. 36, sono previsti:",
+                        "parts": [
+                          {
+                            "id": "acn-importanti-gv.sc-01_smt.1.a",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "a)"
+                              }
+                            ],
+                            "prose": "il coinvolgimento dell’organizzazione per la sicurezza informatica di cui alla misura GV.RR-02 nella definizione ed esecuzione dei processi di approvvigionamento a partire dalla fase di identificazione e progettazione della fornitura;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.sc-01_smt.1.b",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "b)"
+                              }
+                            ],
+                            "prose": "in accordo agli esiti della valutazione del rischio associato alla fornitura di cui alla misura GV.SC-07, la definizione di requisiti di sicurezza sulla fornitura coerenti con le misure di sicurezza applicate dal soggetto NIS ai sistemi informativi e di rete."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-gv.sc-02",
+                "class": "measure",
+                "title": "GV.SC-02",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1.5.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-gv.sc-02_smt",
+                    "name": "statement",
+                    "prose": "I ruoli e le responsabilità in materia di cybersecurity per fornitori, clienti e partner sono stabiliti, comunicati e coordinati internamente ed esternamente.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-gv.sc-02_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Nell'ambito dell'organizzazione per la sicurezza informatica di cui alla misura GV.RR-02, sono definiti e resi noti alle articolazioni competenti del soggetto NIS gli eventuali ruoli e responsabilità in materia di sicurezza informatica assegnati al personale delle terze parti."
+                      },
+                      {
+                        "id": "acn-importanti-gv.sc-02_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Il personale di cui al punto 1 avente specifici ruoli e responsabilità è incluso nell’elenco di cui al punto 2 della misura GV.RR-02."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-gv.sc-04",
+                "class": "measure",
+                "title": "GV.SC-04",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1.5.3"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-gv.sc-04_smt",
+                    "name": "statement",
+                    "prose": "I fornitori sono noti e prioritizzati in base alla criticità.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-gv.sc-04_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "È mantenuto un inventario aggiornato dei fornitori delle forniture con potenziali impatti sulla sicurezza dei sistemi informativi e di rete, che comprende almeno:",
+                        "parts": [
+                          {
+                            "id": "acn-importanti-gv.sc-04_smt.1.a",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "a)"
+                              }
+                            ],
+                            "prose": "gli estremi di contatto del referente della fornitura;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.sc-04_smt.1.b",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "b)"
+                              }
+                            ],
+                            "prose": "la tipologia di fornitura."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-gv.sc-05",
+                "class": "measure",
+                "title": "GV.SC-05",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1.5.4"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-gv.sc-05_smt",
+                    "name": "statement",
+                    "prose": "I requisiti per affrontare i rischi di cybersecurity nella catena di approvvigionamento sono stabiliti, prioritizzati e integrati nei contratti e in altri tipi di accordi con i fornitori e altre terze parti rilevanti.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-gv.sc-05_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Fatte salve motivate e documentate ragioni normative o tecniche, i requisiti di sicurezza di cui alla misura GV.SC-01, punto 1, lettera b) sono inseriti nelle richieste di offerta, bandi di gara, contratti, accordi e convenzioni relativi alle forniture con potenziali impatti sulla sicurezza dei sistemi informativi e di rete."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-gv.sc-07",
+                "class": "measure",
+                "title": "GV.SC-07",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1.5.5"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-gv.sc-07_smt",
+                    "name": "statement",
+                    "prose": "I rischi posti da un fornitore, dai suoi prodotti e servizi e da altre terze parti sono compresi, registrati, prioritizzati, valutati, trattati e monitorati nel corso della relazione.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-gv.sc-07_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Nell’ambito della valutazione del rischio di cui alla misura ID.RA-05, è valutato e documentato il rischio associato alle forniture. A tal fine, sono valutati almeno:",
+                        "parts": [
+                          {
+                            "id": "acn-importanti-gv.sc-07_smt.1.a",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "a)"
+                              }
+                            ],
+                            "prose": "il livello di accesso del fornitore ai sistemi informativi e di rete del soggetto NIS;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.sc-07_smt.1.b",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "b)"
+                              }
+                            ],
+                            "prose": "l'accesso del fornitore alla proprietà intellettuale e ai dati anche sulla base della loro criticità;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.sc-07_smt.1.c",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "c)"
+                              }
+                            ],
+                            "prose": "l'impatto di una grave interruzione della fornitura;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.sc-07_smt.1.d",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "d)"
+                              }
+                            ],
+                            "prose": "i tempi e i costi di ripristino in caso di indisponibilità dei servizi;"
+                          },
+                          {
+                            "id": "acn-importanti-gv.sc-07_smt.1.e",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "e)"
+                              }
+                            ],
+                            "prose": "i ruoli e le responsabilità del fornitore nel governo dei sistemi informativi e di rete."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "acn-importanti-gv.sc-07_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "È verificata periodicamente e documentata la conformità delle forniture ai requisiti di cui alla misura GV.SC-05."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Gestione del rischio di cybersecurity della catena di approvvigionamento (GV.SC)",
+            "parts": [
+              {
+                "id": "acn-importanti-gv.sc_ovw",
+                "name": "overview",
+                "prose": "I processi di gestione del rischio di cybersecurity della catena di approvvigionamento sono identificati, stabiliti, gestiti, monitorati e migliorati dagli stakeholder dell'organizzazione."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "acn-importanti-2",
+        "class": "function",
+        "title": "IDENTIFICAZIONE (IDENTIFY)",
+        "props": [
+          {
+            "name": "label",
+            "value": "2"
+          }
+        ],
+        "groups": [
+          {
+            "id": "acn-importanti-id.am",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.1"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-id.am-01",
+                "class": "measure",
+                "title": "ID.AM-01",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2.1.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-id.am-01_smt",
+                    "name": "statement",
+                    "prose": "Sono mantenuti gli inventari dell'hardware gestito dall'organizzazione.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-id.am-01_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "È mantenuto un inventario aggiornato degli apparati fisici (hardware) che compongono i sistemi informativi e di rete, ivi inclusi i dispositivi IT, IoT, OT e mobili, approvati da attori interni al soggetto NIS."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-id.am-02",
+                "class": "measure",
+                "title": "ID.AM-02",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2.1.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-id.am-02_smt",
+                    "name": "statement",
+                    "prose": "Sono mantenuti gli inventari del software, dei servizi e dei sistemi gestiti dall'organizzazione.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-id.am-02_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "È mantenuto un inventario aggiornato dei servizi, dei sistemi e delle applicazioni software che compongono i sistemi informativi e di rete, ivi incluse le applicazioni commerciali, open-source e custom, anche accessibili tramite API, approvati da attori interni al soggetto NIS."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-id.am-04",
+                "class": "measure",
+                "title": "ID.AM-04",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2.1.3"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-id.am-04_smt",
+                    "name": "statement",
+                    "prose": "Sono mantenuti gli inventari dei servizi erogati dai fornitori.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-id.am-04_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "È mantenuto un inventario aggiornato dei servizi informatici erogati dai fornitori, ivi inclusi i servizi cloud."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Gestione degli asset (ID.AM)",
+            "parts": [
+              {
+                "id": "acn-importanti-id.am_ovw",
+                "name": "overview",
+                "prose": "Gli asset (ad esempio, dati, hardware, software, sistemi, infrastrutture, servizi, persone) che consentono all'organizzazione di raggiungere gli obiettivi di business sono identificati e gestiti in coerenza con la loro importanza rispetto agli obiettivi organizzativi e alla strategia sul rischio dell'organizzazione."
+              }
+            ]
+          },
+          {
+            "id": "acn-importanti-id.ra",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.2"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-id.ra-01",
+                "class": "measure",
+                "title": "ID.RA-01",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2.2.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-id.ra-01_smt",
+                    "name": "statement",
+                    "prose": "Le vulnerabilità negli asset sono identificate, confermate e registrate.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-id.ra-01_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Le informazioni di cui al punto 1 della misura ID.RA-08 sono utilizzate per identificare eventuali vulnerabilità sui i sistemi informativi e di rete."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-id.ra-05",
+                "class": "measure",
+                "title": "ID.RA-05",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2.2.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-id.ra-05_smt",
+                    "name": "statement",
+                    "prose": "Minacce, vulnerabilità, probabilità e impatti sono utilizzati per comprendere il rischio inerente e per informare la prioritizzazione della risposta al rischio.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-id.ra-05_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "In accordo al piano di gestione dei rischi per la sicurezza informatica di cui alla misura GV.RM-03, è eseguita e documentata la valutazione del rischio posto alla sicurezza dei sistemi informativi e di rete, anche con riferimento alle eventuali dipendenze da fornitori e partner terzi, che comprende almeno:",
+                        "parts": [
+                          {
+                            "id": "acn-importanti-id.ra-05_smt.1.a",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "a)"
+                              }
+                            ],
+                            "prose": "l’identificazione del rischio;"
+                          },
+                          {
+                            "id": "acn-importanti-id.ra-05_smt.1.b",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "b)"
+                              }
+                            ],
+                            "prose": "l’analisi del rischio;"
+                          },
+                          {
+                            "id": "acn-importanti-id.ra-05_smt.1.c",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "c)"
+                              }
+                            ],
+                            "prose": "la ponderazione del rischio."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "acn-importanti-id.ra-05_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "La valutazione del rischio di cui al punto 1 è eseguita a intervalli pianificati e comunque almeno ogni due anni, nonché qualora si verifichino incidenti significativi, variazioni organizzative o mutamenti dell’esposizione alle minacce e ai relativi rischi."
+                      },
+                      {
+                        "id": "acn-importanti-id.ra-05_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "La valutazione del rischio cui al punto 1 è approvata dagli organi di amministrazione e direttivi."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-id.ra-06",
+                "class": "measure",
+                "title": "ID.RA-06",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2.2.3"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-id.ra-06_smt",
+                    "name": "statement",
+                    "prose": "Le risposte al rischio sono scelte, prioritizzate, pianificate, monitorate e comunicate.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-id.ra-06_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "È definito, documentato, eseguito e monitorato un piano di trattamento dei rischi per la sicurezza informatica che comprende almeno:",
+                        "parts": [
+                          {
+                            "id": "acn-importanti-id.ra-06_smt.1.a",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "a)"
+                              }
+                            ],
+                            "prose": "le opzioni di trattamento e le misure da attuare in merito al trattamento di ciascun rischio individuato e le relative priorità;"
+                          },
+                          {
+                            "id": "acn-importanti-id.ra-06_smt.1.b",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "b)"
+                              }
+                            ],
+                            "prose": "le articolazioni competenti per l'attuazione delle misure di trattamento dei rischi e le tempistiche per tale attuazione;"
+                          },
+                          {
+                            "id": "acn-importanti-id.ra-06_smt.1.c",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "c)"
+                              }
+                            ],
+                            "prose": "la descrizione e le ragioni che giustificano l'accettazione di eventuali rischi residui al trattamento."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "acn-importanti-id.ra-06_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Qualora per motivate e documentate ragioni normative o tecniche non siano attuati i requisiti di cui alla tabella 2 in appendice al presente allegato, sono adottate, ove applicabile, misure di mitigazione compensative e il piano di cui al punto 1 include la descrizione di tali misure e dell’eventuale rischio residuo."
+                      },
+                      {
+                        "id": "acn-importanti-id.ra-06_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "Il piano di cui al punto 1, ivi compresa l’accettazione di eventuali rischi residui, è approvato dagli organi di amministrazione e direttivi."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-id.ra-08",
+                "class": "measure",
+                "title": "ID.RA-08",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2.2.4"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-id.ra-08_smt",
+                    "name": "statement",
+                    "prose": "Sono stabiliti processi per la ricezione, l'analisi e la risposta alle divulgazioni di vulnerabilità.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-id.ra-08_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Sono monitorati almeno i canali di comunicazione del CSIRT Italia, nonché di eventuali CERT e Information Sharing & Analysis Centre (ISAC) settoriali, al fine di acquisire, analizzare e rispondere alle informazioni sulle vulnerabilità."
+                      },
+                      {
+                        "id": "acn-importanti-id.ra-08_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Le vulnerabilità, ivi comprese quelle identificate ai sensi della misura ID.RA-01, sono prontamente risolte attraverso aggiornamenti di sicurezza o misure di mitigazione, ove disponibili, ovvero accettando e documentando il rischio in accordo al piano di trattamento dei rischi di cui alla misura ID.RA-06."
+                      },
+                      {
+                        "id": "acn-importanti-id.ra-08_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "È definito, attuato, aggiornato e documentato un piano di gestione delle vulnerabilità che comprende almeno:",
+                        "parts": [
+                          {
+                            "id": "acn-importanti-id.ra-08_smt.3.a",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "a)"
+                              }
+                            ],
+                            "prose": "le modalità per l'identificazione delle vulnerabilità di cui alla misura ID.RA-01 e la relativa pianificazione delle attività;"
+                          },
+                          {
+                            "id": "acn-importanti-id.ra-08_smt.3.b",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "b)"
+                              }
+                            ],
+                            "prose": "le modalità per monitorare, ricevere, analizzare e rispondere alle informazioni sulle vulnerabilità;"
+                          },
+                          {
+                            "id": "acn-importanti-id.ra-08_smt.3.c",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "c)"
+                              }
+                            ],
+                            "prose": "le procedure, i ruoli, le responsabilità per lo svolgimento delle attività di cui alle lettere"
+                          },
+                          {
+                            "id": "acn-importanti-id.ra-08_smt.3.a",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "a)"
+                              }
+                            ],
+                            "prose": "e b)."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "acn-importanti-id.ra-08_smt.4",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4."
+                          }
+                        ],
+                        "prose": "Il piano di cui al punto 3 è approvato dagli organi di amministrazione e direttivi."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Valutazione del rischio (Risk Assessment) (ID.RA)",
+            "parts": [
+              {
+                "id": "acn-importanti-id.ra_ovw",
+                "name": "overview",
+                "prose": "È compreso il rischio di cybersecurity al quale l'organizzazione, gli asset e le persone sono esposti."
+              }
+            ]
+          },
+          {
+            "id": "acn-importanti-id.im",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.3"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-id.im-01",
+                "class": "measure",
+                "title": "ID.IM-01",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2.3.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-id.im-01_smt",
+                    "name": "statement",
+                    "prose": "Sono identificati miglioramenti in esito alle valutazioni.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-id.im-01_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "In accordo agli esiti del riesame di cui al punto 1 della misura GV.PO-02, è definito, attuato, documentato e approvato dagli organi di amministrazioni e direttivi un piano di adeguamento che identifichi gli interventi necessari ad assicurare l’attuazione delle politiche di sicurezza."
+                      },
+                      {
+                        "id": "acn-importanti-id.im-01_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Gli organi di amministrazione e direttivi sono informati mediante apposite relazioni periodiche sugli esiti dei piani di cui al punto 1."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-id.im-04",
+                "class": "measure",
+                "title": "ID.IM-04",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2.3.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-id.im-04_smt",
+                    "name": "statement",
+                    "prose": "I piani di risposta agli incidenti e gli altri piani di cybersecurity che impattano le operazioni sono stabiliti, comunicati, mantenuti e migliorati.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-id.im-04_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Per almeno i sistemi informativi e di rete rilevanti è definito, attuato, aggiornato e documentato un piano di continuità operativa, che comprende almeno:",
+                        "parts": [
+                          {
+                            "id": "acn-importanti-id.im-04_smt.1.a",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "a)"
+                              }
+                            ],
+                            "prose": "le finalità, ivi incluse le esigenze di continuità operativa, e l'ambito di applicazione;"
+                          },
+                          {
+                            "id": "acn-importanti-id.im-04_smt.1.b",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "b)"
+                              }
+                            ],
+                            "prose": "i ruoli e le responsabilità;"
+                          },
+                          {
+                            "id": "acn-importanti-id.im-04_smt.1.c",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "c)"
+                              }
+                            ],
+                            "prose": "i contatti principali e i canali di comunicazione (interni ed esterni);"
+                          },
+                          {
+                            "id": "acn-importanti-id.im-04_smt.1.d",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "d)"
+                              }
+                            ],
+                            "prose": "le condizioni per l'attivazione e la disattivazione del piano;"
+                          },
+                          {
+                            "id": "acn-importanti-id.im-04_smt.1.e",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "e)"
+                              }
+                            ],
+                            "prose": "le risorse necessarie, ivi compresi i backup e le ridondanze."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "acn-importanti-id.im-04_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Per almeno i sistemi informativi e di rete rilevanti è definito, attuato, aggiornato e documentato un piano di ripristino in caso di disastro, che comprende almeno:",
+                        "parts": [
+                          {
+                            "id": "acn-importanti-id.im-04_smt.2.a",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "a)"
+                              }
+                            ],
+                            "prose": "le finalità, ivi incluse le esigenze di ripristino in caso di disastro, e l'ambito di applicazione;"
+                          },
+                          {
+                            "id": "acn-importanti-id.im-04_smt.2.b",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "b)"
+                              }
+                            ],
+                            "prose": "i ruoli e le responsabilità;"
+                          },
+                          {
+                            "id": "acn-importanti-id.im-04_smt.2.c",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "c)"
+                              }
+                            ],
+                            "prose": "i contatti principali e i canali di comunicazione (interni ed esterni);"
+                          },
+                          {
+                            "id": "acn-importanti-id.im-04_smt.2.d",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "d)"
+                              }
+                            ],
+                            "prose": "le condizioni per l'attivazione e la disattivazione del piano;"
+                          },
+                          {
+                            "id": "acn-importanti-id.im-04_smt.2.e",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "e)"
+                              }
+                            ],
+                            "prose": "le risorse necessarie, ivi compresi i backup e le ridondanze;"
+                          },
+                          {
+                            "id": "acn-importanti-id.im-04_smt.2.f",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "f)"
+                              }
+                            ],
+                            "prose": "l'ordine di ripristino delle operazioni;"
+                          },
+                          {
+                            "id": "acn-importanti-id.im-04_smt.2.g",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "g)"
+                              }
+                            ],
+                            "prose": "le procedure di ripristino per operazioni specifiche, compresi gli obiettivi di ripristino."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "acn-importanti-id.im-04_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "Per almeno i sistemi informativi e di rete rilevanti è definito, attuato, aggiornato e documentato un piano per la gestione delle crisi informatiche che comprende almeno:",
+                        "parts": [
+                          {
+                            "id": "acn-importanti-id.im-04_smt.3.a",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "a)"
+                              }
+                            ],
+                            "prose": "i ruoli e le responsabilità del personale e, se opportuno, dei fornitori, specificando l'assegnazione dei ruoli in situazioni di crisi, comprese le procedure specifiche da seguire;"
+                          },
+                          {
+                            "id": "acn-importanti-id.im-04_smt.3.b",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "b)"
+                              }
+                            ],
+                            "prose": "le modalità di comunicazione tra i soggetti e le autorità competenti."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "acn-importanti-id.im-04_smt.4",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4."
+                          }
+                        ],
+                        "prose": "I piani di cui ai punti 1, 2 e 3 sono approvati dagli organi di amministrazione e direttivi."
+                      },
+                      {
+                        "id": "acn-importanti-id.im-04_smt.5",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "5."
+                          }
+                        ],
+                        "prose": "I piani di cui ai punti 1, 2 e 3 sono riesaminati e, se opportuno, aggiornati periodicamente e comunque almeno ogni due anni, nonché qualora si verifichino incidenti significativi o mutamenti dell’esposizione alle minacce e ai relativi rischi."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Miglioramento (ID.IM)",
+            "parts": [
+              {
+                "id": "acn-importanti-id.im_ovw",
+                "name": "overview",
+                "prose": "I miglioramenti ai processi, alle procedure e alle attività di gestione del rischio di cybersecurity dell'organizzazione sono identificati in tutte le funzioni del framework."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "acn-importanti-3",
+        "class": "function",
+        "title": "PROTEZIONE (PROTECT)",
+        "props": [
+          {
+            "name": "label",
+            "value": "3"
+          }
+        ],
+        "groups": [
+          {
+            "id": "acn-importanti-pr.aa",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.1"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-pr.aa-01",
+                "class": "measure",
+                "title": "PR.AA-01",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.1.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-pr.aa-01_smt",
+                    "name": "statement",
+                    "prose": "Le identità e le credenziali degli utenti, dei servizi e dell'hardware autorizzati sono gestite dall'organizzazione.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-pr.aa-01_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Tutte le utenze, ivi incluse quelle con privilegi amministrativi e quelle utilizzate per l’accesso remoto, sono censite, approvate da attori interni al soggetto NIS e, fatte salve motivate e documentate ragioni tecniche, in accordo agli esiti della valutazione del rischio di cui alla misura ID.RA-05, sono individuali per gli utenti."
+                      },
+                      {
+                        "id": "acn-importanti-pr.aa-01_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Le credenziali (ad esempio nome utente e password) relative alle utenze sono robuste e aggiornate in accordo agli esiti della valutazione del rischio di cui alla misura ID.RA-05."
+                      },
+                      {
+                        "id": "acn-importanti-pr.aa-01_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "Per almeno i sistemi informativi e di rete rilevanti, sono verificate periodicamente le utenze e le relative autorizzazioni, aggiornandole/revocandole in caso di variazioni (ad esempio trasferimento o cessazione di personale)."
+                      },
+                      {
+                        "id": "acn-importanti-pr.aa-01_smt.4",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4."
+                          }
+                        ],
+                        "prose": "Nel rispetto delle politiche di cui alla misura GV.PO-01, sono adottate e documentate le procedure in relazione ai punti 1, 2 e 3."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-pr.aa-03",
+                "class": "measure",
+                "title": "PR.AA-03",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.1.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-pr.aa-03_smt",
+                    "name": "statement",
+                    "prose": "Utenti, servizi e hardware sono autenticati.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-pr.aa-03_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Le modalità di autenticazione delle utenze per accedere ai sistemi informativi e di rete sono commisurate al rischio. A tal fine sono valutati almeno i rischi connessi:",
+                        "parts": [
+                          {
+                            "id": "acn-importanti-pr.aa-03_smt.1.a",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "a)"
+                              }
+                            ],
+                            "prose": "ai privilegi delle utenze;"
+                          },
+                          {
+                            "id": "acn-importanti-pr.aa-03_smt.1.b",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "b)"
+                              }
+                            ],
+                            "prose": "alla criticità dei sistemi informativi e di rete;"
+                          },
+                          {
+                            "id": "acn-importanti-pr.aa-03_smt.1.c",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "c)"
+                              }
+                            ],
+                            "prose": "alla tipologia di operazioni che le utenze possono effettuare sui sistemi informativi e di rete."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "acn-importanti-pr.aa-03_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Per almeno i sistemi informativi e di rete rilevanti, in accordo agli esiti della valutazione del rischio di cui alla misura ID.RA-05, sono impiegate soluzioni di autenticazione multifattore."
+                      },
+                      {
+                        "id": "acn-importanti-pr.aa-03_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "Nel rispetto delle politiche di cui alla misura GV.PO-01, sono adottate e documentate le procedure in relazione ai punti 1 e 2."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-pr.aa-05",
+                "class": "measure",
+                "title": "PR.AA-05",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.1.3"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-pr.aa-05_smt",
+                    "name": "statement",
+                    "prose": "I permessi, i diritti e le autorizzazioni di accesso sono definiti in una politica, gestiti, applicati e rivisti e incorporano i principi del minimo privilegio e della separazione dei compiti.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-pr.aa-05_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "I permessi sono assegnati alle utenze in accordo ai principi del minimo privilegio e della separazione delle funzioni, tenuto anche conto della necessità di conoscere (need to know)."
+                      },
+                      {
+                        "id": "acn-importanti-pr.aa-05_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "È assicurata la completa distinzione tra utenze con e senza privilegi amministrativi degli amministratori di sistema alle quali debbono corrispondere credenziali diverse."
+                      },
+                      {
+                        "id": "acn-importanti-pr.aa-05_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "Nel rispetto delle politiche di cui alla misura GV.PO-01, sono adottate e documentate le procedure in relazione ai punti 1 e 2."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-pr.aa-06",
+                "class": "measure",
+                "title": "PR.AA-06",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.1.4"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-pr.aa-06_smt",
+                    "name": "statement",
+                    "prose": "L'accesso fisico agli asset è gestito, monitorato e applicato in misura appropriata al rischio.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-pr.aa-06_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Per almeno i sistemi informativi e di rete rilevanti, l’accesso fisico è protetto."
+                      },
+                      {
+                        "id": "acn-importanti-pr.aa-06_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Nel rispetto delle politiche di cui alla misura GV.PO-01, sono adottate e documentate le procedure in relazione al punto 1."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Gestione delle identità, autenticazione e controllo degli accessi (PR.AA)",
+            "parts": [
+              {
+                "id": "acn-importanti-pr.aa_ovw",
+                "name": "overview",
+                "prose": "L'accesso agli asset fisici e logici è limitato agli utenti, ai servizi e all'hardware autorizzati, e gestito in misura appropriata alla valutazione del rischio di accesso non autorizzato."
+              }
+            ]
+          },
+          {
+            "id": "acn-importanti-pr.at",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.2"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-pr.at-01",
+                "class": "measure",
+                "title": "PR.AT-01",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.2.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-pr.at-01_smt",
+                    "name": "statement",
+                    "prose": "Il personale è sensibilizzato e formato in modo da possedere le conoscenze e le competenze per svolgere compiti di carattere generale tenendo conto dei rischi di cybersecurity.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-pr.at-01_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "È definito, attuato, aggiornato e documentato un piano di formazione in materia di sicurezza informatica del personale, ivi inclusi gli organi di amministrazione e direttivi, che comprende almeno:",
+                        "parts": [
+                          {
+                            "id": "acn-importanti-pr.at-01_smt.1.a",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "a)"
+                              }
+                            ],
+                            "prose": "la pianificazione delle attività di formazione previste con l’indicazione dei contenuti della formazione fornita;"
+                          },
+                          {
+                            "id": "acn-importanti-pr.at-01_smt.1.b",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "b)"
+                              }
+                            ],
+                            "prose": "le eventuali modalità di verifica dell'acquisizione dei contenuti."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "acn-importanti-pr.at-01_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Il piano di formazione di cui al punto 1 è approvato dagli organi di amministrazione e direttivi."
+                      },
+                      {
+                        "id": "acn-importanti-pr.at-01_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "È mantenuto un registro aggiornato recante l'elenco dei dipendenti che hanno ricevuto la formazione di cui al punto 1, i relativi contenuti e l'elenco delle verifiche svolte laddove previste."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Consapevolezza e formazione (PR.AT)",
+            "parts": [
+              {
+                "id": "acn-importanti-pr.at_ovw",
+                "name": "overview",
+                "prose": "Il personale dell'organizzazione è sensibilizzato e formato sulla cybersecurity in modo da poter svolgere i propri compiti inerenti alla cybersecurity."
+              }
+            ]
+          },
+          {
+            "id": "acn-importanti-pr.ds",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.3"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-pr.ds-01",
+                "class": "measure",
+                "title": "PR.DS-01",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.3.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-pr.ds-01_smt",
+                    "name": "statement",
+                    "prose": "La riservatezza, l'integrità e la disponibilità dei dati a riposo (data-at-rest) sono protette.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-pr.ds-01_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Per almeno i sistemi informativi e di rete rilevanti, in accordo agli esiti della valutazione del rischio di cui alla misura ID.RA-05, fatte salve motivate e documentate ragioni normative o tecniche, i dati memorizzati sui dispositivi portatili, ivi inclusi laptop, smartphone e tablet, e sui supporti removibili, sono cifrati con protocolli e algoritmi allo stato dell’arte e considerati sicuri."
+                      },
+                      {
+                        "id": "acn-importanti-pr.ds-01_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Fatte salve motivate e documentate ragioni normative o tecniche, è disabilitata l'auto esecuzione dei supporti rimovibili ed è effettuata la loro scansione al fine di rilevare codici malevoli prima che siano utilizzati nei sistemi informativi e di rete."
+                      },
+                      {
+                        "id": "acn-importanti-pr.ds-01_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "Nel rispetto delle politiche di cui alla misura GV.PO-01, sono adottate e documentate le procedure in relazione ai punti 1 e 2."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-pr.ds-02",
+                "class": "measure",
+                "title": "PR.DS-02",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.3.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-pr.ds-02_smt",
+                    "name": "statement",
+                    "prose": "La riservatezza, l'integrità e la disponibilità dei dati in transito (data-in-transit) sono protette.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-pr.ds-02_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Per almeno i sistemi informativi e di rete rilevanti, ivi inclusi quelli di comunicazione vocale, video e testuale, in accordo agli esiti della valutazione del rischio di cui alla misura ID.RA-05, fatte salve motivate e documentate ragioni normative o tecniche, sono utilizzati, per la trasmissione dei dati da e verso l’esterno del soggetto NIS, protocolli e algoritmi di cifratura allo stato dell’arte e considerati sicuri."
+                      },
+                      {
+                        "id": "acn-importanti-pr.ds-02_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Nel rispetto delle politiche di cui alla misura GV.PO-01, sono adottate e documentate le procedure in relazione al punto 1."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-pr.ds-11",
+                "class": "measure",
+                "title": "PR.DS-11",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.3.3"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-pr.ds-11_smt",
+                    "name": "statement",
+                    "prose": "I backup dei dati sono creati, protetti, mantenuti e verificati.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-pr.ds-11_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "In accordo alle esigenze di continuità operativa e di ripristino in caso di disastro individuate nei piani di cui alla misura ID.IM-04, sono effettuati periodicamente i backup dei dati e delle configurazioni e, per almeno i sistemi informativi e di rete rilevanti, sono anche conservate copie di backup offline."
+                      },
+                      {
+                        "id": "acn-importanti-pr.ds-11_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Nel rispetto delle politiche di cui alla misura GV.PO-01, sono adottate e documentate le procedure in relazione al punto 1."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Sicurezza dei dati (PR.DS)",
+            "parts": [
+              {
+                "id": "acn-importanti-pr.ds_ovw",
+                "name": "overview",
+                "prose": "I dati sono gestiti in modo coerente con la strategia sul rischio dell'organizzazione per proteggere la riservatezza, l'integrità e la disponibilità delle informazioni."
+              }
+            ]
+          },
+          {
+            "id": "acn-importanti-pr.ps",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.4"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-pr.ps-02",
+                "class": "measure",
+                "title": "PR.PS-02",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.4.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-pr.ps-02_smt",
+                    "name": "statement",
+                    "prose": "Il software è mantenuto, sostituito e rimosso in base al rischio.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-pr.ps-02_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Fatte salve motivate e documentate ragioni normative o tecniche, in accordo agli esiti della valutazione del rischio di cui alla misura ID.RA-05, è installato esclusivamente software, ivi compresi i sistemi operativi, per il quale è garantita la disponibilità di aggiornamenti di sicurezza."
+                      },
+                      {
+                        "id": "acn-importanti-pr.ps-02_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Fatte salve motivate e documentate ragioni normative o tecniche, sono installati, senza ingiustificato ritardo, gli ultimi aggiornamenti di sicurezza rilasciati dal produttore in coerenza con il piano di gestione delle vulnerabilità di cui alla misura ID.RA-08."
+                      },
+                      {
+                        "id": "acn-importanti-pr.ps-02_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "Nel rispetto delle politiche di cui alla misura GV.PO-01, sono adottate e documentate le procedure in relazione ai punti 1e 2."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-pr.ps-04",
+                "class": "measure",
+                "title": "PR.PS-04",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.4.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-pr.ps-04_smt",
+                    "name": "statement",
+                    "prose": "I registri di log sono generati e resi disponibili per il monitoraggio continuo.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-pr.ps-04_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Tutti gli accessi eseguiti da remoto e quelli effettuati con utenze con privilegi amministrativi sono registrati."
+                      },
+                      {
+                        "id": "acn-importanti-pr.ps-04_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Per almeno i sistemi informativi e di rete rilevanti, sono acquisiti e, in modo sicuro e possibilmente centralizzato, conservati almeno i log necessari ai fini del monitoraggio degli eventi di sicurezza, ivi compresi quelli relativi agli accessi di cui al punto 1."
+                      },
+                      {
+                        "id": "acn-importanti-pr.ps-04_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "In accordo agli esiti della valutazione rischio di cui alla misura ID.RA-05, sono definite e documentate le tempistiche di conservazione dei log di cui al punto 2."
+                      },
+                      {
+                        "id": "acn-importanti-pr.ps-04_smt.4",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4."
+                          }
+                        ],
+                        "prose": "Nel rispetto delle politiche di cui alla misura GV.PO-01, sono adottate e documentate le procedure in relazione ai punti 1 e 2."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-pr.ps-06",
+                "class": "measure",
+                "title": "PR.PS-06",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.4.3"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-pr.ps-06_smt",
+                    "name": "statement",
+                    "prose": "Le pratiche di sviluppo sicuro del software sono integrate e le loro prestazioni sono monitorate durante l'intero ciclo di vita del software.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-pr.ps-06_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Sono adottate e documentate pratiche di sviluppo sicuro del codice nello sviluppo del software."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Sicurezza delle piattaforme (PR.PS)",
+            "parts": [
+              {
+                "id": "acn-importanti-pr.ps_ovw",
+                "name": "overview",
+                "prose": "L'hardware, il software (ad esempio firmware, sistemi operativi, applicazioni) e i servizi delle piattaforme fisiche e virtuali sono gestiti in modo coerente con la strategia sul rischio dell'organizzazione per proteggere la loro riservatezza, integrità e disponibilità."
+              }
+            ]
+          },
+          {
+            "id": "acn-importanti-pr.ir",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.5"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-pr.ir-01",
+                "class": "measure",
+                "title": "PR.IR-01",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.5.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-pr.ir-01_smt",
+                    "name": "statement",
+                    "prose": "Le reti e gli ambienti sono protetti dall'accesso logico e dall'uso non autorizzati.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-pr.ir-01_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Per almeno i sistemi informativi e di rete rilevanti, sono definite e documentate le eventuali attività consentite da remoto e implementate adeguate misure di sicurezza per l’accesso."
+                      },
+                      {
+                        "id": "acn-importanti-pr.ir-01_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "È mantenuto un elenco aggiornato dei sistemi informativi e di rete ai quali è possibile accedere da remoto con la descrizione delle relative modalità di accesso."
+                      },
+                      {
+                        "id": "acn-importanti-pr.ir-01_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "Sono presenti, aggiornati, mantenuti e configurati in modo adeguato i sistemi perimetrali, quali firewall."
+                      },
+                      {
+                        "id": "acn-importanti-pr.ir-01_smt.4",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "4."
+                          }
+                        ],
+                        "prose": "Nel rispetto delle politiche di cui alla misura GV.PO-01, sono adottate e documentate le procedure in relazione ai punti 2 e 3."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Resilienza dell'infrastruttura tecnologica (PR.IR)",
+            "parts": [
+              {
+                "id": "acn-importanti-pr.ir_ovw",
+                "name": "overview",
+                "prose": "Le architetture di sicurezza sono gestite in accordo con la strategia sul rischio dell'organizzazione per proteggere la riservatezza, l'integrità e la disponibilità degli asset e la resilienza organizzativa."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "acn-importanti-4",
+        "class": "function",
+        "title": "RILEVAMENTO (DETECT)",
+        "props": [
+          {
+            "name": "label",
+            "value": "4"
+          }
+        ],
+        "groups": [
+          {
+            "id": "acn-importanti-de.cm",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.1"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-de.cm-01",
+                "class": "measure",
+                "title": "DE.CM-01",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4.1.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-de.cm-01_smt",
+                    "name": "statement",
+                    "prose": "Le reti e i servizi di rete sono monitorati per individuare eventi potenzialmente avversi.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-de.cm-01_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Per almeno i sistemi informativi e di rete rilevanti, sono presenti, aggiornati, mantenuti e configurati in modo adeguato strumenti tecnici per rilevare tempestivamente gli incidenti significativi."
+                      },
+                      {
+                        "id": "acn-importanti-de.cm-01_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Sono definiti e documentati i livelli di servizio attesi (SL) dei servizi e delle attività del soggetto NIS anche ai fini di rilevare tempestivamente gli incidenti significativi."
+                      },
+                      {
+                        "id": "acn-importanti-de.cm-01_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "Nel rispetto delle politiche di cui alla misura GV.PO-01, sono adottate e documentate le procedure in relazione al punto 1."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "acn-importanti-de.cm-09",
+                "class": "measure",
+                "title": "DE.CM-09",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4.1.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-de.cm-09_smt",
+                    "name": "statement",
+                    "prose": "L'hardware e il software di elaborazione, gli ambienti di runtime e i loro dati sono monitorati per individuare eventi potenzialmente avversi.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-de.cm-09_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Fatte salve motivate e documentate ragioni normative o tecniche, sono presenti, aggiornati, mantenuti e configurati in modo adeguato, sistemi di protezione dei punti terminali (endpoint) per il rilevamento del codice malevolo."
+                      },
+                      {
+                        "id": "acn-importanti-de.cm-09_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Nel rispetto delle politiche di cui alla misura GV.PO-01, sono adottate e documentate le procedure in relazione al punto 1."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Monitoraggio continuo (DE.CM)",
+            "parts": [
+              {
+                "id": "acn-importanti-de.cm_ovw",
+                "name": "overview",
+                "prose": "Gli asset sono monitorati per individuare anomalie, indicatori di compromissione e altri eventi potenzialmente avversi."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "acn-importanti-5",
+        "class": "function",
+        "title": "RISPOSTA (RESPOND)",
+        "props": [
+          {
+            "name": "label",
+            "value": "5"
+          }
+        ],
+        "groups": [
+          {
+            "id": "acn-importanti-rs.ma",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "5.1"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-rs.ma-01",
+                "class": "measure",
+                "title": "RS.MA-01",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "5.1.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-rs.ma-01_smt",
+                    "name": "statement",
+                    "prose": "Il piano di risposta agli incidenti è eseguito in coordinamento con le terze parti interessate una volta dichiarato un incidente.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-rs.ma-01_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "È definito, attuato, aggiornato e documentato un piano per la gestione degli incidenti di sicurezza informatica e la notifica al CSIRT Italia, in accordo a quanto previsto dall’articolo 25 del decreto NIS, che comprende almeno:",
+                        "parts": [
+                          {
+                            "id": "acn-importanti-rs.ma-01_smt.1.a",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "a)"
+                              }
+                            ],
+                            "prose": "le fasi e le procedure di gestione e notifica degli incidenti con l’indicazione dei relativi ruoli e delle responsabilità;"
+                          },
+                          {
+                            "id": "acn-importanti-rs.ma-01_smt.1.b",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "b)"
+                              }
+                            ],
+                            "prose": "le procedure per la predisposizione e la trasmissione delle relazioni di cui all’articolo 25, comma 5, lettere c), d) ed e) del decreto NIS;"
+                          },
+                          {
+                            "id": "acn-importanti-rs.ma-01_smt.1.c",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "c)"
+                              }
+                            ],
+                            "prose": "le informazioni di contatto per la segnalazione degli incidenti;"
+                          },
+                          {
+                            "id": "acn-importanti-rs.ma-01_smt.1.d",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "d)"
+                              }
+                            ],
+                            "prose": "le modalità di comunicazione interna, anche con riguardo al coinvolgimento degli organi di amministrazione e direttivi, ed esterna;"
+                          },
+                          {
+                            "id": "acn-importanti-rs.ma-01_smt.1.e",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "e)"
+                              }
+                            ],
+                            "prose": "la reportistica da utilizzare per la documentazione dell’incidente."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "acn-importanti-rs.ma-01_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Il piano di cui al punto 1 è approvato dagli organi di amministrazione e direttivi."
+                      },
+                      {
+                        "id": "acn-importanti-rs.ma-01_smt.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3."
+                          }
+                        ],
+                        "prose": "Il piano di cui al punto 1 è riesaminato e, se opportuno, aggiornato periodicamente e comunque almeno ogni due anni, nonché qualora si verifichino incidenti significativi, integrando le relative lezioni apprese, o mutamenti dell’esposizione alle minacce e ai relativi rischi."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Gestione degli incidenti (RS.MA)",
+            "parts": [
+              {
+                "id": "acn-importanti-rs.ma_ovw",
+                "name": "overview",
+                "prose": "Le risposte agli incidenti di cybersecurity rilevati sono gestite."
+              }
+            ]
+          },
+          {
+            "id": "acn-importanti-rs.co",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "5.2"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-rs.co-02",
+                "class": "measure",
+                "title": "RS.CO-02",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "5.2.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-rs.co-02_smt",
+                    "name": "statement",
+                    "prose": "Gli stakeholder interni ed esterni sono informati degli incidenti.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-rs.co-02_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "In accordo al piano per la gestione degli incidenti di cui alla misura RS.MA-01, sono documentate e adottate procedure per comunicare senza ingiustificato ritardo, se ritenuto opportuno e qualora possibile, sentito il CSIRT Italia, ovvero qualora intimato dall’Agenzia per la cybersicurezza nazionale ai sensi dell’articolo 37, comma 3, lettere g) e h), del decreto NIS:",
+                        "parts": [
+                          {
+                            "id": "acn-importanti-rs.co-02_smt.1.a",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "a)"
+                              }
+                            ],
+                            "prose": "ai destinatari dei propri servizi, gli incidenti significativi che possono ripercuotersi negativamente sulla fornitura di tali servizi;"
+                          },
+                          {
+                            "id": "acn-importanti-rs.co-02_smt.1.b",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "b)"
+                              }
+                            ],
+                            "prose": "ai destinatari dei propri servizi che sono potenzialmente interessati da una minaccia informatica significativa, le misure o azioni correttive o di mitigazione che tali destinatari possono adottare in risposta a tale minaccia e la natura di tale minaccia."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "acn-importanti-rs.co-02_smt.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "2."
+                          }
+                        ],
+                        "prose": "Sono documentate e adottate procedure per informare il pubblico sugli incidenti occorsi, qualora intimato dall’Agenzia per la cybersicurezza nazionale ai sensi dell’art. 37, comma 3, lettera i) del decreto NIS."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Segnalazione e comunicazione della risposta agli incidenti (RS.CO)",
+            "parts": [
+              {
+                "id": "acn-importanti-rs.co_ovw",
+                "name": "overview",
+                "prose": "Le attività di risposta sono coordinate con gli stakeholder interni ed esterni come richiesto da leggi, regolamenti o politiche."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "acn-importanti-6",
+        "class": "function",
+        "title": "RIPRISTINO (RECOVER)",
+        "props": [
+          {
+            "name": "label",
+            "value": "6"
+          }
+        ],
+        "groups": [
+          {
+            "id": "acn-importanti-rc.rp",
+            "class": "category",
+            "props": [
+              {
+                "name": "label",
+                "value": "6.1"
+              }
+            ],
+            "controls": [
+              {
+                "id": "acn-importanti-rc.rp-01",
+                "class": "measure",
+                "title": "RC.RP-01",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "6.1.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "acn-importanti-rc.rp-01_smt",
+                    "name": "statement",
+                    "prose": "La parte del piano di risposta agli incidenti relativa al rispristino viene eseguita una volta avviata dal processo di risposta agli incidenti.",
+                    "parts": [
+                      {
+                        "id": "acn-importanti-rc.rp-01_smt.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "1."
+                          }
+                        ],
+                        "prose": "Nell'ambito del piano per la gestione degli incidenti di cui alla misura RS.MA-01, sono adottate e documentate procedure per il ripristino con riguardo almeno al ripristino del normale funzionamento dei sistemi informativi e di rete coinvolti da incidenti di sicurezza informatica, ivi compresi quelli di cui all’articolo 25 del decreto NIS."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "title": "Esecuzione del piano di ripristino dagli incidenti (RC.RP)",
+            "parts": [
+              {
+                "id": "acn-importanti-rc.rp_ovw",
+                "name": "overview",
+                "prose": "Le attività di ripristino sono eseguite per garantire la disponibilità operativa dei sistemi e dei servizi interessati da incidenti di cybersecurity."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "acn-importanti-appendice",
+        "class": "appendix",
+        "title": "Appendice",
+        "parts": [
+          {
+            "id": "acn-importanti-appendice_t1",
+            "name": "table",
+            "title": "Tabella 1: Requisiti di cui al punto 2 della misura GV.PO-01.",
+            "prose": "```\n                 Ambiti Politiche                                               Requisiti\n                                                         GV.OC-04: punto 1.\n                                                         GV.RM-03: punto 1.\na) Gestione del rischio.\n                                                         ID.RA-05: punti 1, 2 e 3.\n                                                         ID.RA-06: punti 1, 2 e 3.\nb) Ruoli e responsabilità.                               GV.RR-02: punti 1, 2, 3 e 4.\nc) Affidabilità delle risorse umane.                     GV.RR-04: punti 1 e 2.\n                                                         GV.PO-01: punti 1, 2 e 3.\nd) Conformità e audit di sicurezza.                      GV.PO-02: punti 1 e 2.\n                                                         ID.IM-01: punti 1 e 2.\n                                                         GV.SC-01: punto 1.\n                                                         GV.SC-02: punto 1.\ne) Gestione dei rischi per la sicurezza informatica\n                                                         GV.SC-04: punto 1.\n   della catena di approvvigionamento.\n                                                         GV.SC-05: punto 1.\n                                                         GV.SC-07: punti 1 e 2.\n                                                         ID.AM-01: punto 1.\nf) Gestione degli asset.                                 ID.AM-02: punto 1.\n                                                         ID.AM-04: punto 1.\n                                                         ID.RA-01: punto 1.\ng) Gestione delle vulnerabilità.\n                                                         ID.RA-08: punti 1, 2, 3 e 4.\nh) Continuità operativa, ripristino in caso di disastro\n                                                         ID.IM-04: punti 1, 2, 3, 4 e 5.\n   e gestione delle crisi informatiche.\n                                                         PR.AA-01: punti 1, 2 e 3.\ni) Gestione dell'autenticazione, delle identità digitali PR.AA-03: punti 1 e 2.\n   e del controllo accessi.                              PR.AA-05: punti 1 e 2.\n                                                         PR.IR-01: punti 1 e 2.\nj) Sicurezza fisica                                      PR.AA-06: punto 1.\nk) Formazione del personale e consapevolezza.            PR.AT-01: punti 1, 2 e 3.\n                                                         PR.DS-01: punti 1 e 2.\nl) Sicurezza dei dati.                                   PR.DS-02: punto 1.\n                                                         PR.DS-11: punto 1.\n                                                         PR.PS-02: punti 1, 2.\nm) Sviluppo, configurazione, manutenzione e\n                                                         PR.PS-04: punti 1, 2 e 3.\n   dismissione dei sistemi informativi e di rete.\n                                                         PR.PS-06: punto 1.\nn) Protezione delle reti e delle comunicazioni.          PR.IR-01: punto 3.\n                                                         DE.CM-01: punti 1 e 2.\no) Monitoraggio degli eventi di sicurezza.\n                                                         DE.CM-09: punto 1.\n                                                         RS.MA-01: punti 1, 2 e 3.\np) Gestione degli incidenti, ivi inclusi la risposta e\n                                                         RS.CO-02: punti 1 e 2.\n   ripristino.\n                                                         RC.RP-01: punto 1.\n```"
+          },
+          {
+            "id": "acn-importanti-appendice_t2",
+            "name": "table",
+            "title": "Tabella 2: Requisiti di cui al punto 2 della misura ID.RA-06.",
+            "prose": "```\n                     Requisiti\nGV.SC-05: punto 1.\nPR.AA-01: punto 1.\nPR.DS-01: punti 1 e 2.\nPR.DS-02: punto 1.\nPR.PS-02: punti 1 e 2.\nDE.CM-09: punto 1.\n```"
+          }
+        ]
+      },
+      {
+        "id": "acn-importanti-note",
+        "class": "footnotes",
+        "title": "Note",
+        "parts": [
+          {
+            "id": "acn-importanti-note_1",
+            "name": "footnote",
+            "props": [
+              {
+                "name": "label",
+                "value": "1"
+              }
+            ],
+            "prose": "Per ragioni di coerenza con i titoli delle categorie e sottocategorie del Framework nazionale sono stati mantenuti i termini “cybersecurity” ed “organizzazione” che, nell'ambito del presente allegato, sono da intendersi, ad eccezione dell'organizzazione di sicurezza informatica, rispettivamente equivalenti alle locuzioni \"sicurezza informatica\" e “soggetto NIS”."
+          }
+        ]
+      }
+    ]
+  }
+}
