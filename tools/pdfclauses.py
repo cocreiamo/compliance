@@ -11,6 +11,14 @@ the table of contents, are the words of the catalog, in the same order.
 Some PDFs place the letters of a word one by one, and pdftotext reads "T he adop tion o f": for them source.json gives
 "joins", a fraction of the height of a line, and two words closer than that are joined again (see joined()). Only
 spaces go, and the pieces of a row that pdftotext breaks over two lines are put back on one: no letter is lost or added.
+
+A PDF with no table of contents names its headings in source.json instead: `start`, the first line of the text;
+`headings`, the headings that are not numbered, in their order, each with its level; and `clauses`, patterns of the
+numbered headings, each with its level, whose number starts a line and whose text, if the pattern does not take it as
+the title, is the first line of the clause. Another option, `"lists": "nested"`, reads lists whose items are marked also
+as `1.` or `a.`, and whose kinds of mark nest one list in another: a kind not seen yet in the list opens a list inside
+the item above, one already seen goes back to its own level. With it, `footnote` may give the pattern of the line that
+starts a footnote, kept as a part of its own where the page puts it, which does not end a list.
 """
 
 from __future__ import annotations
@@ -28,6 +36,9 @@ from common import NS, Failure, verify
 LEADER = re.compile(r"\s*[.\ufffd]{2,}\s*(?:\d+|[ivxlc]+)\s*$|\s{2,}(?:\d+|[ivxlc]+)\s*$")
 NUMBERED = re.compile(r"^(Annex [A-Z]{1,2}\b|[A-Z]{1,2}\.\d+(?:\.\d+)*|\d+(?:\.\d+)*)\.?\s+(.*)$")  # "1 Scope" or "1. Scope"
 BULLET = re.compile(r"^\s*(?:[•\-–—]|[a-z]\)|\d+\)|[ivx]+\))\s+")
+LEAD = re.compile(r"^\s*\.?\d+\s+")  # the number of a paragraph, such as .12, and the space after it
+NUMBERED_PARAGRAPH = re.compile(r"^\s*\.\d+\s")  # a paragraph that starts with its number, as .12, starts a block
+MARKED = re.compile(r"^\s*(?:([•\-–—])|([a-z])([.)])|(\d+)([.)])|([ivx]+)([.)]))\s+")  # the marks of nested lists
 NOTE = re.compile(r"^\s*(?:NOTE(?:\s+\d+)?\s*:?|Note \d+ to entry:|EXAMPLE(?:\s+\d+)?\s*:?)\s")
 COLUMNS = re.compile(r"\S {3,}\S")
 # A heading the contents do not list: its number at the margin, then its title after a wide space, or after one space
@@ -139,8 +150,9 @@ def boxes(pdf: Path) -> str:
     return subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"], check=True, capture_output=True).stdout.decode("utf-8")
 
 
-def lines_of(text: str, frame: list[str]) -> list[str]:
-    """The lines of every page, without its frame, and without the blank lines at the start and end of a page."""
+def lines_of(text: str, frame: list[str], pages: bool = False) -> list[str]:
+    """The lines of every page, without its frame, and without the blank lines at the start and end of a page; with
+    pages, a line that is only a form feed after each page, where a footnote ends."""
     patterns = [re.compile(each) for each in frame]
     out: list[str] = []
     for page in text.split("\f"):
@@ -152,7 +164,7 @@ def lines_of(text: str, frame: list[str]) -> list[str]:
             kept.pop()
         # Left and right pages may have different margins: the margin of a page is its least indent.
         margin = min((len(line) - len(line.lstrip()) for line in kept if line.strip()), default=0)
-        out += [line[margin:] for line in kept]
+        out += [line[margin:] for line in kept] + (["\f"] if pages else [])
     return out
 
 
@@ -186,6 +198,40 @@ def contents(lines: list[str], start: str) -> tuple[list[dict], int]:
     if not entries:
         raise Failure("the table of contents lists no heading")
     return entries, index
+
+
+def named(lines: list[str], start: str, headings: list[dict]) -> tuple[list[dict], int]:
+    """The headings that source.json names, for a PDF with no table of contents, and the index of the first line."""
+    begin = next((i for i, line in enumerate(lines) if re.fullmatch(start, line.strip())), None)
+    if begin is None:
+        raise Failure(f"no line is {start!r}, the start of the text")
+    return [{"number": "", "text": each["text"], "level": each.get("level", 1)} for each in headings], begin
+
+
+def numbered(lines: list[str], position: int, rules: list[dict]) -> tuple[dict, list[str], int] | None:
+    """A heading that a pattern of source.json finds at the start of a line: the heading, the first line of its text,
+    and the position after it. A title the pattern takes may go on over the next lines, at its own column."""
+    line = lines[position]
+    stripped = line.lstrip()
+    indent = len(line) - len(stripped)
+    for rule in rules:
+        match = re.match(rule["pattern"], stripped)
+        if not match:
+            continue
+        number = match["number"]
+        entry = {"number": number, "text": number, "level": rule["level"]}
+        position += 1
+        if "title" in match.groupdict() and match["title"]:
+            column = indent + match.start("title")
+            title = [match["title"].strip()]
+            while position < len(lines) and lines[position].strip() and len(lines[position]) - len(lines[position].lstrip()) == column:
+                title.append(lines[position].strip())
+                position += 1
+            entry["text"] = f"{number} {' '.join(title)}"
+            return entry, [], position
+        rest = stripped[match.end():]
+        return entry, [" " * (indent + match.end()) + rest] if rest.strip() else [], position
+    return None
 
 
 def depth(number: str) -> int:
@@ -239,16 +285,24 @@ def heading(lines: list[str], position: int, wanted: list[str], letters: bool = 
     return position
 
 
-def sections(lines: list[str], entries: list[dict], letters: bool = False) -> list[tuple[dict, list[str]]]:
+def sections(lines: list[str], entries: list[dict], letters: bool = False, clauses: list[dict] | None = None) -> list[tuple[dict, list[str]]]:
     """Each heading of the contents with the lines of its text, found in order; and the headings the contents do not
     list: a numbered line at the margin, in or beside the clause the contents name last, whose number comes next. With
-    `letters`, a heading is found by its letters (see heading())."""
+    `letters`, a heading is found by its letters (see heading()). And the numbered headings that the patterns of
+    `clauses` find, each number once."""
     out: list[tuple[dict, list[str]]] = []
     index, position = 0, 0
     listed = {entry["number"] for entry in entries}
     clause = last = ""
+    seen: set[str] = set()
     while position < len(lines):
         line = lines[position]
+        found = numbered(lines, position, clauses) if clauses and line.strip() else None
+        if found and found[0]["number"] not in seen:
+            seen.add(found[0]["number"])
+            out.append((found[0], found[1]))
+            position = found[2]
+            continue
         # Where spaces are not sure, the number of an entry may have some: "3 .1.1".
         term = TERM.match(SPACE.sub("", line) if letters and re.fullmatch(r"[\d. ]+", line.strip()) else line)
         if (out and term and term[1] not in listed and clause and term[1].startswith(clause.rsplit(".", 1)[0] + ".")
@@ -307,8 +361,103 @@ def columned(line: str) -> bool:
     return bool(COLUMNS.search(BULLET.sub("", NOTE.sub("", line)).strip()))
 
 
-def blocks(body: list[str], prefix: str) -> list[dict]:
+def kind(line: str) -> str:
+    """The kind of mark of a list item: the glyph, or a, 1 or i with the stop after it."""
+    match = MARKED.match(line)
+    if match[1]:
+        return match[1]
+    if match[2]:
+        return "a" + match[3]
+    if match[4]:
+        return "1" + match[5]
+    return "i" + match[7]
+
+
+def laid_out(chunk: list[str]) -> bool:
+    """A block with columns, not counting the space after a list mark or after the number of a paragraph."""
+    return any(COLUMNS.search(MARKED.sub("", LEAD.sub("", line)).strip()) for line in chunk)
+
+
+def nested(body: list[str], footnote: str | None) -> list[dict]:
+    """Paragraphs, footnotes, tables and list items, at the blank lines between them; an item may hold a list."""
+    chunks, current = [], []
+    for line in body + [""]:
+        if line == "\f":
+            # A page ends: so does a footnote at its foot; any other text may go on.
+            if current and footnote and any(re.match(footnote, each.strip()) for each in current):
+                chunks.append(current)
+                current = []
+            continue
+        if line.strip():
+            current.append(line)
+        elif current:
+            chunks.append(current)
+            current = []
+    # A list item, a footnote or a numbered paragraph starts a block of its own, even with no blank line before it, as
+    # where a page ends; but not in a table.
+    pieces: list[list[str]] = []
+    for chunk in chunks:
+        if laid_out(chunk):
+            pieces.append(chunk)
+            continue
+        for line in chunk:
+            if line is chunk[0] or MARKED.match(line) or NUMBERED_PARAGRAPH.match(line) or (footnote and re.match(footnote, line.strip())):
+                pieces.append([line])
+            else:
+                pieces[-1].append(line)
+    chunks = pieces
+    parts: list[dict] = []
+    stack: list[tuple[str, dict, str]] = []  # the open lists: the kind of mark of each, its last item and its last mark
+    for chunk in chunks:
+        if footnote and re.match(footnote, chunk[0].strip()):
+            parts.append({"name": "footnote", "prose": prose(chunk)})  # a footnote does not end a list
+            continue
+        if laid_out(chunk):
+            indent = min(len(line) - len(line.lstrip()) for line in chunk)
+            parts.append({"name": "table", "prose": "```\n" + "\n".join(line[indent:] for line in chunk) + "\n```"})
+            stack = []
+            continue
+        if not MARKED.match(chunk[0]):
+            parts.append({"name": "note" if NOTE.match(chunk[0]) else "paragraph", "prose": prose(chunk)})
+            stack = []
+            continue
+        items: list[list[str]] = []
+        for line in chunk:
+            if MARKED.match(line) or not items:
+                items.append([line])
+            else:
+                items[-1].append(line)
+        for each in items:
+            mark = kind(each[0])
+            token = each[0].strip().split()[0][:-1]
+            # i. after h. is a letter, in a list of letters.
+            if mark[0] == "i" and len(token) == 1 and any(k == "a" + mark[1] and last == chr(ord(token) - 1) for k, _, last in stack):
+                mark = "a" + mark[1]
+            item = {"name": "item", "prose": prose(each)}
+            kinds = [k for k, _, _ in stack]
+            if mark in kinds:
+                del stack[kinds.index(mark):]
+            if stack:
+                stack[-1][1].setdefault("parts", []).append(item)
+            else:
+                parts.append(item)
+            stack.append((mark, item, token))
+    return parts
+
+
+def numbered_parts(parts: list[dict], prefix: str) -> list[dict]:
+    out = []
+    for index, part in enumerate(parts, 1):
+        ident = f"{prefix}.{index}"
+        inner = numbered_parts(part.pop("parts", []), ident)
+        out.append({"id": ident, **part, **({"parts": inner} if inner else {})})
+    return out
+
+
+def blocks(body: list[str], prefix: str, lists: str = "", footnote: str | None = None) -> list[dict]:
     """Paragraphs, notes, list items and tables, at the blank lines between them."""
+    if lists == "nested":
+        return numbered_parts(nested(body, footnote), prefix)
     chunks, current = [], []
     for line in body + [""]:
         if line.strip():
@@ -351,12 +500,12 @@ def blocks(body: list[str], prefix: str) -> list[dict]:
     return [{"id": f"{prefix}.{index}", **part} for index, part in enumerate(parts, 1)]
 
 
-def tree(found: list[tuple[dict, list[str]]], prefix: str) -> list[dict]:
+def tree(found: list[tuple[dict, list[str]]], prefix: str, lists: str = "", footnote: str | None = None) -> list[dict]:
     groups: list[dict] = []
     stack: list[tuple[int, dict]] = []
     used: set[str] = set()
     for entry, body in found:
-        level = depth(entry["number"])
+        level = entry.get("level") or depth(entry["number"])
         ident = identifier(prefix, entry)
         if ident in used:
             raise Failure(f"two headings have the identifier {ident}")
@@ -364,7 +513,7 @@ def tree(found: list[tuple[dict, list[str]]], prefix: str) -> list[dict]:
         item: dict = {"id": ident, "title": re.sub(r"\s+", " ", entry["text"]).strip()}
         if entry["number"]:
             item["props"] = [{"name": "label", "value": entry["number"]}]
-        parts = blocks(body, f"{ident}_{'ovw' if level == 1 else 'smt'}")
+        parts = blocks(body, f"{ident}_{'ovw' if level == 1 else 'smt'}", lists, footnote)
         if parts:
             item["parts"] = [{"id": f"{ident}_{'ovw' if level == 1 else 'smt'}", "name": "overview" if level == 1 else "statement", "parts": parts}]
         while stack and stack[-1][0] >= level:
@@ -386,7 +535,7 @@ def said(groups: list[dict]) -> list[str]:
         if isinstance(value, dict):
             if "title" in value:
                 out.extend(words(value["title"]))
-            if value.get("name") in ("paragraph", "note", "item", "table"):
+            if value.get("name") in ("paragraph", "note", "item", "table", "footnote"):
                 out.extend(words(value["prose"].removeprefix("```\n").removesuffix("\n```")))
             for key in ("parts", "controls"):
                 for inner in value.get(key, []):
@@ -402,10 +551,13 @@ def build(name: str, facts: dict, folder: Path) -> dict:
     text = layout(folder / facts["file"], facts["pdftotext"])
     if "joins" in facts:  # a PDF that spaces out the letters of its words
         text = joined(text, boxes(folder / facts["file"]), facts["joins"])
-    lines = lines_of(text, facts["frame"])
-    entries, after = contents(lines, facts["contents"])
-    found = sections(lines[after:], entries, "joins" in facts)
-    groups = tree(found, facts["prefix"])
+    lines = lines_of(text, facts["frame"], facts.get("lists") == "nested" and bool(facts.get("footnote")))
+    if "contents" in facts:
+        entries, after = contents(lines, facts["contents"])
+    else:
+        entries, after = named(lines, facts["start"], facts.get("headings", []))
+    found = sections(lines[after:], entries, "joins" in facts, facts.get("clauses"))
+    groups = tree(found, facts["prefix"], facts.get("lists", ""), facts.get("footnote"))
     official = words("\n".join(lines[after:]))
     ours = said(groups)
     if "joins" in facts:  # where the spaces are not sure, the letters must be the same, in the same order

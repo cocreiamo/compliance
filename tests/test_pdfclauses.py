@@ -97,5 +97,63 @@ class PdfClausesTest(unittest.TestCase):
         groups = pdfclauses.tree(found, "lamp")
         self.assertEqual(pdfclauses.said(groups), pdfclauses.words("\n".join(LISTED[after:])))
 
+
+# A made-up text with no table of contents, laid out over two pages: headings that source.json names, numbered
+# clauses found by patterns, lists inside lists, a numbered paragraph and a footnote at the foot of a page.
+NAMED = """Cover of the lamp guide
+
+Foreword
+.01    This guide is about lamps. fn 1
+fn 1
+       Lamps give light.
+\f
+LAMPS
+L1.0     Rules for Lamps
+L1.1     A lamp is safe.
+         Points to consider:
+
+            •   Checks the Wire — The wire is whole:
+                 — Its colour
+                 — Its length
+                     1.   Measured once
+                     2.   Measured twice
+                          a.   With a rule
+            •   Checks the Bulb — The bulb is tight.
+\f
+L1.2     A lamp is clean.
+""".split("\n")
+RULES = [{"pattern": r"(?P<number>L\d+\.0)\s{2,}(?P<title>\S.*)$", "level": 2},
+         {"pattern": r"(?P<number>L\d+\.[1-9]\d*)\s{2,}", "level": 3}]
+
+
+class NamedHeadingsTest(unittest.TestCase):
+    def read(self):
+        entries, after = pdfclauses.named(NAMED, "Foreword", [{"text": "Foreword"}, {"text": "LAMPS"}])
+        found = pdfclauses.sections(NAMED[after:], entries, clauses=RULES)
+        return after, found, pdfclauses.tree(found, "lamp", "nested", r"fn \d+$")
+
+    def test_headings_named_and_numbered(self):
+        _, found, groups = self.read()
+        self.assertEqual([entry["text"] for entry, _ in found], ["Foreword", "LAMPS", "L1.0 Rules for Lamps", "L1.1", "L1.2"])
+        self.assertEqual([c["id"] for c in groups[1]["controls"][0]["controls"]], ["lamp-L1.1", "lamp-L1.2"])
+
+    def test_lists_nest_by_their_kind_of_mark(self):
+        _, _, groups = self.read()
+        parts = groups[1]["controls"][0]["controls"][0]["parts"][0]["parts"]
+        self.assertEqual([p["name"] for p in parts], ["paragraph", "item", "item"])
+        self.assertEqual(parts[0]["prose"], "A lamp is safe. Points to consider:")
+        wire = parts[1]
+        self.assertEqual([p["prose"] for p in wire["parts"]], ["— Its colour", "— Its length"])
+        self.assertEqual(wire["parts"][1]["parts"][1]["parts"][0]["prose"], "a. With a rule")
+        self.assertEqual(wire["parts"][1]["parts"][1]["parts"][0]["id"], "lamp-L1.1_smt.2.2.2.1")
+
+    def test_footnote_and_numbered_paragraph(self):
+        after, _, groups = self.read()
+        parts = groups[0]["parts"][0]["parts"]
+        self.assertEqual([(p["name"], p["prose"]) for p in parts],
+                         [("paragraph", ".01 This guide is about lamps. fn 1"), ("footnote", "fn 1 Lamps give light.")])
+        self.assertEqual(pdfclauses.said(groups), pdfclauses.words("\n".join(NAMED[after:])))
+
+
 if __name__ == "__main__":
     unittest.main()
