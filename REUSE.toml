@@ -33,6 +33,19 @@ precedence = "override"
 SPDX-FileCopyrightText = ["Repubblica Italiana", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
 SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT AND LicenseRef-Cocreiamo"
 
+# AgID's accessibility guidelines: an official act, and AgID also publishes its site under CC BY 4.0 (Note legali).
+[[annotations]]
+path = "sources/it-agid-accessibilita/**"
+precedence = "override"
+SPDX-FileCopyrightText = "Agenzia per l'Italia Digitale"
+SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT OR CC-BY-4.0"
+
+[[annotations]]
+path = "catalogs/it-agid-accessibilita/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["Agenzia per l'Italia Digitale", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "(LicenseRef-Atti-Ufficiali-IT OR CC-BY-4.0) AND LicenseRef-Cocreiamo"
+
 # RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
 [[annotations]]
 path = "sources/rfc*/**"

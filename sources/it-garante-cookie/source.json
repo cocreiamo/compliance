@@ -1,0 +1,37 @@
+{
+  "kind": "gazzetta",
+  "prefix": "garante-cookie",
+  "title": "Garante per la protezione dei dati personali — Linee guida cookie e altri strumenti di tracciamento (provvedimento n. 231 del 10 giugno 2021), con l'Allegato 1, scheda di sintesi",
+  "version": "GU Serie Generale n. 163 del 9 luglio 2021, 21A04089",
+  "modified": "2021-07-09",
+  "url": "https://www.gazzettaufficiale.it/eli/id/2021/07/09/21A04089/sg",
+  "references": {
+    "Garante per la protezione dei dati personali, docweb 9677876": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876",
+    "Allegato 1 - Scheda di sintesi, docweb 9679270": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9679270",
+    "Gazzetta Ufficiale, Serie Generale n. 163 del 9 luglio 2021 (PDF)": "https://www.gazzettaufficiale.it/eli/gu/2021/07/09/163/sg/pdf"
+  },
+  "file": "provvedimento.html",
+  "urls": {
+    "provvedimento.html": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=2021-07-09&atto.codiceRedazionale=21A04089&atto.tipoProvvedimento=DELIBERA",
+    "allegato-1.pdf": "https://www.garanteprivacy.it/documents/10160/0/LINEE+GUIDA+COOKIE+E+ALTRI+STRUMENTI+DI+TRACCIAMENTO+-+SCHEDA+DI+SINTESI.pdf/8d97e88f-2213-5e5f-97fe-805eaeb41af3?version=4.0"
+  },
+  "premises": "Premesso",
+  "decision": "Tutto cio' premesso, il Garante:",
+  "pdftotext": "24.02.0",
+  "annexes": [
+    {
+      "file": "allegato-1.pdf",
+      "id": "allegato-1",
+      "title": "SCHEDA DI SINTESI",
+      "header": [
+        "^Allegato n\\. 1 al provvedimento del Garante",
+        "^2021 “Linee guida cookie e altri strumenti di tracciamento”\\s*$"
+      ]
+    }
+  ],
+  "remarks": "Linee guida cookie e altri strumenti di tracciamento, provvedimento n. 231 of 10 June 2021 of the Garante per la protezione dei dati personali (docweb 9677876), adopted under art. 154-bis(1)(a) of the Codice in materia di protezione dei dati personali and published in the Gazzetta Ufficiale, Serie Generale n. 163 of 9 July 2021 (21A04089). The text is the one the Gazzetta Ufficiale serves for the act, which writes accented final vowels with an apostrophe (\"e'\"); its Allegato 1, the scheda di sintesi that the act says is part of it, is not in that text and comes from the PDF the Garante publishes (docweb 9679270). Official acts have no copyright (art. 5, L. 633/1941). Converted to OSCAL word for word: the preamble, the numbered paragraphs of the premises, the decision with its date and signatures, the footnotes, and the annex, whose table is kept as the PDF lays it out. The Garante also publishes FAQ on cookies (docweb 9687505), which are not part of the act. Only the Gazzetta Ufficiale is authentic. Not legal advice; not made or endorsed by the Garante.",
+  "sha256": {
+    "provvedimento.html": "a63e745211fde7141cd2ceaf7a64f0a09bc5cc45e6850b31b11c79745caa8411",
+    "allegato-1.pdf": "c31f6e60c8ce6baa2edf5d34f052ef73bd0136e4923c18639f0889465c4e8a3f"
+  }
+}
