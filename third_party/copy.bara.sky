@@ -52,6 +52,19 @@ core.workflow(
 )
 
 core.workflow(
+    name = "nist-ai-rmf",
+    # usnistgov/oscal-content, release v1.6.0: the Core of the AI RMF 1.0 (NIST AI 100-1)
+    origin = git.origin(url = "https://github.com/usnistgov/oscal-content.git", ref = "f0de6d8d8c059d374f15e0ae07508d82e370fc1d"),
+    origin_files = glob(["nist.gov/AI100-1/ver1/json/NIST_AI-RMF_v1_catalog.json", "LICENSE.md"]),
+    destination = folder.destination(),
+    authoring = authoring.overwrite(AUTHOR),
+    mode = "SQUASH",
+    transformations = [
+        core.move("nist.gov/AI100-1/ver1/json/NIST_AI-RMF_v1_catalog.json", "catalog.json"),
+    ],
+)
+
+core.workflow(
     name = "nist-sp800-63-4-conformance",
     # usnistgov/800-63-4-Implementation-Resources, which has no releases: the commit of 30 September 2026 that
     # publishes version 0.1 of the conformance criteria.

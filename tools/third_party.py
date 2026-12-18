@@ -4,7 +4,7 @@
   python3 tools/third_party.py check    copy into a temporary folder and fail if anything differs from third_party/
   python3 tools/third_party.py profiles resolve each profile with compliance-trestle, and fail if one does not resolve
 
-nist-ssdf, nist-csf: NIST publishes SP 800-218 and the CSF 2.0 as OSCAL; Copybara copies the catalog and the licence.
+nist-ssdf, nist-csf, nist-ai-rmf: NIST publishes SP 800-218, the CSF 2.0 and the Core of the AI RMF 1.0 as OSCAL; Copybara copies the catalog and the licence.
 nist-sp800-53: NIST publishes SP 800-53 Rev. 5 as an OSCAL catalog and its baselines as OSCAL profiles; Copybara copies
 them at the paths they have, since a profile names its catalog by a relative path, and the licence.
 nist-sp800-63-4-conformance: NIST publishes the conformance criteria of SP 800-63-4 as an OSCAL catalog.
@@ -40,6 +40,7 @@ WORKFLOWS = {
     "nist-ssdf": "nist-ssdf",
     "nist-sp800-53": "nist-sp800-53",
     "nist-csf": "nist-csf",
+    "nist-ai-rmf": "nist-ai-rmf",
     "nist-sp800-63-4-conformance": "nist-sp800-63-4-conformance",
     "osps-baseline": "osps-baseline/upstream",
 }

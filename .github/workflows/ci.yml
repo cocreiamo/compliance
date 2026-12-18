@@ -53,7 +53,7 @@ jobs:
       - run: |
           workspace="$RUNNER_TEMP/third-party"
           mkdir -p "$workspace" && cd "$workspace" && trestle init
-          for name in nist-ssdf nist-csf nist-sp800-63-4-conformance osps-baseline; do
+          for name in nist-ssdf nist-csf nist-ai-rmf nist-sp800-63-4-conformance osps-baseline; do
             mkdir -p "catalogs/$name" && cp "$GITHUB_WORKSPACE/third_party/$name/catalog.json" "catalogs/$name/"
           done
           rev5="$GITHUB_WORKSPACE/third_party/nist-sp800-53/nist.gov/SP800-53/rev5/json"
