@@ -1,0 +1,33 @@
+{
+  "kind": "respec",
+  "title": "Accessible Rich Internet Applications (WAI-ARIA) 1.2",
+  "status": "W3C Recommendation 6 June 2023",
+  "modified": "2023-06-06T00:00:00Z",
+  "canonical": "https://www.w3.org/TR/2023/REC-wai-aria-1.2-20230606/",
+  "copyright": "Copyright © 2013-2023 World Wide Web Consortium. W3C® liability, trademark and permissive document license rules apply.",
+  "licence": {
+    "name": "the W3C Software and Document Notice and License (2015)",
+    "url": "https://www.w3.org/copyright/software-license-2015/"
+  },
+  "chapters": [
+    "introduction",
+    "terms",
+    "conformance",
+    "usage",
+    "roles",
+    "states_and_properties",
+    "accessibility_tree",
+    "host_languages",
+    "document-handling_author-errors",
+    "idl-interface",
+    "privacy-and-security-considerations",
+    "typemapping",
+    "changelog"
+  ],
+  "left-out": "the abstract, the status, the dedication, the table of contents, the acknowledgements, the references and the panels the page adds for its definitions",
+  "html": {
+    "file": "wai-aria-1.2.html",
+    "url": "https://www.w3.org/TR/2023/REC-wai-aria-1.2-20230606/",
+    "sha256": "c0fea16fc747779569ab754d2d25bca3e2b7e8a673b8ef5362aeb9ebc73a4849"
+  }
+}
