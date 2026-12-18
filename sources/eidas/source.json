@@ -1,0 +1,28 @@
+{
+  "kind": "eur-lex",
+  "celex": "02014R0910-20241018",
+  "regulation": "Regulation (EU) No 910/2014",
+  "title": "eIDAS Regulation",
+  "modified": "2024-10-18T00:00:00Z",
+  "eli": "https://eur-lex.europa.eu/eli/reg/2014/910/oj/eng",
+  "articles": 82,
+  "sha256": "b4ab7d733d234eef3a505330717d8a8d4d6388f2d9a0a4bfcde2d1b497ba72ce",
+  "acts": [
+    {
+      "id": "recital",
+      "celex": "32014R0910",
+      "regulation": "Regulation (EU) No 910/2014",
+      "recitals": 77,
+      "file": "eidas-original.xhtml",
+      "sha256": "b4fa35255bc0ad6b7a8275cfa329a1f17f91830299b8096e6d5e6a3169b27f33"
+    },
+    {
+      "id": "2024-recital",
+      "celex": "32024R1183",
+      "regulation": "Regulation (EU) 2024/1183",
+      "recitals": 78,
+      "file": "eidas-amendment-2024.xhtml",
+      "sha256": "1e0f838b7fdb1a07ddbc359c836796cb8fe5ba44f812ae4c4884cc4319add8cf"
+    }
+  ]
+}

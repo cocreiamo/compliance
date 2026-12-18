@@ -1,0 +1,20 @@
+{
+  "kind": "eur-lex",
+  "celex": "02000L0031-20240217",
+  "regulation": "Directive 2000/31/EC",
+  "title": "Directive on electronic commerce",
+  "modified": "2024-02-17T00:00:00Z",
+  "eli": "https://eur-lex.europa.eu/eli/dir/2000/31/oj/eng",
+  "articles": 20,
+  "sha256": "94357558342aa37e43b53098f7db309fb780955f583ff0f25750b0e44506f070",
+  "acts": [
+    {
+      "id": "recital",
+      "celex": "32000L0031",
+      "regulation": "Directive 2000/31/EC",
+      "recitals": 65,
+      "file": "e-commerce-original.html",
+      "sha256": "ace6f4c0e50a12845be213ad6094ce38f06a5dd2784fdf07b91b7d2e19f0eaaf"
+    }
+  ]
+}

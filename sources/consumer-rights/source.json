@@ -1,0 +1,20 @@
+{
+  "kind": "eur-lex",
+  "celex": "02011L0083-20260927",
+  "regulation": "Directive 2011/83/EU",
+  "title": "Consumer Rights Directive",
+  "modified": "2026-09-27T00:00:00Z",
+  "eli": "https://eur-lex.europa.eu/eli/dir/2011/83/oj/eng",
+  "articles": 44,
+  "sha256": "442fb8e2f0e8e5e1f81e84e25969eff1c49e1613986140064f3b3f7f988d19ab",
+  "acts": [
+    {
+      "id": "recital",
+      "celex": "32011L0083",
+      "regulation": "Directive 2011/83/EU",
+      "recitals": 67,
+      "file": "consumer-rights-original.xhtml",
+      "sha256": "6e9c0ddd987ff051e2ca291bf04cc7891ec002e04e1e5ea4a00f3ba4845e1b3a"
+    }
+  ]
+}

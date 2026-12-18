@@ -1,0 +1,21 @@
+{
+  "kind": "eur-lex",
+  "celex": "32019R1150",
+  "format": "oj",
+  "regulation": "Regulation (EU) 2019/1150",
+  "title": "Regulation on platform-to-business relations",
+  "modified": "2019-07-11T00:00:00Z",
+  "eli": "https://eur-lex.europa.eu/eli/reg/2019/1150/oj/eng",
+  "articles": 19,
+  "sha256": "412b3d1ae6070fe3ad574c8895400bd2723608dd55789739dcbd2ab77430cfbe",
+  "acts": [
+    {
+      "id": "recital",
+      "celex": "32019R1150",
+      "regulation": "Regulation (EU) 2019/1150",
+      "recitals": 52,
+      "file": "p2b-original.xhtml",
+      "sha256": "412b3d1ae6070fe3ad574c8895400bd2723608dd55789739dcbd2ab77430cfbe"
+    }
+  ]
+}
