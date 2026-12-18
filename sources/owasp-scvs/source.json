@@ -1,0 +1,47 @@
+{
+  "kind": "scvs",
+  "uuid": "f1d6151e-6056-52c9-92f4-0bc0ccbaa562",
+  "title": "OWASP Software Component Verification Standard 1.0",
+  "version": "1.0",
+  "modified": "2020-06-25",
+  "url": "https://github.com/OWASP/Software-Component-Verification-Standard/tree/1.0/en",
+  "repository": "https://github.com/OWASP/Software-Component-Verification-Standard.git",
+  "commit": "c4e5bc8d15f85a82c02f343467c44bd2c28d7bf9",
+  "folder": "en",
+  "path": {
+    "requirements.json": "OWASP_SCVS-1.0.json"
+  },
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "remarks": "Copyright The OWASP Foundation, licensed under CC BY-SA 4.0; this catalog has the same licence. Changes: converted from Markdown to OSCAL, words unchanged; the headings of the tables are left out and each level that a requirement is marked for is a property. Pictures and the printed cover (0x00-Header.md) are not included. Not made or endorsed by OWASP.",
+  "pages": [
+    "0x01-Frontispiece",
+    "0x02-Preface",
+    "0x03-Using-SCVS",
+    "0x04-Assessment_and_Certification",
+    "0x10-V1-Inventory",
+    "0x11-V2-Software_Bill_of_Materials",
+    "0x12-V3-Build_Environment",
+    "0x13-V4-Package_Management",
+    "0x14-V5-Component_Analysis",
+    "0x15-V6-Pedigree_and_Provenance",
+    "0x80-Guidance-Open_Source_Policy",
+    "0x90-Appendix-A_Glossary",
+    "0x91-Appendix-B_References"
+  ],
+  "sha256": {
+    "0x01-Frontispiece.md": "27ec94df9a5d4668a3e5f4ceb557b5f4fb3e7e96093c6d63814a6c1d60daf864",
+    "0x02-Preface.md": "cffa8def31cec23d43bd05374e80404e7542e220008d94a7447f2966a53ec144",
+    "0x03-Using-SCVS.md": "d18a17c8b689967251cd4b2c819d89f3098616d8cfab5cfe76ab9d41f23235c9",
+    "0x04-Assessment_and_Certification.md": "da7be99d270ec45340640144c450b9700b9ad0329c00ad3641ee3c7db947b8bd",
+    "0x10-V1-Inventory.md": "fac46fbe9f4c453950e4bb56dada99545ce52c85da0a7e04cf7554ea6b65efa3",
+    "0x11-V2-Software_Bill_of_Materials.md": "e840be243c6078eece05262857bb5dc47b28c15c832c28e49d30ea45cfab9a8f",
+    "0x12-V3-Build_Environment.md": "f194f161bb5a997a4514fa4de2d8d9274ace2ac03472f9cca7e493de569a00b1",
+    "0x13-V4-Package_Management.md": "05c52cf223b0149b46d6f1143309a1873ec049d9bb61b67191eeaf7f15bd241b",
+    "0x14-V5-Component_Analysis.md": "3391f8c11f059835e4aa1367ee86d10ce1eb0d92d3f5cfb30e204e835128d081",
+    "0x15-V6-Pedigree_and_Provenance.md": "9dc493b57cfd386c05ec61732fa4551aabf83902de4a0a368135ffb0981c3b74",
+    "0x80-Guidance-Open_Source_Policy.md": "3cb5d50e8c9dfbb9772dc006605829abd95dabb7aceab2370a6a036d72f6b849",
+    "0x90-Appendix-A_Glossary.md": "c35d5eebe1b6eff90827da5ad4cb5bb1b50a514654a0dac857a7a0289e6cecf7",
+    "0x91-Appendix-B_References.md": "9989ef7b89cfc488ad4907d3762361181d405068fc11e8b524b110547fded1ad",
+    "requirements.json": "5434c4f78bdbc9042856414acf8a8dd04c9744e01859358fee11577d6632cf63"
+  }
+}

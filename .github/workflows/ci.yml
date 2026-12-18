@@ -19,6 +19,7 @@ jobs:
         with:
           python-version: "3.13"
       - uses: fsfe/reuse-action@676e2d560c9a403aa252096d99fcab3e1132b0f5 # v6.0.0
+      - run: pip install pyyaml==6.0.3
       - run: python -m unittest discover tests
       - run: python tools/build.py check
       - run: pip install compliance-trestle==5.2.2

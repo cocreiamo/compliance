@@ -1,0 +1,92 @@
+"""Run: python3 -m unittest discover tests"""
+
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import build as tool  # noqa: E402
+from common import Failure  # noqa: E402
+
+MASVS = """metadata:
+  title: Lamp Standard
+  version: v1.0.0
+groups:
+- id: LAMP-LIGHT
+  index: 1
+  title: Light
+  description: 'Lamps give light.
+
+    Bright ones too.'
+  controls:
+  - id: LAMP-LIGHT-1
+    statement: The lamp glows.
+    description: No
+"""
+
+SAMM = {
+    "maturity_levels/1.yml": "id: m1\nnumber: 1\ndescription: Ad hoc.\ntype: MaturityLevel\n",
+    "business_functions/Design.yml": "model: X\nid: f1\nname: Design\ndescription: How lamps are designed.\ncolor: '#000'\nlogo: x\norder: 1\ntype: Function\n",
+    "security_practices/D-Light.yml": "function: f1\nid: p1\nname: Light\nshortName: LI\nshortDescription: Light it.\nlongDescription: Light it well.\norder: 1\nassignee: x\nprogress: 1\ntype: Practice\n",
+    "streams/D-LI-A.yml": "practice: p1\nid: s1\nname: Glow\nletter: A\ndescription: About glow.\norder: 1\ntype: Stream\n",
+    "practice_levels/D-LI-1.yml": "practice: p1\nmaturityLevel: m1\nid: l1\nobjective: Some glow.\ntype: PracticeLevel\n",
+    "activities/D-LI-1-A.yml": ("stream: s1\nlevel: l1\nid: a1\ntitle: Switch on\nbenefit: Light\nshortDescription: Teams switch on.\n"
+                                "longDescription: Turn the knob.\nresults:\n- result1\nmetrics:\ncosts:\npersonnel:\nnotes: None\nrelatedActivities:\ntype: Activity\n"),
+    "questions/D-LI-1-A.yml": "activity: a1\nanswerSet: x1\nid: q1\ntext: Do you switch on?\norder: 1\nquality:\n- The knob turns\ntype: Question\n",
+    "answer_sets/A.yml": "id: x1\nvalues:\n- text: No\n  value: 0\n  weight: 1\n  order: 0\n- text: Yes\n  value: 1\n  weight: 1\n  order: 1\ntype: AnswerSet\n",
+}
+
+
+class Repository(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+
+    def save(self, name, kind, files, **facts):
+        folder = self.root / "sources" / name
+        for file, content in files.items():
+            (folder / file).parent.mkdir(parents=True, exist_ok=True)
+            (folder / file).write_text(content, encoding="utf-8")
+        facts = {"kind": kind, "title": "Lamps", "version": "v1.0.0", "modified": "2026-01-01", "url": "https://example.org/",
+                 "commit": "abc", "licence": "https://example.org/licence", "remarks": "Lamps.",
+                 "sha256": {file: hashlib.sha256(content.encode("utf-8")).hexdigest() for file, content in files.items()}, **facts}
+        (folder / "source.json").write_text(json.dumps(facts), encoding="utf-8")
+
+    def groups(self, name):
+        tool.run(self.root, "build", [])
+        return json.loads((self.root / "catalogs" / name / "catalog.json").read_text(encoding="utf-8"))["catalog"]["groups"]
+
+    def test_a_masvs_control_keeps_its_words_and_no_stays_a_word(self):
+        self.save("lamp-masvs", "masvs", {"OWASP_MASVS.yaml": MASVS}, file="OWASP_MASVS.yaml")
+        group = self.groups("lamp-masvs")[0]
+        self.assertEqual((group["id"], group["title"]), ("lamp-light", "LAMP-LIGHT: Light"))
+        self.assertEqual(group["parts"][0]["prose"], "Lamps give light.\nBright ones too.")
+        control = group["controls"][0]
+        self.assertEqual([p["prose"] for p in control["parts"]], ["The lamp glows.", "No"])
+
+    def test_a_samm_activity_has_its_level_and_its_assessment(self):
+        self.save("lamp-samm", "samm", SAMM)
+        levels, design = self.groups("lamp-samm")
+        self.assertEqual(levels["parts"][0]["prose"], "Ad hoc.")
+        activity = design["groups"][0]["groups"][0]["controls"][0]
+        self.assertEqual(activity["id"], "samm-d-li-1-a")
+        self.assertIn({"name": "maturity-level", "ns": "https://github.com/cocreiamo/compliance/ns", "value": "1"}, activity["props"])
+        assessment = activity["parts"][-1]
+        self.assertEqual(assessment["prose"], "Do you switch on?")
+        self.assertEqual([p["prose"] for p in assessment["parts"]], ["The knob turns", "No", "Yes"])
+
+    def test_a_field_the_reader_does_not_know_stops_the_build(self):
+        files = dict(SAMM)
+        files["streams/D-LI-A.yml"] += "colour: red\n"
+        self.save("lamp-samm", "samm", files)
+        with self.assertRaisesRegex(Failure, "fields the reader does not know"):
+            tool.run(self.root, "build", [])
+
+
+if __name__ == "__main__":
+    unittest.main()
