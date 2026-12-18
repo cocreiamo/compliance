@@ -21,6 +21,8 @@ HEADING = re.compile(r"h([2-6])")
 INLINE = {"a", "abbr", "b", "bdi", "br", "c-", "cite", "code", "data", "dfn", "em", "i", "img", "kbd", "mark", "q", "s",
           "samp", "small", "span", "strong", "sub", "sup", "time", "u", "var", "wbr", "del", "ins"}
 NAMED = ("note", "example", "issue")
+# Sections the page marks as not normative: their text says so, so they are read as plain wrappers.
+WRAPPERS = {"non-normative", "informative"}
 
 
 def leftover(node: Node) -> bool:
@@ -119,7 +121,7 @@ def blocks(children: list, prefix: str) -> tuple[str, list[dict]]:
                 parts.append({"id": number(), "name": "row", "prose": " | ".join(cells)})
         elif child.tag == "blockquote":
             parts.append(piece(child.children, number(), "quotation"))
-        elif child.tag in ("div", "section", "ins", "del") and not (kind - {"algorithm"}):
+        elif child.tag in ("div", "section", "ins", "del") and not (kind - WRAPPERS - {"algorithm"}):
             # A wrapper the page uses for an algorithm, or what it inserts or strikes through as a whole.
             prose, nested = blocks(child.children, number())
             if child.tag == "del":
@@ -160,7 +162,7 @@ def flat(nodes: list) -> list:
     """The page in order, without the sections and plain wrappers that hold headings."""
     out = []
     for child in nodes:
-        if isinstance(child, Node) and child.tag in ("section", "div") and not child.attrs.get("class") and child.find(lambda n: HEADING.fullmatch(n.tag)):
+        if isinstance(child, Node) and child.tag in ("section", "div") and not (child.classes() - WRAPPERS) and child.find(lambda n: HEADING.fullmatch(n.tag)):
             out += flat(child.children)
         else:
             out.append(child)
@@ -254,19 +256,45 @@ def every(controls: list[dict]) -> list[dict]:
     return out
 
 
+def conformance_of(root: Node) -> list:
+    """The Conformance section after <main>: the <div> it heads, or, in older pages, its heading and what follows it
+    up to the next chapter."""
+    for parent in [root, *every_node(root)]:
+        for index, child in enumerate(parent.children):
+            if isinstance(child, Node) and child.tag == "h2" and child.attrs.get("id") in ("w3c-conformance", "conformance"):
+                if parent.tag == "div" and parent.elements()[0] is child:
+                    return list(parent.children)
+                out = [child]
+                for each in parent.children[index + 1:]:
+                    if isinstance(each, Node) and each.tag == "h2":
+                        break
+                    out.append(each)
+                return out
+    return []
+
+
+def every_node(node: Node) -> list[Node]:
+    out = []
+    for child in node.elements():
+        out.append(child)
+        out += every_node(child)
+    return out
+
+
+LICENCE = ("the W3C Software and Document License", "https://www.w3.org/copyright/software-license-2023/")
+
+
 def build(name: str, facts: dict, folder: Path) -> dict:
     html = verify(folder / facts["html"]["file"], facts["html"]["sha256"]).decode("utf-8")
     root = parse(html)
     prune(root)
     main = root.find(lambda node: node.tag == "main")
-    # The Conformance section follows <main>: the <div> whose own heading is w3c-conformance.
-    conformance = root.find(lambda node: node.tag == "div" and any(
-        isinstance(each, Node) and each.attrs.get("id") == "w3c-conformance" for each in node.children))
-    if main is None or conformance is None:
+    conformance = conformance_of(root)
+    if main is None or not conformance:
         raise Failure("the page has no <main>, or no Conformance section")
-    nodes = list(main.children) + list(conformance.children)
+    nodes = list(main.children) + conformance
     groups = tree(nodes, facts["prefix"], facts["canonical"])
-    official = words(clean(spaced(main))) + words(clean(spaced(conformance)))
+    official = words(clean(spaced(main))) + [word for node in conformance for word in words(clean(spaced(node) if isinstance(node, Node) else node))]
     ours = [word for group in groups for word in said(group)]
     if ours != official:
         raise Failure(difference(official, ours))
@@ -284,8 +312,8 @@ def build(name: str, facts: dict, folder: Path) -> dict:
                 "remarks": (
                     f"Generated word for word from {facts['canonical']} ({facts['status']}) by tools/build.py: {len(groups)} chapters "
                     f"and {sections} sections. A Working Draft may change. {facts['copyright']} This document includes material "
-                    f"copied from {facts['title']}, {facts['canonical']}, under the W3C Software and Document License: "
-                    "https://www.w3.org/copyright/software-license-2023/"
+                    f"copied from {facts['title']}, {facts['canonical']}, under "
+                    f"{facts.get('licence', {}).get('name', LICENCE[0])}: {facts.get('licence', {}).get('url', LICENCE[1])}"
                 ),
             },
             "groups": groups,

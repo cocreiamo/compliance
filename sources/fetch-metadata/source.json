@@ -1,0 +1,14 @@
+{
+  "kind": "bikeshed",
+  "prefix": "fetch-metadata",
+  "title": "Fetch Metadata Request Headers",
+  "status": "W3C Working Draft 21 September 2026",
+  "modified": "2026-09-21T00:00:00Z",
+  "canonical": "https://www.w3.org/TR/2026/WD-fetch-metadata-20260921/",
+  "copyright": "Copyright © 2026 World Wide Web Consortium.",
+  "html": {
+    "file": "fetch-metadata.html",
+    "url": "https://www.w3.org/TR/2026/WD-fetch-metadata-20260921/",
+    "sha256": "4849a4cd48035165d5336315ba8461cf8640364878073766e2cb56b37d9d63f3"
+  }
+}
