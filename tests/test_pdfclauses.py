@@ -320,5 +320,88 @@ class ListsAcrossPagesTest(unittest.TestCase):
         self.assertEqual(parts[9]["prose"], "• Has a switch, which turns it on and off. It turns easily.")
 
 
+# A made-up guide: contents with no numbers, whose levels are their indents; bullets drawn by a symbol font, which
+# pdftotext gives as characters of the Private Use Area; and an appendix with code laid out further in than its text,
+# with a list item, a table and a page of code whose frame stands at the margin.
+GUIDE = """Contents
+Lamps ........................ 1
+  Colour ..................... 1
+     White ................... 2
+Appendix A: Example lamp ..... 3
+
+Lamps
+Lamps glow:
+    \uf0b7 by day;
+          \uf0a7 a little
+    \uf0b7 by night.
+Colour
+White
+A white lamp.
+Appendix A: Example lamp
+The lamp is set with:
+   lamp:
+     colour: white
+
+     - on
+   Some example text after
+   the code.
+Then:
+    \uf0b7 Switch it on,
+     then off.
+
+  Field          Value
+  colour         white
+""".split("\n")
+
+
+class GuideTest(unittest.TestCase):
+    def read(self):
+        entries, after = pdfclauses.contents(GUIDE, "Contents")
+        entries = pdfclauses.levelled(entries)
+        found = pdfclauses.sections(GUIDE[after:], entries)
+        return after, entries, pdfclauses.tree(found, "lamp", "nested", code={"clauses": "^Appendix ", "indent": 3})
+
+    def test_levels_of_contents_by_indent(self):
+        _, entries, groups = self.read()
+        self.assertEqual([e["level"] for e in entries], [1, 2, 3, 1])
+        self.assertEqual(groups[0]["controls"][0]["controls"][0]["id"], "lamp-white")
+        self.assertEqual(groups[1]["id"], "lamp-appendix-a")
+
+    def test_bullets_of_a_symbol_font_nest(self):
+        _, _, groups = self.read()
+        parts = groups[0]["parts"][0]["parts"]
+        self.assertEqual([p["name"] for p in parts], ["paragraph", "item", "item"])
+        self.assertEqual(parts[1]["parts"][0]["prose"], "\uf0a7 a little")
+
+    def test_code_is_kept_as_laid_out_and_lists_and_tables_are_not_code(self):
+        after, _, groups = self.read()
+        parts = groups[1]["parts"][0]["parts"]
+        self.assertEqual([p["name"] for p in parts], ["paragraph", "code", "paragraph", "item", "table"])
+        self.assertEqual(parts[1]["prose"], "```\nlamp:\n  colour: white\n\n  - on\nSome example text after\nthe code.\n```")
+        self.assertEqual(parts[3]["prose"], "\uf0b7 Switch it on, then off.")
+        self.assertEqual(pdfclauses.said(groups), pdfclauses.words("\n".join(GUIDE[after:])))
+        with self.assertRaises(pdfclauses.Failure):
+            pdfclauses.tree(pdfclauses.sections(GUIDE[after:], pdfclauses.contents(GUIDE, "Contents")[0]), "lamp",
+                            code={"clauses": "^Appendix ", "indent": 3})
+
+    def test_headings_before_the_contents_list_them(self):
+        lines = ["Contents", "1 Lamps with a title so long that one dot is left. 1", "", "Foreword", "Made by us.", "1 Lamps with a title so long that one dot is left", "Lamps glow."]
+        entries, after = pdfclauses.contents(lines, "Contents")
+        found = pdfclauses.sections(lines[after:], pdfclauses.fronted(entries, ["Foreword"]))
+        self.assertEqual([(e["text"], body) for e, body in found], [("Foreword", ["Made by us."]), ("1 Lamps with a title so long that one dot is left", ["Lamps glow."])])
+        self.assertEqual(entries[0]["text"], "1 Lamps with a title so long that one dot is left")
+
+    def test_links_to_the_clauses_an_amendment_changes(self):
+        found = [({"number": "", "text": "Amendment", "level": 1}, []), ({"number": "4.1", "text": "4.1", "level": 2}, ["Add a sentence."])]
+        rule = {"clauses": r"^4\.\d+$", "href": "base.json#lamp-\\g<0>", "rel": "amends", "text": "clause \\g<0>"}
+        control = pdfclauses.tree(found, "amd", links=[rule])[0]["controls"][0]
+        self.assertEqual(control["links"], [{"href": "base.json#lamp-4.1", "rel": "amends", "text": "clause 4.1"}])
+
+    def test_the_margin_of_a_page_may_count_its_frame(self):
+        text = "Text at the margin.\nFooter 1\f   code: on\nFooter 2"
+        self.assertEqual(pdfclauses.lines_of(text, ["^Footer"]), ["Text at the margin.", "code: on"])
+        self.assertEqual(pdfclauses.lines_of(text, ["^Footer"], framed=True), ["Text at the margin.", "   code: on"])
+
+
 if __name__ == "__main__":
     unittest.main()
