@@ -391,6 +391,12 @@ class GuideTest(unittest.TestCase):
         self.assertEqual([(e["text"], body) for e, body in found], [("Foreword", ["Made by us."]), ("1 Lamps with a title so long that one dot is left", ["Lamps glow."])])
         self.assertEqual(entries[0]["text"], "1 Lamps with a title so long that one dot is left")
 
+    def test_links_to_the_clauses_an_amendment_changes(self):
+        found = [({"number": "", "text": "Amendment", "level": 1}, []), ({"number": "4.1", "text": "4.1", "level": 2}, ["Add a sentence."])]
+        rule = {"clauses": r"^4\.\d+$", "href": "base.json#lamp-\\g<0>", "rel": "amends", "text": "clause \\g<0>"}
+        control = pdfclauses.tree(found, "amd", links=[rule])[0]["controls"][0]
+        self.assertEqual(control["links"], [{"href": "base.json#lamp-4.1", "rel": "amends", "text": "clause 4.1"}])
+
     def test_the_margin_of_a_page_may_count_its_frame(self):
         text = "Text at the margin.\nFooter 1\f   code: on\nFooter 2"
         self.assertEqual(pdfclauses.lines_of(text, ["^Footer"]), ["Text at the margin.", "code: on"])

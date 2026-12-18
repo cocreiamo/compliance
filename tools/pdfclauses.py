@@ -51,7 +51,8 @@ contents set it (see levelled()). "code", with nested lists: the clauses whose n
 the lines indented at least its "indent" as blocks of code, as the PDF lays them out (see coded()); "margin": "frame",
 the margin of a page counts the lines of its frame, so that a page of code keeps its indent. Bullets that a symbol
 font draws, which pdftotext gives as characters of the Private Use Area, mark list items as the others do. "front":
-the headings before the first entry of the contents that the contents do not list, such as a foreword.
+the headings before the first entry of the contents that the contents do not list, such as a foreword. "links": rules
+that link clauses to others, such as the clauses of the text that an amendment changes (see tree()).
 """
 
 from __future__ import annotations
@@ -783,12 +784,15 @@ def blocks(body: list[str], prefix: str, lists: str = "", footnote: str | None =
 
 
 def tree(found: list[tuple[dict, list[str]]], prefix: str, lists: str = "", footnote: str | None = None,
-         subheads: list[str] = (), grouped: list[str] = (), props: list[dict] = (), code: dict | None = None) -> list[dict]:
+         subheads: list[str] = (), grouped: list[str] = (), props: list[dict] = (), code: dict | None = None,
+         links: list[dict] = ()) -> list[dict]:
     """The clauses as groups and controls: a clause of the first level is a group, and so is each clause that `grouped`
     names, inside the group above it; the others are controls. Each rule of `props` gives a property to the clauses whose
     number matches its "clauses": its "name", and its "value" made from the first match of its "pattern" in the title,
     or else in the clause's own text. With `code`, the clauses whose number or title its "clauses" finds keep the lines
-    indented at least its "indent" as blocks of code (see coded())."""
+    indented at least its "indent" as blocks of code (see coded()). Each rule of `links` gives a link to the clauses
+    whose number its "clauses" matches: its "href", made from what "clauses" found, such as "other.json#std-\\g<0>", its
+    "rel" and, if given, its "text", made in the same way."""
     groups: list[dict] = []
     rules = [(rule, re.compile(rule["pattern"]), re.compile(rule.get("clauses", ""))) for rule in props]
     stack: list[tuple[int, dict]] = []
@@ -806,6 +810,10 @@ def tree(found: list[tuple[dict, list[str]]], prefix: str, lists: str = "", foot
             if entry["number"] and clauses.search(entry["number"]):
                 if match := pattern.search(item["title"]) or pattern.search(prose(body)):
                     item.setdefault("props", []).append({"name": rule["name"], "ns": NS, "value": match.expand(rule["value"])})
+        for rule in links:
+            if entry["number"] and (found := re.search(rule["clauses"], entry["number"])):
+                link = {"href": found.expand(rule["href"]), "rel": rule["rel"]}
+                item.setdefault("links", []).append({**link, **({"text": found.expand(rule["text"])} if "text" in rule else {})})
         group = level == 1 or entry["number"] in grouped
         coding = code["indent"] if code and re.search(code["clauses"], entry["number"] or entry["text"]) else None
         parts = blocks(body, f"{ident}_{'ovw' if group else 'smt'}", lists, footnote, subheads, coding)
@@ -916,7 +924,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
     found = sections(text, entries, "joins" in facts, facts.get("clauses"), facts.get("tables", []), moved, facts.get("indent", 0),
                      facts.get("contents-case") == "ignore")
     groups = tree(found, facts["prefix"], facts.get("lists", ""), facts.get("footnote"), facts.get("subheads", []),
-                  facts.get("groups", []), facts.get("props", []), facts.get("code"))
+                  facts.get("groups", []), facts.get("props", []), facts.get("code"), facts.get("links", []))
     official = words("\n".join(reading(text, moved)))
     ours = said(groups)
     if "joins" in facts:  # where the spaces are not sure, the letters must be the same, in the same order
