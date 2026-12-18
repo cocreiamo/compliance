@@ -117,6 +117,65 @@ class Repository(unittest.TestCase):
                          [("(a)", "test each lamp:"), ("(b)", "keep the result."), (None, "Candles are not lamps.")])
         self.assertEqual(points[0]["parts"][0]["prose"], "by day;")
 
+    def journal(self, law, **more):
+        self.save(law)
+        facts = json.loads((self.sources / "source.json").read_text(encoding="utf-8"))
+        facts["format"] = "oj"
+        facts.update(more)
+        (self.sources / "source.json").write_text(json.dumps(facts), encoding="utf-8")
+        self.run_tool("build")
+
+    def test_an_annex_with_numbered_points_has_a_control_for_each_point(self):
+        point = """<table><col/><col/><col/><tbody><tr><td/>\n<td><p class="oj-normal">{0}</p></td>\n<td>{1}</td></tr></tbody></table>"""
+        letter = """<table><tbody><tr><td><p class="oj-normal">{0}</p></td>\n<td><p class="oj-normal">{1}</p></td></tr></tbody></table>"""
+        annex = "\n".join([
+            '<div id="anx_1"><p class="oj-doc-ti">ANNEX</p>\n<p class="oj-doc-ti">Requirements</p>',
+            '<p class="oj-ti-grseq-1">1.   <span class="oj-bold">Safety</span></p>',
+            '<p class="oj-ti-grseq-1">1.1.   <span class="oj-italic">Testing</span></p>',
+            point.format("1.1.1.", "<span>Sellers shall:</span>" + letter.format("(a)", "test lamps;") + letter.format("(b)", "keep results.")),
+            point.format("1.1.2.", '<p class="oj-normal">Tests are reviewed.</p>'),
+            '<p class="oj-ti-grseq-1">1.2.   <span class="oj-italic">Register</span></p>',
+            '<p class="oj-normal">Sellers shall keep:</p>', letter.format("(a)", "names;"),
+            '<p class="oj-ti-grseq-1">2.   <span class="oj-bold">Review</span></p>',
+            point.format("2.1.", '<p class="oj-normal">Sellers review point 1.1.1(a).</p>'),
+            "</div>"])
+        law = """<html xmlns="http://www.w3.org/1999/xhtml"><body>
+<div class="eli-subdivision" id="art_1"><p class="oj-ti-art">Article 1</p>
+<div id="001.001"><p class="oj-normal">The Annex applies.</p></div></div>
+<div class="eli-subdivision" id="art_2"><p class="oj-ti-art">Article 2</p>
+<div id="002.001"><p class="oj-normal">Now.</p></div></div>
+""" + annex + "</body></html>"
+        self.journal(law, **{"annexes-by-point": ["1"]})
+        annex = self.catalog()["groups"][-1]
+        self.assertEqual(annex["id"], "lamps-annex-1-group")
+        self.assertEqual([group["id"] for group in annex["groups"]], ["lamps-annex-1-1-group", "lamps-annex-1-2-group"])
+        testing, register = annex["groups"][0]["groups"]
+        self.assertEqual((testing["title"], testing["props"][0]["value"]), ("Testing", "Annex, point 1.1"))
+        first, second = testing["controls"]
+        self.assertEqual((first["id"], first["title"], first["props"][0]["value"]), ("lamps-annex-1-1.1.1", "Testing", "Annex, point 1.1.1"))
+        self.assertEqual(first["parts"][0]["prose"], "Sellers shall:")
+        self.assertEqual([part["id"] for part in first["parts"][0]["parts"]], ["lamps-annex-1-1.1.1_smt.a", "lamps-annex-1-1.1.1_smt.b"])
+        self.assertEqual(second["parts"][0]["prose"], "Tests are reviewed.")
+        # Text under a heading that is not a numbered point is named after the heading.
+        self.assertEqual([control["id"] for control in register["controls"]], ["lamps-annex-1-1.2"])
+        self.assertEqual(register["controls"][0]["parts"][0]["parts"][0]["prose"], "names;")
+        self.assertEqual([control["id"] for control in annex["groups"][1]["controls"]], ["lamps-annex-1-2.1"])
+        self.assertEqual(self.run_tool("check"), ["lamps: controls 6, recitals 1, word for word"])
+
+    def test_recitals_of_an_act_that_eur_lex_has_only_as_plain_html(self):
+        page = """<html><body><p>Having regard to the proposal from the Commission(1),</p><p>Whereas:</p>
+<p>(1) Lamps(2) are covered by Article 5(1) of Directive 1/1 (Lamp Directive)(3) and by this Directive.</p><p>(2) Candles are not lamps:</p><p>they burn.</p>
+<p>HAVE ADOPTED THIS DIRECTIVE:</p><p>(1) OJ C 1.</p></body></html>"""
+        (self.sources / "lamps-original.html").write_text(page, encoding="utf-8")
+        facts = json.loads((self.sources / "source.json").read_text(encoding="utf-8"))
+        facts["acts"][0] |= {"file": "lamps-original.html", "recitals": 2, "sha256": hashlib.sha256(page.encode("utf-8")).hexdigest()}
+        (self.sources / "source.json").write_text(json.dumps(facts), encoding="utf-8")
+        self.run_tool("build")
+        controls = self.controls()
+        self.assertEqual(controls["lamps-recital-1"]["parts"][0]["prose"],
+                         "Lamps are covered by Article 5(1) of Directive 1/1 (Lamp Directive) and by this Directive.")
+        self.assertEqual(controls["lamps-recital-2"]["parts"][0]["prose"], "Candles are not lamps: they burn.")
+
     def test_a_paragraph_quoted_from_another_law_stays_inside_its_article(self):
         self.run_tool("build")
         self.assertIn("‘5. Lamps are goods.’", json.dumps(self.controls()["lamps-1a"], ensure_ascii=False))
@@ -160,8 +219,8 @@ class Repository(unittest.TestCase):
         lossy = eurlex.annex
         self.addCleanup(setattr, eurlex, "annex", lossy)
 
-        def without_last_item(law, node):
-            group = lossy(law, node)
+        def without_last_item(law, node, *rest):
+            group = lossy(law, node, *rest)
             group["controls"][0]["parts"][0].pop("parts", None)
             group["controls"][0]["parts"][0]["prose"] = "White."
             return group

@@ -27,7 +27,7 @@
           "text": "Official Journal version of Directive (EU) 2019/882"
         }
       ],
-      "remarks": "Generated word for word from the consolidated text of the Publications Office of the European Union by tools/build.py. Only the Official Journal is authentic. Not legal advice."
+      "remarks": "Generated word for word from the act as the Official Journal printed it by tools/build.py. Only the Official Journal is authentic. Not legal advice."
     },
     "groups": [
       {
@@ -5661,19 +5661,558 @@
                     "prose": "Products must be designed and produced in such a way as to maximise their foreseeable use by persons with disabilities and shall be accompanied where possible in or on the product by accessible information on their functioning and on their accessibility features."
                   },
                   {
-                    "id": "eaa-annex-i_smt.p3",
+                    "id": "eaa-annex-i_smt.1",
                     "name": "item",
-                    "prose": "1. Requirements on the provision of information: (a) the information on the use of the product provided on the product itself (labelling, instructions and warning) shall be: (i) made available via more than one sensory channel; (ii) presented in an understandable way; (iii) presented to users in ways they can perceive; (iv) presented in fonts of adequate size and suitable shape, taking into account foreseeable conditions of use, and using sufficient contrast, as well as adjustable spacing between letters, lines and paragraphs; (b) the instructions for use of a product, where not provided on the product itself but made available through the use of the product or through other means such as a website, including the accessibility functions of the product, how to activate them and their interoperability with assistive solutions shall be publicly available when the product is placed on the market and shall: (i) be made available via more than one sensory channel; (ii) be presented in an understandable way; (iii) be presented to users in ways they can perceive; (iv) be presented in fonts of adequate size and suitable shape, taking into account foreseeable conditions of use and using sufficient contrast, as well as adjustable spacing between letters, lines and paragraphs; (v) with regard to content, be made available in text formats that can be used for generating alternative assistive formats to be presented in different ways and via more than one sensory channel; (vi) be accompanied by an alternative presentation of any non-textual content; (vii) include a description of the user interface of the product (handling, control and feedback, input and output) which is provided in accordance with point 2; the description shall indicate for each of the points in point 2 whether the product provides those features; (viii) include a description of the functionality of the product which is provided by functions aiming to address the needs of persons with disabilities in accordance with point 2; the description shall indicate for each of the points in point 2 whether the product provides those features; (ix) include a description of the software and hardware interfacing of the product with assistive devices; the description shall include a list of those assistive devices which have been tested together with the product."
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "1."
+                      }
+                    ],
+                    "prose": "Requirements on the provision of information:",
+                    "parts": [
+                      {
+                        "id": "eaa-annex-i_smt.1.a",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(a)"
+                          }
+                        ],
+                        "prose": "the information on the use of the product provided on the product itself (labelling, instructions and warning) shall be:",
+                        "parts": [
+                          {
+                            "id": "eaa-annex-i_smt.1.a.i",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(i)"
+                              }
+                            ],
+                            "prose": "made available via more than one sensory channel;"
+                          },
+                          {
+                            "id": "eaa-annex-i_smt.1.a.ii",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(ii)"
+                              }
+                            ],
+                            "prose": "presented in an understandable way;"
+                          },
+                          {
+                            "id": "eaa-annex-i_smt.1.a.iii",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(iii)"
+                              }
+                            ],
+                            "prose": "presented to users in ways they can perceive;"
+                          },
+                          {
+                            "id": "eaa-annex-i_smt.1.a.iv",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(iv)"
+                              }
+                            ],
+                            "prose": "presented in fonts of adequate size and suitable shape, taking into account foreseeable conditions of use, and using sufficient contrast, as well as adjustable spacing between letters, lines and paragraphs;"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.1.b",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(b)"
+                          }
+                        ],
+                        "prose": "the instructions for use of a product, where not provided on the product itself but made available through the use of the product or through other means such as a website, including the accessibility functions of the product, how to activate them and their interoperability with assistive solutions shall be publicly available when the product is placed on the market and shall:",
+                        "parts": [
+                          {
+                            "id": "eaa-annex-i_smt.1.b.i",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(i)"
+                              }
+                            ],
+                            "prose": "be made available via more than one sensory channel;"
+                          },
+                          {
+                            "id": "eaa-annex-i_smt.1.b.ii",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(ii)"
+                              }
+                            ],
+                            "prose": "be presented in an understandable way;"
+                          },
+                          {
+                            "id": "eaa-annex-i_smt.1.b.iii",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(iii)"
+                              }
+                            ],
+                            "prose": "be presented to users in ways they can perceive;"
+                          },
+                          {
+                            "id": "eaa-annex-i_smt.1.b.iv",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(iv)"
+                              }
+                            ],
+                            "prose": "be presented in fonts of adequate size and suitable shape, taking into account foreseeable conditions of use and using sufficient contrast, as well as adjustable spacing between letters, lines and paragraphs;"
+                          },
+                          {
+                            "id": "eaa-annex-i_smt.1.b.v",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(v)"
+                              }
+                            ],
+                            "prose": "with regard to content, be made available in text formats that can be used for generating alternative assistive formats to be presented in different ways and via more than one sensory channel;"
+                          },
+                          {
+                            "id": "eaa-annex-i_smt.1.b.vi",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(vi)"
+                              }
+                            ],
+                            "prose": "be accompanied by an alternative presentation of any non-textual content;"
+                          },
+                          {
+                            "id": "eaa-annex-i_smt.1.b.vii",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(vii)"
+                              }
+                            ],
+                            "prose": "include a description of the user interface of the product (handling, control and feedback, input and output) which is provided in accordance with point 2; the description shall indicate for each of the points in point 2 whether the product provides those features;"
+                          },
+                          {
+                            "id": "eaa-annex-i_smt.1.b.viii",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(viii)"
+                              }
+                            ],
+                            "prose": "include a description of the functionality of the product which is provided by functions aiming to address the needs of persons with disabilities in accordance with point 2; the description shall indicate for each of the points in point 2 whether the product provides those features;"
+                          },
+                          {
+                            "id": "eaa-annex-i_smt.1.b.ix",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(ix)"
+                              }
+                            ],
+                            "prose": "include a description of the software and hardware interfacing of the product with assistive devices; the description shall include a list of those assistive devices which have been tested together with the product."
+                          }
+                        ]
+                      }
+                    ]
                   },
                   {
-                    "id": "eaa-annex-i_smt.p4",
+                    "id": "eaa-annex-i_smt.2",
                     "name": "item",
-                    "prose": "2. User interface and functionality design: The product, including its user interface, shall contain features, elements and functions, that allow persons with disabilities to access, perceive, operate, understand and control the product by ensuring that: (a) when the product provides for communication, including interpersonal communication, operation, information, control and orientation, it shall do so via more than one sensory channel; this shall include providing alternatives to vision, auditory, speech and tactile elements; (b) when the product uses speech it shall provide alternatives to speech and vocal input for communication, operation control and orientation; (c) when the product uses visual elements it shall provide for flexible magnification, brightness and contrast for communication, information and operation, as well as ensure interoperability with programmes and assistive devices to navigate the interface; (d) when the product uses colour to convey information, indicate an action, require a response or identify elements, it shall provide an alternative to colour; (e) when the product uses audible signals to convey information, indicate an action, require a response or identify elements, it shall provide an alternative to audible signals; (f) when the product uses visual elements it shall provide for flexible ways of improving vision clarity; (g) when the product uses audio it shall provide for user control of volume and speed, and enhanced audio features including the reduction of interfering audio signals from surrounding products and audio clarity; (h) when the product requires manual operation and control, it shall provide for sequential control and alternatives to fine motor control, avoiding the need for simultaneous controls for manipulation, and shall use tactile discernible parts; (i) the product shall avoid modes of operation requiring extensive reach and great strength; (j) the product shall avoid triggering photosensitive seizures; (k) the product shall protect the user’s privacy when he or she uses the accessibility features; (l) the product shall provide an alternative to biometrics identification and control; (m) the product shall ensure the consistency of the functionality and shall provide enough, and flexible amounts of, time for interaction; (n) the product shall provide software and hardware for interfacing with the assistive technologies; (o) the product shall comply with the following sector-specific requirements: (i) self-service terminals: — shall provide for text-to-speech technology; — shall allow for the use of personal headsets; — where a timed response is required, shall alert the user via more than one sensory channel; — shall give the possibility to extend the time given; — shall have an adequate contrast and tactilely discernible keys and controls when keys and controls are available; — shall not require an accessibility feature to be activated in order to enable a user who needs the feature to turn it on; — when the product uses audio or audible signals, it shall be compatible with assistive devices and technologies available at Union level, including hearing technologies such as hearing aids, telecoils, cochlear implants and assistive listening devices; (ii) e-readers shall provide for text-to-speech technology; (iii) consumer terminal equipment with interactive computing capability, used for the provision of electronic communications services: — shall, when such products have text capability in addition to voice, provide for the handling of real time text and support high fidelity audio; — shall, when they have video capabilities in addition to or in combination with text and voice, provide for the handling of total conversation including synchronised voice, real time text, and video with a resolution enabling sign language communication; — shall ensure effective wireless coupling to hearing technologies; — shall avoid interferences with assistive devices; (iv) consumer terminal equipment with interactive computing capability, used for accessing audio visual media services shall make available to persons with disabilities the accessibility components provided by the audiovisual media service provider, for user access, selection, control, and personalisation and for transmission to assistive devices."
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "2."
+                      }
+                    ],
+                    "prose": "User interface and functionality design:",
+                    "parts": [
+                      {
+                        "id": "eaa-annex-i_smt.2.p1",
+                        "name": "item",
+                        "prose": "The product, including its user interface, shall contain features, elements and functions, that allow persons with disabilities to access, perceive, operate, understand and control the product by ensuring that:"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.2.a",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(a)"
+                          }
+                        ],
+                        "prose": "when the product provides for communication, including interpersonal communication, operation, information, control and orientation, it shall do so via more than one sensory channel; this shall include providing alternatives to vision, auditory, speech and tactile elements;"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.2.b",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(b)"
+                          }
+                        ],
+                        "prose": "when the product uses speech it shall provide alternatives to speech and vocal input for communication, operation control and orientation;"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.2.c",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(c)"
+                          }
+                        ],
+                        "prose": "when the product uses visual elements it shall provide for flexible magnification, brightness and contrast for communication, information and operation, as well as ensure interoperability with programmes and assistive devices to navigate the interface;"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.2.d",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(d)"
+                          }
+                        ],
+                        "prose": "when the product uses colour to convey information, indicate an action, require a response or identify elements, it shall provide an alternative to colour;"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.2.e",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(e)"
+                          }
+                        ],
+                        "prose": "when the product uses audible signals to convey information, indicate an action, require a response or identify elements, it shall provide an alternative to audible signals;"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.2.f",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(f)"
+                          }
+                        ],
+                        "prose": "when the product uses visual elements it shall provide for flexible ways of improving vision clarity;"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.2.g",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(g)"
+                          }
+                        ],
+                        "prose": "when the product uses audio it shall provide for user control of volume and speed, and enhanced audio features including the reduction of interfering audio signals from surrounding products and audio clarity;"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.2.h",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(h)"
+                          }
+                        ],
+                        "prose": "when the product requires manual operation and control, it shall provide for sequential control and alternatives to fine motor control, avoiding the need for simultaneous controls for manipulation, and shall use tactile discernible parts;"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.2.i",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(i)"
+                          }
+                        ],
+                        "prose": "the product shall avoid modes of operation requiring extensive reach and great strength;"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.2.j",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(j)"
+                          }
+                        ],
+                        "prose": "the product shall avoid triggering photosensitive seizures;"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.2.k",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(k)"
+                          }
+                        ],
+                        "prose": "the product shall protect the user’s privacy when he or she uses the accessibility features;"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.2.l",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(l)"
+                          }
+                        ],
+                        "prose": "the product shall provide an alternative to biometrics identification and control;"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.2.m",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(m)"
+                          }
+                        ],
+                        "prose": "the product shall ensure the consistency of the functionality and shall provide enough, and flexible amounts of, time for interaction;"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.2.n",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(n)"
+                          }
+                        ],
+                        "prose": "the product shall provide software and hardware for interfacing with the assistive technologies;"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.2.o",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(o)"
+                          }
+                        ],
+                        "prose": "the product shall comply with the following sector-specific requirements:",
+                        "parts": [
+                          {
+                            "id": "eaa-annex-i_smt.2.o.i",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(i)"
+                              }
+                            ],
+                            "prose": "self-service terminals:",
+                            "parts": [
+                              {
+                                "id": "eaa-annex-i_smt.2.o.i.p1",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "label",
+                                    "value": "—"
+                                  }
+                                ],
+                                "prose": "shall provide for text-to-speech technology;"
+                              },
+                              {
+                                "id": "eaa-annex-i_smt.2.o.i.p2",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "label",
+                                    "value": "—"
+                                  }
+                                ],
+                                "prose": "shall allow for the use of personal headsets;"
+                              },
+                              {
+                                "id": "eaa-annex-i_smt.2.o.i.p3",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "label",
+                                    "value": "—"
+                                  }
+                                ],
+                                "prose": "where a timed response is required, shall alert the user via more than one sensory channel;"
+                              },
+                              {
+                                "id": "eaa-annex-i_smt.2.o.i.p4",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "label",
+                                    "value": "—"
+                                  }
+                                ],
+                                "prose": "shall give the possibility to extend the time given;"
+                              },
+                              {
+                                "id": "eaa-annex-i_smt.2.o.i.p5",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "label",
+                                    "value": "—"
+                                  }
+                                ],
+                                "prose": "shall have an adequate contrast and tactilely discernible keys and controls when keys and controls are available;"
+                              },
+                              {
+                                "id": "eaa-annex-i_smt.2.o.i.p6",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "label",
+                                    "value": "—"
+                                  }
+                                ],
+                                "prose": "shall not require an accessibility feature to be activated in order to enable a user who needs the feature to turn it on;"
+                              },
+                              {
+                                "id": "eaa-annex-i_smt.2.o.i.p7",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "label",
+                                    "value": "—"
+                                  }
+                                ],
+                                "prose": "when the product uses audio or audible signals, it shall be compatible with assistive devices and technologies available at Union level, including hearing technologies such as hearing aids, telecoils, cochlear implants and assistive listening devices;"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "eaa-annex-i_smt.2.o.ii",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(ii)"
+                              }
+                            ],
+                            "prose": "e-readers shall provide for text-to-speech technology;"
+                          },
+                          {
+                            "id": "eaa-annex-i_smt.2.o.iii",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(iii)"
+                              }
+                            ],
+                            "prose": "consumer terminal equipment with interactive computing capability, used for the provision of electronic communications services:",
+                            "parts": [
+                              {
+                                "id": "eaa-annex-i_smt.2.o.iii.p1",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "label",
+                                    "value": "—"
+                                  }
+                                ],
+                                "prose": "shall, when such products have text capability in addition to voice, provide for the handling of real time text and support high fidelity audio;"
+                              },
+                              {
+                                "id": "eaa-annex-i_smt.2.o.iii.p2",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "label",
+                                    "value": "—"
+                                  }
+                                ],
+                                "prose": "shall, when they have video capabilities in addition to or in combination with text and voice, provide for the handling of total conversation including synchronised voice, real time text, and video with a resolution enabling sign language communication;"
+                              },
+                              {
+                                "id": "eaa-annex-i_smt.2.o.iii.p3",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "label",
+                                    "value": "—"
+                                  }
+                                ],
+                                "prose": "shall ensure effective wireless coupling to hearing technologies;"
+                              },
+                              {
+                                "id": "eaa-annex-i_smt.2.o.iii.p4",
+                                "name": "item",
+                                "props": [
+                                  {
+                                    "name": "label",
+                                    "value": "—"
+                                  }
+                                ],
+                                "prose": "shall avoid interferences with assistive devices;"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "eaa-annex-i_smt.2.o.iv",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(iv)"
+                              }
+                            ],
+                            "prose": "consumer terminal equipment with interactive computing capability, used for accessing audio visual media services shall make available to persons with disabilities the accessibility components provided by the audiovisual media service provider, for user access, selection, control, and personalisation and for transmission to assistive devices."
+                          }
+                        ]
+                      }
+                    ]
                   },
                   {
-                    "id": "eaa-annex-i_smt.p5",
+                    "id": "eaa-annex-i_smt.3",
                     "name": "item",
-                    "prose": "3. Support services: Where available, support services (help desks, call centres, technical support, relay services and training services) shall provide information on the accessibility of the product and its compatibility with assistive technologies, in accessible modes of communication."
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "3."
+                      }
+                    ],
+                    "prose": "Support services:",
+                    "parts": [
+                      {
+                        "id": "eaa-annex-i_smt.3.p1",
+                        "name": "item",
+                        "prose": "Where available, support services (help desks, call centres, technical support, relay services and training services) shall provide information on the accessibility of the product and its compatibility with assistive technologies, in accessible modes of communication."
+                      }
+                    ]
                   },
                   {
                     "id": "eaa-annex-i_smt.p6",
@@ -6256,14 +6795,68 @@
                     "prose": "The presumption to fulfil the relevant obligations set out in other Union acts concerning features, elements or functions of products and services requires the following:"
                   },
                   {
-                    "id": "eaa-annex-i_smt.p35",
+                    "id": "eaa-annex-i_smt.1x",
                     "name": "item",
-                    "prose": "1. Products: (a) the accessibility of the information concerning the functioning and accessibility features related to products complies with the corresponding elements set out in point 1 of Section I of this Annex, namely information on the use of the product provided on the product itself and the instructions for use of a product, not provided in the product itself but made available through the use of the product or other means such as a website; (b) the accessibility of features, elements and functions of the user interface and the functionality design of products complies with the corresponding accessibility requirements of such user interface or functionality design set out in point 2 of Section I of this Annex; (c) the accessibility of the packaging, including the information provided in it and instructions for the installation and maintenance, storage and disposal of the product not provided in the product itself but made available through other means such as a website, except for self-service terminals complies with the corresponding accessibility requirements set out in Section II of this Annex."
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "1."
+                      }
+                    ],
+                    "prose": "Products:",
+                    "parts": [
+                      {
+                        "id": "eaa-annex-i_smt.1x.a",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(a)"
+                          }
+                        ],
+                        "prose": "the accessibility of the information concerning the functioning and accessibility features related to products complies with the corresponding elements set out in point 1 of Section I of this Annex, namely information on the use of the product provided on the product itself and the instructions for use of a product, not provided in the product itself but made available through the use of the product or other means such as a website;"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.1x.b",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(b)"
+                          }
+                        ],
+                        "prose": "the accessibility of features, elements and functions of the user interface and the functionality design of products complies with the corresponding accessibility requirements of such user interface or functionality design set out in point 2 of Section I of this Annex;"
+                      },
+                      {
+                        "id": "eaa-annex-i_smt.1x.c",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(c)"
+                          }
+                        ],
+                        "prose": "the accessibility of the packaging, including the information provided in it and instructions for the installation and maintenance, storage and disposal of the product not provided in the product itself but made available through other means such as a website, except for self-service terminals complies with the corresponding accessibility requirements set out in Section II of this Annex."
+                      }
+                    ]
                   },
                   {
-                    "id": "eaa-annex-i_smt.p36",
+                    "id": "eaa-annex-i_smt.2x",
                     "name": "item",
-                    "prose": "2. Services: the accessibility of the features, elements and functions of services complies with the corresponding accessibility requirements for those features, elements and functions set out in the services-related Sections of this Annex."
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "2."
+                      }
+                    ],
+                    "prose": "Services:",
+                    "parts": [
+                      {
+                        "id": "eaa-annex-i_smt.2x.p1",
+                        "name": "item",
+                        "prose": "the accessibility of the features, elements and functions of services complies with the corresponding accessibility requirements for those features, elements and functions set out in the services-related Sections of this Annex."
+                      }
+                    ]
                   },
                   {
                     "id": "eaa-annex-i_smt.p37",
@@ -6658,14 +7251,33 @@
                     "prose": "4. CE marking and EU declaration of conformity"
                   },
                   {
-                    "id": "eaa-annex-iv_smt.p10",
+                    "id": "eaa-annex-iv_smt.41",
                     "name": "item",
-                    "prose": "4.1. The manufacturer shall affix the CE marking referred to in this Directive to each individual product that satisfies the applicable requirements of this Directive."
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "4.1."
+                      }
+                    ],
+                    "prose": "The manufacturer shall affix the CE marking referred to in this Directive to each individual product that satisfies the applicable requirements of this Directive."
                   },
                   {
-                    "id": "eaa-annex-iv_smt.p11",
+                    "id": "eaa-annex-iv_smt.42",
                     "name": "item",
-                    "prose": "4.2. The manufacturer shall draw up a written EU declaration of conformity for a product model. The EU declaration of conformity shall identify the product for which it has been drawn up. A copy of the EU declaration of conformity shall be made available to the relevant authorities upon request."
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "4.2."
+                      }
+                    ],
+                    "prose": "The manufacturer shall draw up a written EU declaration of conformity for a product model. The EU declaration of conformity shall identify the product for which it has been drawn up.",
+                    "parts": [
+                      {
+                        "id": "eaa-annex-iv_smt.42.p1",
+                        "name": "item",
+                        "prose": "A copy of the EU declaration of conformity shall be made available to the relevant authorities upon request."
+                      }
+                    ]
                   },
                   {
                     "id": "eaa-annex-iv_smt.p12",
@@ -6700,17 +7312,74 @@
               {
                 "id": "eaa-annex-v_smt",
                 "name": "statement",
-                "prose": "1. The service provider shall include the information assessing how the service meets the accessibility requirements referred to in Article 4 in the general terms and conditions, or equivalent document. The information shall describe the applicable requirements and cover, as far as relevant for the assessment the design and the operation of the service. In addition to the consumer information requirements of Directive 2011/83/EU, the information shall, where applicable, contain the following elements: (a) a general description of the service in accessible formats; (b) descriptions and explanations necessary for the understanding of the operation of the service; (c) a description of how the relevant accessibility requirements set out in Annex I are met by the service.",
                 "parts": [
                   {
-                    "id": "eaa-annex-v_smt.p1",
+                    "id": "eaa-annex-v_smt.1",
                     "name": "item",
-                    "prose": "2. To comply with point 1 of this Annex the service provider may apply in full or in part the harmonised standards and technical specifications, for which references have been published in the Official Journal of the European Union."
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "1."
+                      }
+                    ],
+                    "prose": "The service provider shall include the information assessing how the service meets the accessibility requirements referred to in Article 4 in the general terms and conditions, or equivalent document. The information shall describe the applicable requirements and cover, as far as relevant for the assessment the design and the operation of the service. In addition to the consumer information requirements of Directive 2011/83/EU, the information shall, where applicable, contain the following elements:",
+                    "parts": [
+                      {
+                        "id": "eaa-annex-v_smt.1.a",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(a)"
+                          }
+                        ],
+                        "prose": "a general description of the service in accessible formats;"
+                      },
+                      {
+                        "id": "eaa-annex-v_smt.1.b",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(b)"
+                          }
+                        ],
+                        "prose": "descriptions and explanations necessary for the understanding of the operation of the service;"
+                      },
+                      {
+                        "id": "eaa-annex-v_smt.1.c",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(c)"
+                          }
+                        ],
+                        "prose": "a description of how the relevant accessibility requirements set out in Annex I are met by the service."
+                      }
+                    ]
                   },
                   {
-                    "id": "eaa-annex-v_smt.p2",
+                    "id": "eaa-annex-v_smt.2",
                     "name": "item",
-                    "prose": "3. The service provider shall provide information demonstrating that the service delivery process and its monitoring ensure compliance of the service with point 1 of this Annex and with the applicable requirements of this Directive."
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "2."
+                      }
+                    ],
+                    "prose": "To comply with point 1 of this Annex the service provider may apply in full or in part the harmonised standards and technical specifications, for which references have been published in the Official Journal of the European Union."
+                  },
+                  {
+                    "id": "eaa-annex-v_smt.3",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "3."
+                      }
+                    ],
+                    "prose": "The service provider shall provide information demonstrating that the service delivery process and its monitoring ensure compliance of the service with point 1 of this Annex and with the applicable requirements of this Directive."
                   }
                 ]
               }
@@ -6738,19 +7407,301 @@
                 "prose": "Criteria to carry out and document the assessment:",
                 "parts": [
                   {
-                    "id": "eaa-annex-vi_smt.p1",
+                    "id": "eaa-annex-vi_smt.1",
                     "name": "item",
-                    "prose": "1. Ratio of the net costs of compliance with accessibility requirements to the overall costs (operating and capital expenditures) of manufacturing, distributing or importing the product or providing the service for the economic operators. Elements to use to assess the net costs of compliance with accessibility requirements: (a) criteria related to one-off organisational costs to take into account in the assessment: (i) costs related to additional human resources with accessibility expertise; (ii) costs related to training human resources and acquiring competences on accessibility; (iii) costs of development of a new process for including accessibility in the product development or service provision; (iv) costs related to development of guidance material on accessibility; (v) one-off costs of understanding the legislation on accessibility; (b) criteria related to on-going production and development costs to take into account in the assessment: (i) costs related to the design of the accessibility features of the product or service; (ii) costs incurred in the manufacturing processes; (iii) costs related to testing the product or service for accessibility; (iv) costs related to establishing documentation."
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "1."
+                      }
+                    ],
+                    "prose": "Ratio of the net costs of compliance with accessibility requirements to the overall costs (operating and capital expenditures) of manufacturing, distributing or importing the product or providing the service for the economic operators.",
+                    "parts": [
+                      {
+                        "id": "eaa-annex-vi_smt.1.p1",
+                        "name": "item",
+                        "prose": "Elements to use to assess the net costs of compliance with accessibility requirements:"
+                      },
+                      {
+                        "id": "eaa-annex-vi_smt.1.a",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(a)"
+                          }
+                        ],
+                        "prose": "criteria related to one-off organisational costs to take into account in the assessment:",
+                        "parts": [
+                          {
+                            "id": "eaa-annex-vi_smt.1.a.i",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(i)"
+                              }
+                            ],
+                            "prose": "costs related to additional human resources with accessibility expertise;"
+                          },
+                          {
+                            "id": "eaa-annex-vi_smt.1.a.ii",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(ii)"
+                              }
+                            ],
+                            "prose": "costs related to training human resources and acquiring competences on accessibility;"
+                          },
+                          {
+                            "id": "eaa-annex-vi_smt.1.a.iii",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(iii)"
+                              }
+                            ],
+                            "prose": "costs of development of a new process for including accessibility in the product development or service provision;"
+                          },
+                          {
+                            "id": "eaa-annex-vi_smt.1.a.iv",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(iv)"
+                              }
+                            ],
+                            "prose": "costs related to development of guidance material on accessibility;"
+                          },
+                          {
+                            "id": "eaa-annex-vi_smt.1.a.v",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(v)"
+                              }
+                            ],
+                            "prose": "one-off costs of understanding the legislation on accessibility;"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "eaa-annex-vi_smt.1.b",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(b)"
+                          }
+                        ],
+                        "prose": "criteria related to on-going production and development costs to take into account in the assessment:",
+                        "parts": [
+                          {
+                            "id": "eaa-annex-vi_smt.1.b.i",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(i)"
+                              }
+                            ],
+                            "prose": "costs related to the design of the accessibility features of the product or service;"
+                          },
+                          {
+                            "id": "eaa-annex-vi_smt.1.b.ii",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(ii)"
+                              }
+                            ],
+                            "prose": "costs incurred in the manufacturing processes;"
+                          },
+                          {
+                            "id": "eaa-annex-vi_smt.1.b.iii",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(iii)"
+                              }
+                            ],
+                            "prose": "costs related to testing the product or service for accessibility;"
+                          },
+                          {
+                            "id": "eaa-annex-vi_smt.1.b.iv",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(iv)"
+                              }
+                            ],
+                            "prose": "costs related to establishing documentation."
+                          }
+                        ]
+                      }
+                    ]
                   },
                   {
-                    "id": "eaa-annex-vi_smt.p2",
+                    "id": "eaa-annex-vi_smt.2",
                     "name": "item",
-                    "prose": "2. The estimated costs and benefits for the economic operators, including production processes and investments, in relation to the estimated benefit for persons with disabilities, taking into account the amount and frequency of use of the specific product or service."
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "2."
+                      }
+                    ],
+                    "prose": "The estimated costs and benefits for the economic operators, including production processes and investments, in relation to the estimated benefit for persons with disabilities, taking into account the amount and frequency of use of the specific product or service."
                   },
                   {
-                    "id": "eaa-annex-vi_smt.p3",
+                    "id": "eaa-annex-vi_smt.3",
                     "name": "item",
-                    "prose": "3. Ratio of the net costs of compliance with accessibility requirements to the net turnover of the economic operator. Elements to use to assess the net costs of compliance with accessibility requirements: (a) criteria related to one-off organisational costs to take into account in the assessment: (i) costs related to additional human resources with accessibility expertise; (ii) costs related to training human resources and acquiring competences on accessibility; (iii) costs of development of a new process for including accessibility in the product development or service provision; (iv) costs related to development of guidance material on accessibility; (v) one off costs of understanding the legislation on accessibility; (b) criteria related to on-going production and development costs to take into account in the assessment: (i) costs related to the design of the accessibility features of the product or service; (ii) costs incurred in the manufacturing processes; (iii) costs related to testing the product or service for accessibility; (iv) costs related to establishing documentation."
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "3."
+                      }
+                    ],
+                    "prose": "Ratio of the net costs of compliance with accessibility requirements to the net turnover of the economic operator.",
+                    "parts": [
+                      {
+                        "id": "eaa-annex-vi_smt.3.p1",
+                        "name": "item",
+                        "prose": "Elements to use to assess the net costs of compliance with accessibility requirements:"
+                      },
+                      {
+                        "id": "eaa-annex-vi_smt.3.a",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(a)"
+                          }
+                        ],
+                        "prose": "criteria related to one-off organisational costs to take into account in the assessment:",
+                        "parts": [
+                          {
+                            "id": "eaa-annex-vi_smt.3.a.i",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(i)"
+                              }
+                            ],
+                            "prose": "costs related to additional human resources with accessibility expertise;"
+                          },
+                          {
+                            "id": "eaa-annex-vi_smt.3.a.ii",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(ii)"
+                              }
+                            ],
+                            "prose": "costs related to training human resources and acquiring competences on accessibility;"
+                          },
+                          {
+                            "id": "eaa-annex-vi_smt.3.a.iii",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(iii)"
+                              }
+                            ],
+                            "prose": "costs of development of a new process for including accessibility in the product development or service provision;"
+                          },
+                          {
+                            "id": "eaa-annex-vi_smt.3.a.iv",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(iv)"
+                              }
+                            ],
+                            "prose": "costs related to development of guidance material on accessibility;"
+                          },
+                          {
+                            "id": "eaa-annex-vi_smt.3.a.v",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(v)"
+                              }
+                            ],
+                            "prose": "one off costs of understanding the legislation on accessibility;"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "eaa-annex-vi_smt.3.b",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "(b)"
+                          }
+                        ],
+                        "prose": "criteria related to on-going production and development costs to take into account in the assessment:",
+                        "parts": [
+                          {
+                            "id": "eaa-annex-vi_smt.3.b.i",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(i)"
+                              }
+                            ],
+                            "prose": "costs related to the design of the accessibility features of the product or service;"
+                          },
+                          {
+                            "id": "eaa-annex-vi_smt.3.b.ii",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(ii)"
+                              }
+                            ],
+                            "prose": "costs incurred in the manufacturing processes;"
+                          },
+                          {
+                            "id": "eaa-annex-vi_smt.3.b.iii",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(iii)"
+                              }
+                            ],
+                            "prose": "costs related to testing the product or service for accessibility;"
+                          },
+                          {
+                            "id": "eaa-annex-vi_smt.3.b.iv",
+                            "name": "item",
+                            "props": [
+                              {
+                                "name": "label",
+                                "value": "(iv)"
+                              }
+                            ],
+                            "prose": "costs related to establishing documentation."
+                          }
+                        ]
+                      }
+                    ]
                   }
                 ]
               }
