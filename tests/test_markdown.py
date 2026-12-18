@@ -159,6 +159,17 @@ class Pages(unittest.TestCase):
         self.assertEqual(group["controls"][0]["title"], "Lamp")
         self.assertEqual(group["controls"][0]["links"][0]["href"], "https://example.org/spec#definitionsLamp")
 
+    def test_an_scvs_row_is_a_requirement_with_each_level_it_is_marked_for(self):
+        page = ("0x10-V1-Inventory", "# V1: Inventory Requirements\n\n## Control Objective\n\nKnow your parts.\n\n"
+                "## Verification Requirements\n\n| # | Description | L1 | L2 | L3 |\n| :---: | :--- | :---: | :---: | :---: |\n"
+                "| **1.1** | Components are known | ✓ | ✓ | ✓ |\n| **1.5** | SBOMs are required | | ✓ | ✓ |\n")
+        group = tool.convert_page(*page, "scvs")
+        self.assertEqual(group["id"], "scvs-v1")
+        self.assertEqual([c["id"] for c in group["controls"]], ["scvs-1.1", "scvs-1.5"])
+        self.assertEqual([p["value"] for p in group["controls"][1]["props"] if p["name"] == "level"], ["2", "3"])
+        with self.assertRaisesRegex(Failure, "no level"):
+            tool.convert_page(page[0], page[1].replace("| | ✓ | ✓ |", "| | | |"), "scvs")
+
     def test_an_aip_is_a_group_with_a_control_for_each_section_and_its_bold_keywords(self):
         group = tool.convert_page(*AIP, "aip")
         self.assertEqual((group["id"], group["title"]), ("aip-131", "Standard methods: Get"))

@@ -33,9 +33,9 @@ precedence = "override"
 SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
 SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
 
-# The OSCAL version of OWASP ASVS is an adaptation of it, so it keeps its licence. Its converter is ours.
+# The OSCAL versions of OWASP ASVS, SCVS, MASVS and SAMM are adaptations of them, so they keep their licence. The converters are ours.
 [[annotations]]
-path = ["sources/owasp-asvs/**", "catalogs/owasp-asvs/**", "profiles/owasp-asvs-*/**"]
+path = ["sources/owasp-asvs/**", "catalogs/owasp-asvs/**", "profiles/owasp-asvs-*/**", "sources/owasp-scvs/**", "catalogs/owasp-scvs/**", "profiles/owasp-scvs-*/**", "sources/owasp-masvs/**", "catalogs/owasp-masvs/**", "sources/owasp-samm/**", "catalogs/owasp-samm/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["The OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "CC-BY-SA-4.0"

@@ -1,0 +1,2957 @@
+{
+  "catalog": {
+    "uuid": "f1d6151e-6056-52c9-92f4-0bc0ccbaa562",
+    "metadata": {
+      "title": "OWASP Software Component Verification Standard 1.0",
+      "last-modified": "2020-06-25T00:00:00Z",
+      "version": "1.0",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "source-commit",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "c4e5bc8d15f85a82c02f343467c44bd2c28d7bf9"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "27ec94df9a5d4668a3e5f4ceb557b5f4fb3e7e96093c6d63814a6c1d60daf864",
+          "remarks": "0x01-Frontispiece.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "cffa8def31cec23d43bd05374e80404e7542e220008d94a7447f2966a53ec144",
+          "remarks": "0x02-Preface.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "d18a17c8b689967251cd4b2c819d89f3098616d8cfab5cfe76ab9d41f23235c9",
+          "remarks": "0x03-Using-SCVS.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "da7be99d270ec45340640144c450b9700b9ad0329c00ad3641ee3c7db947b8bd",
+          "remarks": "0x04-Assessment_and_Certification.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "fac46fbe9f4c453950e4bb56dada99545ce52c85da0a7e04cf7554ea6b65efa3",
+          "remarks": "0x10-V1-Inventory.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "e840be243c6078eece05262857bb5dc47b28c15c832c28e49d30ea45cfab9a8f",
+          "remarks": "0x11-V2-Software_Bill_of_Materials.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "f194f161bb5a997a4514fa4de2d8d9274ace2ac03472f9cca7e493de569a00b1",
+          "remarks": "0x12-V3-Build_Environment.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "05c52cf223b0149b46d6f1143309a1873ec049d9bb61b67191eeaf7f15bd241b",
+          "remarks": "0x13-V4-Package_Management.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "3391f8c11f059835e4aa1367ee86d10ce1eb0d92d3f5cfb30e204e835128d081",
+          "remarks": "0x14-V5-Component_Analysis.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "9dc493b57cfd386c05ec61732fa4551aabf83902de4a0a368135ffb0981c3b74",
+          "remarks": "0x15-V6-Pedigree_and_Provenance.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "3cb5d50e8c9dfbb9772dc006605829abd95dabb7aceab2370a6a036d72f6b849",
+          "remarks": "0x80-Guidance-Open_Source_Policy.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "c35d5eebe1b6eff90827da5ad4cb5bb1b50a514654a0dac857a7a0289e6cecf7",
+          "remarks": "0x90-Appendix-A_Glossary.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "9989ef7b89cfc488ad4907d3762361181d405068fc11e8b524b110547fded1ad",
+          "remarks": "0x91-Appendix-B_References.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "5434c4f78bdbc9042856414acf8a8dd04c9744e01859358fee11577d6632cf63",
+          "remarks": "requirements.json"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://github.com/OWASP/Software-Component-Verification-Standard/tree/1.0/en",
+          "rel": "canonical"
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "rel": "license"
+        }
+      ],
+      "remarks": "Copyright The OWASP Foundation, licensed under CC BY-SA 4.0; this catalog has the same licence. Changes: converted from Markdown to OSCAL, words unchanged; the headings of the tables are left out and each level that a requirement is marked for is a property. Pictures and the printed cover (0x00-Header.md) are not included. Not made or endorsed by OWASP."
+    },
+    "groups": [
+      {
+        "id": "scvs-frontispiece",
+        "class": "information",
+        "title": "Frontispiece",
+        "parts": [
+          {
+            "id": "scvs-frontispiece_about-the-standard",
+            "name": "overview",
+            "title": "About the Standard",
+            "prose": "The Software Component Verification Standard is a grouping of controls, separated by control family, which can be used by architects, developers, security, legal, and compliance to define, build, and verify the integrity of their software supply chain."
+          },
+          {
+            "id": "scvs-frontispiece_copyright-and-license",
+            "name": "overview",
+            "title": "Copyright and License",
+            "prose": "![license](./images/license.png)\n\nCopyright © 2020 The OWASP Foundation. \n\nThis document is released under the [Creative Commons Attribution ShareAlike 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). For any reuse or distribution, you must make clear to others the license terms of this work.\n\nVersion 1.0, 25 June 2020"
+          },
+          {
+            "id": "scvs-frontispiece_project-leads",
+            "name": "overview",
+            "title": "Project Leads",
+            "prose": "- Steve Springett"
+          },
+          {
+            "id": "scvs-frontispiece_contributors-and-reviewers",
+            "name": "overview",
+            "title": "Contributors and Reviewers",
+            "prose": "- Dave Russo\n- Garret Fick\n- JC Herz\n- John Scott\n- Mark Symons\n- Pruthvi Nallapareddy\n- Bryan Garcia\n\nThe Software Component Verification Standard is built upon the shoulders of those involved. The project is inspired by the OWASP Application Security Verification Standard and the work of their contributors.\n\nIf a credit is missing from the credit list above, please contact steve.springett@owasp.org or log a ticket at GitHub to be recognized in future updates. \n\n<div style=\"page-break-after: always; visibility: hidden\">\n\\newpage\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "scvs-preface",
+        "class": "information",
+        "title": "Preface",
+        "parts": [
+          {
+            "id": "scvs-preface_intro",
+            "name": "overview",
+            "prose": "Welcome to the Software Component Verification Standard (SCVS) version 1.0. The SCVS is a community-driven effort to\nestablish a framework for identifying activities, controls, and best practices, which can help in identifying and\nreducing risk in a software supply chain.\n\nManaging risk in the software supply chain is important to reduce the surface area of systems vulnerable to exploits,\nand to measure technical debt as a barrier to remediation. \n\nMeasuring and improving software supply chain assurance is crucial for success. Organizations with supply chain visibility\nare better equipped to protect their brand, increase trust, reduce time-to-market, and manage costs in the event of a\nsupply chain incident.\n\nSoftware supply chains involve:\n - technology\n - people\n - processes\n - institutions\n - and additional variables\n \nRaising the bar for supply chain assurance requires the active participation of\nrisk managers, mission owners, and business units like legal and procurement, which have not traditionally been involved\nwith technical implementation. \n\nDetermination of risk acceptance criteria is not a problem that can be solved by enterprise tooling: it is up to risk\nmanagers and business decision makers to evaluate the advantages and trade-offs of security measures based on system\nexposure, regulatory requirements, and constrained financial and human resources. Mandates that are internally\nunachievable, or that bring development or procurement to a standstill, constitute their own security and institutional\nrisks. \n\nSCVS is designed to be implemented incrementally, and to allow organizations to\nphase in controls at different levels over time.\n\n<div style=\"page-break-after: always; visibility: hidden\">\n\\newpage\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "scvs-using-scvs",
+        "class": "information",
+        "title": "Using the SCVS",
+        "parts": [
+          {
+            "id": "scvs-using-scvs_intro",
+            "name": "overview",
+            "prose": "SCVS has the following goals:\n\n* Develop a common set of activities, controls, and best-practices that can reduce risk in a software supply chain\n* Identify a baseline and path to mature software supply chain vigilance"
+          },
+          {
+            "id": "scvs-using-scvs_control-families",
+            "name": "overview",
+            "title": "Control Families",
+            "prose": "There are six control families that contain multiple controls that apply to different aspects of component verification\nor processes where component verification occurs. The control families are:\n\n* V1: Inventory\n* V2: Software Bill of Materials (SBOM)\n* V3: Build Environment\n* V4: Package Management\n* V5: Component Analysis\n* V6: Pedigree and Provenance"
+          },
+          {
+            "id": "scvs-using-scvs_software-component-verification-levels",
+            "name": "overview",
+            "title": "Software Component Verification Levels",
+            "prose": "The Software Component Verification Standard defines three verification levels. Higher levels include additional controls.\n\n* SCVS Level 1 is for low-assurance requirements where basic forms of analysis would suffice.\n* SCVS Level 2 is for moderately sensitive software where additional analysis or due diligence is required.\n* SCVS Level 3 is for high-assurance requirements due to the sensitivity of data or use of the software."
+          },
+          {
+            "id": "scvs-using-scvs_level-1",
+            "name": "overview",
+            "title": "Level 1",
+            "prose": "SCVS level 1 lays the groundwork from which to build upon. This level focuses on implementing best practices such as:\n- creating software bill of materials with complete and accurate inventory\n- utilizing continuous integration to produce repeatable builds\n- performing analysis of third-party components with tools and intelligence that are publicly available\n\nAdoption of level 1 can be achieved with modern software engineering practices."
+          },
+          {
+            "id": "scvs-using-scvs_level-2",
+            "name": "overview",
+            "title": "Level 2",
+            "prose": "SCVS level 2 expands the breadth of level 1 capabilities. Level 2 is appropriate for software intensive enterprises and \norganizations with existing risk management frameworks and regulatory and/or contractual requirements. Level 2 also \nexpands the number of stakeholders including those with non-technical roles. Adoption of level 2 may require \nadditional resources and domain expertise to achieve."
+          },
+          {
+            "id": "scvs-using-scvs_level-3",
+            "name": "overview",
+            "title": "Level 3",
+            "prose": "SCVS level 3 extends the depth of level 2 capabilities. Level 3 is applicable in critical infrastructure and systems\nwith safety requirements. Auditability and end-to-end transparency in the supply chain is required to maintain a\nhigh security posture in these systems and the organizations that produce and maintain them."
+          },
+          {
+            "id": "scvs-using-scvs_how-to-use-this-standard",
+            "name": "overview",
+            "title": "How to Use This Standard",
+            "prose": "One of the best ways to use the Software Component Verification Standard is to use it as a method of assessment and a \nway to sequence incremental improvement. Tailoring the SCVS to your use cases will increase the focus on the security \nrequirements that are most important to your organization. Organizations may choose to adopt certain controls from higher \nlevels without implementing all higher-level controls.\n\nOne use case for the SCVS is to assess internal software development processes and capabilities. Another is to evaluate \nsuppliers, which can include open source software maintainers, contract software developers, and commercial software \nvendors."
+          },
+          {
+            "id": "scvs-using-scvs_assessing-first-party-capabilities",
+            "name": "overview",
+            "title": "Assessing First Party Capabilities",
+            "prose": "SCVS provides a structured method to assess and qualify internal software capabilities and processes, and to identify \nareas where verifiability can be improved. Because of the tiered and topical structure of SCVS, the same organization \ncan be at different levels within or across categories of verification. Depending on required levels of assurance for a \ngiven system, different levels of SCVS controls may be required for system approval.\n\nSCVS controls are formulated to be automatable, and to provide the basis for system approval on a continuous basis. \nGiven the rate of change in software composition, especially for capabilities developed in a continuous integration \npipeline, continuity of assurance requires continuous rather than one-time verification."
+          },
+          {
+            "id": "scvs-using-scvs_evaluating-suppliers",
+            "name": "overview",
+            "title": "Evaluating Suppliers",
+            "prose": "SCVS provides a standardized way to assess supply chain transparency provided by contract or outsourced software \nsuppliers, based on the documentation and metadata present in the supplier's software development workflow and/or \nprovided with software deliverables. Specifically, the provision of a software bill of materials (SBOM) can be \nrequested or required by software customers to establish supply chain visibility and differentiate suppliers. \n\nBecause of the tiered and topical structure of SCVS, it can be used for analysis of alternatives and/or used in whole \nor in part to evaluate proposals for procurement. SCVS controls at different levels can be used to qualify \neligibility for procurement, or as an element of scoring proposals. \n\nSupplier provision of software bills of materials and other verification data allows customers to monitor risks present \nin supplier software on an ongoing basis to achieve visibility regardless of supplier-provided notification or updates. \nThe auditability of this data enables formulation and enforcement of contractual provisions to remediate known \nvulnerabilities within a specified time period."
+          },
+          {
+            "id": "scvs-using-scvs_applying-scvs",
+            "name": "overview",
+            "title": "Applying SCVS",
+            "prose": "The Software Component Verification Standard places emphasis on controls that can be implemented or verified\nthrough automation. The control families are not specific to a single development team. They represent\nstakeholders across an organization, including software developers, security and risk managers, and procurement\ndepartments. Active participation of all stakeholders is necessary to measure and improve cyber posture. \nOnce an organization has determined the current maturity baseline, it can determine goals and timelines to improve maturity\nand devise methods for which the controls can be implemented or verified through automation.\n\nSatisfying control requirements at a higher SCVS level may be more dependent on business process than available technical methods. \n\n<div style=\"page-break-after: always; visibility: hidden\">\n\\newpage\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "scvs-assessment-and-certification",
+        "class": "information",
+        "title": "Assessment and Certification",
+        "parts": [
+          {
+            "id": "scvs-assessment-and-certification_owasps-stance-on-scvs-certifications-and-trust-marks",
+            "name": "overview",
+            "title": "OWASP's Stance on SCVS Certifications and Trust Marks",
+            "prose": "OWASP, as a vendor-neutral not-for-profit organization, does not certify any vendors, verifiers or software.\n\nAll such assurance assertions, trust marks, or certifications are not officially vetted, registered, or certified by \nOWASP, so an organization relying upon such a view needs to be cautious of the trust placed in any third-party or \ntrust mark claiming SCVS certification.\n\nThis should not inhibit organizations from offering such assurance services, as long as they do not claim official \nOWASP certification."
+          },
+          {
+            "id": "scvs-assessment-and-certification_guidance-for-certifying-software-component-supply-chains",
+            "name": "overview",
+            "title": "Guidance for Certifying Software Component Supply Chains",
+            "prose": "The recommended way of verifying compliance of a software supply chain with SCVS is by performing an \"open book\" \nreview, meaning that the auditors are granted access to key resources such as legal, procurement, build engineers, \ndevelopers, repositories, documentation, and build environments with source code.\n\nA certifying organization must include in any report the scope of the verification (particularly if any practice is out \nof scope), a summary of verification findings, with clear indications of how to resolve and improve results. In case of \ndispute, there should be sufficient supportive evidence to demonstrate that every verified practice has indeed been met.\n\nEvaluators and software suppliers may describe assessments as having been performed using SCVS controls, as long as\ncontrol levels are disclosed."
+          },
+          {
+            "id": "scvs-assessment-and-certification_the-role-of-automated-verification",
+            "name": "overview",
+            "title": "The Role of Automated Verification",
+            "prose": "Whenever possible, automation should be used to verify the controls detailed in SCVS in order to increase efficiency \nand accuracy. Some controls cannot be verified through automation. However, for the controls that can, automation \nis encouraged if the results can be validated through other means.\n\nFor higher levels of assurance controls may be independently validated using automated methods.\n\n<div style=\"page-break-after: always; visibility: hidden\">\n\\newpage\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "scvs-v1",
+        "class": "chapter",
+        "title": "V1: Inventory Requirements",
+        "parts": [
+          {
+            "id": "scvs-v1_control-objective",
+            "name": "overview",
+            "title": "Control Objective",
+            "prose": "An accurate inventory of all components used in the creation of software is a foundational requirement for further\nanalysis. The following controls incorporate single application inventories, organizational inventories, and approaches\nto enable software transparency when procuring new software or systems.\n\nComponent identification varies based on the ecosystem the component is part of. Therefore, for all inventory\npurposes, the use of identifiers, such as Package URL, may be used to standardize and normalize naming conventions for\nmanaged dependencies.\n\nAn organization-wide inventory of all first-party and third-party (including open source) components allows for greater\ntransparency within the organization, promotes software standardization and reuse, and allows for rapid impact analysis."
+          },
+          {
+            "id": "scvs-v1_verification-requirements",
+            "name": "overview",
+            "title": "Verification Requirements"
+          }
+        ],
+        "controls": [
+          {
+            "id": "scvs-1.1",
+            "class": "requirement",
+            "title": "1.1",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-1.1_smt",
+                "name": "statement",
+                "prose": "All direct and transitive components and their versions are known at completion of a build"
+              }
+            ]
+          },
+          {
+            "id": "scvs-1.2",
+            "class": "requirement",
+            "title": "1.2",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-1.2_smt",
+                "name": "statement",
+                "prose": "Package managers are used to manage all third-party binary components"
+              }
+            ]
+          },
+          {
+            "id": "scvs-1.3",
+            "class": "requirement",
+            "title": "1.3",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.3"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-1.3_smt",
+                "name": "statement",
+                "prose": "An accurate inventory of all third-party components is available in a machine-readable format"
+              }
+            ]
+          },
+          {
+            "id": "scvs-1.4",
+            "class": "requirement",
+            "title": "1.4",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.4"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-1.4_smt",
+                "name": "statement",
+                "prose": "Software bill of materials are generated for publicly or commercially available applications"
+              }
+            ]
+          },
+          {
+            "id": "scvs-1.5",
+            "class": "requirement",
+            "title": "1.5",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.5"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-1.5_smt",
+                "name": "statement",
+                "prose": "Software bill of materials are required for new procurements"
+              }
+            ]
+          },
+          {
+            "id": "scvs-1.6",
+            "class": "requirement",
+            "title": "1.6",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.6"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-1.6_smt",
+                "name": "statement",
+                "prose": "Software bill of materials continuously maintained and current for all systems"
+              }
+            ]
+          },
+          {
+            "id": "scvs-1.7",
+            "class": "requirement",
+            "title": "1.7",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.7"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-1.7_smt",
+                "name": "statement",
+                "prose": "Components are uniquely identified in a consistent, machine-readable format"
+              }
+            ]
+          },
+          {
+            "id": "scvs-1.8",
+            "class": "requirement",
+            "title": "1.8",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.8"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-1.8_smt",
+                "name": "statement",
+                "prose": "The component type is known throughout inventory"
+              }
+            ]
+          },
+          {
+            "id": "scvs-1.9",
+            "class": "requirement",
+            "title": "1.9",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.9"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-1.9_smt",
+                "name": "statement",
+                "prose": "The component function is known throughout inventory "
+              }
+            ]
+          },
+          {
+            "id": "scvs-1.10",
+            "class": "requirement",
+            "title": "1.10",
+            "props": [
+              {
+                "name": "label",
+                "value": "1.10"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-1.10_smt",
+                "name": "statement",
+                "prose": "Point of origin is known for all components"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "scvs-v2",
+        "class": "chapter",
+        "title": "V2: Software Bill of Materials (SBOM) Requirements",
+        "parts": [
+          {
+            "id": "scvs-v2_control-objective",
+            "name": "overview",
+            "title": "Control Objective",
+            "prose": "Automatically creating accurate Software Bill of Materials (SBOM) in the build pipeline is one indicator of mature\ndevelopment processes. SBOMs should be a machine readable format. \nEach format has different capabilities and use-cases they excel in. Part of SBOM adoption is identifying the use-cases \nand capabilities best suited to specific purposes. While SBOM format standardization across an organization may be \ndesirable, it may be necessary to adopt more than one to meet functional, contractual, compliance, or regulatory \nrequirements."
+          },
+          {
+            "id": "scvs-v2_verification-requirements",
+            "name": "overview",
+            "title": "Verification Requirements"
+          }
+        ],
+        "controls": [
+          {
+            "id": "scvs-2.1",
+            "class": "requirement",
+            "title": "2.1",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.1_smt",
+                "name": "statement",
+                "prose": "A structured, machine readable software bill of materials (SBOM) format is present"
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.2",
+            "class": "requirement",
+            "title": "2.2",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.2_smt",
+                "name": "statement",
+                "prose": "SBOM creation is automated and reproducible"
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.3",
+            "class": "requirement",
+            "title": "2.3",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.3"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.3_smt",
+                "name": "statement",
+                "prose": "Each SBOM has a unique identifier"
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.4",
+            "class": "requirement",
+            "title": "2.4",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.4"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.4_smt",
+                "name": "statement",
+                "prose": "SBOM has been signed by publisher, supplier, or certifying authority"
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.5",
+            "class": "requirement",
+            "title": "2.5",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.5"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.5_smt",
+                "name": "statement",
+                "prose": "SBOM signature verification exists"
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.6",
+            "class": "requirement",
+            "title": "2.6",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.6"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.6_smt",
+                "name": "statement",
+                "prose": "SBOM signature verification is performed"
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.7",
+            "class": "requirement",
+            "title": "2.7",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.7"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.7_smt",
+                "name": "statement",
+                "prose": "SBOM is timestamped"
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.8",
+            "class": "requirement",
+            "title": "2.8",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.8"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.8_smt",
+                "name": "statement",
+                "prose": "SBOM is analyzed for risk"
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.9",
+            "class": "requirement",
+            "title": "2.9",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.9"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.9_smt",
+                "name": "statement",
+                "prose": "SBOM contains a complete and accurate inventory of all components the SBOM describes"
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.10",
+            "class": "requirement",
+            "title": "2.10",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.10"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.10_smt",
+                "name": "statement",
+                "prose": "SBOM contains an accurate inventory of all test components for the asset or application it describes"
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.11",
+            "class": "requirement",
+            "title": "2.11",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.11"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.11_smt",
+                "name": "statement",
+                "prose": "SBOM contains metadata about the asset or software the SBOM describes"
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.12",
+            "class": "requirement",
+            "title": "2.12",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.12"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.12_smt",
+                "name": "statement",
+                "prose": "Component identifiers are derived from their native ecosystems (if applicable)"
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.13",
+            "class": "requirement",
+            "title": "2.13",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.13"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.13_smt",
+                "name": "statement",
+                "prose": "Component point of origin is identified in a consistent, machine readable format (e.g. PURL)"
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.14",
+            "class": "requirement",
+            "title": "2.14",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.14"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.14_smt",
+                "name": "statement",
+                "prose": "Components defined in SBOM have accurate license information"
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.15",
+            "class": "requirement",
+            "title": "2.15",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.15"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.15_smt",
+                "name": "statement",
+                "prose": "Components defined in SBOM have valid SPDX license ID's or expressions (if applicable)"
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.16",
+            "class": "requirement",
+            "title": "2.16",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.16"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.16_smt",
+                "name": "statement",
+                "prose": "Components defined in SBOM have valid copyright statements"
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.17",
+            "class": "requirement",
+            "title": "2.17",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.17"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.17_smt",
+                "name": "statement",
+                "prose": "Components defined in SBOM which have been modified from the original have detailed provenance and pedigree information "
+              }
+            ]
+          },
+          {
+            "id": "scvs-2.18",
+            "class": "requirement",
+            "title": "2.18",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.18"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-2.18_smt",
+                "name": "statement",
+                "prose": "Components defined in SBOM have one or more file hashes (SHA-256, SHA-512, etc)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "scvs-v3",
+        "class": "chapter",
+        "title": "V3: Build Environment Requirements",
+        "parts": [
+          {
+            "id": "scvs-v3_control-objective",
+            "name": "overview",
+            "title": "Control Objective",
+            "prose": "Software build pipelines may consist of source code repositories, package repositories, continuous integration and\ndelivery processes, and test procedures, along with the network infrastructure and services that enable these \ncapabilities. Every system in the pipeline may provide an entry-point in which flaws, failures, and misconfigurations \ncan compromise the software supply chain. Hardening the systems involved and implementing best practices reduces the\nlikelihood of compromise."
+          },
+          {
+            "id": "scvs-v3_verification-requirements",
+            "name": "overview",
+            "title": "Verification Requirements"
+          }
+        ],
+        "controls": [
+          {
+            "id": "scvs-3.1",
+            "class": "requirement",
+            "title": "3.1",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.1_smt",
+                "name": "statement",
+                "prose": "Application uses a repeatable build"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.2",
+            "class": "requirement",
+            "title": "3.2",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.2_smt",
+                "name": "statement",
+                "prose": "Documentation exists on how the application is built and instructions for repeating the build"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.3",
+            "class": "requirement",
+            "title": "3.3",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.3"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.3_smt",
+                "name": "statement",
+                "prose": "Application uses a continuous integration build pipeline"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.4",
+            "class": "requirement",
+            "title": "3.4",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.4"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.4_smt",
+                "name": "statement",
+                "prose": "Application build pipeline prohibits alteration of build outside of the job performing the build"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.5",
+            "class": "requirement",
+            "title": "3.5",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.5"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.5_smt",
+                "name": "statement",
+                "prose": "Application build pipeline prohibits alteration of package management settings"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.6",
+            "class": "requirement",
+            "title": "3.6",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.6"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.6_smt",
+                "name": "statement",
+                "prose": "Application build pipeline prohibits the execution of arbitrary code outside of the context of a jobs build script"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.7",
+            "class": "requirement",
+            "title": "3.7",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.7"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.7_smt",
+                "name": "statement",
+                "prose": "Application build pipeline may only perform builds of source code maintained in version control systems"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.8",
+            "class": "requirement",
+            "title": "3.8",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.8"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.8_smt",
+                "name": "statement",
+                "prose": "Application build pipeline prohibits alteration of DNS and network settings during build"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.9",
+            "class": "requirement",
+            "title": "3.9",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.9"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.9_smt",
+                "name": "statement",
+                "prose": "Application build pipeline prohibits alteration of certificate trust stores"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.10",
+            "class": "requirement",
+            "title": "3.10",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.10"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.10_smt",
+                "name": "statement",
+                "prose": "Application build pipeline enforces authentication and defaults to deny"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.11",
+            "class": "requirement",
+            "title": "3.11",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.11"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.11_smt",
+                "name": "statement",
+                "prose": "Application build pipeline enforces authorization and defaults to deny"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.12",
+            "class": "requirement",
+            "title": "3.12",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.12"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.12_smt",
+                "name": "statement",
+                "prose": "Application build pipeline requires separation of concerns for the modification of system settings"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.13",
+            "class": "requirement",
+            "title": "3.13",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.13"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.13_smt",
+                "name": "statement",
+                "prose": "Application build pipeline maintains a verifiable audit log of all system changes"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.14",
+            "class": "requirement",
+            "title": "3.14",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.14"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.14_smt",
+                "name": "statement",
+                "prose": "Application build pipeline maintains a verifiable audit log of all build job changes"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.15",
+            "class": "requirement",
+            "title": "3.15",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.15"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.15_smt",
+                "name": "statement",
+                "prose": "Application build pipeline has required maintenance cadence where the entire stack is updated, patched, and re-certified for use"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.16",
+            "class": "requirement",
+            "title": "3.16",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.16"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.16_smt",
+                "name": "statement",
+                "prose": "Compilers, version control clients, development utilities, and software development kits are analyzed and monitored for tampering, trojans, or malicious code"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.17",
+            "class": "requirement",
+            "title": "3.17",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.17"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.17_smt",
+                "name": "statement",
+                "prose": "All build-time manipulations to source or binaries are known and well defined"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.18",
+            "class": "requirement",
+            "title": "3.18",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.18"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.18_smt",
+                "name": "statement",
+                "prose": "Checksums of all first-party and third-party components are documented for every build"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.19",
+            "class": "requirement",
+            "title": "3.19",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.19"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.19_smt",
+                "name": "statement",
+                "prose": "Checksums of all components are accessible and delivered out-of-band whenever those components are packaged or distributed"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.20",
+            "class": "requirement",
+            "title": "3.20",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.20"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.20_smt",
+                "name": "statement",
+                "prose": "Unused direct and transitive components have been identified"
+              }
+            ]
+          },
+          {
+            "id": "scvs-3.21",
+            "class": "requirement",
+            "title": "3.21",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.21"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-3.21_smt",
+                "name": "statement",
+                "prose": "Unused direct and transitive components have been removed from the application"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "scvs-v4",
+        "class": "chapter",
+        "title": "V4: Package Management Requirements",
+        "parts": [
+          {
+            "id": "scvs-v4_control-objective",
+            "name": "overview",
+            "title": "Control Objective",
+            "prose": "Open source components intended for reuse are often published to ecosystem-specific package repositories.\nCentralized repositories exist for many build systems including Maven, .NET, NPM and Python. Repositories \ninternal to an organization may additionally provide reuse of first-party components as well as access to \ntrusted third-party components.\n\nPackage managers are often invoked during the build process and are responsible for resolving component versions \nand retrieving components from repositories.\n\nWhile there are tremendous business, technical, and security benefits to using package managers and centralized \nrepositories, they are often targets for adversaries. Implementing best practices can dramatically reduce risk of \ncompromise in the software supply chain."
+          },
+          {
+            "id": "scvs-v4_verification-requirements",
+            "name": "overview",
+            "title": "Verification Requirements"
+          }
+        ],
+        "controls": [
+          {
+            "id": "scvs-4.1",
+            "class": "requirement",
+            "title": "4.1",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.1_smt",
+                "name": "statement",
+                "prose": "Binary components are retrieved from a package repository"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.2",
+            "class": "requirement",
+            "title": "4.2",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.2_smt",
+                "name": "statement",
+                "prose": "Package repository contents are congruent to an authoritative point of origin for open source components"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.3",
+            "class": "requirement",
+            "title": "4.3",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.3"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.3_smt",
+                "name": "statement",
+                "prose": "Package repository requires strong authentication"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.4",
+            "class": "requirement",
+            "title": "4.4",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.4"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.4_smt",
+                "name": "statement",
+                "prose": "Package repository supports multi-factor authentication component publishing"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.5",
+            "class": "requirement",
+            "title": "4.5",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.5"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.5_smt",
+                "name": "statement",
+                "prose": "Package repository components have been published with multi-factor authentication"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.6",
+            "class": "requirement",
+            "title": "4.6",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.6"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.6_smt",
+                "name": "statement",
+                "prose": "Package repository supports security incident reporting"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.7",
+            "class": "requirement",
+            "title": "4.7",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.7"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.7_smt",
+                "name": "statement",
+                "prose": "Package repository automates security incident reporting"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.8",
+            "class": "requirement",
+            "title": "4.8",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.8"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.8_smt",
+                "name": "statement",
+                "prose": "Package repository notifies publishers of security issues"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.9",
+            "class": "requirement",
+            "title": "4.9",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.9"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.9_smt",
+                "name": "statement",
+                "prose": "Package repository notifies users of security issues"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.10",
+            "class": "requirement",
+            "title": "4.10",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.10"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.10_smt",
+                "name": "statement",
+                "prose": "Package repository provides a verifiable way of correlating component versions to specific source codes in version control"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.11",
+            "class": "requirement",
+            "title": "4.11",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.11"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.11_smt",
+                "name": "statement",
+                "prose": "Package repository provides auditability when components are updated"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.12",
+            "class": "requirement",
+            "title": "4.12",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.12"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.12_smt",
+                "name": "statement",
+                "prose": "Package repository requires code signing to publish packages to production repositories"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.13",
+            "class": "requirement",
+            "title": "4.13",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.13"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.13_smt",
+                "name": "statement",
+                "prose": "Package manager verifies the integrity of packages when they are retrieved from remote repository"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.14",
+            "class": "requirement",
+            "title": "4.14",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.14"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.14_smt",
+                "name": "statement",
+                "prose": "Package manager verifies the integrity of packages when they are retrieved from file system"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.15",
+            "class": "requirement",
+            "title": "4.15",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.15"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.15_smt",
+                "name": "statement",
+                "prose": "Package repository enforces use of TLS for all interactions"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.16",
+            "class": "requirement",
+            "title": "4.16",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.16"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.16_smt",
+                "name": "statement",
+                "prose": "Package manager validates TLS certificate chain to repository and fails securely when validation fails"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.17",
+            "class": "requirement",
+            "title": "4.17",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.17"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.17_smt",
+                "name": "statement",
+                "prose": "Package repository requires and/or performs static code analysis prior to publishing a component and makes results available for others to consume"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.18",
+            "class": "requirement",
+            "title": "4.18",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.18"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.18_smt",
+                "name": "statement",
+                "prose": "Package manager does not execute component code"
+              }
+            ]
+          },
+          {
+            "id": "scvs-4.19",
+            "class": "requirement",
+            "title": "4.19",
+            "props": [
+              {
+                "name": "label",
+                "value": "4.19"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-4.19_smt",
+                "name": "statement",
+                "prose": "Package manager documents package installation in machine-readable form"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "scvs-v5",
+        "class": "chapter",
+        "title": "V5: Component Analysis Requirements",
+        "parts": [
+          {
+            "id": "scvs-v5_control-objective",
+            "name": "overview",
+            "title": "Control Objective",
+            "prose": "Component Analysis is the process of identifying potential areas of risk from the use of third-party and open-source\nsoftware components. Every component, direct or transitive, is a candidate for analysis. Risk inherited through the use\nof third-party software may directly affect the application or systems that rely on them."
+          },
+          {
+            "id": "scvs-v5_known-vulnerabilities",
+            "name": "overview",
+            "title": "Known Vulnerabilities",
+            "prose": "There are multiple public and commercial sources of vulnerability intelligence. Vulnerabilities become known when they\nare published to services such as the National Vulnerability Database (NVD), or are otherwise documented in public \ndefect trackers, commit logs, or other public source."
+          },
+          {
+            "id": "scvs-v5_component-version-currency",
+            "name": "overview",
+            "title": "Component Version Currency",
+            "prose": "If component versions are specified, then determining if a component is out-of-date or end-of-life is possible. \nOutdated and end-of-life components are more likely to be vulnerable and less likely to be supported as first-class\nentities. Out-of-date components can slow down system remediation due to interoperability issues. Using up-to-date \ncomponents reduces exposure time and may include remediations of non-disclosed vulnerabilities."
+          },
+          {
+            "id": "scvs-v5_component-type",
+            "name": "overview",
+            "title": "Component Type",
+            "prose": "Frameworks and libraries have unique upgrade challenges and associated risk. Abstractions, coupling, and architectural \ndesign patterns may affect the risk of using a given component type. Libraries, frameworks, applications, containers, \nand operating systems are common component types."
+          },
+          {
+            "id": "scvs-v5_component-function",
+            "name": "overview",
+            "title": "Component Function",
+            "prose": "Identifying and analyzing the purpose of each component may reveal the existence of components with duplicate or\nsimilar functionality. Potential risk can be reduced by minimizing the number of components for each function and by\nchoosing the highest quality components for each function."
+          },
+          {
+            "id": "scvs-v5_component-quantity",
+            "name": "overview",
+            "title": "Component Quantity",
+            "prose": "The operational and maintenance cost of using open source may increase with the adoption of every new component. \nDecreased ability to maintain growing sets of components over time can be expected. This is especially true for teams\nwith time-boxed constraints."
+          },
+          {
+            "id": "scvs-v5_license",
+            "name": "overview",
+            "title": "License",
+            "prose": "Third-party and open-source software is typically released under one or more licenses. The chosen license may or may\nnot allow certain types of usage, contain distribution requirements or limitations, or require specific actions if the\ncomponent is modified. Utilizing components with licenses which conflict with an organizations objectives or ability \ncan create risk to the business."
+          },
+          {
+            "id": "scvs-v5_verification-requirements",
+            "name": "overview",
+            "title": "Verification Requirements"
+          }
+        ],
+        "controls": [
+          {
+            "id": "scvs-5.1",
+            "class": "requirement",
+            "title": "5.1",
+            "props": [
+              {
+                "name": "label",
+                "value": "5.1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-5.1_smt",
+                "name": "statement",
+                "prose": "Component can be analyzed with linters and/or static analysis tools"
+              }
+            ]
+          },
+          {
+            "id": "scvs-5.2",
+            "class": "requirement",
+            "title": "5.2",
+            "props": [
+              {
+                "name": "label",
+                "value": "5.2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-5.2_smt",
+                "name": "statement",
+                "prose": "Component is analyzed using linters and/or static analysis tools prior to use"
+              }
+            ]
+          },
+          {
+            "id": "scvs-5.3",
+            "class": "requirement",
+            "title": "5.3",
+            "props": [
+              {
+                "name": "label",
+                "value": "5.3"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-5.3_smt",
+                "name": "statement",
+                "prose": "Linting and/or static analysis is performed with every upgrade of a component"
+              }
+            ]
+          },
+          {
+            "id": "scvs-5.4",
+            "class": "requirement",
+            "title": "5.4",
+            "props": [
+              {
+                "name": "label",
+                "value": "5.4"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-5.4_smt",
+                "name": "statement",
+                "prose": "An automated process of identifying all publicly disclosed vulnerabilities in third-party and open source components is used"
+              }
+            ]
+          },
+          {
+            "id": "scvs-5.5",
+            "class": "requirement",
+            "title": "5.5",
+            "props": [
+              {
+                "name": "label",
+                "value": "5.5"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-5.5_smt",
+                "name": "statement",
+                "prose": "An automated process of identifying confirmed dataflow exploitability is used"
+              }
+            ]
+          },
+          {
+            "id": "scvs-5.6",
+            "class": "requirement",
+            "title": "5.6",
+            "props": [
+              {
+                "name": "label",
+                "value": "5.6"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-5.6_smt",
+                "name": "statement",
+                "prose": "An automated process of identifying non-specified component versions is used"
+              }
+            ]
+          },
+          {
+            "id": "scvs-5.7",
+            "class": "requirement",
+            "title": "5.7",
+            "props": [
+              {
+                "name": "label",
+                "value": "5.7"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-5.7_smt",
+                "name": "statement",
+                "prose": "An automated process of identifying out-of-date components is used"
+              }
+            ]
+          },
+          {
+            "id": "scvs-5.8",
+            "class": "requirement",
+            "title": "5.8",
+            "props": [
+              {
+                "name": "label",
+                "value": "5.8"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-5.8_smt",
+                "name": "statement",
+                "prose": "An automated process of identifying end-of-life / end-of-support components is used"
+              }
+            ]
+          },
+          {
+            "id": "scvs-5.9",
+            "class": "requirement",
+            "title": "5.9",
+            "props": [
+              {
+                "name": "label",
+                "value": "5.9"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-5.9_smt",
+                "name": "statement",
+                "prose": "An automated process of identifying component type is used"
+              }
+            ]
+          },
+          {
+            "id": "scvs-5.10",
+            "class": "requirement",
+            "title": "5.10",
+            "props": [
+              {
+                "name": "label",
+                "value": "5.10"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-5.10_smt",
+                "name": "statement",
+                "prose": "An automated process of identifying component function is used"
+              }
+            ]
+          },
+          {
+            "id": "scvs-5.11",
+            "class": "requirement",
+            "title": "5.11",
+            "props": [
+              {
+                "name": "label",
+                "value": "5.11"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-5.11_smt",
+                "name": "statement",
+                "prose": "An automated process of identifying component quantity is used"
+              }
+            ]
+          },
+          {
+            "id": "scvs-5.12",
+            "class": "requirement",
+            "title": "5.12",
+            "props": [
+              {
+                "name": "label",
+                "value": "5.12"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-5.12_smt",
+                "name": "statement",
+                "prose": "An automated process of identifying component license is used"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "scvs-v6",
+        "class": "chapter",
+        "title": "V6: Pedigree and Provenance Requirements",
+        "parts": [
+          {
+            "id": "scvs-v6_control-objective",
+            "name": "overview",
+            "title": "Control Objective",
+            "prose": "Identify point of origin and chain of custody in order to manage system risk if either point of origin or \nchain of custody is compromised. For internal package managers and repositories it is important to maintain\npedigree and provenance data for imported components."
+          },
+          {
+            "id": "scvs-v6_verification-requirements",
+            "name": "overview",
+            "title": "Verification Requirements",
+            "prose": "<div style=\"page-break-after: always; visibility: hidden\">\n\\newpage\n</div>"
+          }
+        ],
+        "controls": [
+          {
+            "id": "scvs-6.1",
+            "class": "requirement",
+            "title": "6.1",
+            "props": [
+              {
+                "name": "label",
+                "value": "6.1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-6.1_smt",
+                "name": "statement",
+                "prose": "Point of origin is verifiable for source code and binary components"
+              }
+            ]
+          },
+          {
+            "id": "scvs-6.2",
+            "class": "requirement",
+            "title": "6.2",
+            "props": [
+              {
+                "name": "label",
+                "value": "6.2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-6.2_smt",
+                "name": "statement",
+                "prose": "Chain of custody if auditable for source code and binary components"
+              }
+            ]
+          },
+          {
+            "id": "scvs-6.3",
+            "class": "requirement",
+            "title": "6.3",
+            "props": [
+              {
+                "name": "label",
+                "value": "6.3"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-6.3_smt",
+                "name": "statement",
+                "prose": "Provenance of modified components is known and documented"
+              }
+            ]
+          },
+          {
+            "id": "scvs-6.4",
+            "class": "requirement",
+            "title": "6.4",
+            "props": [
+              {
+                "name": "label",
+                "value": "6.4"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-6.4_smt",
+                "name": "statement",
+                "prose": "Pedigree of component modification is documented and verifiable"
+              }
+            ]
+          },
+          {
+            "id": "scvs-6.5",
+            "class": "requirement",
+            "title": "6.5",
+            "props": [
+              {
+                "name": "label",
+                "value": "6.5"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-6.5_smt",
+                "name": "statement",
+                "prose": "Modified components are uniquely identified and distinct from origin component"
+              }
+            ]
+          },
+          {
+            "id": "scvs-6.6",
+            "class": "requirement",
+            "title": "6.6",
+            "props": [
+              {
+                "name": "label",
+                "value": "6.6"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-6.6_smt",
+                "name": "statement",
+                "prose": "Modified components are analyzed with the same level of precision as unmodified components"
+              }
+            ]
+          },
+          {
+            "id": "scvs-6.7",
+            "class": "requirement",
+            "title": "6.7",
+            "props": [
+              {
+                "name": "label",
+                "value": "6.7"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "1"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "2"
+              },
+              {
+                "name": "level",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scvs-6.7_smt",
+                "name": "statement",
+                "prose": "Risk unique to modified components can be analyzed and associated specifically to modified variant"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "scvs-guidance-open-source-policy",
+        "class": "information",
+        "title": "Guidance: Open Source Policy",
+        "parts": [
+          {
+            "id": "scvs-guidance-open-source-policy_intro",
+            "name": "overview",
+            "prose": "The following points should be viewed as suggestions based on the success and best practices of organizations \nemploying them. They are not part of SCVS.\n\n- All organizations that use open source software should have an open source policy\n- The open source policy is supported and enforced by cross-functional stakeholders\n- The open source policy should address:\n  - The age of a component based on its release or published date\n  - How many major or minor revisions old are acceptable\n  - Guidance for keeping components continuously updated via automation\n  - Exclusion criteria for components with known vulnerabilities\n  - Mean-time-to-remediate criteria for updating at-risk components\n  - Restrictions on using components that are end-of-life or end-of-support\n  - Criteria for supplier selection or exclusion\n  - Usage-based list of acceptable licenses\n  - Prohibited components list\n  - Mechanisms and permissions for providing modifications back to the community producing the component\n\n<div style=\"page-break-after: always; visibility: hidden\">\n\\newpage\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "scvs-appendix-a-glossary",
+        "class": "information",
+        "title": "Appendix A: Glossary",
+        "parts": [
+          {
+            "id": "scvs-appendix-a-glossary_intro",
+            "name": "overview",
+            "prose": "- **Chain of custody** - Auditable documentation of point of origin as well as the method of transfer from point of \norigin to point of destination and the identity of the transfer agent.\n\n- **Component function** - The purpose for which a software component exists. Examples of component functions include \nparsers, database persistence, and authentication providers.\n\n- **Component type** - The general classification of a software components architecture. Examples of component types \ninclude libraries, frameworks, applications, containers, and operating systems.\n\n- **CycloneDX** - A software bill of materials specification designed to be lightweight and security-focused.\n\n- **Direct dependency** - A software component that is referenced by a program itself.\n\n- **Package manager** - A distribution mechanism that makes software artifacts discoverable by requesters.\n\n- **Package URL (PURL)** - An ecosystem-agnostic specification which standardizes the syntax and location information \nof software components.\n\n- **Pedigree** - Data which describes the lineage and/or process for which software has been created or altered.\n\n- **Point of origin** - The supplier and associated metadata from which a software component has been procured, \ntransmitted, or received. Package repositories, release distribution platforms, and version control history\nare examples of various points of origin.\n\n- **Procurement** – The process of agreeing to terms and acquiring software or services for later use.\n\n- **Provenance** - The chain of custody and origin of a software component. Provenance incorporates the point of\norigin through distribution as well as derivatives in the case of software that has been modified.\n\n- **Software bill of materials (SBOM)** – A complete, formally structured, and machine-readable inventory of all \nsoftware components and associated metadata, used by or delivered with a given piece of software.\n\n- **Software Identification (SWID)** - An ISO standard that formalizes how software is tagged.\n\n- **Software Package Data Exchange (SPDX)** - A Linux Foundation project which produces a software bill of materials \nspecification and a standardized list of open source licenses.\n\n- **Third-party component** – Any software component not directly created including open source, \"source available\", \nand commercial or proprietary software.\n\n- **Transitive dependency** - A software component that is indirectly used by a program by means of being a dependency \nof a dependency.\n\n<div style=\"page-break-after: always; visibility: hidden\">\n\\newpage\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "scvs-appendix-b-references",
+        "class": "information",
+        "title": "Appendix B: References",
+        "parts": [
+          {
+            "id": "scvs-appendix-b-references_intro",
+            "name": "overview",
+            "prose": "The following resources may be useful to users and adopters of this standard:"
+          },
+          {
+            "id": "scvs-appendix-b-references_owasp-projects",
+            "name": "overview",
+            "title": "OWASP Projects",
+            "prose": "* [OWASP Packman](https://github.com/OWASP/packman)\n* [OWASP Software Assurance Maturity Model (SAMM)](https://owasp.org/www-project-samm/)"
+          },
+          {
+            "id": "scvs-appendix-b-references_community-projects",
+            "name": "overview",
+            "title": "Community Projects",
+            "prose": "* [Open Source Security Coalition - Threats, Risks, and Mitigations in the Open Source Ecosystem](https://github.com/Open-Source-Security-Coalition/Open-Source-Security-Coalition/tree/master/publications/threats-risks-mitigations)"
+          },
+          {
+            "id": "scvs-appendix-b-references_others",
+            "name": "overview",
+            "title": "Others",
+            "prose": "* [InnerSource](https://www.oreilly.com/library/view/adopting-innersource/9781492041863/ch01.html)\n* [Cybersecurity Maturity Model Certification (CMMC)](https://www.acq.osd.mil/cmmc/)\n* [NIST 800-53 Security and Privacy Controls for Federal Information Systems and Organizations](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r4.pdf)\n* [NIST 800-161 Supply Chain Risk Management Practices for Federal Information Systems and Organizations](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-161.pdf)\n* [NIST 800-171 Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations](https://csrc.nist.gov/publications/detail/sp/800-171/rev-2/final) \n* [NTIA Documents on Software Bill of Materials](https://www.ntia.doc.gov/SBOM)\n* [Model Procurement Contract Language Addressing Cybersecurity Supply Chain Risk](https://www.eei.org/issuesandpolicy/Documents/EEI%20Law%20-%20Model%20Procurement%20Contract%20Language%20(Version%202)_031919.pdf)\n* [Guide on Cybersecurity Procurement Language in Task Order Requests for Proposals for Federal Facilities](https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-28661.pdf)\n* [Energy Sector Control Systems Working Group (ESCSWG)](https://www.energy.gov/sites/prod/files/2014/04/f15/CybersecProcurementLanguage-EnergyDeliverySystems_040714_fin.pdf)"
+          },
+          {
+            "id": "scvs-appendix-b-references_sbom-formats",
+            "name": "overview",
+            "title": "SBOM Formats",
+            "prose": "* [CycloneDX](https://cyclonedx.org/)\n* [SPDX](https://spdx.org/)\n* [SPDX XML](https://spdx-ccm.specchain.org/xsdccm/home)\n* [ISO/IEC 19770-2:2015 (SWID)](https://www.iso.org/standard/65666.html)"
+          }
+        ]
+      }
+    ]
+  }
+}

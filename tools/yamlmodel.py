@@ -1,0 +1,278 @@
+"""OWASP standards that publish themselves as YAML data: MASVS and SAMM.
+
+Every value is read as the text it is (YAML would turn an answer "No" into false). Each text the publisher writes
+for a reader is in the catalog, as it is; the build stops if a file has a field it does not know, so that nothing is
+left out without a decision. Identifiers, colours, logos and order are structure, not text.
+
+MASVS: a group for each control group, a control for each control, with its description.
+SAMM: a group for each business function, practice and stream; a control for each activity, with its maturity level,
+benefit, description and the question and quality criteria that assess it.
+"""
+
+from __future__ import annotations
+
+import re
+import subprocess
+import tempfile
+import uuid
+from pathlib import Path
+
+import yaml
+
+from common import NS, Failure, sha256, verify
+
+
+def load(content: bytes) -> dict:
+    return yaml.load(content.decode("utf-8"), Loader=yaml.BaseLoader)
+
+
+def known(name: str, value: dict, fields: set[str]) -> None:
+    if extra := set(value) - fields:
+        raise Failure(f"{name}: fields the reader does not know: {sorted(extra)}")
+
+
+def part(identifier: str, name: str, prose: str, title: str = "") -> dict:
+    out: dict = {"id": identifier, "name": name}
+    if title:
+        out["title"] = title
+    out["prose"] = prose.strip()
+    return out
+
+
+def text(value) -> str:
+    """A field that may be empty: YAML gives an empty string, or the word null."""
+    return "" if value in (None, "", "null", "~") else str(value)
+
+
+# ---- MASVS
+
+def masvs(facts: dict, folder: Path) -> list[dict]:
+    data = load(verify(folder / facts["file"], facts["sha256"][facts["file"]]))
+    known("MASVS", data, {"metadata", "groups"})
+    if data["metadata"].get("version") != facts["version"]:
+        raise Failure(f"the data says version {data['metadata'].get('version')}, source.json {facts['version']}")
+    groups = []
+    for group in data["groups"]:
+        known(group["id"], group, {"id", "index", "title", "description", "controls"})
+        identifier = group["id"].lower()
+        controls = []
+        for control in group["controls"]:
+            known(control["id"], control, {"id", "statement", "description"})
+            cid = control["id"].lower()
+            controls.append({
+                "id": cid, "class": "control", "title": control["id"],
+                "props": [{"name": "label", "value": control["id"]}],
+                "parts": [part(f"{cid}_smt", "statement", control["statement"]), part(f"{cid}_gdn", "guidance", control["description"])],
+            })
+        groups.append({
+            "id": identifier, "class": "group", "title": f"{group['id']}: {group['title']}",
+            "parts": [part(f"{identifier}_ovw", "overview", group["description"])], "controls": controls,
+        })
+    return groups
+
+
+# ---- SAMM
+
+SAMM_FIELDS = {
+    "business_functions": {"model", "id", "name", "description", "color", "logo", "order", "type"},
+    "security_practices": {"function", "id", "name", "shortName", "shortDescription", "longDescription", "order", "assignee", "progress", "type"},
+    "streams": {"practice", "id", "name", "letter", "description", "order", "type"},
+    "activities": {"stream", "level", "id", "title", "benefit", "shortDescription", "longDescription", "results", "metrics", "costs",
+                   "personnel", "notes", "relatedActivities", "type"},
+    "practice_levels": {"practice", "maturityLevel", "id", "objective", "type"},
+    "questions": {"activity", "answerSet", "id", "text", "order", "quality", "type"},
+    "answer_sets": {"id", "values", "type"},
+    "maturity_levels": {"id", "number", "description", "type"},
+}
+# Fields an activity has that hold text when they are not empty, and the name of their part.
+SAMM_OPTIONAL = {"results": "results", "metrics": "metrics", "costs": "costs", "personnel": "personnel", "notes": "notes"}
+
+
+def samm(facts: dict, folder: Path) -> list[dict]:
+    model: dict[str, dict[str, dict]] = {kind: {} for kind in SAMM_FIELDS}
+    for file, digest in facts["sha256"].items():
+        kind, name = file.split("/", 1) if "/" in file else ("", file)
+        if kind not in model:
+            raise Failure(f"{file}: not a file of the model")
+        value = load(verify(folder / file, digest))
+        known(file, value, SAMM_FIELDS[kind])
+        model[kind][name.removesuffix(".yml")] = value
+    by_id = {kind: {value["id"]: (name, value) for name, value in files.items()} for kind, files in model.items()}
+    levels = {value["id"]: value["number"] for value in model["maturity_levels"].values()}
+    questions = {value["activity"]: value for value in model["questions"].values()}
+    groups = [{
+        "id": "samm-maturity-levels", "class": "maturity-levels", "title": "Maturity levels",
+        "parts": [{**part(f"samm-maturity-level-{value['number']}", "overview", value["description"], f"Maturity level {value['number']}"),
+                   "props": [{"name": "maturity-level", "ns": NS, "value": value["number"]}]}
+                  for value in sorted(model["maturity_levels"].values(), key=lambda value: int(value["number"]))],
+    }]
+    for _, function in sorted(model["business_functions"].items(), key=lambda item: int(item[1]["order"])):
+        fid = f"samm-{function['name'].lower()}"
+        practices = []
+        for pname, practice in sorted(((n, p) for n, p in model["security_practices"].items() if p["function"] == function["id"]),
+                                      key=lambda item: int(item[1]["order"])):
+            code = "-".join(pname.split("-")[:1] + [practice["shortName"]])  # D-SA
+            pid = f"samm-{code.lower()}"
+            parts = [part(f"{pid}_smt", "overview", practice["shortDescription"]), part(f"{pid}_dsc", "description", practice["longDescription"])]
+            for _, level in sorted(((n, v) for n, v in model["practice_levels"].items() if v["practice"] == practice["id"]),
+                                   key=lambda item: levels[item[1]["maturityLevel"]]):
+                number = levels[level["maturityLevel"]]
+                parts.append({**part(f"{pid}_obj{number}", "objective", level["objective"]), "props": [{"name": "maturity-level", "ns": NS, "value": number}]})
+            streams = []
+            for sname, stream in sorted(((n, s) for n, s in model["streams"].items() if s["practice"] == practice["id"]),
+                                        key=lambda item: int(item[1]["order"])):
+                sid = f"samm-{sname.lower()}"
+                controls = []
+                for aname, activity in sorted(((n, a) for n, a in model["activities"].items() if a["stream"] == stream["id"]),
+                                              key=lambda item: item[0]):
+                    controls.append(samm_activity(aname, activity, by_id, questions.get(activity["id"])))
+                streams.append({
+                    "id": sid, "class": "stream", "title": f"{stream['letter']}: {stream['name']}",
+                    "props": [{"name": "label", "value": sname}],
+                    "parts": [part(f"{sid}_ovw", "overview", stream["description"])], "controls": controls,
+                })
+            practices.append({"id": pid, "class": "practice", "title": practice["name"], "props": [{"name": "label", "value": code}],
+                              "parts": parts, "groups": streams})
+        groups.append({"id": fid, "class": "business-function", "title": function["name"],
+                       "parts": [part(f"{fid}_ovw", "overview", function["description"])], "groups": practices})
+    used = {question["id"] for question in questions.values()}
+    if len(used) != len(model["questions"]) or len(questions) != len(model["activities"]):
+        raise Failure("each activity must have one question, and each question one activity")
+    return groups
+
+
+def samm_activity(name: str, activity: dict, by_id: dict, question: dict | None) -> dict:
+    aid = f"samm-{name.lower()}"
+    level_name, level = by_id["practice_levels"][activity["level"]]
+    number = by_id["maturity_levels"][level["maturityLevel"]][1]["number"]
+    parts = [
+        part(f"{aid}_smt", "statement", activity["shortDescription"]),
+        part(f"{aid}_ben", "benefit", activity["benefit"]),
+        part(f"{aid}_gdn", "guidance", activity["longDescription"]),
+    ]
+    for field, part_name in SAMM_OPTIONAL.items():
+        value = activity.get(field)
+        if isinstance(value, list):
+            parts.append({"id": f"{aid}_{field}", "name": part_name, "parts": [
+                {"id": f"{aid}_{field}.{index}", "name": "item", "prose": str(each).strip()} for index, each in enumerate(value, 1)]})
+        elif text(value):
+            parts.append(part(f"{aid}_{field}", part_name, text(value)))
+    links = []
+    related = activity.get("relatedActivities")
+    for guid in related if isinstance(related, list) else []:
+        if guid not in by_id["activities"]:
+            raise Failure(f"{name}: a related activity that is not in the model: {guid}")
+        links.append({"href": f"#samm-{by_id['activities'][guid][0].lower()}", "rel": "related"})
+    if question is None:
+        raise Failure(f"{name}: no question")
+    answers = by_id["answer_sets"][question["answerSet"]][1]["values"]
+    assessment = {
+        "id": f"{aid}_asm", "name": "assessment-objective", "prose": question["text"].strip(),
+        "parts": [
+            *({"id": f"{aid}_asm.q{index}", "name": "quality-criterion", "prose": criterion.strip()} for index, criterion in enumerate(question["quality"], 1)),
+            *({"id": f"{aid}_asm.a{index}", "name": "answer", "props": [{"name": "value", "ns": NS, "value": answer["value"]}],
+               "prose": answer["text"].strip()} for index, answer in enumerate(answers, 1)),
+        ],
+    }
+    parts.append(assessment)
+    out = {
+        "id": aid, "class": "activity", "title": activity["title"].strip(),
+        "props": [{"name": "label", "value": name}, {"name": "maturity-level", "ns": NS, "value": number}],
+    }
+    if links:
+        out["links"] = links
+    out["parts"] = parts
+    return out
+
+
+# Fields that are structure, not text for a reader: identifiers, links between files, order, colours, logos, the
+# owner and progress of the project's own work.
+STRUCTURE = {"id", "index", "model", "color", "logo", "order", "type", "function", "practice", "stream", "level", "maturityLevel",
+             "answerSet", "activity", "assignee", "progress", "number", "weight", "value", "version", "relatedActivities"}
+
+
+def texts(value, key: str = "") -> list[str]:
+    if isinstance(value, dict):
+        return [each for inner_key, inner in value.items() for each in texts(inner, inner_key)]
+    if isinstance(value, list):
+        return [each for inner in value for each in texts(inner, key)]
+    if key in STRUCTURE or key == "metadata" or not text(value):
+        return []
+    return [text(value).strip()]
+
+
+def check(facts: dict, folder: Path, groups: list[dict]) -> None:
+    """Every text of the source is in the catalog as it is."""
+    ours = set()
+
+    def visit(value) -> None:
+        if isinstance(value, dict):
+            for key, inner in value.items():
+                if key in ("title", "prose") or (key == "value" and isinstance(inner, str)):
+                    ours.add(inner)
+                visit(inner)
+        elif isinstance(value, list):
+            for inner in value:
+                visit(inner)
+
+    visit(groups)
+    for file in facts["sha256"]:
+        data = load((folder / file).read_bytes())
+        if facts["kind"] == "masvs":
+            data = data["groups"]
+        missing = [each for each in texts(data) if each not in ours and not any(each in title for title in ours)]
+        if missing:
+            raise Failure(f"{file}: text not in the catalog: {missing[:3]}")
+
+
+def build(name: str, facts: dict, folder: Path) -> dict:
+    groups = masvs(facts, folder) if facts["kind"] == "masvs" else samm(facts, folder)
+    check(facts, folder, groups)
+    return {
+        "catalog": {
+            "uuid": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{NS}/{name}")),
+            "metadata": {
+                "title": f"{facts['title']} — OSCAL Catalog",
+                "last-modified": f"{facts['modified']}T00:00:00Z",
+                "version": facts["version"],
+                "oscal-version": "1.1.2",
+                "props": [
+                    {"name": "source-commit", "ns": NS, "value": facts["commit"]},
+                    *({"name": "source-sha256", "ns": NS, "value": value, "remarks": file} for file, value in facts["sha256"].items()),
+                ],
+                "links": [{"href": facts["url"], "rel": "canonical"}, {"href": facts["licence"], "rel": "license"}],
+                "remarks": facts["remarks"],
+            },
+            "groups": groups,
+        }
+    }
+
+
+def fetch(name: str, facts: dict, folder: Path) -> None:
+    """Take the files again from the release or commit that source.json names, and record their SHA-256."""
+    if facts["kind"] == "masvs":
+        content = subprocess.run(["curl", "-sSL", "--max-time", "120", facts["download"]], check=True, capture_output=True).stdout
+        (folder / facts["file"]).write_bytes(content)
+        facts["sha256"][facts["file"]] = sha256(content)
+        return
+    with tempfile.TemporaryDirectory() as work:
+        subprocess.run(["git", "clone", "--quiet", "--filter=blob:none", "--no-checkout", facts["repository"], work], check=True)
+        subprocess.run(["git", "-C", work, "checkout", "--quiet", facts["commit"]], check=True)
+        for file in facts["sha256"]:
+            content = (Path(work) / facts["folder"] / file).read_bytes()
+            (folder / file).parent.mkdir(parents=True, exist_ok=True)
+            (folder / file).write_bytes(content)
+            facts["sha256"][file] = sha256(content)
+
+
+def every(groups: list[dict]) -> list[dict]:
+    out = []
+    for group in groups:
+        out += group.get("controls", [])
+        out += every(group.get("groups", []))
+    return out
+
+
+def summary(catalog: dict) -> str:
+    controls = every(catalog["catalog"]["groups"])
+    return f"{'controls' if controls and controls[0]['class'] == 'control' else 'activities'} {len(controls)}, word for word"

@@ -124,6 +124,52 @@ def asvs_page(name: str, text: str) -> dict:
     return group
 
 
+# ---- OWASP SCVS: a chapter for each page, a table row for each requirement, with a mark under each level that needs it.
+
+SCVS_ROW = re.compile(r"^\| \*\*(\d+\.\d+)\*\* \| (.*?) \|([^|]*)\|([^|]*)\|([^|]*)\|\s*$")
+SCVS_TABLE_HEAD = re.compile(r"^\| # \| Description \| L1 \| L2 \| L3 \|\s*$|^\| :---: \| :--- \| :---: \| :---: \| :---: \|\s*$")
+
+
+def scvs_page(name: str, text: str) -> dict:
+    found = sections_of(text)
+    chapter, sections = (found[1] if len(found) > 1 else None), found[2:]
+    if not chapter or chapter["depth"] != 1:
+        raise Failure(f"{name}: the page does not start with its title")
+    number = re.match(r"V(\d+): ", chapter["title"])
+    identifier = f"scvs-v{number[1]}" if number else f"scvs-{token(slug(re.sub(r'^0x[0-9a-f]+-', '', name).replace('_', '-')))}"
+    unique = unique_names()
+    group: dict = {"id": identifier, "class": "chapter" if number else "information", "title": chapter["title"], "parts": []}
+    controls = []
+    for section in [{**chapter, "title": ""}, *sections]:
+        prose = []
+        for line in section["lines"]:
+            if row := SCVS_ROW.match(line):
+                requirement, description, *marks = row.groups()
+                levels = [str(level) for level, mark in enumerate(marks, 1) if mark.strip() == "✓"]
+                if any(mark.strip() not in ("", "✓") for mark in marks) or not levels:
+                    raise Failure(f"{name}: requirement {requirement} has no level, or a mark that is not ✓")
+                controls.append({
+                    "id": f"scvs-{requirement}", "class": "requirement", "title": requirement,
+                    "props": [{"name": "label", "value": requirement}, *({"name": "level", "ns": NS, "value": level} for level in levels)],
+                    "parts": [{"id": f"scvs-{requirement}_smt", "name": "statement", "prose": description}],
+                })
+            elif not SCVS_TABLE_HEAD.search(line):
+                prose.append(line)
+        words = "\n".join(prose).strip()
+        if section["title"] or words:
+            part: dict = {"id": f"{identifier}_{unique(token(slug(section['title']) or 'intro'))}", "name": "overview"}
+            if section["title"]:
+                part["title"] = section["title"]
+            if words:
+                part["prose"] = words
+            group["parts"].append(part)
+    if not group["parts"]:
+        del group["parts"]
+    if controls:
+        group["controls"] = controls
+    return group
+
+
 # ---- SLSA: a section for each heading, and tables in which each row is a requirement with the levels that need it.
 
 LEVEL_TABLE = re.compile(r"<th>L1\b")
@@ -447,6 +493,8 @@ def check_words(name: str, text: str, group: dict, kind: str) -> None:
     in the page as it is."""
     if kind == "asvs":
         source = "\n".join(ASVS_ROW.sub(r"\2", line, count=1) for line in text.split("\n") if not ASVS_TABLE_HEAD.search(line))
+    elif kind == "scvs":
+        source = "\n".join(SCVS_ROW.sub(r"\1 \2", line, count=1) for line in text.split("\n") if not SCVS_TABLE_HEAD.search(line))
     elif kind == "aip":
         source = aip_front(name, text)[1]
     elif kind in ("cloudevents", "spec-markdown"):
@@ -498,13 +546,25 @@ def check_against_data(groups: list[dict], data: str) -> None:
         raise Failure("the requirements differ from the published data:\n" + "\n".join(different[:10]))
 
 
+def check_scvs_data(groups: list[dict], data: str) -> None:
+    """SCVS also publishes its requirements as data: the two must agree, words and levels."""
+    published = [f"{item['id']}|{''.join(str(n) for n in (1, 2, 3) if item[f'l{n}'])}|{' '.join(words_of(item['text']))}" for item in json.loads(data)]
+    converted = [
+        f"{control['title']}|{''.join(p['value'] for p in control['props'] if p['name'] == 'level')}|{' '.join(words_of(control['parts'][0]['prose']))}"
+        for group in groups for control in group.get("controls", []) if control["class"] == "requirement"
+    ]
+    if published != converted:
+        different = [row for row in published if row not in converted] + [row for row in converted if row not in published]
+        raise Failure("the requirements differ from the published data:\n" + "\n".join(different[:10]))
+
+
 def convert_page(name: str, text: str, kind: str, url: str = "") -> dict:
     if kind in ("cloudevents", "spec-markdown"):
         group = cloudevents_page(name, text, url)
     elif kind == "clig":
         group = clig_page(name, text, url)
     else:
-        group = {"asvs": asvs_page, "slsa": slsa_page, "aip": aip_page}[kind](name, text)
+        group = {"asvs": asvs_page, "slsa": slsa_page, "aip": aip_page, "scvs": scvs_page}[kind](name, text)
     check_words(name, text, group, kind)
     return group
 
@@ -544,8 +604,10 @@ def build(name: str, facts: dict, folder: Path) -> dict:
         convert_page(page, (folder / f"{page}.md").read_text(encoding="utf-8"), facts["kind"], facts.get("links", {}).get(f"{page}.md", ""))
         for page in order
     ]
-    if "requirements.json" in files:
+    if "requirements.json" in files and facts["kind"] == "asvs":
         check_against_data(groups, (folder / "requirements.json").read_text(encoding="utf-8"))
+    if "requirements.json" in files and facts["kind"] == "scvs":
+        check_scvs_data(groups, (folder / "requirements.json").read_text(encoding="utf-8"))
     check_identifiers(groups)
     return {
         "catalog": {
@@ -631,6 +693,14 @@ def profiles(name: str, facts: dict, catalog: dict) -> dict[str, dict]:
                 name, facts, f"level-{level}", f"{facts['title']}, Level {level}", ids,
                 f"The requirements of ASVS Level {level}: those of Level {level} and of the levels below it, as the chapter "
                 "'Application Security Verification Levels' says.",
+            )
+    elif facts["kind"] == "scvs":
+        # Each requirement is marked under the levels that need it.
+        for level in ("1", "2", "3"):
+            ids = [identifier for identifier, levels in requirements if level in levels]
+            out[f"{name}-level-{level}"] = profile(
+                name, facts, f"level-{level}", f"{facts['title']}, Level {level}", ids,
+                f"The requirements that the standard marks as needed for Level {level} (L{level}).",
             )
     elif facts["kind"] == "slsa":
         # Each requirement names the levels that need it.

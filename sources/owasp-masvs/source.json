@@ -1,0 +1,15 @@
+{
+  "kind": "masvs",
+  "title": "OWASP Mobile Application Security Verification Standard (MASVS) v2.1.0",
+  "version": "v2.1.0",
+  "modified": "2024-01-18",
+  "url": "https://github.com/OWASP/owasp-masvs/releases/tag/v2.1.0",
+  "download": "https://github.com/OWASP/owasp-masvs/releases/download/v2.1.0/OWASP_MASVS.yaml",
+  "commit": "8e133d09f4140518ed04cc254b18be9ff4990ffc",
+  "file": "OWASP_MASVS.yaml",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "remarks": "Copyright The OWASP Foundation, licensed under CC BY-SA 4.0; this catalog has the same licence. Source: OWASP_MASVS.yaml of release v2.1.0 of OWASP/owasp-masvs. Changes: converted from YAML to OSCAL, words unchanged; the description of each control is its guidance. The MAS testing profiles (L1, L2, R) belong to the MASTG, not to the MASVS, and are not here. Not made or endorsed by OWASP.",
+  "sha256": {
+    "OWASP_MASVS.yaml": "1175fe92ddb846c327b48f8efbd3fcb0148397cfb1ae0bb5a06f8c169e5e34a8"
+  }
+}
