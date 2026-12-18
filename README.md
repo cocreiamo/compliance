@@ -71,9 +71,10 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
   levels. An adopter who leaves something out writes their own profile, or states it in their system security plan.
 - **Adopt, then fork, then ours.** A catalog published by others that follows these rules is adopted as it is; one
   that needs a correction is used with our patch until its authors take it; only otherwise do we make our own.
-  Catalogs of others live in [`third_party/`](third_party/README.md): NIST SSDF (SP 800-218) and the OpenSSF OSPS
-  Baseline, copied by [Copybara](https://github.com/google/copybara) at pinned commits; `python3 tools/third_party.py
-  check` fails if they differ from their sources.
+  Catalogs of others live in [`third_party/`](third_party/README.md): NIST SP 800-53 Rev. 5 with its official
+  baselines (LOW, MODERATE, HIGH, PRIVACY) as profiles, the NIST CSF 2.0, NIST SSDF (SP 800-218), the conformance
+  criteria of NIST SP 800-63-4 and the OpenSSF OSPS Baseline, copied by [Copybara](https://github.com/google/copybara)
+  at pinned commits; `python3 tools/third_party.py check` fails if they differ from their sources.
 
 ## How it works
 

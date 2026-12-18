@@ -194,10 +194,17 @@ SPDX-License-Identifier = "Apache-2.0"
 
 # Copies of OSCAL that others publish, kept as they are; the Copybara configuration is ours.
 [[annotations]]
-path = ["third_party/nist-ssdf/**"]
+path = ["third_party/nist-ssdf/**", "third_party/nist-sp800-53/**", "third_party/nist-csf/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "National Institute of Standards and Technology"
 SPDX-License-Identifier = "CC0-1.0"
+
+# NIST publishes these with no licence of their own: as works of the United States government they are public.
+[[annotations]]
+path = ["third_party/nist-sp800-63-4-conformance/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "National Institute of Standards and Technology"
+SPDX-License-Identifier = "LicenseRef-NIST-Public-Information"
 
 [[annotations]]
 path = ["third_party/osps-baseline/**"]

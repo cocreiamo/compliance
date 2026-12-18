@@ -49,11 +49,19 @@ jobs:
         env:
           GOTOOLCHAIN: local
       - run: pip install compliance-trestle==5.2.2
-      # trestle validates catalogs inside a workspace of its own.
+      # trestle validates catalogs and profiles inside a workspace of its own.
       - run: |
           workspace="$RUNNER_TEMP/third-party"
           mkdir -p "$workspace" && cd "$workspace" && trestle init
-          for name in nist-ssdf osps-baseline; do
+          for name in nist-ssdf nist-csf nist-sp800-63-4-conformance osps-baseline; do
             mkdir -p "catalogs/$name" && cp "$GITHUB_WORKSPACE/third_party/$name/catalog.json" "catalogs/$name/"
           done
+          rev5="$GITHUB_WORKSPACE/third_party/nist-sp800-53/nist.gov/SP800-53/rev5/json"
+          mkdir -p catalogs/nist-sp800-53 && cp "$rev5/NIST_SP-800-53_rev5_catalog.json" catalogs/nist-sp800-53/catalog.json
+          for level in LOW MODERATE HIGH PRIVACY; do
+            name="nist-sp800-53-${level,,}"
+            mkdir -p "profiles/$name" && cp "$rev5/NIST_SP-800-53_rev5_${level}-baseline_profile.json" "profiles/$name/profile.json"
+          done
           trestle validate --all
+      # Each profile resolves against its catalog, where it names it.
+      - run: python tools/third_party.py profiles
