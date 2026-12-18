@@ -20,6 +20,52 @@ core.workflow(
 )
 
 core.workflow(
+    name = "nist-sp800-53",
+    # usnistgov/oscal-content, release v1.6.0: the catalog of SP 800-53 Rev. 5 with the assessment procedures of
+    # SP 800-53A, and the baselines of SP 800-53B as profiles. The paths stay as they are, since each profile reaches
+    # the catalog by a relative path.
+    origin = git.origin(url = "https://github.com/usnistgov/oscal-content.git", ref = "f0de6d8d8c059d374f15e0ae07508d82e370fc1d"),
+    origin_files = glob([
+        "nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+        "nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_LOW-baseline_profile.json",
+        "nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_MODERATE-baseline_profile.json",
+        "nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_HIGH-baseline_profile.json",
+        "nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_PRIVACY-baseline_profile.json",
+        "LICENSE.md",
+    ]),
+    destination = folder.destination(),
+    authoring = authoring.overwrite(AUTHOR),
+    mode = "SQUASH",
+)
+
+core.workflow(
+    name = "nist-csf",
+    # usnistgov/oscal-content, release v1.6.0
+    origin = git.origin(url = "https://github.com/usnistgov/oscal-content.git", ref = "f0de6d8d8c059d374f15e0ae07508d82e370fc1d"),
+    origin_files = glob(["nist.gov/CSF/v2.0/json/NIST_CSF_v2.0_catalog.json", "LICENSE.md"]),
+    destination = folder.destination(),
+    authoring = authoring.overwrite(AUTHOR),
+    mode = "SQUASH",
+    transformations = [
+        core.move("nist.gov/CSF/v2.0/json/NIST_CSF_v2.0_catalog.json", "catalog.json"),
+    ],
+)
+
+core.workflow(
+    name = "nist-sp800-63-4-conformance",
+    # usnistgov/800-63-4-Implementation-Resources, which has no releases: the commit of 30 September 2026 that
+    # publishes version 0.1 of the conformance criteria.
+    origin = git.origin(url = "https://github.com/usnistgov/800-63-4-Implementation-Resources.git", ref = "727ce754954ab43d1546207093b57c75036774d3"),
+    origin_files = glob(["source/_static/downloads/sp800-63-4-conformance-criteria-v0.1-oscal.json"]),
+    destination = folder.destination(),
+    authoring = authoring.overwrite(AUTHOR),
+    mode = "SQUASH",
+    transformations = [
+        core.move("source/_static/downloads/sp800-63-4-conformance-criteria-v0.1-oscal.json", "catalog.json"),
+    ],
+)
+
+core.workflow(
     name = "osps-baseline",
     # ossf/security-baseline, release v2026.08.28
     origin = git.origin(url = "https://github.com/ossf/security-baseline.git", ref = "a26a7963f6fd098c1e82829322ec9e1196a4f294"),

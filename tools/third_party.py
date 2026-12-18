@@ -2,8 +2,12 @@
 
   python3 tools/third_party.py update   copy again with Copybara, at the commits that third_party/copy.bara.sky pins
   python3 tools/third_party.py check    copy into a temporary folder and fail if anything differs from third_party/
+  python3 tools/third_party.py profiles resolve each profile with compliance-trestle, and fail if one does not resolve
 
-nist-ssdf: NIST publishes SP 800-218 as OSCAL; Copybara copies the catalog and the licence.
+nist-ssdf, nist-csf: NIST publishes SP 800-218 and the CSF 2.0 as OSCAL; Copybara copies the catalog and the licence.
+nist-sp800-53: NIST publishes SP 800-53 Rev. 5 as an OSCAL catalog and its baselines as OSCAL profiles; Copybara copies
+them at the paths they have, since a profile names its catalog by a relative path, and the licence.
+nist-sp800-63-4-conformance: NIST publishes the conformance criteria of SP 800-63-4 as an OSCAL catalog.
 osps-baseline: the OpenSSF publishes the OSPS Baseline as YAML and a command that writes it as OSCAL; Copybara copies the
 YAML and the licence into upstream/, and catalog.json is what that command, at the same commit, writes from them. The
 command gives the catalog a new last-modified time and new UUIDs each time it runs, so check compares all the rest.
@@ -32,7 +36,13 @@ COPYBARA = "v20261214"
 COPYBARA_URL = f"https://github.com/google/copybara/releases/download/{COPYBARA}/copybara_deploy.jar"
 COPYBARA_SHA256 = "422baf6aa14bfe1196e3ba6d66a01c9a0f4f9e9a7a2fd6b2027f46cee9e10b9a"
 # Where Copybara writes each workflow, inside third_party/.
-WORKFLOWS = {"nist-ssdf": "nist-ssdf", "osps-baseline": "osps-baseline/upstream"}
+WORKFLOWS = {
+    "nist-ssdf": "nist-ssdf",
+    "nist-sp800-53": "nist-sp800-53",
+    "nist-csf": "nist-csf",
+    "nist-sp800-63-4-conformance": "nist-sp800-63-4-conformance",
+    "osps-baseline": "osps-baseline/upstream",
+}
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 
 
@@ -100,6 +110,41 @@ def same_tree(left: Path, right: Path) -> list[str]:
     return different
 
 
+# The profiles in third_party/, and how many controls each one selects once resolved.
+PROFILES = {
+    "nist-sp800-53/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_LOW-baseline_profile.json": 149,
+    "nist-sp800-53/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_MODERATE-baseline_profile.json": 287,
+    "nist-sp800-53/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_HIGH-baseline_profile.json": 370,
+    "nist-sp800-53/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_PRIVACY-baseline_profile.json": 96,
+}
+
+
+def profiles() -> None:
+    """Resolve each profile with compliance-trestle. A profile names its catalog by a path relative to its own folder,
+    which trestle reads from the folder it runs in."""
+    from trestle.core.profile_resolver import ProfileResolver  # only this command needs trestle
+
+    def count(controls) -> int:
+        return sum(1 + count(control.controls or []) for control in controls)
+
+    problems = []
+    for path, expected in PROFILES.items():
+        profile = FOLDER / path
+        here = os.getcwd()
+        try:
+            os.chdir(profile.parent)
+            catalog = ProfileResolver.get_resolved_profile_catalog(ROOT, profile)
+        finally:
+            os.chdir(here)
+        found = count(catalog.controls or []) + sum(count(group.controls or []) for group in catalog.groups or [])
+        if found != expected:
+            problems.append(f"{path}: {found} controls once resolved, not {expected}")
+        else:
+            print(f"{path}: resolves to {found} controls")
+    if problems:
+        raise Failure("\n".join(problems))
+
+
 def update() -> None:
     pins = origins()
     for workflow, folder in WORKFLOWS.items():
@@ -128,7 +173,7 @@ def check() -> None:
 
 if __name__ == "__main__":
     try:
-        {"update": update, "check": check}[sys.argv[1] if len(sys.argv) > 1 else ""]()
+        {"update": update, "check": check, "profiles": profiles}[sys.argv[1] if len(sys.argv) > 1 else ""]()
     except (KeyError, IndexError):
         sys.exit(__doc__)
     except (Failure, subprocess.CalledProcessError) as error:

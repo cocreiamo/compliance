@@ -6,6 +6,9 @@ kept here as they are, not converted by this repository; the catalogs in `catalo
 | Folder | What | From |
 | --- | --- | --- |
 | `nist-ssdf/` | NIST SP 800-218, Secure Software Development Framework (SSDF) 1.1, as OSCAL | `nist.gov/SP800-218/ver1/json/NIST_SP800-218_ver1_catalog.json` and `LICENSE.md` of [usnistgov/oscal-content](https://github.com/usnistgov/oscal-content), release v1.6.0 |
+| `nist-sp800-53/` | NIST SP 800-53 Rev. 5.2.0, Security and Privacy Controls, with the assessment procedures of SP 800-53A Rev. 5.2.0 in the same catalog; and the baselines of SP 800-53B, LOW, MODERATE, HIGH and PRIVACY, as profiles | `nist.gov/SP800-53/rev5/json/`: the catalog, the four `*-baseline_profile.json`, and `LICENSE.md` of [usnistgov/oscal-content](https://github.com/usnistgov/oscal-content), release v1.6.0, at the same paths, since each profile names the catalog by a relative path |
+| `nist-csf/` | The NIST Cybersecurity Framework (CSF) 2.0, as OSCAL | `nist.gov/CSF/v2.0/json/NIST_CSF_v2.0_catalog.json` and `LICENSE.md` of [usnistgov/oscal-content](https://github.com/usnistgov/oscal-content), release v1.6.0 |
+| `nist-sp800-63-4-conformance/` | The conformance criteria of NIST SP 800-63-4, Digital Identity Guidelines, version 0.1: the SHALL statements of its four volumes (SP 800-63, 63A, 63B, 63C), each with an objective and assessment methods, as OSCAL. NIST says some statements are reworded slightly to stand alone | `source/_static/downloads/sp800-63-4-conformance-criteria-v0.1-oscal.json` of [usnistgov/800-63-4-Implementation-Resources](https://github.com/usnistgov/800-63-4-Implementation-Resources), at the commit that publishes version 0.1, as [the conformance criteria page](https://pages.nist.gov/800-63-4-Implementation-Resources/conformance/criteria.html) offers it |
 | `osps-baseline/upstream/` | The OpenSSF Open Source Project Security (OSPS) Baseline, as YAML | `baseline/` and `LICENSE` of [ossf/security-baseline](https://github.com/ossf/security-baseline), release v2026.08.28 |
 | `osps-baseline/catalog.json` | The OSPS Baseline as OSCAL | written by the project's own command, `go run . oscal` in `cmd/` at the same commit, from the YAML in `upstream/` |
 
@@ -17,5 +20,9 @@ and Go.
 The OSPS command gives the catalog the time it runs as `last-modified` and new UUIDs each time, so the check compares
 all the rest. It writes `devel` as the version even at a release: that is what the command does.
 
-NIST's material is in the public domain in the United States and dedicated to it elsewhere under CC0 1.0; the OSPS
-Baseline is under the Apache License 2.0.
+`python3 tools/third_party.py profiles` resolves each profile with compliance-trestle, as CI does, and fails if one
+does not resolve or selects a different number of controls (LOW 149, MODERATE 287, HIGH 370, PRIVACY 96).
+
+NIST's material is in the public domain in the United States; oscal-content also dedicates it to the public domain
+elsewhere under CC0 1.0. The conformance criteria come with no licence of their own: NIST says that what it presents is
+public information and may be distributed or copied. The OSPS Baseline is under the Apache License 2.0.
