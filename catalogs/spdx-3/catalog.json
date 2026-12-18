@@ -1,0 +1,2377 @@
+{
+  "catalog": {
+    "uuid": "6ad13fdd-5daa-5395-82bc-2d2323bf0d21",
+    "metadata": {
+      "title": "SPDX Specification 3.0.1 — OSCAL Catalog",
+      "last-modified": "2024-12-17T00:00:00Z",
+      "version": "3.0.1",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "source-commit",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "61a649da8ca27924ac1ca8d2a061cb228839b24c"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "1d66ee45cc8ad6db99294c3e7a5f253411b0a4c9f1afad90bc50a6a18efcb081",
+          "remarks": "spdx-introduction.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "d1e8833f9189e77b8088e3d9e12c6bf250fdd32695816562f6c55b250c5d1da8",
+          "remarks": "spdx-scope.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "e7dd1786db0a5074847a6bbb7c756b6a1e4052a7eda3073a0e1ae3a66007a0b8",
+          "remarks": "spdx-references.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "231b97c301ee838c87f2367a081563c39c41e8aace36a22cb12d1c47e2fb60c3",
+          "remarks": "spdx-symbols.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "8852bc504e5709b8043e1f61ea114fbb14ea08726bad3dc5ddec908b7c26d370",
+          "remarks": "spdx-terms-and-definitions.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "19ec2223cd81db7268ef197a4c5201699b648e7c1718130ecfb222a6584c491a",
+          "remarks": "spdx-conformance.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "cd62cd4edc55a80a2ca8ca4bb431405f017312f640eccf8f1a7bebdbdf84031a",
+          "remarks": "spdx-serializations.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "5d29a1677e59ea7a94e18b2091e7579bbc03f8394ca587851ed87e1db442b0c1",
+          "remarks": "spdx-rdf-model.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "0cb63c721aef74ccce9cda81e891b9a83fa95430883388f661dac1e8c81fa626",
+          "remarks": "spdx-spdx-license-expressions.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "6f3d63dd508170986a253082171a0dd20d020fabb213cb623dc290473a08700c",
+          "remarks": "spdx-license-matching-guidelines-and-templates.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "558c09e3b0b0400e4e7af0e9a0cc5c055c0e67ff3c59e8fbece941467321890f",
+          "remarks": "spdx-spdx-lite.md"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "36cf22dd7e6cf621c3b1d3749be3e8b94b944d928259c1eecdf0822017760826",
+          "remarks": "spdx-pkg-url-specification.md"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://github.com/spdx/spdx-spec/tree/61a649da8ca27924ac1ca8d2a061cb228839b24c",
+          "rel": "canonical"
+        },
+        {
+          "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/LICENSE",
+          "rel": "license"
+        }
+      ],
+      "remarks": "Material: the System Package Data Exchange (SPDX) Specification Version 3.0.1, by the SPDX project of the Linux Foundation, from https://github.com/spdx/spdx-spec (docs) at tag 3.0.1, under the Community Specification License 1.0, with earlier parts under CC BY 3.0. Changes: converted from Markdown to OSCAL, words unchanged; a group for each chapter and annex and a control for each section, with the BCP 14 keywords it uses as properties. Left out: the model of classes and properties, which SPDX keeps in spdx/spdx-3-model, the copyright page and the licence texts. Not made or endorsed by the SPDX project."
+    },
+    "groups": [
+      {
+        "id": "spdx-introduction",
+        "class": "document",
+        "title": "Introduction",
+        "parts": [
+          {
+            "id": "spdx-introduction_int",
+            "name": "overview",
+            "prose": "Companies and organizations (collectively “Organizations”) are widely using and\nreusing open source and other software packages. Accurate identification of\nsoftware is key for many supply chain processes. Vulnerability remediation\nstarts with knowing the details of which version of software is in use on a\nsystem. Compliance with the associated licenses requires a set of analysis\nactivities and due diligence that each Organization performs independently,\nwhich may include a manual and/or automated scan of software and identification\nof associated licenses followed by manual verification.\n\nSoftware development teams across the globe use the same open source packages,\nbut little infrastructure exists to facilitate collaboration on the analysis or\nshare the results of these analysis activities. As a result, many groups are\nperforming the same work leading to duplicated efforts and redundant\ninformation. With this document, the SPDX workgroup, a combined effort of the\nLinux Foundation SPDX group and the OMG/CISQ Tool-to-Tool effort, has created a\ndata exchange format so that information about software packages and related\ncontent may be collected and shared in a common format with the goal of saving\ntime and improving data accuracy.\n\nThe merged activities of the two groups slid together the beginning weeks of\n2021 with activities generally moving forward but occasionally stalling while\nthe larger group worked through issues that one or the other hadn’t discussed\nor had a different opinion about. Eventually, after releasing SPDX 2.3 in\nAugust of 2022 with updates that brought some of the concepts and capabilities\nslated for SPDX 3.0 to the community in preparation of the shift that SPDX 3.0\nrepresents, the first release candidate of SPDX 3.0 was released in May of\n2023. Within the SPDX community, which is both a standards creation\norganization as well as a community of open source developers, a release\ncandidate offers an opportunity for implementors of SPDX, both new and old, to\nreview the work and determine whether there were parts that were unclear or\nthat would be extremely burdensome to implement.\n\nBased on the comments and change requests from the initial candidate release\nseveral areas of the model were revised and reworked, resulting in a release\ncandidate 2 of SPDX 3.0 in February of 2024. That release candidate gave tool\ncreators and those who maintain the support libraries for working with SPDX\ntime to start revising their projects in advance of the final version of\nthe SPDX 3.0 specification. For those not following the inner workings,\ndebates, and discussion of the combined 3T-SBOM and SPDX 3.0 working group for\nthe last 3 years there has been a dramatic change in the SPDX model as it goes\nfrom SPDX 2.3 to SPDX 3.0, shifting the SPDX name from Software Package Data\nExchange to System Package Data Exchange and expanding the scope of items it\ncan now convey in a bill of materials from software, security, and licensing to\nmany additional aspects like data sets, AI models, and build information.\n\nSince the release of 3.0.0, we have gathered feedback on the level of\ndocumentation and minor errors in the model which have been addressed in the\n3.0.1 release."
+          }
+        ]
+      },
+      {
+        "id": "spdx-scope",
+        "class": "document",
+        "title": "Scope",
+        "parts": [
+          {
+            "id": "spdx-scope_int",
+            "name": "overview",
+            "prose": "The System Package Data Exchange (SPDX®) specification defines an open standard\nfor communicating bill of materials (BOM) information for different topic\nareas.\n\nSPDX defines an underlying data model as well as multiple serialization formats\nto encode that data model.\n\nSPDX metadata includes details about creation and distribution, including the\nfollowing:\n\n- software composition, for collections of software (Packages), individual\n  Files, and portions of files (Snippets)\n- software build information\n- artificial intelligence (AI) models\n- datasets\n- creator, supplier and distributor identity information\n- provenance and integrity\n- licenses and copyrights, including a curated list of licenses and exceptions\n- security vulnerabilities, defects, and other quality data\n- relationships between system elements\n- software usage and lifecycle\n- mechanisms to enable annotating SPDX elements and linking between multiple\n  SPDX Documents"
+          }
+        ]
+      },
+      {
+        "id": "spdx-references",
+        "class": "document",
+        "title": "References",
+        "controls": [
+          {
+            "id": "spdx-references.normative-references",
+            "class": "section",
+            "title": "Normative References",
+            "parts": [
+              {
+                "id": "spdx-references.normative-references_smt",
+                "name": "statement",
+                "prose": "The following documents are referred to in the text in such a way that some or\nall of their content constitutes requirements of this document. For dated\nreferences, only the edition cited applies. For undated references, the latest\nedition of the referenced document (including any amendments) applies.\n\n*Apache Maven*, Apache Software Foundation,\n[https://maven.apache.org/](https://maven.apache.org/).\n\n*Bower API*,\n[https://bower.io/docs/api/#install](https://bower.io/docs/api/#install).\n\n*Common Platform Enumeration (CPE) – Specification 2.2*,\nThe MITRE Corporation,\n[https://cpe.mitre.org/files/cpe-specification_2.2.pdf](https://cpe.mitre.org/files/cpe-specification_2.2.pdf).\n\n*Common Platform Enumeration (CPE): Naming Specification Version 2.3*, NIST IR 7695,\nNIST,\n[https://csrc.nist.gov/pubs/ir/7695/final](https://csrc.nist.gov/pubs/ir/7695/final).\n\n*Common Vulnerability Scoring System v3.0 (CVSS v3.0): Specification Document*,\nForum of Incident Response and Security Teams, Inc (FIRST),\n[https://www.first.org/cvss/v3.0/specification-document](https://www.first.org/cvss/v3.0/specification-document).\n\n*Common Vulnerability Scoring System v3.1 (CVSS v3.1): Specification Document*,\nForum of Incident Response and Security Teams, Inc (FIRST),\n[https://www.first.org/cvss/v3.1/specification-document](https://www.first.org/cvss/v3.1/specification-document).\n\n*Common Vulnerability Scoring System version 4.0 (CVSS v4.0): Specification Document*,\nForum of Incident Response and Security Teams, Inc (FIRST),\n[https://www.first.org/cvss/v4.0/specification-document](https://www.first.org/cvss/v4.0/specification-document).\n\n*CVSS 3.0 schema*,\nForum of Incident Response and Security Teams, Inc (FIRST),\n[https://www.first.org/cvss/cvss-v3.0.json](https://www.first.org/cvss/cvss-v3.0.json).\n\n*CVSS 3.1 schema*,\nForum of Incident Response and Security Teams, Inc (FIRST),\n[https://www.first.org/cvss/cvss-v3.1.json](https://www.first.org/cvss/cvss-v3.1.json).\n\n*CVSS 4.0 schema*,\nForum of Incident Response and Security Teams, Inc (FIRST),\n[https://www.first.org/cvss/cvss-v4.0.json](https://www.first.org/cvss/cvss-v4.0.json).\n\n*EU general risk assessment methodology*,\nEuropean Commission,\n[https://ec.europa.eu/docsroom/documents/17107](https://ec.europa.eu/docsroom/documents/17107).\n\n*npm-package.json*, npm Inc.,\n[https://docs.npmjs.com/files/package.json](https://docs.npmjs.com/files/package.json).\n\n*NuGet documentation*, Microsoft,\n[https://docs.nuget.org/](https://docs.nuget.org/).\n\nPOSIX.1-2017 *The Open Group Base Specifications Issue 7*, 2018 edition,\nIEEE/Open Group,\n[https://pubs.opengroup.org/onlinepubs/9699919799/](https://pubs.opengroup.org/onlinepubs/9699919799/).\n\n*Resource Description Framework (RDF)*, 2014-02-25, W3C,\n[http://www.w3.org/standards/techs/rdf](http://www.w3.org/standards/techs/rdf).\n\nRFC 1319,\n*The MD2 Message-Digest Algorithm*,\nInternet Engineering Task Force,\n[https://datatracker.ietf.org/doc/rfc1319/](https://datatracker.ietf.org/doc/rfc1319/).\n\nRFC 1320,\n*The MD4 Message-Digest Algorithm*,\nInternet Engineering Task Force,\n[https://datatracker.ietf.org/doc/rfc1320/](https://datatracker.ietf.org/doc/rfc1320/).\n\nRFC 1321,\n*The MD5 Message-Digest Algorithm*,\nInternet Engineering Task Force,\n[https://datatracker.ietf.org/doc/rfc1321/](https://datatracker.ietf.org/doc/rfc1321/).\n\nRFC 1950,\n*ZLIB Compressed Data Format Specification version 3.3*,\nInternet Engineering Task Force,\n[https://datatracker.ietf.org/doc/rfc1950/](https://datatracker.ietf.org/doc/rfc1950/).\n\nRFC 2046,\n*Multipurpose Internet Mail Extensions (MIME) Part Two: Media Types*,\nInternet Engineering Task Force,\n[https://datatracker.ietf.org/doc/rfc2046/](https://datatracker.ietf.org/doc/rfc2046/).\n\nRFC 3174,\n*US Secure Hash Algorithm 1 (SHA1)*,\nInternet Engineering Task Force,\n[https://datatracker.ietf.org/doc/rfc3174/](https://datatracker.ietf.org/doc/rfc3174/).\n\nRFC 3696,\n*Application Techniques for Checking and Transformation of Names*,\nInternet Engineering Task Force,\n[https://datatracker.ietf.org/doc/rfc3696/](https://datatracker.ietf.org/doc/rfc3696/).\n\nRFC 3874,\n*A 224-bit One-way Hash Function: SHA-224*,\nInternet Engineering Task Force,\n[https://datatracker.ietf.org/doc/rfc3874/](https://datatracker.ietf.org/doc/rfc3874/).\n\nRFC 3986,\n*Uniform Resource Identifier (URI): Generic Syntax*,\nInternet Engineering Task Force,\n[https://datatracker.ietf.org/doc/rfc3986/](https://datatracker.ietf.org/doc/rfc3986/).\n\nRFC 5234,\n*Augmented BNF for Syntax Specifications: ABNF*,\nInternet Engineering Task Force,\n[https://datatracker.ietf.org/doc/rfc5234/](https://datatracker.ietf.org/doc/rfc5234/).\n\nRFC 6234,\n*US Secure Hash Algorithms (SHA and SHA-based HMAC and HKDF)*,\nInternet Engineering Task Force,\n[https://datatracker.ietf.org/doc/rfc6234/](https://datatracker.ietf.org/doc/rfc6234/).\n\nRFC 7405,\n*Case-Sensitive String Support in ABNF*,\nInternet Engineering Task Force,\n[https://datatracker.ietf.org/doc/rfc7405/](https://datatracker.ietf.org/doc/rfc7405/).\n\nRFC 7693,\n*The BLAKE2 Cryptographic Hash and Message Authentication Code (MAC)*,\nInternet Engineering Task Force,\n[https://datatracker.ietf.org/doc/rfc7693/](https://datatracker.ietf.org/doc/rfc7693/).\n\nRFC 8259,\n*The JavaScript Object Notation (JSON) Data Interchange Format*,\nInternet Engineering Task Force,\n[https://datatracker.ietf.org/doc/rfc8259/](https://datatracker.ietf.org/doc/rfc8259/).\n\nRFC 9393,\n*Concise Software Identification Tags*,\nInternet Engineering Task Force,\n[https://datatracker.ietf.org/doc/rfc9393/](https://datatracker.ietf.org/doc/rfc9393/).\n\n*Semantic Versioning 2.0.0*,\nTom Preston-Werner and SemVer contributors,\n[https://semver.org](https://semver.org).\n\n*SLSA Provenance v0.2*, The Linux Foundation,\n[https://slsa.dev/spec/v0.2/provenance](https://slsa.dev/spec/v0.2/provenance).\n\nSoftWare Heritage persistent IDentifiers (SWHIDs), in\nDraft International Standard\n*ISO/IEC DIS 18670 Information technology — SoftWare Hash IDentifier (SWHID) Specification V1.2*[https://www.iso.org/standard/89985.html](https://www.iso.org/standard/89985.html),\nalso available at\n[https://docs.softwareheritage.org/devel/swh-model/persistent-identifiers.html](https://docs.softwareheritage.org/devel/swh-model/persistent-identifiers.html)\n\n*SPDX and RDF Ontology*,\n[http://spdx.org/rdf/ontology/spdx-3-0-1](http://spdx.org/rdf/ontology/spdx-3-0-1)\n\n*SPDX License List*, The Linux Foundation,\n[https://spdx.org/licenses/](https://spdx.org/licenses/)\n\n*SPDX License Exceptions*, The Linux Foundation,\n[https://spdx.org/licenses/exceptions-index.html](https://spdx.org/licenses/exceptions-index.html)\n\n*Stakeholder-Specific Vulnerability Categorization Guide*,\nCISA,\n[https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc](https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc).\n\n*The EPSS Model*,\nForum of Incident Response and Security Teams, Inc (FIRST),\n[https://www.first.org/epss/model](https://www.first.org/epss/model).\n\n*Types of Software Bill of Material (SBOM) Documents*,\nCISA,\n[https://www.cisa.gov/sites/default/files/2023-04/sbom-types-document-508c.pdf](https://www.cisa.gov/sites/default/files/2023-04/sbom-types-document-508c.pdf)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/references.md#normative-references",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-references.non-normative-references",
+            "class": "section",
+            "title": "Non-normative References",
+            "parts": [
+              {
+                "id": "spdx-references.non-normative-references_smt",
+                "name": "statement",
+                "prose": "The following documents are referred to in the text.\n\n1. CISQ Software Bill of Materials project, *Tool-to-Tool Software Bill of\n  Materials Exchange*,\n  [https://www.it-cisq.org/software-bill-of-materials/](https://www.it-cisq.org/software-bill-of-materials/)\n1. Dan Geer and Joshua Corman, *Almost Too Big to Fail*,\n  Usenix ;login: article, Vol. 39. No. 4, August 2014,\n  [https://www.usenix.org/publications/login/august14/geer](https://www.usenix.org/publications/login/august14/geer)\n1. Josh Corman, testimony at the Cybersecurity of the Internet of Things\n  Hearing Before the Subcommittee on Information Technology of The Committee on\n  Oversight and Government Reform House of Representatives One Hundred\n  Fifteenth Congress First Session calling for software bill of materials in\n  pending legislation, October 3, 2017, page 38,\n  [https://www.govinfo.gov/app/details/CHRG-115hhrg27760/CHRG-115hhrg27760](https://www.govinfo.gov/app/details/CHRG-115hhrg27760/CHRG-115hhrg27760)\n1. MITRE, *Standardizing SBOM within the SW Development Tooling Ecosystem*,\n  Nov 2019,\n  [https://www.mitre.org/news-insights/publication/standardizing-sbom-within-sw-development-tooling-ecosystem](https://www.mitre.org/news-insights/publication/standardizing-sbom-within-sw-development-tooling-ecosystem)\n1. MITRE, *Deliver Uncompromised: Securing Critical Software Supply Chains\n  Proposal to Establish an End-To-End Framework For Software Supply Chain\n  Integrity*, Jan 2021,\n  [https://www.mitre.org/news-insights/publication/deliver-uncompromised-securing-critical-software-supply-chains](https://www.mitre.org/news-insights/publication/deliver-uncompromised-securing-critical-software-supply-chains)\n1. NTIA, *Notice of 07/19/18 Meeting of Multistakeholder Process on Promoting\n  Software Component Transparency*, July 2018.\n  [https://www.ntia.gov/federal-register-notice/notice-071918-meeting-multistakeholder-process-promoting-software-component](https://www.ntia.gov/federal-register-notice/notice-071918-meeting-multistakeholder-process-promoting-software-component)\n1. NTIA Software Bill Of Materials web page,\n  [https://ntia.gov/sbom/](https://ntia.gov/sbom/)\n1. Open Source Initiative (OSI) Approved Licenses;\n  [https://opensource.org/licenses](https://opensource.org/licenses)\n1. Software Package Data Exchange (SPDX®) Specification Version 1.0 and 1.1,\n  1.2, 2.0, 2.1, 2.2 and 2.3; SPDX.dev,\n  [https://spdx.dev/specifications](https://spdx.dev/specifications)\n1. The United States Department of Commerce, *The Minimum Elements For a\n  Software Bill of Materials (SBOM) Pursuant to Executive Order 14028 on\n  Improving the Nation’s Cybersecurity*, Jul 2021,\n  [https://www.ntia.gov/report/2021/minimum-elements-software-bill-materials-sbom](https://www.ntia.gov/report/2021/minimum-elements-software-bill-materials-sbom)\n1. White House, *Executive Order on Improving the Nation’s Cybersecurity*,\n  May 2021,\n  [https://www.whitehouse.gov/briefing-room/presidential-actions/2021/05/12/executive-order-on-improving-the-nations-cybersecurity/](https://www.whitehouse.gov/briefing-room/presidential-actions/2021/05/12/executive-order-on-improving-the-nations-cybersecurity/)"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/references.md#non-normative-references",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "spdx-symbols",
+        "class": "document",
+        "title": "Symbols",
+        "parts": [
+          {
+            "id": "spdx-symbols_int",
+            "name": "overview",
+            "prose": "List of symbols/abbreviations.\n\n| | |\n|-|-|\n| 3T-SBOM | Tool-to-Tool Software Bill of Materials Exchange |\n| ABNF | Augmented Backus–Naur form |\n| AI | Artificial Intelligence |\n| BNF | Backus–Naur form |\n| BOM | Bill of Materials |\n| CISA | Cybersecurity and Infrastructure Security Agency |\n| CISQ | Consortium for Information & Software Quality |\n| CPE | Common Platform Enumeration |\n| CVE | Common Vulnerabilities and Exposures |\n| CVSS | Common Vulnerability Scoring System |\n| EPSS | Exploit Prediction Scoring System |\n| ISO | International Organization for Standardization |\n| JSON-LD | JavaScript Object Notation for Linking Data |\n| KEV | Known Exploited Vulnerabilities |\n| ML | Machine Learning |\n| NIST | National Institute of Standards and Technology |\n| NISTIR | NIST Internal or Interagency Report |\n| NTIA | National Telecommunications and Information Administration |\n| OSI | Open Source Initiative |\n| OWL | Web Ontology Language |\n| PAS | Publicly Available Specification |\n| POSIX | Portable Operating System Interface |\n| PTF | Platform Task Force |\n| PURL | Package URL |\n| RDF | Resource Description Framework |\n| RFC | Request For Comments |\n| SBOM | Software Bill of Materials |\n| SHA | Secure Hash Algorithms |\n| SHACL | Shapes Constraint Language |\n| SPDX | System Package Data Exchange (previously Software Package Data Exchange) |\n| SSVC | Stakeholder-Specific Vulnerability Categorization |\n| SWHID | SoftWare Hash IDentifier |\n| URI | Uniform Resource Identifier |\n| URL | Uniform Resource Locator |\n| VEX | Vulnerability Exploitability eXchange |\n| XML | Extensible Markup Language |"
+          }
+        ]
+      },
+      {
+        "id": "spdx-terms-and-definitions",
+        "class": "document",
+        "title": "Terms and definitions",
+        "parts": [
+          {
+            "id": "spdx-terms-and-definitions_int",
+            "name": "overview",
+            "prose": "ISO and IEC maintain terminological databases for use in standardization\nat the following addresses:\n\n- ISO Online browsing platform: available at\n  [https://www.iso.org/obp](https://www.iso.org/obp)\n- IEC Electropedia: available at\n  [http://www.electropedia.org/](http://www.electropedia.org/)\n\n**profile**\n\nA scope of usage for SPDX targeting support for particular use cases and\nscenarios (e.g., software, licensing, security, etc.).\nA profile identifies which particular SPDX namespaces, classes, and properties\nit leverages, along with any custom constraints unique to its use."
+          }
+        ]
+      },
+      {
+        "id": "spdx-conformance",
+        "class": "document",
+        "title": "Conformance",
+        "controls": [
+          {
+            "id": "spdx-conformance.alternate-notation-for-some-conformance-requirements",
+            "class": "section",
+            "title": "Alternate notation for some conformance requirements",
+            "parts": [
+              {
+                "id": "spdx-conformance.alternate-notation-for-some-conformance-requirements_smt",
+                "name": "statement",
+                "prose": "This standard contains more than a few cardinality assertions, each of which\nindicates the minimum and maximum number of times a property may appear.\nThese are represented by using \"minCount\" and \"maxCount\" respectively.\nThe absolute minimum number of occurrences is zero (0),\nwhile for an unbounded maximum number of occurrences a star (\\*) is being used.\n\nHere are some examples:\n\n- minCount: 1\n- maxCount: *\n- Cardinality: 0..1\n- Cardinality: 0..*\n- Cardinality: 1..1\n- Cardinality: 1..*\n\nEach of these assertions can easily be understood as to whether a feature is\nrequired, and if so, how many occurrences are required; also, whether a feature\nis permitted, and if so, in what number. As this is the format long familiar to\nthe SPDX community, it has been preserved in this specification."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/conformance.md#alternate-notation-for-some-conformance-requirements",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-conformance.introduction-to-profiles",
+            "class": "section",
+            "title": "Introduction to Profiles",
+            "parts": [
+              {
+                "id": "spdx-conformance.introduction-to-profiles_smt",
+                "name": "statement",
+                "prose": "Profile is the term for a compliance point within the SPDX community across The\nLinux Foundation and OMG. The System Package Data Exchange (SPDX) specification\ndefines the following nine compliance points, defined as “Profiles”:\n\n- Core Profile\n- Software Profile\n- Security Profile\n- Licensing Profile\n- Dataset Profile\n- AI Profile\n- Build Profile\n- Lite Profile\n- Extension Profile\n\nThe Core Profile is mandatory. All others are optional."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/conformance.md#introduction-to-profiles",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-conformance.core-profile-compliance-point",
+            "class": "section",
+            "title": "Core Profile compliance point",
+            "parts": [
+              {
+                "id": "spdx-conformance.core-profile-compliance-point_smt",
+                "name": "statement",
+                "prose": "The Core Profile includes the definitions of classes properties and\nvocabularies usable by all SPDX profiles when producing or consuming SPDX\ncontent. Although the classes, properties and vocabularies are somewhat\nextensive, the required fields are rather minimal to allow maximum flexibility\nwhile meeting minimum SBOM requirements. Software that conforms to the SPDX\nspecification at the Core Profile compliance point shall be able to import and\nexport serialized documents that conform with one of the defined SPDX\nserialization formats.\n\nConformance to the Core Profile compliance point is mandatory for all other\nSPDX profiles.\n\nThis compliance point, in combination with the Software Profile compliance\npoint, provides a baseline of functionality that facilitates interchange of the\nbills of materials information produced by tools supporting SPDX."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/conformance.md#core-profile-compliance-point",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-conformance.software-profile-compliance-point",
+            "class": "section",
+            "title": "Software Profile compliance point",
+            "parts": [
+              {
+                "id": "spdx-conformance.software-profile-compliance-point_smt",
+                "name": "statement",
+                "prose": "The Software Profile includes the definitions of classes, properties and\nvocabularies for referring to and conveying information about software and is\nusable by all SPDX profiles when producing or consuming SPDX content.\n\nSoftware that conforms to the SPDX specification at the Software Profile\ncompliance point shall be able to import and export serialized documents that\nconform with one of the SPDX serialization formats defined SPDX serialization\nformats.\n\nConformance to the Software Profile compliance point does not entail support\nfor the Licensing, Dataset, AI, Build, Lite, or Extension profiles of the\nSPDX.\n\nThis compliance point, in combination with the Core Profile compliance point,\nprovides a baseline of functionality that facilitates interchange of the bills\nof materials information produced by tools supporting SPDX."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/conformance.md#software-profile-compliance-point",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-conformance.security-profile-compliance-point",
+            "class": "section",
+            "title": "Security Profile compliance point",
+            "parts": [
+              {
+                "id": "spdx-conformance.security-profile-compliance-point_smt",
+                "name": "statement",
+                "prose": "The Security Profile captures security-related information when producing or\nconsuming SPDX content.\n\nSoftware that conforms to the SPDX specification at the security profile\ncompliance point shall be able to import and export serialized documents that\nconform with one of the SPDX serialization formats defined SPDX serialization\nformats, including the properties and relationships specified in the security\nprofile, which are in support of exchanging information about software\nvulnerabilities that may exist, the severity of those vulnerabilities, and a\nmechanism to express how a vulnerability may affect a specific software element\nincluding if a fix is available.\n\nConformance to the Security Profile compliance point does not entail support\nfor the Licensing, Dataset, AI, Build, Lite, or Extension profiles of the\nSPDX.\n\nThis compliance point facilitates interchange of the security information\nproduced by tools supporting SPDX."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/conformance.md#security-profile-compliance-point",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-conformance.licensing-profile-compliance-point",
+            "class": "section",
+            "title": "Licensing Profile compliance point",
+            "parts": [
+              {
+                "id": "spdx-conformance.licensing-profile-compliance-point_smt",
+                "name": "statement",
+                "prose": "The Licensing Profile includes capturing details relevant to software licensing\nand intellectual property information when producing or consuming SPDX content.\nSpecifically, software that conforms to the SPDX specification at the Licensing\nprofile compliance point shall be able to import and export serialized\ndocuments that conform with one of the SPDX serialization formats defined SPDX\nserialization formats, including the classes and fields that comprise the SPDX\nLicense Expression syntax and that relate to the\n[SPDX License List](https://spdx.org/licenses/).\n\nThere are two associated profiles, the SimpleLicensing Profile\nand the ExpandedLicensing profiles.\nBoth allow expression of the same information,\nalbeit in different ways.\n\nConformance to the Licensing Profile compliance point does not entail support\nfor the Software, Security, Dataset, AI, Build, Lite, or Extension profiles of\nthe SPDX.\n\nThis compliance point facilitates interchange of the licensing documents\nexpressing which licenses and copyright notices are determined by persons or\nautomated tooling to apply to distributions of software that are produced by\ntools supporting SPDX."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/conformance.md#licensing-profile-compliance-point",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-conformance.dataset-profile-compliance-point",
+            "class": "section",
+            "title": "Dataset Profile compliance point",
+            "parts": [
+              {
+                "id": "spdx-conformance.dataset-profile-compliance-point_smt",
+                "name": "statement",
+                "prose": "The Dataset Profile captures the relevant information about the datasets used\nin an AI system or other applications when producing or consuming SPDX content.\n\nSoftware that conforms to the SPDX specification at the Dataset Profile\ncompliance point shall be able to import and export serialized documents that\nconform with one of the SPDX serialization formats defined SPDX serialization\nformats, including details such as dataset names, versions, sources, associated\nmetadata, licensing information, and any other relevant attributes.\nThe Dataset Profile can covey a description or summary of a dataset, including\nmetadata, characteristics, and statistical information about the data.\nThe Dataset Profile can convey insights into the structure, format, content,\nand properties of a dataset, helping users understand and analyze the data more\neffectively.\n\nConformance to the Dataset Profile compliance point does not entail support\nfor the Software, Licensing, Security, AI, Build, Lite, or Extension profiles\nof the SPDX.\n\nThis compliance point facilitates interchange of the information about\ndatasets produced by tools supporting SPDX."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/conformance.md#dataset-profile-compliance-point",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-conformance.ai-profile-compliance-point",
+            "class": "section",
+            "title": "AI Profile compliance point",
+            "parts": [
+              {
+                "id": "spdx-conformance.ai-profile-compliance-point_smt",
+                "name": "statement",
+                "prose": "The AI Profile captures an inventory list of software components and\ndependencies associated with an AI system when producing or consuming SPDX\ncontent.\n\nSoftware that conforms to the SPDX specification at the AI Profile compliance\npoint shall be able to import and export serialized documents that conform with\none of the SPDX serialization formats defined SPDX serialization formats,\nincluding the information about software components and dependencies associated\nwith artificial intelligence and machine learning (AI/ML) models and systems.\nThis inventory includes the software frameworks, libraries, and other\ncomponents used to build or deploy the AI system, along with relevant\ninformation about their versions, licenses, and useful security references\nincluding ethical and security information.\n\nConformance to the AI Profile compliance point does not entail support for the\nSoftware, Licensing, Security, Dataset, Build, Lite, or Extension profiles of\nthe SPDX.\n\nThis compliance point facilitates interchange of the AI model related\ninformation produced by tools supporting SPDX."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/conformance.md#ai-profile-compliance-point",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-conformance.build-profile-compliance-point",
+            "class": "section",
+            "title": "Build Profile compliance point",
+            "parts": [
+              {
+                "id": "spdx-conformance.build-profile-compliance-point_smt",
+                "name": "statement",
+                "prose": "The Build Profile captures build-related information when producing or\nconsuming SPDX content.\n\nSoftware that conforms to the SPDX specification at the Build Profile\ncompliance point shall be able to import and export serialized documents that\nconform with one of the SPDX serialization formats defined SPDX serialization\nformats, including associated definitions to help express how software is\ngenerated and transformed. This includes encoding the inputs, outputs,\nprocedures/instructions, environments and actors from the build process along\nwith the associated evidence.\n\nConformance to the Build Profile compliance point does not entail support for\nthe Software, Licensing, Security, Dataset, AI, Lite, or Extension profiles of\nthe SPDX.\n\nThis compliance point facilitates interchange of the build information produced\nby tools supporting SPDX."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/conformance.md#build-profile-compliance-point",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-conformance.lite-profile-compliance-point",
+            "class": "section",
+            "title": "Lite Profile compliance point",
+            "parts": [
+              {
+                "id": "spdx-conformance.lite-profile-compliance-point_smt",
+                "name": "statement",
+                "prose": "The Lite Profile captures the minimum set of information required for license\ncompliance in the software supply chain for producing or consuming SPDX\ncontent.\n\nSoftware that conforms to the SPDX specification at the Lite Profile\ncompliance point shall be able to import and export serialized documents that\nconform with one of the SPDX serialization formats defined SPDX serialization\nformats, including creation of the SBOM, package lists with licensing and other\nrelated items, and their relationships.\n\nConformance to the Lite Profile compliance point does not entail support for\nthe Software, Licensing, Security, Dataset, AI, Build, or Extension profiles\nof the SPDX.\n\nThis compliance point facilitates interchange of minimal licensing information\nwhen produced by tools supporting SPDX."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/conformance.md#lite-profile-compliance-point",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-conformance.extension-profile-compliance-point",
+            "class": "section",
+            "title": "Extension Profile compliance point",
+            "parts": [
+              {
+                "id": "spdx-conformance.extension-profile-compliance-point_smt",
+                "name": "statement",
+                "prose": "The Extension Profile captures extended tailored information when producing or\nconsuming non-standard SPDX content in three ways:\n\n- Support Profile-based extended characterization of Elements. Enables\n  specification and expression of Element characterization extensions within\n  any profile and namespace of SPDX without requiring changes to other profiles\n  or namespaces and without requiring local subclassing of remote classes\n  (which could inhibit ecosystem interoperability in some cases).\n\n- Support extension of SPDX by adopting individuals or communities with Element\n  characterization details uniquely specialized to their particular context.\n  Enables adopting individuals or communities to utilize SPDX expressive\n  capabilities along with expressing more arcane Element characterization\n  details specific to them and not appropriate for standardization across SPDX.\n\n- Support structured capture of expressive solutions for gaps in SPDX coverage\n  from real-world use. Enables adopting individuals or communities to express\n  Element characterization details they require that are not currently defined\n  in SPDX but likely should be. Enables a practical pipeline that identifies\n  gaps in SPDX that should be filled, expresses solutions to those gaps in a\n  way that allows the identifying adopters to use the extended solutions with\n  SPDX and does not conflict with current SPDX, can be clearly detected among\n  the SPDX content exchange ecosystem, provides a clear and structured\n  definition of gap solution that can be used as submission for revision to the\n  SPDX standard.\n\nSoftware that conforms to the SPDX specification at the Extension Profile\ncompliance point shall be able to import and export serialized documents that\nconform with one of the SPDX serialization formats defined SPDX serialization\nformats, including the abstract Extension class serving as the base for all\ndefined Extension subclasses.\n\nConformance to the Extension Profile compliance point does not entail support\nfor the Licensing, Security, Dataset, AI, Build, or profiles of the SPDX but\nis expected to be used in combination with the other profiles to extend them.\n\nThis compliance point facilitates interchange of extended information that goes\nbeyond the standard SPDX produced by tools supporting SPDX and is used between\ncooperating parties that understand the form of the extension and can produce\nand consume its non-standard content."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/conformance.md#extension-profile-compliance-point",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-conformance.trademark-compliance",
+            "class": "section",
+            "title": "Trademark Compliance",
+            "parts": [
+              {
+                "id": "spdx-conformance.trademark-compliance_smt",
+                "name": "statement",
+                "prose": "To be designated an SPDX document, a file shall comply with the requirements of the SPDX Trademark\nLicense, as stated in the [the SPDX Trademark Page](https://spdx.dev/trademark).\n\nThe official copyright notice that shall be used with any verbatim reproduction and/or distribution of\nthis SPDX Specification 3.0.1 is:\n\n\"Official SPDX® Specification 3.0.1 Copyright © 2010--2024 Linux Foundation and its Contributors.\nLicensed under the Community Specification License 1.0. All other rights are expressly reserved.\"\n\nThe official copyright notice that shall be used with any non-verbatim reproduction and/or distribution\nof this SPDX Specification 3.0.1, including without limitation any partial use or combining this SPDX\nSpecification with another work, is:\n\n\"This is not an official SPDX Specification. Portions herein have been reproduced from SPDX®\nSpecification 3.0.1 found at spdx.dev. These portions are Copyright © 2010--2024 Linux Foundation and\nits Contributors, and are licensed under the Community Specification License 1.0 by the\nLinux Foundation and its Contributors. All other rights are expressly reserved by Linux Foundation and\nits Contributors.\""
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/conformance.md#trademark-compliance",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "spdx-serializations",
+        "class": "document",
+        "title": "Model and serializations",
+        "controls": [
+          {
+            "id": "spdx-serializations.overview",
+            "class": "section",
+            "title": "Overview",
+            "parts": [
+              {
+                "id": "spdx-serializations.overview_smt",
+                "name": "statement",
+                "prose": "This specification defines the data model of the SPDX standard, describing\nevery piece of information about systems with software components. The data\nmodel is based on the Resource Description Framework (RDF) extensible\nknowledge representation data model, which provides a flexible and extensible\nway to represent and exchange information.\n\nThe data may be serialized in a variety of formats for storage and\ntransmission."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/serializations.md#overview",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-serializations.rdf-serialization",
+            "class": "section",
+            "title": "RDF serialization",
+            "parts": [
+              {
+                "id": "spdx-serializations.rdf-serialization_smt",
+                "name": "statement",
+                "prose": "Since the data model is based on RDF, any SPDX data can be serialized in any of\nthe multiple RDF serialization formats, including but not limited to:\n\n- JSON-LD format as defined in\n  [JSON-LD 1.1](https://www.w3.org/TR/json-ld11/);\n- Turtle (Terse RDF Triple Language) format as defined in\n  [RDF 1.1 Turtle](https://www.w3.org/TR/turtle/);\n- N-Triples format as defined in\n  [RDF 1.1 N-Triples](https://www.w3.org/TR/n-triples/); and\n- RDF/XML format as defined in\n  [RDF 1.1 XML Syntax](https://www.w3.org/TR/rdf-syntax-grammar/).\n\nThe SPDX specification is accompanied by a\n[JSON-LD context](https://www.w3.org/TR/json-ld11/#the-context) definition file\nthat can be used to serialize SPDX in a much simpler and more human-readable\nJSON-LD format."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/serializations.md#rdf-serialization",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-serializations.canonical-serialization",
+            "class": "section",
+            "title": "Canonical serialization",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              }
+            ],
+            "parts": [
+              {
+                "id": "spdx-serializations.canonical-serialization_smt",
+                "name": "statement",
+                "prose": "Canonical serialization is a single, consistent, normalized, deterministic, and\nreproducible form.\n\nSuch a canonical form normalizes things like ordering and formatting.\n\nThe content of the canonical serialization is exactly the same as the JSON-LD\nserialization of RDF data (see 4.2), just represented in a consistent way.\n\nCanonical serialization is in JSON format, as defined in\n[RFC 8259 (IETF STD 90)](https://datatracker.ietf.org/doc/rfc8259/),\nwith the following additional characteristics:\n\n- No line breaks\n- Key names MUST be wrapped in double quotes\n- No whitespace outside of strings\n- `true`, `false` and `null`: the literal names must be lowercase; no other\n  literal names are allowed\n- Integers: represented in base 10 using decimal digits. This designates an\n  integer component that may be prefixed with an optional minus sign.\n  Leading zeros are not allowed.\n- Strings: UTF-8 representation without specific canonicalisation. A string\n  begins and ends with quotation marks (%x22). Any Unicode characters may be\n  placed within the quotation marks, except for the two characters that MUST be\n  escaped by a reverse solidus: quotation mark, reverse solidus, and the\n  control characters (U+0000 through U+001F).\n- Arrays: An array structure is represented as square brackets surrounding zero\n  or more items. Items are separated by commas.\n- Objects: An object structure is represented as a pair of curly brackets\n  surrounding zero or more name/value pairs (or members). A name is a string\n  containing only ASCII characters (0x21-0x7F). The names within an object must\n  be unique. A single colon comes after each name, separating the name from the\n  value. A single comma separates a value from a following name. The name/value\n  pairs are ordered by name."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/serializations.md#canonical-serialization",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-serializations.serialization-information",
+            "class": "section",
+            "title": "Serialization information",
+            "parts": [
+              {
+                "id": "spdx-serializations.serialization-information_smt",
+                "name": "statement",
+                "prose": "A collection of elements may be serialized in multiple formats.\n\nAn SpdxDocument element represents a collection of\nelements across all serialization data formats within the model.\n\nThe actual serialized bytes is represented by an Artifact element within the\nmodel.\n\nA Relationship of type serializedInArtifact links an SpdxDocument to one or\nmore serialized forms of itself.\n\nWhen serializing a physical SpdxDocument, any property of the logical element\nthat can be natively represented within the chosen serialization format\n(e.g., `@context` prefixes in JSON-LD instead of the namespaceMap) may utilize\nthese native mechanisms. All remaining properties shall be serialized within\nthe SpdxDocument element itself.\n\nA serialization must not contain more than one SpdxDocument.\n\nA given instance of serialization must not define more than one SpdxDocument\nelement."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/serializations.md#serialization-information",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-serializations.serialization-in-json-ld",
+            "class": "section",
+            "title": "Serialization in JSON-LD",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/serializations.md#serialization-in-json-ld",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-serializations.json-ld-context-file",
+            "class": "section",
+            "title": "JSON-LD context file",
+            "parts": [
+              {
+                "id": "spdx-serializations.json-ld-context-file_smt",
+                "name": "statement",
+                "prose": "JSON-LD contexts allow JSON documents to use simple, human-readable, locally\ndefined terms while ensuring data interoperability across different systems.\n\nThe SPDX global JSON-LD context file must be used universally for all SPDX\ndocuments in JSON-LD format that adhere to a specific SPDX version.\n\nSPDX global JSON-LD context file is available at:\n[https://spdx.org/rdf/3.0.1/spdx-context.jsonld](https://spdx.org/rdf/3.0.1/spdx-context.jsonld)\n\nAll SPDX documents in JSON-LD format must include a reference to the SPDX\nglobal context file at the top level.\nThis reference is achieved using the following JSON construct:\n\n```json\n\"@context\": \"https://spdx.org/rdf/3.0.1/spdx-context.jsonld\"\n```\n\nThe SPDX context file defines aliases for specific JSON-LD properties to\nimprove compatibility with the SPDX model.  These aliases are:\n\n- `spdxId`: An alias for the `@id` property.\n- `type`: An alias for the `@type` property.\n\nAdditional namespace mappings may be defined within a separate object within\nthe context."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/serializations.md#json-ld-context-file",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-serializations.json-ld-validation",
+            "class": "section",
+            "title": "JSON-LD validation",
+            "parts": [
+              {
+                "id": "spdx-serializations.json-ld-validation_smt",
+                "name": "statement",
+                "prose": "An SPDX serialization in JSON-LD format is considered conformant to the SPDX\nspecification if it adheres to the following two validation criteria:\n\n- Structural validation: The JSON-LD document must structurally validate\n  against the SPDX JSON Schema. This schema defines the expected structure of\n  the JSON-LD document, including the required elements, data types, and\n  permissible values.\n- Semantic validation: The JSON-LD document must successfully validate against\n  the SPDX OWL ontology. This ontology defines the expected relationships and\n  constraints between SPDX elements. The SPDX OWL ontology also incorporates\n  SHACL shape restrictions to further specify these constraints.\n\nThe SPDX JSON Schema is available at:\n[https://spdx.org/schema/3.0.1/spdx-json-schema.json](https://spdx.org/schema/3.0.1/spdx-json-schema.json)\n\nThe SPDX OWL ontology is available at:\n[https://spdx.org/rdf/3.0.1/spdx-model.ttl](https://spdx.org/rdf/3.0.1/spdx-model.ttl)"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/serializations.md#json-ld-validation",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "spdx-rdf-model",
+        "class": "document",
+        "title": "RDF model definition and diagrams (Informative)",
+        "controls": [
+          {
+            "id": "spdx-rdf-model.model-definition",
+            "class": "section",
+            "title": "Model definition",
+            "parts": [
+              {
+                "id": "spdx-rdf-model.model-definition_smt",
+                "name": "statement",
+                "prose": "The SPDX RDF ontology is expressed in RDF/OWL/SHACL format\nand is published in online at\n[SPDX 3.0.1 Model](https://spdx.org/rdf/3.0.1/spdx-model.ttl)"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/rdf-model.md#model-definition",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-rdf-model.diagrams",
+            "class": "section",
+            "title": "Diagrams",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/rdf-model.md#diagrams",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-rdf-model.core-profile",
+            "class": "section",
+            "title": "Core Profile",
+            "parts": [
+              {
+                "id": "spdx-rdf-model.core-profile_smt",
+                "name": "statement",
+                "prose": "[![Core Profile diagram][fig_core]][fig_core]"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/rdf-model.md#core-profile",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-rdf-model.software-profile",
+            "class": "section",
+            "title": "Software Profile",
+            "parts": [
+              {
+                "id": "spdx-rdf-model.software-profile_smt",
+                "name": "statement",
+                "prose": "[![Software Profile diagram][fig_software]][fig_software]"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/rdf-model.md#software-profile",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-rdf-model.security-profile",
+            "class": "section",
+            "title": "Security Profile",
+            "parts": [
+              {
+                "id": "spdx-rdf-model.security-profile_smt",
+                "name": "statement",
+                "prose": "[![Security Profile diagram][fig_security]][fig_security]"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/rdf-model.md#security-profile",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-rdf-model.licensing-profile",
+            "class": "section",
+            "title": "Licensing Profile",
+            "parts": [
+              {
+                "id": "spdx-rdf-model.licensing-profile_smt",
+                "name": "statement",
+                "prose": "[![Licensing Profile diagram][fig_licensing]][fig_licensing]"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/rdf-model.md#licensing-profile",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-rdf-model.dataset-profile",
+            "class": "section",
+            "title": "Dataset Profile",
+            "parts": [
+              {
+                "id": "spdx-rdf-model.dataset-profile_smt",
+                "name": "statement",
+                "prose": "[![Dataset Profile diagram][fig_dataset]][fig_dataset]"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/rdf-model.md#dataset-profile",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-rdf-model.ai-profile",
+            "class": "section",
+            "title": "AI Profile",
+            "parts": [
+              {
+                "id": "spdx-rdf-model.ai-profile_smt",
+                "name": "statement",
+                "prose": "[![AI Profile diagram][fig_ai]][fig_ai]"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/rdf-model.md#ai-profile",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-rdf-model.build-profile",
+            "class": "section",
+            "title": "Build Profile",
+            "parts": [
+              {
+                "id": "spdx-rdf-model.build-profile_smt",
+                "name": "statement",
+                "prose": "[![Build Profile diagram][fig_build]][fig_build]"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/rdf-model.md#build-profile",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-rdf-model.extension-profile",
+            "class": "section",
+            "title": "Extension Profile",
+            "parts": [
+              {
+                "id": "spdx-rdf-model.extension-profile_smt",
+                "name": "statement",
+                "prose": "[![Extension Profile diagram][fig_extension]][fig_extension]\n\n[fig_ai]: ../images/model-AI.png \"SPDX 3.0.1 AI Profile diagram\"\n[fig_build]: ../images/model-Build.png \"SPDX 3.0.1 Build Profile diagram\"\n[fig_core]: ../images/model-Core.png \"SPDX 3.0.1 Core Profile diagram\"\n[fig_dataset]: ../images/model-Dataset.png \"SPDX 3.0.1 Dataset Profile diagram\"\n[fig_extension]: ../images/model-Extension.png \"SPDX 3.0.1 Extension Profile diagram\"\n[fig_licensing]: ../images/model-Licensing.png \"SPDX 3.0.1 Licensing Profile diagram\"\n[fig_security]: ../images/model-Security.png \"SPDX 3.0.1 Security Profile diagram\"\n[fig_software]: ../images/model-Software.png \"SPDX 3.0.1 Software Profile diagram\""
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/rdf-model.md#extension-profile",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "spdx-spdx-license-expressions",
+        "class": "document",
+        "title": "SPDX license expressions (Normative)",
+        "controls": [
+          {
+            "id": "spdx-spdx-license-expressions.overview",
+            "class": "section",
+            "title": "Overview",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST NOT"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              }
+            ],
+            "parts": [
+              {
+                "id": "spdx-spdx-license-expressions.overview_smt",
+                "name": "statement",
+                "prose": "Often a single license can be used to represent the licensing terms of a source code or binary file, but there are situations where a single license identifier is not sufficient. A common example is when software is offered under a choice of one or more licenses (e.g., GPL-2.0-only OR BSD-3-Clause). Another example is when a set of licenses is needed to represent a binary program constructed by compiling and linking two (or more) different source files each governed by different licenses (e.g., LGPL-2.1-only AND BSD-3-Clause).\n\nSPDX License Expressions provide a way for one to construct expressions that more accurately represent the licensing terms typically found in open source software source code. A license expression could be a single license identifier found on the SPDX License List; a user defined license reference denoted by the LicenseRef-`[idString]`; a license identifier combined with an SPDX exception; or some combination of license identifiers, license references and exceptions constructed using a small set of defined operators (e.g., `AND`, `OR`, `WITH` and `+`). We provide the definition of what constitutes a valid SPDX License Expression in this section.\n\nThe exact syntax of license expressions is described below in ABNF, as defined\nin [RFC 5234](https://datatracker.ietf.org/doc/rfc5234/) and expanded\nin [RFC 7405](https://datatracker.ietf.org/doc/rfc7405/).\n\n```text\nidstring = 1*(ALPHA / DIGIT / \"-\" / \".\" )\n\nlicense-id = <short form license identifier from SPDX License List>\n\nlicense-exception-id = <short form license exception identifier from SPDX License List>\n\nlicense-ref = [%s\"DocumentRef-\"(idstring)\":\"]%s\"LicenseRef-\"(idstring)\n\naddition-ref = [%s\"DocumentRef-\"(idstring)\":\"]%s\"AdditionRef-\"(idstring)\n\nsimple-expression = license-id / license-id\"+\" / license-ref\n\naddition-expression = license-exception-id / addition-ref\n\ncompound-expression = (simple-expression /\n\n  simple-expression ( %s\"WITH\" / %s\"with\" ) addition-expression /\n\n  compound-expression ( %s\"AND\" / %s\"and\" ) compound-expression /\n\n  compound-expression ( %s\"OR\" / %s\"or\" ) compound-expression /\n\n  \"(\" compound-expression \")\" )\n\nlicense-expression = (simple-expression / compound-expression)\n```\n\nIn the following sections we describe in more detail `<license-expression>` construct, a licensing expression string that enables a more accurate representation of the licensing terms of modern-day software.\n\nA valid `<license-expression>` string consists of either:\n\n(i) a simple license expression, such as a single license identifier; or\n\n(ii) a more complex expression constructed by combining smaller valid expressions using Boolean license operators.\n\nThere MUST NOT be white space between a license-id and any following `+`. This supports easy parsing and backwards compatibility. There MUST be white space on either side of the operator \"WITH\". There MUST be white space and/or parentheses on either side of the operators `AND` and `OR`.\n\nIn the `tag:value` format, a license expression MUST be on a single line, and MUST NOT include a line break in the middle of the expression."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-license-expressions.md#overview",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-license-expressions.case-sensitivity",
+            "class": "section",
+            "title": "Case sensitivity",
+            "parts": [
+              {
+                "id": "spdx-spdx-license-expressions.case-sensitivity_smt",
+                "name": "statement",
+                "prose": "License expression operators (`AND`, `and`, `OR`, `or`, `WITH` and `with`) should be matched in a *case-sensitive* manner, i.e., letters must be all upper case or all lower case.\n\nLicense identifiers (including license exception identifiers) used in SPDX documents or source code files should be matched in a *case-insensitive* manner. In other words, `MIT`, `Mit` and `mIt` should all be treated as the same identifier and referring to the same license.\n\nHowever, please be aware that it is often important to match with the case of the canonical identifier on the [SPDX License List](https://spdx.org/licenses). This is because the canonical identifier's case is used in the URL of the license's or exception's entry on the List, and because the canonical identifier is translated to a URI in RDF documents.\n\nFor user defined license identifiers, only the variable part (after `LicenseRef-`) is case insensitive.  This means, for example, that `LicenseRef-Name` and `LicenseRef-name` should be treated as the same identifier and considered to refer to the same license, while `licenseref-name` is not a valid license identifier.\n\nThe same applies to `AdditionRef-` user defined identifiers."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-license-expressions.md#case-sensitivity",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-license-expressions.simple-license-expressions",
+            "class": "section",
+            "title": "Simple license expressions",
+            "parts": [
+              {
+                "id": "spdx-spdx-license-expressions.simple-license-expressions_smt",
+                "name": "statement",
+                "prose": "A simple `<license-expression>` is composed one of the following:\n\n- An SPDX License List Short Form Identifier. For example: CDDL-1.0\n- An SPDX License List Short Form Identifier with a unary \"+\" operator suffix to represent the current version of the license or any later version. For example: CDDL-1.0+\n- An SPDX user defined license reference: [\"DocumentRef-\"1\\*(idstring)\":\"]\"LicenseRef-\"1*(idstring)\n\nSome examples:\n\n```text\nLicenseRef-23\n\nLicenseRef-MIT-Style-1\n\nDocumentRef-spdx-tool-1.2:LicenseRef-MIT-Style-2\n```\n\nThe current set of valid license identifiers can be found in [spdx.org/licenses](https://spdx.org/licenses)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-license-expressions.md#simple-license-expressions",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-license-expressions.composite-license-expressions",
+            "class": "section",
+            "title": "Composite license expressions",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-license-expressions.md#composite-license-expressions",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-license-expressions.introduction",
+            "class": "section",
+            "title": "Introduction",
+            "parts": [
+              {
+                "id": "spdx-spdx-license-expressions.introduction_smt",
+                "name": "statement",
+                "prose": "More expressive composite license expressions can be constructed using \"OR\", \"AND\", and \"WITH\" operators similar to constructing mathematical expressions using arithmetic operators.\n\nFor the `tag:value` format, any license expression that consists of more than one license identifier and/or LicenseRef, may optionally be encapsulated by parentheses: \"( )\".\n\nNested parentheses can also be used to specify an order of precedence which is\ndiscussed in more detail in\n[Order of precedence and parentheses](#order-of-precedence-and-parentheses)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-license-expressions.md#introduction",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-license-expressions.disjunctive-or-operator",
+            "class": "section",
+            "title": "Disjunctive \"OR\" operator",
+            "parts": [
+              {
+                "id": "spdx-spdx-license-expressions.disjunctive-or-operator_smt",
+                "name": "statement",
+                "prose": "If presented with a choice between two or more licenses, use the disjunctive binary \"OR\" operator to construct a new license expression, where both the left and right operands are valid license expression values.\n\nFor example, when given a choice between the LGPL-2.1-only or MIT licenses, a valid expression would be:\n\n```text\nLGPL-2.1-only OR MIT\n```\n\nThe \"OR\" operator is commutative, meaning that the above expression should be considered equivalent to:\n\n```text\nMIT OR LGPL-2.1-only\n```\n\nAn example representing a choice between three different licenses would be:\n\n```text\nLGPL-2.1-only OR MIT OR BSD-3-Clause\n```\n\nIt is allowed to use the operator in lower case form `or`."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-license-expressions.md#disjunctive-or-operator",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-license-expressions.conjunctive-and-operator",
+            "class": "section",
+            "title": "Conjunctive \"AND\" operator",
+            "parts": [
+              {
+                "id": "spdx-spdx-license-expressions.conjunctive-and-operator_smt",
+                "name": "statement",
+                "prose": "If required to simultaneously comply with two or more licenses, use the conjunctive binary \"AND\" operator to construct a new license expression, where both the left and right operands are a valid license expression values.\n\nFor example, when one is required to comply with both the LGPL-2.1-only or MIT licenses, a valid expression would be:\n\n```text\nLGPL-2.1-only AND MIT\n```\n\nThe \"AND\" operator is commutative, meaning that the above expression should be considered equivalent to:\n\n```text\nMIT AND LGPL-2.1-only\n```\n\nAn example where all three different licenses apply would be:\n\n```text\nLGPL-2.1-only AND MIT AND BSD-2-Clause\n```\n\nIt is allowed to use the operator in lower case form `and`."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-license-expressions.md#conjunctive-and-operator",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-license-expressions.additive-with-operator",
+            "class": "section",
+            "title": "Additive \"WITH\" operator",
+            "parts": [
+              {
+                "id": "spdx-spdx-license-expressions.additive-with-operator_smt",
+                "name": "statement",
+                "prose": "Sometimes license texts are found with additional text, which might or might not modify the original license terms.\n\nIn this case, use the binary \"WITH\" operator to construct a new license expression to represent the special situation. A valid `<license-expression>` is where the left operand is a `<simple-expression>` value and the right operand is a `<addition-expression>` that represents the additional text.\n\nThe `<addition-expression>` can be either a `<license-exception-id>` from the SPDX License List, or a user defined addition reference in the form [\"DocumentRef-\"(idstring)\":\"]\"AdditionRef-\"(idstring)\n\nFor example, when the Bison exception is to be applied to GPL-2.0-or-later, the expression would be:\n\n```text\nGPL-2.0-or-later WITH Bison-exception-2.2\n```\n\nThe current set of valid license exceptions identifiers can be found in [spdx.org/licenses](https://spdx.org/licenses).\n\nIt is allowed to use the operator in lower case form `with`."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-license-expressions.md#additive-with-operator",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-license-expressions.order-of-precedence-and-parentheses",
+            "class": "section",
+            "title": "Order of precedence and parentheses",
+            "parts": [
+              {
+                "id": "spdx-spdx-license-expressions.order-of-precedence-and-parentheses_smt",
+                "name": "statement",
+                "prose": "The order of application of the operators in an expression matters (similar to mathematical operators). The default operator order of precedence of a `<license-expression>` a is:\n\n```text\n+\nWITH\nAND\nOR\n```\n\nwhere a lower order operator is applied before a higher order operator.\n\nFor example, the following expression:\n\n```text\nLGPL-2.1-only OR BSD-3-Clause AND MIT\n```\n\nrepresents a license choice between either LGPL-2.1-only and the expression BSD-3-Clause AND MIT because the AND operator takes precedence over (is applied before) the OR operator.\n\nWhen required to express an order of precedence that is different from the default order a `<license-expression>` can be encapsulated in pairs of parentheses: ( ), to indicate that the operators found inside the parentheses takes precedence over operators outside. This is also similar to the use of parentheses in an algebraic expression e.g., (5+7)/2.\n\nFor instance, the following expression:\n\n```text\nMIT AND (LGPL-2.1-or-later OR BSD-3-Clause)\n```\n\nstates the OR operator should be applied before the AND operator. That is, one should first select between the LGPL-2.1-or-later or the BSD-3-Clause license before applying the MIT license."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-license-expressions.md#order-of-precedence-and-parentheses",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-license-expressions.license-expressions-in-rdf",
+            "class": "section",
+            "title": "License expressions in RDF",
+            "parts": [
+              {
+                "id": "spdx-spdx-license-expressions.license-expressions-in-rdf_smt",
+                "name": "statement",
+                "prose": "A conjunctive license can be expressed in RDF via a `<spdx:ConjunctiveLicenseSet>` element, with an spdx:member property for each element in the conjunctive license. Two or more members are required.\n\n```text\n<spdx:ConjunctiveLicenseSet>\n    <spdx:member rdf:resource=\"http://spdx.org/licenses/GPL-2.0-only\"/>\n    <spdx:ExtractedLicensingInfo rdf:about\n      =\"http://example.org#LicenseRef-EternalSurrender\">\n        <spdx:extractedText>\n            In exchange for using this software, you agree to give\n            its author all your worldly possessions. You will not\n            hold the author liable for all the damage this software\n            will inevitably cause not only to your person and\n            property, but to the entire fabric of the cosmos.\n        </spdx:extractedText>\n        <spdx:licenseId>LicenseRef-EternalSurrender</spdx:licenseId>\n    </spdx:ExtractedLicensingInfo>\n</spdx:ConjunctiveLicenseSet>\n```\n\nA disjunctive license can be expressed in RDF via a `<spdx:DisjunctiveLicenseSet>` element, with an spdx:member property for each element in the disjunctive license. Two or more members are required.\n\n```text\n<spdx:DisjunctiveLicenseSet>\n    <spdx:member rdf:resource=\"http://spdx.org/licenses/GPL-2.0-only\"/>\n    <spdx:member>\n        <spdx:ExtractedLicensingInfo rdf:about\n          =\"http://example.org#LicenseRef-EternalSurrender\">\n            <spdx:extractedText>\n                In exchange for using this software, you agree to\n                give its author all your worldly possessions. You\n                will not hold the author liable for all the damage\n                this software will inevitably cause not only to\n                your person and property, but to the entire fabric\n                of the cosmos.\n            </spdx:extractedText>\n            <spdx:licenseId>LicenseRef-EternalSurrender</spdx:licenseId>\n        </spdx:ExtractedLicensingInfo>\n    </spdx:member>\n</spdx:DisjunctiveLicenseSet>\n```\n\nA License Exception can be expressed in RDF via a `<spdx:LicenseException>` element. This element has the following unique mandatory (unless specified otherwise) attributes:\n\n- `comment` - An `rdfs:comment` element describing the nature of the exception.\n- `seeAlso` (optional, one or more)- An `rdfs:seeAlso` element referencing external sources of information on the exception.\n- `example` (optional) - Text describing examples of this exception.\n- `name` - The full human readable name of the item.\n- `licenseExceptionId` -  The identifier of an exception in the SPDX License List to which the exception applies.\n- `licenseExceptionText` - Full text of the license exception.\n\n```text\n<rdf:Description rdf:about\n  =\"http://example.org#SPDXRef-ButIdDontWantToException\">\n    <rdfs:comment>This exception may be invalid in some\n      jurisdictions.</rdfs:comment>\n    <rdfs:seeAlso>http://dilbert.com/strip/1997-01-15</rdfs:seeAlso>\n    <spdx:example>So this one time, I had a license exception\n      …</spdx:example>\n    <spdx:licenseExceptionText>\n        A user of this software may decline to follow any subset of\n        the terms of this license upon finding any or all such terms\n        unfavorable.\n    </spdx:licenseExceptionText>\n    <spdx:name>&quot;But I Don&apos;t Want To&quot; Exception</spdx:name>\n    <spdx:licenseExceptionId>SPDXRef-ButIdDontWantToException</spdx:licenseExceptionId>\n    <rdf:type rdf:resource\n      =\"http://spdx.org/rdf/terms#LicenseException\"/>\n</rdf:Description>\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-license-expressions.md#license-expressions-in-rdf",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "spdx-license-matching-guidelines-and-templates",
+        "class": "document",
+        "title": "SPDX License List matching guidelines and templates (Normative)",
+        "controls": [
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.spdx-license-list-matching-guidelines",
+            "class": "section",
+            "title": "SPDX License List matching guidelines",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.spdx-license-list-matching-guidelines_smt",
+                "name": "statement",
+                "prose": "The SPDX License List Matching Guidelines provide guidelines to be used for the purposes of matching licenses and license exceptions against those included on the [SPDX License List](https://spdx.org/licenses/).\nThere is no intent here to make a judgment or interpretation, but merely to ensure that when one SPDX user identifies a license as \"BSD-3-Clause,\" for example, it is indeed the same license as what someone else identifies as \"BSD-3-Clause\" and the same license as what is listed on the SPDX License List.\nAs noted here, some of the matching guidelines are implemented in the XML files of the SPDX License List repository."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#spdx-license-list-matching-guidelines",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.how-these-guidelines-are-applied",
+            "class": "section",
+            "title": "How these guidelines are applied",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#how-these-guidelines-are-applied",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.purpose",
+            "class": "section",
+            "title": "Purpose",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.purpose_smt",
+                "name": "statement",
+                "prose": "To ensure consistent results by different SPDX document creators when matching\nlicense information that will be included in SPDX data.\nSPDX document creators or tools may match on the license or exception text\nitself, the official license header, or the SPDX License List short identifier."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#purpose",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-official-license-headers",
+            "class": "section",
+            "title": "Guideline: official license headers",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-official-license-headers_smt",
+                "name": "statement",
+                "prose": "The matching guidelines apply to license and exception text, as well as official license headers.\nOfficial license headers are defined by the SPDX License List as specific text specified within the license itself to be put in the header of files.\n(see [explanation of SPDX License List fields](https://github.com/spdx/license-list-XML/blob/v3.25.0/DOCS/license-fields.md) for more info).\n\nThe following XML tag is used to implement this guideline: `<standardLicenseHeader>`"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-official-license-headers",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.substantive-text",
+            "class": "section",
+            "title": "Substantive text",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#substantive-text",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.purpose-2",
+            "class": "section",
+            "title": "Purpose",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.purpose-2_smt",
+                "name": "statement",
+                "prose": "To ensure that when matching licenses and exceptions to the SPDX License List, there is an appropriate balance between matching against the substantive text and disregarding parts of the text that do not alter the substantive text or legal meaning. Further guidelines of what can be disregarded or considered replaceable for purposes of matching are listed below here and in the subsequent specific guidelines. A conservative approach is taken in regard to rules relating to disregarded or replaceable text."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#purpose-2",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-verbatim-text",
+            "class": "section",
+            "title": "Guideline: verbatim text",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-verbatim-text_smt",
+                "name": "statement",
+                "prose": "License and exception text should be the same verbatim text (except for the guidelines stated here). The text should be in the same order, e.g., differently ordered paragraphs would not be considered a match."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-verbatim-text",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-no-additional-text",
+            "class": "section",
+            "title": "Guideline: no additional text",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-no-additional-text_smt",
+                "name": "statement",
+                "prose": "Matched text should only include that found in the vetted license or exception text. Where a license or exception found includes additional text or clauses, this should not be considered a match."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-no-additional-text",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-replaceable-text",
+            "class": "section",
+            "title": "Guideline: replaceable text",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-replaceable-text_smt",
+                "name": "statement",
+                "prose": "Some licenses include text that refers to the specific copyright holder or author, yet the rest of the license is exactly the same. The intent here is to avoid the inclusion of a specific name in one part of the license resulting in a non-match where the license is otherwise an exact match to the legally substantive terms (e.g., the third clause and disclaimer in the BSD licenses, or the third, fourth, and fifth clauses of Apache-1.1). In these cases, there should be a positive license match.\n\nThe text indicated as such can be replaced with similar values (e.g., a different name or generic term; different date) and still be considered a positive match.\nThis rule also applies to text-matching in official license headers,\nsee [Guideline: official license headers](#guideline-official-license-headers).\n\nThe following XML tag is used to implement this guideline. `<alt>` with 2 attributes:\n\n- `match` - a POSIX extended regular expression (ERE) to match the replaceable text\n- `name` - an identifier for the variable text unique to the license XML document\n\nThe original text is enclosed within the beginning and ending alt tags.\n\nFor example:\n`<alt match=\"(?i:copyright.{0,200}).\" name=\"copyright1\">Copyright The Linux Foundation</alt>`\n\nThe original replaceable text appears on the SPDX License List webpage in red text."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-replaceable-text",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-omittable-text",
+            "class": "section",
+            "title": "Guideline: omittable text",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-omittable-text_smt",
+                "name": "statement",
+                "prose": "Some licenses have text that can simply be ignored. The intent here is to avoid the inclusion of certain text that is superfluous or irrelevant in regards to the substantive license text resulting in a non-match where the license is otherwise an exact match (e.g., directions on how to apply the license or other similar exhibits). In these cases, there should be a positive license match.\n\nThe license should be considered a match if the text indicated is present and matches OR the text indicated is missing altogether.\n\nThe following XML tag is used to implement this guideline: `<optional>`\n\nFor example:\n`<optional>Apache License Version 2.0, January 2004 http://www.apache.org/licenses/</optional>`\n\nOmittable text appears on the SPDX License List webpage in blue text."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-omittable-text",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.whitespace",
+            "class": "section",
+            "title": "Whitespace",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#whitespace",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.purpose-3",
+            "class": "section",
+            "title": "Purpose",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.purpose-3_smt",
+                "name": "statement",
+                "prose": "To avoid the possibility of a non-match due to different spacing of words, line breaks, or paragraphs."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#purpose-3",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline",
+            "class": "section",
+            "title": "Guideline",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline_smt",
+                "name": "statement",
+                "prose": "All whitespace should be treated as a single blank space.\n\nXML files do not require specific markup to implement this guideline."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.capitalization",
+            "class": "section",
+            "title": "Capitalization",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#capitalization",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.purpose-4",
+            "class": "section",
+            "title": "Purpose",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.purpose-4_smt",
+                "name": "statement",
+                "prose": "To avoid the possibility of a non-match due to lowercase or uppercase letters in otherwise the same words."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#purpose-4",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-2",
+            "class": "section",
+            "title": "Guideline",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-2_smt",
+                "name": "statement",
+                "prose": "All uppercase and lowercase letters should be treated as lowercase letters.\n\nXML files do not require specific markup to implement this guideline."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-2",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.punctuation",
+            "class": "section",
+            "title": "Punctuation",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#punctuation",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.purpose-5",
+            "class": "section",
+            "title": "Purpose",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.purpose-5_smt",
+                "name": "statement",
+                "prose": "Because punctuation can change the meaning of a sentence, punctuation needs to be included in the matching process.\n\nXML files do not require specific markup to implement this guideline, unless to indicate an exception to the guideline."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#purpose-5",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-punctuation",
+            "class": "section",
+            "title": "Guideline: punctuation",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-punctuation_smt",
+                "name": "statement",
+                "prose": "Punctuation should be matched, unless otherwise stated in these guidelines or unless specific markup is added."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-punctuation",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-hyphens-dashes",
+            "class": "section",
+            "title": "Guideline: hyphens, dashes",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-hyphens-dashes_smt",
+                "name": "statement",
+                "prose": "Any hyphen, dash, en dash, em dash, or other variation should be considered equivalent."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-hyphens-dashes",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-quotes",
+            "class": "section",
+            "title": "Guideline: Quotes",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-quotes_smt",
+                "name": "statement",
+                "prose": "Any variation of quotations (single, double, curly, etc.) should be considered equivalent."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-quotes",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.code-comment-indicators-or-separators",
+            "class": "section",
+            "title": "Code Comment Indicators or Separators",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#code-comment-indicators-or-separators",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.purpose-6",
+            "class": "section",
+            "title": "Purpose",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.purpose-6_smt",
+                "name": "statement",
+                "prose": "To avoid the possibility of a non-match due to the existence or absence of code\ncomment indicators placed within the license text, e.g., at the start of each\nline of text, or repetitive characters to establish a separation of text,\ne.g., `---`, `===`, `___`, or `***`."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#purpose-6",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-3",
+            "class": "section",
+            "title": "Guideline",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-3_smt",
+                "name": "statement",
+                "prose": "Any kind of code comment indicator or prefix which occurs at the beginning of each line in a matchable section should be ignored for matching purposes.\n\nXML files do not require specific markup to implement this guideline."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-3",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-4",
+            "class": "section",
+            "title": "Guideline",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-4_smt",
+                "name": "statement",
+                "prose": "A non-letter character repeated 3 or more times to establish a visual separation should be ignored for matching purposes.\n\nXML files do not require specific markup to implement this guideline."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-4",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.bullets-and-numbering",
+            "class": "section",
+            "title": "Bullets and numbering",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#bullets-and-numbering",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.purpose-7",
+            "class": "section",
+            "title": "Purpose",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.purpose-7_smt",
+                "name": "statement",
+                "prose": "To avoid the possibility of a non-match due to the otherwise same license using bullets instead of numbers, number instead of letter, or no bullets instead of bullet, etc., for a list of clauses."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#purpose-7",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-5",
+            "class": "section",
+            "title": "Guideline",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-5_smt",
+                "name": "statement",
+                "prose": "Where a line starts with a bullet, number, letter, or some form of a list item (determined where list item is followed by a space, then the text of the sentence), ignore the list item for matching purposes.\n\nThe following XML tag is used to implement this guideline: `<bullet>`\n\nFor example: `<bullet>1.0</bullet>`"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-5",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.varietal-word-spelling",
+            "class": "section",
+            "title": "Varietal word spelling",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#varietal-word-spelling",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.purpose-8",
+            "class": "section",
+            "title": "Purpose",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.purpose-8_smt",
+                "name": "statement",
+                "prose": "English uses different spelling for some words. By identifying the spelling variations for words found or likely to be found in licenses, we avoid the possibility of a non-match due to the same word being spelled differently. This list is not meant to be an exhaustive list of all spelling variations, but meant to capture the words most likely to be found in open source software licenses."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#purpose-8",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-6",
+            "class": "section",
+            "title": "Guideline",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-6_smt",
+                "name": "statement",
+                "prose": "The words in each line of the text file available at the\n[equivalent words list](https://spdx.org/licenses/equivalentwords.txt)\nare considered equivalent and interchangeable.\n\nXML files do not require specific markup to implement this guideline."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-6",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.copyright-symbol",
+            "class": "section",
+            "title": "Copyright symbol",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#copyright-symbol",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.purpose-9",
+            "class": "section",
+            "title": "Purpose",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.purpose-9_smt",
+                "name": "statement",
+                "prose": "By having a rule regarding the use of \"©\", \"(c)\", or \"copyright\", we avoid the possibility of a mismatch based on these variations."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#purpose-9",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-7",
+            "class": "section",
+            "title": "Guideline",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-7_smt",
+                "name": "statement",
+                "prose": "\"©\", \"(c)\", or \"Copyright\" should be considered equivalent and interchangeable.\n\nXML files do not require specific markup to implement this guideline.\nThe copyright symbol is part of the copyright notice,\nsee implementation of that guideline in [Copyright notice](#copyright-notice)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-7",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.copyright-notice",
+            "class": "section",
+            "title": "Copyright notice",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#copyright-notice",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.purpose-10",
+            "class": "section",
+            "title": "Purpose",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.purpose-10_smt",
+                "name": "statement",
+                "prose": "To avoid a license mismatch merely because the copyright notice (usually found above the actual license or exception text) is different. The copyright notice is important information to be recorded elsewhere in the SPDX document, but for the purposes of matching a license to the SPDX License List, it should be ignored because it is not part of the substantive license text."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#purpose-10",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-8",
+            "class": "section",
+            "title": "Guideline",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-8_smt",
+                "name": "statement",
+                "prose": "Ignore copyright notices. A copyright notice consists of the following elements, for example: \"2012 Copyright, John Doe. All rights reserved.\" or \"(c) 2012 John Doe.\"\n\nThe following XML tag is used to implement this guideline: `<copyrightText>`\n\nFor example: `<copyrightText>Copyright 2022 The Linux Foundation</copyrightText>`"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-8",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.license-name-or-title",
+            "class": "section",
+            "title": "License name or title",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#license-name-or-title",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.purpose-11",
+            "class": "section",
+            "title": "Purpose",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.purpose-11_smt",
+                "name": "statement",
+                "prose": "To avoid a license mismatch merely because the name or title of the license is different than how the license is usually referred to or different than the SPDX full name. This also avoids a mismatch if the title or name of the license is simply not included."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#purpose-11",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-9",
+            "class": "section",
+            "title": "Guideline",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-9_smt",
+                "name": "statement",
+                "prose": "Ignore the license name or title for matching purposes, so long as what ignored is the title only and there is no additional substantive text added here.\n\nThe following XML tag is used to implement this guideline: `<titleText>`\n\nFor example: `<titleText>Attribution Assurance License</titleText>`"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-9",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.extraneous-text-at-the-end-of-a-license",
+            "class": "section",
+            "title": "Extraneous text at the end of a license",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#extraneous-text-at-the-end-of-a-license",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.purpose-12",
+            "class": "section",
+            "title": "Purpose",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.purpose-12_smt",
+                "name": "statement",
+                "prose": "To avoid a license mismatch merely because extraneous text that appears at the end of the terms of a license is different or missing. This also avoids a mismatch if the extraneous text merely serves as a license notice example and includes a specific copyright holder's name."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#purpose-12",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-10",
+            "class": "section",
+            "title": "Guideline",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-10_smt",
+                "name": "statement",
+                "prose": "Ignore any text that occurs after the obvious end of the license and does not include substantive text of the license, for example: text that occurs after a statement such as, \"END OF TERMS AND CONDITIONS,\" or an exhibit or appendix that includes an example or instructions on to how to apply the license to your code. Do not apply this guideline or ignore text that is comprised of additional license terms (e.g., permitted additional terms under GPL-3.0, section 7).\n\nTo implement this guideline, use the `<optional>` XML element tag as described\nin [Guideline: omittable text](#guideline-omittable-text)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-10",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.http-protocol",
+            "class": "section",
+            "title": "HTTP protocol",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#http-protocol",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.purpose-13",
+            "class": "section",
+            "title": "Purpose",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.purpose-13_smt",
+                "name": "statement",
+                "prose": "To avoid a license mismatch due to a difference in a hyperlink protocol (e.g. HTTP vs. HTTPS)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#purpose-13",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.guideline-11",
+            "class": "section",
+            "title": "Guideline",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.guideline-11_smt",
+                "name": "statement",
+                "prose": "`http://` and `https://` should be considered equivalent.\n\nXML files do not require specific markup to implement this guideline."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#guideline-11",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.spdx-license-list",
+            "class": "section",
+            "title": "SPDX License List",
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#spdx-license-list",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.template-access",
+            "class": "section",
+            "title": "Template access",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.template-access_smt",
+                "name": "statement",
+                "prose": "The license XML can be accessed in the license-list-data repository under the\nlicense-list-XML directory. Although the license list XML files can also be\nfound in the\n[license-list-XML](https://github.com/spdx/license-list-XML) repository,\nusers are encouraged to use the published versions in the\n[license-list-data](https://github.com/spdx/license-list-data) repository.\nThe license-list-data repository is tagged by release.\nOnly tagged released versions of the license list are considered stable."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#template-access",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.license-list-xml-format",
+            "class": "section",
+            "title": "License List XML format",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.license-list-xml-format_smt",
+                "name": "statement",
+                "prose": "A full schema for the License List XML can be found at\n[SPDX License List XML Schema](https://github.com/spdx/license-list-XML/blob/v3.25.0/schema/ListedLicense.xsd)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#license-list-xml-format",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-license-matching-guidelines-and-templates.legacy-text-template-format",
+            "class": "section",
+            "title": "Legacy Text Template format",
+            "parts": [
+              {
+                "id": "spdx-license-matching-guidelines-and-templates.legacy-text-template-format_smt",
+                "name": "statement",
+                "prose": "Prior to the XML format, a text template was used to express variable and\noptional text in licenses.\nThis text template is still supported, however, users are encouraged to use\nthe more expressive XML format.\n\nA legacy template is composed of text with zero or more rules embedded in it.\n\nA rule is a variable section of a license wrapped between double angle brackets\n`<<>>` and is composed of 4 fields.\nEach field is separated with a semi-colon `;`.\nRules cannot be embedded within other rules.\nRule fields begin with a case sensitive tag followed by an equal sign `=`.\n\nRule fields:\n\n- **type:** indicates whether the text is replaceable or omittable as per\n  [Substantive text guidelines](#substantive-text).\n  - Indicated by `<<var; . . . >>` or\n  - Indicated by `<<beginOptional; . . .>>` and `<<endOptional>>` respectively.\n  - This field is the first field and is required.\n- **name:** name of the field in the template.\n  - This field is unique within each license template.\n  - This field is required.\n- **original:** the original text of the rule.\n  - This field is required for a rule type: `<<var; . . . >>`\n- **match:** a POSIX extended regular expression (ERE).\n  - This field is required for a rule type: `<<var; . . . >>`\n\nThe [POSIX ERE](http://pubs.opengroup.org/onlinepubs/9699919799/) in the match\nfield has the following restrictions and extensions:\n\n- Semicolons are escaped with `\\;`\n- POSIX Bracket Extensions are not allowed\n\nFor example:\n`<<var;name=organizationClause3;original=the copyright holder;match=.+>>`"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/license-matching-guidelines-and-templates.md#legacy-text-template-format",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "spdx-spdx-lite",
+        "class": "document",
+        "title": "SPDX Lite (Normative)",
+        "controls": [
+          {
+            "id": "spdx-spdx-lite.explanation-of-the-lite-profile",
+            "class": "section",
+            "title": "Explanation of the Lite profile",
+            "parts": [
+              {
+                "id": "spdx-spdx-lite.explanation-of-the-lite-profile_smt",
+                "name": "statement",
+                "prose": "The Lite profile is designed to make it quick and easy to start a Software Bill of Materials\nin situations where a company may have limited capacity for introducing new items into their processes.\nThe Lite profile captures the minimum set of information required\nfor license compliance in the software supply chain.\nIt contains information about the creation of the SBOM,\npackage lists with licensing and other related information,\nand their relationships.\n\nAll elements in Lite profile are essential for complying with licenses.\nIt is easy to use a SPDX document with the Lite profile\nfor anyone who does not have enough knowledge about licensing information\nand easy to import license information from former versions of SPDX Lite format files.\nThe Lite profile offers the flexibility to be used either alone\nor in combination with other SPDX profiles\nas a SPDX document in the software supply chain."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-lite.md#explanation-of-the-lite-profile",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-lite.mandatory-and-recommended-properties",
+            "class": "section",
+            "title": "Mandatory and recommended properties",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              }
+            ],
+            "parts": [
+              {
+                "id": "spdx-spdx-lite.mandatory-and-recommended-properties_smt",
+                "name": "statement",
+                "prose": "The Lite profile specifies that some properties MUST be present\nand some others SHOULD be present, as much as possible.\n\nThe following lists collect and present this information\nfor every class present in the SPDX data,\nin a concise and easy-to-follow format.\nThe lists of properties are in alphabetical order, for easy reference."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-lite.md#mandatory-and-recommended-properties",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-lite.corespdxdocument",
+            "class": "section",
+            "title": "/Core/SpdxDocument",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              }
+            ],
+            "parts": [
+              {
+                "id": "spdx-spdx-lite.corespdxdocument_smt",
+                "name": "statement",
+                "prose": "- Mandatory\n    1. creationInfo\n    1. element (may be multiple), MUST have at least one /Core/Sbom object\n    1. rootElement (may be multiple), SHOULD be objects of type /Core/Sbom\n    1. spdxId\n- Recommended\n    1. comment\n    1. dataLicense\n    1. name\n    1. namespaceMap (may be multiple)\n    1. verifiedUsing (may be multiple), SHOULD be objects of type /Core/Hash"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-lite.md#corespdxdocument",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-lite.softwaresbom",
+            "class": "section",
+            "title": "/Software/Sbom",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              }
+            ],
+            "parts": [
+              {
+                "id": "spdx-spdx-lite.softwaresbom_smt",
+                "name": "statement",
+                "prose": "- Mandatory\n    1. creationInfo\n    1. element (may be multiple), MUST have at least one /Software/Package object\n    1. rootElement (may be multiple), SHOULD be objects of type /Software/Package\n    1. spdxId\n- Recommended\n    1. sbomType (may be multiple)"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-lite.md#softwaresbom",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-lite.softwarepackage",
+            "class": "section",
+            "title": "/Software/Package",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              }
+            ],
+            "parts": [
+              {
+                "id": "spdx-spdx-lite.softwarepackage_smt",
+                "name": "statement",
+                "prose": "- Mandatory\n    1. copyrightText\n    1. creationInfo\n    1. name\n    1. packageVersion\n    1. spdxId\n    1. suppliedBy, SHOULD be an object of type /Core/Agent\n- Recommended\n    1. attributionText (may be multiple)\n    1. builtTime\n    1. comment\n    1. downloadLocation\n    1. homepage\n    1. originatedBy (may be multiple), SHOULD be objects of type /Core/Agent\n    1. packageUrl\n    1. releaseTime\n    1. supportLevel (may be multiple)\n    1. validUntilTime\n    1. verifiedUsing (may be multiple), SHOULD be objects of type /Core/Hash\n\nHowever, there MUST be at least a “downloadLocation” or “packageUrl” property.\n\nAdditionally:\n\n1. for every /Software/Package object MUST exist exactly one /Core/Relationship object of type `hasConcludedLicense` having that element as its `from` property and an /SimpleLicensing/AnyLicenseInfo as its `to` property.\n1. for every /Software/Package object MUST exist exactly one /Core/Relationship object of type `hasDeclaredLicense` having that element as its `from` property and  /SimpleLicensing/AnyLicenseInfo object as its `to` property."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-lite.md#softwarepackage",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-lite.corehash",
+            "class": "section",
+            "title": "/Core/Hash",
+            "parts": [
+              {
+                "id": "spdx-spdx-lite.corehash_smt",
+                "name": "statement",
+                "prose": "- Mandatory\n    1. algorithm\n    1. hashValue\n- Recommended\n    1. comment"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-lite.md#corehash",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-lite.simplelicensinglicenseexpression",
+            "class": "section",
+            "title": "/SimpleLicensing/LicenseExpression",
+            "parts": [
+              {
+                "id": "spdx-spdx-lite.simplelicensinglicenseexpression_smt",
+                "name": "statement",
+                "prose": "- Mandatory\n    1. creationInfo\n    1. licenseExpression\n    1. spdxId\n- Recommended\n    1. licenseListVersion"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-lite.md#simplelicensinglicenseexpression",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-lite.simplelicensingsimplelicensingtext",
+            "class": "section",
+            "title": "/SimpleLicensing/SimpleLicensingText",
+            "parts": [
+              {
+                "id": "spdx-spdx-lite.simplelicensingsimplelicensingtext_smt",
+                "name": "statement",
+                "prose": "- Mandatory\n    1. creationInfo\n    1. licenseText\n    1. spdxId\n- Recommended\n    1. comment"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-lite.md#simplelicensingsimplelicensingtext",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-lite.coreagent-createdby-suppliedby-originatedby",
+            "class": "section",
+            "title": "/Core/Agent (createdBy, suppliedBy, originatedBy)",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              }
+            ],
+            "parts": [
+              {
+                "id": "spdx-spdx-lite.coreagent-createdby-suppliedby-originatedby_smt",
+                "name": "statement",
+                "prose": "- Mandatory\n    1. creationInfo, SHOULD be “BlankNode”\n    1. name\n    1. spdxId\n- Recommended\n    1. externalIdentifier (may be multiple)"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-lite.md#coreagent-createdby-suppliedby-originatedby",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-lite.corecreationinfo",
+            "class": "section",
+            "title": "/Core/CreationInfo",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              }
+            ],
+            "parts": [
+              {
+                "id": "spdx-spdx-lite.corecreationinfo_smt",
+                "name": "statement",
+                "prose": "- Mandatory\n    1. created\n    1. createdBy (may be multiple), SHOULD be objects of type /Core/Agent\n    1. specVersion, MUST be a fixed string, “3.0.*” - where * is any supported patch version of the SPDX specification\n- Recommended\n    1. comment"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-lite.md#corecreationinfo",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-lite.coreexternalidentifier",
+            "class": "section",
+            "title": "/Core/ExternalIdentifier",
+            "parts": [
+              {
+                "id": "spdx-spdx-lite.coreexternalidentifier_smt",
+                "name": "statement",
+                "prose": "- Mandatory\n    1. externalIdentifierType\n    1. identifier"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-lite.md#coreexternalidentifier",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-lite.corenamespacemap",
+            "class": "section",
+            "title": "/Core/NameSpaceMap",
+            "parts": [
+              {
+                "id": "spdx-spdx-lite.corenamespacemap_smt",
+                "name": "statement",
+                "prose": "- Mandatory\n    1. namespace\n    1. prefix"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-lite.md#corenamespacemap",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-spdx-lite.corerelationship",
+            "class": "section",
+            "title": "/Core/Relationship",
+            "parts": [
+              {
+                "id": "spdx-spdx-lite.corerelationship_smt",
+                "name": "statement",
+                "prose": "- Mandatory\n    1. creationInfo\n    1. from\n    1. relationshipType\n    1. spdxId\n    1. to (may be multiple)"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/spdx-lite.md#corerelationship",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "spdx-pkg-url-specification",
+        "class": "document",
+        "title": "Package URL specification v1 (Normative)",
+        "controls": [
+          {
+            "id": "spdx-pkg-url-specification.introduction",
+            "class": "section",
+            "title": "Introduction",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.introduction_smt",
+                "name": "statement",
+                "prose": "The Package URL core specification defines a versioned and formalized\nformat, syntax, and rules used to represent and validate package URLs.\n\nA package URL or _purl_ is an attempt to standardize existing approaches\nto reliably identify the location of software packages.\n\nA _purl_ is a URL string used to identify the location of a\nsoftware package in a mostly universal and uniform way across\nprogramming languages, package managers, packaging conventions, tools,\nAPIs and databases.\n\nSuch a package URL is useful to reliably reference the same software\npackage using a simple and expressive syntax and conventions based on\nfamiliar URLs."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#introduction",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.syntax-definition",
+            "class": "section",
+            "title": "Syntax definition",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.syntax-definition_smt",
+                "name": "statement",
+                "prose": "_purl_ stands for **package URL**.\n\nA _purl_ is a URL composed of seven components:\n\n    scheme:type/namespace/name@version?qualifiers#subpath\n\nComponents are separated by a specific character for unambiguous parsing.\n\nThe definition for each components is:\n\n- **scheme**: this is the URL scheme with the constant value of \"`pkg`\". One of the primary reason for this single scheme is to facilitate the future official registration of the \"`pkg`\" scheme for package URLs. Required.\n- **type**: the package type or package protocol such as maven, npm, nuget, gem, pypi, etc. Required.\n- **namespace**: some name prefix such as a Maven groupid, a Docker image owner, a GitHub user or organization. Optional and type-specific.\n- **name**: the name of the package. Required.\n- **version**: the version of the package. Optional.\n- **qualifiers**: extra qualifying data for a package such as an OS, architecture, a distribution, etc. Optional and type-specific.\n- **subpath**: extra subpath within a package, relative to the package root. Optional.\n\nComponents are designed such that they form a hierarchy from the most\nsignificant on the left to the least significant components on the right.\n\nA _purl_ is a valid URL and URI that conforms to the URL definitions\nand specifications in RFC 3986 <https://datatracker.ietf.org/doc/rfc3986>.\n\nA _purl_ must not contain a URL Authority i.e. there is no\nsupport for username, password, host and port components.\nA `namespace` segment may sometimes look like a host\nbut its interpretation is specific to a type.\n\nThe _purl_ components are mapped to the following URL components:\n\n- _purl_ scheme: this is a URL scheme with a constant value: `pkg`\n- _purl_ type, namespace, name and version components: these are collectively mapped to a URL path\n- _purl_ qualifiers: this maps to a URL query\n- _purl_ subpath: this is a URL fragment"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#syntax-definition",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.character-encoding",
+            "class": "section",
+            "title": "Character encoding",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.character-encoding_smt",
+                "name": "statement",
+                "prose": "For clarity and simplicity a _purl_ is always an ASCII string.\nTo ensure that there is no ambiguity when parsing a _purl_,\nseparator characters and non-ASCII characters must be encoded in UTF-8,\nand then percent-encoded as defined in RFC 3986 <https://datatracker.ietf.org/doc/rfc3986>.\n\nUse these rules for percent-encoding and decoding _purl_ components:\n\n- the type must NOT be encoded and must NOT contain separators\n- the `#`, `?`, `@` and `:` characters must NOT be encoded when used as separators. They may need to be encoded elsewhere\n- the `:` scheme and type separator does not need to and must NOT be encoded. It is unambiguous unencoded everywhere\n- the `/` used as type/namespace/name and subpath segments separator does not need to and must NOT be percent-encoded. It is unambiguous unencoded everywhere\n- the `@` version separator must be encoded as `%40` elsewhere\n- the `?` qualifiers separator must be encoded as `%3F` elsewhere\n- the `=` qualifiers key/value separator must NOT be encoded\n- the `#` subpath separator must be encoded as `%23` elsewhere\n- All non-ASCII characters must be encoded as UTF-8 and then percent-encoded\n\nIt is OK to percent-encode any _purl_ components, except for the type.\nProducers and consumers of _purl_ data\nmust always percent-decode and percent-encode\ncomponents and component segments\nas explained in the \"How to produce and consume _purl_ data\" section."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#character-encoding",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.rules-for-each-component",
+            "class": "section",
+            "title": "Rules for each component",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.rules-for-each-component_smt",
+                "name": "statement",
+                "prose": "A _purl_ string is an ASCII URL string composed of seven components.\n\nSome components are allowed to use other characters beyond ASCII: these\ncomponents must then be UTF-8-encoded strings and percent-encoded as\ndefined in the \"Character encoding\" section.\n\nThe rules for each component are:"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#rules-for-each-component",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.rules-for-scheme",
+            "class": "section",
+            "title": "Rules for scheme",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.rules-for-scheme_smt",
+                "name": "statement",
+                "prose": "- The scheme is a constant with the value \"`pkg`\"\n- Since a _purl_ never contains a URL Authority, its scheme must not be suffixed with double slash as in `pkg://` and should use instead `pkg:`.\n- _purl_ parsers must accept URLs such as 'pkg://' and must ignore the '//'.\n- _purl_ builders must not create invalid URLs with such double slash '//'.\n- The scheme is followed by a ':' separator.\n- For example, the two purls `pkg:gem/ruby-advisory-db-check@0.12.4` and `pkg://gem/ruby-advisory-db-check@0.12.4` are strictly equivalent. The first is in canonical form while the second is an acceptable _purl_ but is an invalid URI/URL per RFC3986."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#rules-for-scheme",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.rules-for-type",
+            "class": "section",
+            "title": "Rules for type",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.rules-for-type_smt",
+                "name": "statement",
+                "prose": "- The package type is composed only of ASCII letters and numbers, `.`, `+` and `-` (period, plus, and dash).\n- The type cannot start with a number.\n- The type cannot contain spaces.\n- The type must not be percent-encoded.\n- The type is case insensitive, with the canonical form being lowercase."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#rules-for-type",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.rules-for-namespace",
+            "class": "section",
+            "title": "Rules for namespace",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.rules-for-namespace_smt",
+                "name": "statement",
+                "prose": "- The optional namespace contains zero or more segments, separated by slash `/`.\n- Leading and trailing slashes `/` are not significant and should be stripped in the canonical form. They are not part of the namespace.\n- Each namespace segment must be a percent-encoded string.\n- When percent-decoded, a segment must not contain a slash `/` and must not be empty.\n- A URL host or Authority must NOT be used as a namespace. Use instead a `repository_url` qualifier. Note however that for some types, the namespace may look like a host."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#rules-for-namespace",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.rules-for-name",
+            "class": "section",
+            "title": "Rules for name",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.rules-for-name_smt",
+                "name": "statement",
+                "prose": "- The name is prefixed by a slash `/` separator when the namespace is not empty.\n- This slash `/` is not part of the name.\n- A name must be a percent-encoded string."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#rules-for-name",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.rules-for-version",
+            "class": "section",
+            "title": "Rules for version",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.rules-for-version_smt",
+                "name": "statement",
+                "prose": "- The version is prefixed by a at-sign `@` separator when not empty.\n- This at-sign `@` is not part of the version.\n- A version must be a percent-encoded string.\n- A version is a plain and opaque string. Some package types use versioning conventions such as SemVer for NPMs or NEVRA conventions for RPMS. A type may define a procedure to compare and sort versions, but there is no reliable and uniform way to do such comparison consistently."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#rules-for-version",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.rules-for-qualifiers",
+            "class": "section",
+            "title": "Rules for qualifiers",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.rules-for-qualifiers_smt",
+                "name": "statement",
+                "prose": "- The qualifiers string is prefixed by a `?` separator when not empty.\n- This `?` is not part of the qualifiers.\n- This is a string composed of zero or more key=value pairs each separated by an ampersand `&`. A key and value are separated by an equal `=` character.\n- These `&` are not part of the key=value pairs.\n- Each key must be unique within the keys of the qualifiers string.\n- A value cannot be an empty string; a key=value pair with an empty value is the same as no key/value at all for this key.\n- Each key must be composed only of ASCII letters and numbers, `.`, `-` and `\\_` (period, dash and underscore).\n- A key cannot start with a number.\n- A key must NOT be percent-encoded.\n- A key is case insensitive, with the canonical form being lowercase.\n- A key cannot contain spaces.\n- A value must be a percent-encoded string.\n- The `=` separator is neither part of the key nor of the value."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#rules-for-qualifiers",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.rules-for-subpath",
+            "class": "section",
+            "title": "Rules for subpath",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.rules-for-subpath_smt",
+                "name": "statement",
+                "prose": "- The subpath string is prefixed by a `#` separator when not empty.\n- This `#` is not part of the subpath.\n- The subpath contains zero or more segments, separated by slash `/`.\n- Leading and trailing slashes `/` are not significant and should be stripped in the canonical form.\n- Each subpath segment must be a percent-encoded string.\n- When percent-decoded, a segment must not contain a `/`, must not be any of `..` or `.`, and must not be empty.\n- The subpath must be interpreted as relative to the root of the package."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#rules-for-subpath",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.known-types",
+            "class": "section",
+            "title": "Known types",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.known-types_smt",
+                "name": "statement",
+                "prose": "There are several known _purl_ package type definitions.\nThe current list of known types is:\n`alpm`,\n`apk`,\n`bitbucket`,\n`bitnami`,\n`cargo`,\n`cocoapods`,\n`composer`,\n`conan`,\n`conda`,\n`cpan`,\n`cran`,\n`deb`,\n`docker`,\n`gem`,\n`generic`,\n`github`,\n`golang`,\n`hackage`,\n`hex`,\n`huggingface`,\n`luarocks`,\n`maven`,\n`mlflow`,\n`npm`,\n`nuget`,\n`oci`,\n`pub`,\n`pypi`,\n`qpkg`,\n`rpm`,\n`swid`, and\n`swift`.\n\nThe list, with definitions for each type,\nis maintained in the file named `PURL-TYPES.rst`\nin the online repository\n<https://github.com/package-url/purl-spec>."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#known-types",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.known-qualifiers-keyvalue-pairs",
+            "class": "section",
+            "title": "Known qualifiers key/value pairs",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.known-qualifiers-keyvalue-pairs_smt",
+                "name": "statement",
+                "prose": "Qualifiers should be limited to the bare minimum\nfor proper package identification,\nto ensure that a _purl_ stays compact and readable in most cases.\nSeparate external attributes stored outside of a _purl_\nare the preferred mechanism to convey extra long and optional information.\nAPI, database or web form.\n\nThe following keys are valid for use in all package types:\n\n- `repository_url` is an extra URL for an alternative, non-default package repository or registry.\n  The default repository or registry of each type is documented in the \"Known types\" section.\n- `download_url` is an extra URL for a direct package web download URL.\n- `vcs_url` is an extra URL for a package version control system URL.\n- `file_name` is an extra file name of a package archive.\n- `checksum` is a qualifier for one or more checksums stored as a comma-separated list.\n  Each item in the list is in form of algorithm:hex\\_value (all lowercase),\n  such as `sha1:ad9503c3e994a4f611a4892f2e67ac82df727086`."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#known-qualifiers-keyvalue-pairs",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.how-to-produce-and-consume-_purl_-data",
+            "class": "section",
+            "title": "How to produce and consume _purl_ data",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.how-to-produce-and-consume-_purl_-data_smt",
+                "name": "statement",
+                "prose": "The following provides rules to be followed\nwhen building or deconstructing _purl_ instances."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#how-to-produce-and-consume-_purl_-data",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.how-to-build-_purl_-string-from-its-components",
+            "class": "section",
+            "title": "How to build _purl_ string from its components",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.how-to-build-_purl_-string-from-its-components_smt",
+                "name": "statement",
+                "prose": "Building a _purl_ ASCII string works from left to right, from type to subpath.\n\nTo build a _purl_ string from its components:\n\n1. Start a _purl_ string with the \"`pkg:`\" scheme as a lowercase ASCII string\n1. Append the type string to the _purl_ as a lowercase ASCII string\n1. Append `/` to the _purl_\n1. If the namespace is not empty:\n\n    1. Strip the namespace from leading and trailing `/`\n    1. Split on `/` as segments\n    1. Apply type-specific normalization to each segment, if needed\n    1. Encode each segment in UTF-8-encoding\n    1. Percent-encode each segment\n    1. Join the segments with `/`\n    1. Append this to the _purl_\n    1. Append `/` to the _purl_\n\n1. Strip the name from leading and trailing `/`\n1. Apply type-specific normalization to the name, if needed\n1. Encode the name in UTF-8-encoding\n1. Percent-encode the name\n1. Append the percent-encoded name to the _purl_\n1. If the version is not empty:\n\n    1. Append `@` to the _purl_\n    1. Encode the version in UTF-8-encoding\n    1. Percent-encode the version\n    1. Append the percent-encoded version to the _purl_\n\n1. If the qualifiers are not empty and not composed only of key/value pairs where the value is empty:\n\n    1. Append `?` to the _purl_\n    1. Discard any pair where the value is empty\n    1. Encode each value in UTF-8-encoding\n    1. If the key is `checksum` and there are more than one checksums, join the list with `,` to create the qualifier value\n    1. Create each qualifier string by joining the lowercased key, the equal `=` sign, and the percent-encoded value\n    1. Sort this list of qualifier strings lexicographically\n    1. Join this list of sorted qualifier strings with `&`\n    1. Append this string to the _purl_\n\n1. If the subpath is not empty and not composed only of empty, `.`, and `..` segments:\n\n    1. Append `#` to the _purl_\n    1. Strip the subpath from leading and trailing `/`\n    1. Split the subpath on `/` as a list of segments\n    1. Discard empty, `.`, and `..` segments\n    1. Encode each segment in UTF-8-encoding\n    1. Percent-encode each segment\n    1. Join the segments with `/`\n    1. Append this string to the _purl_"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#how-to-build-_purl_-string-from-its-components",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.how-to-parse-a-_purl_-string-to-its-components",
+            "class": "section",
+            "title": "How to parse a _purl_ string to its components",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.how-to-parse-a-_purl_-string-to-its-components_smt",
+                "name": "statement",
+                "prose": "Parsing a _purl_ ASCII string into its components works\nby splitting the string on different characters.\n\nTo parse a _purl_ string in its components:\n\n1. Split the _purl_ string once from right on `#`, if present; the left side is the remainder.\n1. If the right side is not empty, it contains subpath information:\n\n    1. Strip it from leading and trailing `/`.\n    1. Split this on `/` in a list of segments.\n    1. Discard empty, `.`, and `..` segments.\n    1. Percent-decode each segment.\n    1. UTF-8-decode each of these.\n    1. Join segments with `/`.\n    1. This is the subpath.\n\n1. Split the remainder once from right on `?`, if present; the left side is the remainder.\n1. If the right side is not empty, it contains qualifiers information:\n\n    1. Split it on `&` in a list of key=value pairs.\n    1. Split each pair once from left on `=` in key and value parts.\n    1. The key is the lowercase left side.\n    1. Percent-decode the right side.\n    1. UTF-8-decode this to get the value.\n    1. Discard any key/value pairs where the value is empty.\n    1. If the key is `checksum`, split the value on `,` to create a list of checksums.\n    1. This list of keys/values is the qualifiers.\n\n1. Split the remainder once from left on `:`; the right side is the remainder.\n1. The left side lowercased is the scheme. It should be exactly \"`pkg:`\".\n1. Strip the remainder from leading and trailing `/`.\n1. Split this once from left on `/`; the right side is the remainder.\n1. The left side lowercased is the type.\n1. Split the remainder once from right on `@`, if present; the left side is the remainder.\n1. If the right side is not empty, it contains version information:\n\n    1. Percent-decode the string.\n    1. UTF-8-decode this.\n    1. This is the version.\n\n1. Split the remainder once from right on `/`, if present; the left side is the remainder.\n1. The right side contains name information.\n1. Percent-decode the name string.\n1. UTF-8-decode this.\n1. Apply type-specific normalization, if needed.\n1. This is the name.\n1. If the remainder is not empty, it contains namespace information:\n\n    1. Split the remainder on `/` to a list of segments.\n    1. Discard any empty segment.\n    1. Percent-decode each segment.\n    1. UTF-8-decode each of these.\n    1. Apply type-specific normalization to each segment, if needed.\n    1. Join segments with `/`.\n    1. This is the namespace."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#how-to-parse-a-_purl_-string-to-its-components",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.examples",
+            "class": "section",
+            "title": "Examples",
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.examples_smt",
+                "name": "statement",
+                "prose": "The following list includes some valid _purl_ examples:\n\n- `pkg:bitbucket/birkenfeld/pygments-main@244fd47e07d1014f0aed9c`\n- `pkg:deb/debian/curl@7.50.3-1?arch=i386&distro=jessie`\n- `pkg:gem/ruby-advisory-db-check@0.12.4`\n- `pkg:github/package-url/purl-spec@244fd47e07d1004f0aed9c`\n- `pkg:golang/google.golang.org/genproto#googleapis/api/annotations`\n- `pkg:maven/org.apache.xmlgraphics/batik-anim@1.9.1?packaging=sources`\n- `pkg:npm/foobar@12.3.1`\n- `pkg:nuget/EnterpriseLibrary.Common@6.0.1304`\n- `pkg:pypi/django@1.11.1`\n- `pkg:rpm/fedora/curl@7.50.3-1.fc25?arch=i386&distro=fedora-25`"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#examples",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "spdx-pkg-url-specification.original-license",
+            "class": "section",
+            "title": "Original license",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHALL"
+              }
+            ],
+            "parts": [
+              {
+                "id": "spdx-pkg-url-specification.original-license_smt",
+                "name": "statement",
+                "prose": "This specification is based on the texts published\nin the <https://github.com/package-url/purl-spec> online repository.\nThe original license and attribution are reproduced below:\n\nCopyright (c) the purl authors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR\nCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/spdx/spdx-spec/blob/61a649da8ca27924ac1ca8d2a061cb228839b24c/docs/annexes/pkg-url-specification.md#original-license",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

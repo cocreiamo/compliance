@@ -51,6 +51,12 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `owasp-scvs` | [OWASP Software Component Verification Standard 1.0](https://scvs.owasp.org/), with the official profiles Level 1, 2 and 3 | its Markdown and JSON at tag 1.0 of OWASP/Software-Component-Verification-Standard |
 | `owasp-masvs` | [OWASP Mobile Application Security Verification Standard v2.1.0](https://mas.owasp.org/MASVS/) | `OWASP_MASVS.yaml` of its release v2.1.0 |
 | `owasp-samm` | [OWASP Software Assurance Maturity Model v2.2.0](https://owaspsamm.org/) | its YAML model at tag v2.2.0 of owaspsamm/core |
+| `cyclonedx-1.7` | [CycloneDX 1.7](https://cyclonedx.org/specification/overview/) JSON Schema (specification 1.7.2): every field, its title, description and what is asked of it | `schema/bom-1.7.schema.json` at tag 1.7.2 of CycloneDX/specification |
+| `spdx-3` | [SPDX Specification 3.0.1](https://spdx.github.io/spdx-spec/v3.0.1/): scope, conformance, serializations and annexes | `docs/` at tag 3.0.1 of spdx/spdx-spec |
+| `spdx-3-model` | The SPDX 3.0.1 model: profiles, classes, properties, vocabularies | `model/` at tag 3.0.1 of spdx/spdx-3-model |
+| `openvex` | [OpenVEX Specification v0.2.0](https://github.com/openvex/spec) | `OPENVEX-SPEC.md` at tag v0.2.0 |
+| `in-toto` | [in-toto Specification 1.0.0](https://in-toto.io/) | `in-toto-spec.md` at tag v1.0 |
+| `in-toto-attestation` | [in-toto Attestation Framework v1.2.0](https://github.com/in-toto/attestation) | `spec/v1/` at tag v1.2.0 |
 | `slsa` | [SLSA 1.2](https://slsa.dev/spec/v1.2/), Supply-chain Levels for Software Artifacts, with the official profiles of its levels, Build L1–L3 and Source L1–L4 | Markdown pages of `slsa-framework/slsa`, at a fixed commit |
 
 ## Rules
@@ -85,6 +91,8 @@ the reader in `tools/`. The build stops if one word is lost, added or moved. Onl
 | `asvs` | `tools/markdown.py` | one for each requirement, such as `v15.2.4`, with its `level`; a group for each chapter and section; the requirements are also compared with the JSON that OWASP publishes |
 | `scvs` | `tools/markdown.py` | one for each requirement, `scvs-4.5`, with each `level` it is marked for; a group for each chapter; the requirements are also compared with the JSON that OWASP publishes. The profiles `owasp-scvs-level-1`, `-2`, `-3` hold what each level marks |
 | `masvs`, `samm` | `tools/yamlmodel.py` | MASVS: one for each control, `masvs-storage-1`, its description as guidance. SAMM: one for each activity, `samm-d-sa-1-a`, with its `maturity-level`, benefit, guidance, related activities as links, and its question, quality criteria and answers as the assessment objective; groups for business functions, practices and streams |
+| `spdx-model` | `tools/spdxmodel.py` | one for each class, property, vocabulary, datatype and individual, `spdx-core-class-element`: summary as statement, description as guidance, Metadata as properties, other sections as parts; a group for each profile |
+| `json-schema` | `tools/jsonspec.py` | one for the document and one for each definition, `cdx-hash`; each field a part with title, description, type, constraints, allowed values and examples; references to definitions are links |
 | `aip` | `tools/markdown.py` | a group for each AIP, `aip-131`, with its `state`, dates and `category`; a control for each section, `aip-131.guidance`, with each `keyword` it sets in bold (**must**, **should not**) |
 | `cloudevents`, `spec-markdown` | `tools/markdown.py` | a group for each document, a control for each section, `spec.id`, `http-protocol-binding.311-…`, named after its anchor on GitHub, with its BCP 14 `keyword`s |
 | `slsa` | `tools/markdown.py` | one for each requirement, such as `build-requirements.hosted`, with each `level` that needs it, such as `build-l2`, and its BCP 14 keywords; a group for each page |

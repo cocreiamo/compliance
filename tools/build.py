@@ -6,7 +6,7 @@
     python3 tools/build.py check          # fail if a source or a catalog was changed alone
 
 Each catalog has a folder in sources/ whose source.json says what kind of text it is, which official files
-it uses and their SHA-256. The kind chooses the reader: eurlex.py for European laws, rfc.py for RFCs, rfctext.py for RFCs older than their XML, markdown.py for ASVS, SCVS, SLSA, AIP, CloudEvents, other specifications in Markdown and the CLI Guidelines, wcag.py for WCAG, bikeshed.py for W3C specifications made with Bikeshed, zalando.py for the Zalando API guidelines, oasis.py for OASIS specifications made in Word, yamlmodel.py for MASVS and SAMM.
+it uses and their SHA-256. The kind chooses the reader: eurlex.py for European laws, rfc.py for RFCs, rfctext.py for RFCs older than their XML, markdown.py for ASVS, SCVS, SLSA, AIP, CloudEvents, other specifications in Markdown and the CLI Guidelines, wcag.py for WCAG, bikeshed.py for W3C specifications made with Bikeshed, zalando.py for the Zalando API guidelines, oasis.py for OASIS specifications made in Word, yamlmodel.py for MASVS and SAMM, spdxmodel.py for the SPDX 3 model, jsonspec.py for specifications published as a JSON Schema (CycloneDX).
 A reader that has profiles() also gives the official profiles, written to profiles/<id>/profile.json.
 """
 
@@ -23,12 +23,14 @@ import oasis
 import rfc
 import rfctext
 import wcag
+import jsonspec
+import spdxmodel
 import yamlmodel
 import zalando
 from common import Failure, write
 
 ROOT = Path(__file__).resolve().parents[1]
-READERS = {"eur-lex": eurlex, "rfc": rfc, "rfc-text": rfctext, "asvs": markdown, "slsa": markdown, "aip": markdown, "cloudevents": markdown, "spec-markdown": markdown, "clig": markdown, "scvs": markdown, "oasis-word": oasis, "wcag": wcag, "zalando": zalando, "bikeshed": bikeshed, "masvs": yamlmodel, "samm": yamlmodel}
+READERS = {"eur-lex": eurlex, "rfc": rfc, "rfc-text": rfctext, "asvs": markdown, "slsa": markdown, "aip": markdown, "cloudevents": markdown, "spec-markdown": markdown, "clig": markdown, "scvs": markdown, "oasis-word": oasis, "wcag": wcag, "zalando": zalando, "bikeshed": bikeshed, "masvs": yamlmodel, "samm": yamlmodel, "spdx-model": spdxmodel, "json-schema": jsonspec}
 
 
 def catalogs(root: Path) -> dict[str, Path]:

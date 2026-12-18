@@ -1,0 +1,18 @@
+{
+  "kind": "json-schema",
+  "title": "CycloneDX 1.7 JSON Schema (specification 1.7.2)",
+  "version": "1.7.2",
+  "modified": "2026-09-17",
+  "url": "https://github.com/CycloneDX/specification/blob/349314a9d7671d7d2ca5b711a725f49a73979da6/schema/bom-1.7.schema.json",
+  "repository_name": "CycloneDX/specification",
+  "commit": "349314a9d7671d7d2ca5b711a725f49a73979da6",
+  "path": "schema/bom-1.7.schema.json",
+  "file": "bom-1.7.schema.json",
+  "prefix": "cdx",
+  "root": "bom",
+  "licence": "https://www.apache.org/licenses/LICENSE-2.0",
+  "remarks": "Material: the CycloneDX 1.7 JSON Schema, by the OWASP CycloneDX project, from https://github.com/CycloneDX/specification (schema/bom-1.7.schema.json) at tag 1.7.2, under the Apache License 2.0. Changes: converted from JSON Schema to OSCAL, words unchanged; a control for the document and for each definition, a part for each field with its title and description, and what the schema asks of a field as properties. The prose of the standard, ECMA-424, is not here: Ecma does not allow it to be changed. Not made or endorsed by the CycloneDX project.",
+  "sha256": {
+    "bom-1.7.schema.json": "73308edec3ab2d38bfffd993e96a042b594314143b6971a6e9ed98bbb6bd76ce"
+  }
+}

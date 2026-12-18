@@ -1,0 +1,53 @@
+{
+  "kind": "spec-markdown",
+  "uuid": "17115e5c-eb84-5e52-bc7f-f8ffda0517b3",
+  "title": "in-toto Attestation Framework v1.2.0 — OSCAL Catalog",
+  "version": "v1.2.0",
+  "modified": "2026-03-18",
+  "url": "https://github.com/in-toto/attestation/tree/df02077bf97218a8860a5c534eff1f1381f56984",
+  "repository": "https://github.com/in-toto/attestation.git",
+  "commit": "df02077bf97218a8860a5c534eff1f1381f56984",
+  "folder": "",
+  "path": {
+    "attestation-README.md": "spec/v1/README.md",
+    "attestation-statement.md": "spec/v1/statement.md",
+    "attestation-resource_descriptor.md": "spec/v1/resource_descriptor.md",
+    "attestation-digest_set.md": "spec/v1/digest_set.md",
+    "attestation-field_types.md": "spec/v1/field_types.md",
+    "attestation-predicate.md": "spec/v1/predicate.md",
+    "attestation-envelope.md": "spec/v1/envelope.md",
+    "attestation-bundle.md": "spec/v1/bundle.md"
+  },
+  "links": {
+    "attestation-README.md": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/README.md",
+    "attestation-statement.md": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/statement.md",
+    "attestation-resource_descriptor.md": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/resource_descriptor.md",
+    "attestation-digest_set.md": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/digest_set.md",
+    "attestation-field_types.md": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/field_types.md",
+    "attestation-predicate.md": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/predicate.md",
+    "attestation-envelope.md": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/envelope.md",
+    "attestation-bundle.md": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/spec/v1/bundle.md"
+  },
+  "licence": "https://github.com/in-toto/attestation/blob/df02077bf97218a8860a5c534eff1f1381f56984/LICENSE",
+  "remarks": "Material: the in-toto Attestation Framework specification v1.2.0, by the in-toto developers, from https://github.com/in-toto/attestation (spec/v1) at tag v1.2.0, under the Apache License 2.0. Changes: converted from Markdown to OSCAL, words unchanged; a group for each page and a control for each section, with the BCP 14 keywords it uses as properties. Left out: the predicate types, the language bindings and the changelog. Not made or endorsed by its authors.",
+  "pages": [
+    "attestation-README",
+    "attestation-statement",
+    "attestation-resource_descriptor",
+    "attestation-digest_set",
+    "attestation-field_types",
+    "attestation-predicate",
+    "attestation-envelope",
+    "attestation-bundle"
+  ],
+  "sha256": {
+    "attestation-README.md": "2c1b2b94b23a10783f7c3a7f69e092f1dd704f1bb9b54e0c36174612ec5653c3",
+    "attestation-statement.md": "cbe684a18b812b8b613d9202eb43b2ea24477f91a2ad6ca5be935185a455ebea",
+    "attestation-resource_descriptor.md": "bee71bedd6a957771233cbbe6494144157b865992e53cc91d607a8e02a34c58a",
+    "attestation-digest_set.md": "0b1889fdea7f6d623b41555632aedf04ee4398cf02a32002060608c75ebb038e",
+    "attestation-field_types.md": "7c14b278a5d14191b7284bac3b05565b91940ca619fedd5f08f3a3498e9a37aa",
+    "attestation-predicate.md": "e8bbe65af30d7a94ed9c5eabd698cf3781ca5bbb66377a584eed8e64d52d0a99",
+    "attestation-envelope.md": "c02c65880ccc117bbdecc6c916d5108541c1a864de67f8f9082efbaf15265d11",
+    "attestation-bundle.md": "e90a4419c8913f91ad8ec34ce810404130400faf8f22866607c5083bcacee690"
+  }
+}

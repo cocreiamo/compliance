@@ -1,0 +1,1318 @@
+{
+  "catalog": {
+    "uuid": "48e6c805-776a-548e-bd0c-dfe7bc92af1b",
+    "metadata": {
+      "title": "in-toto Specification 1.0.0 — OSCAL Catalog",
+      "last-modified": "2023-06-05T00:00:00Z",
+      "version": "1.0.0",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "source-commit",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "926031f40be8db78f992f02f3e50e97a09db5320"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "17d3326e4cf58234619dbfe821cdc5187e55e2c89f7b63f03699c46588322097",
+          "remarks": "in-toto-spec.md"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://github.com/in-toto/specification/tree/926031f40be8db78f992f02f3e50e97a09db5320",
+          "rel": "canonical"
+        },
+        {
+          "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/LICENSE",
+          "rel": "license"
+        }
+      ],
+      "remarks": "Material: the in-toto Specification 1.0.0, by the in-toto developers, from https://github.com/in-toto/specification (in-toto-spec.md) at tag v1.0, under the MIT License. Changes: converted from Markdown to OSCAL, words unchanged; a control for each section, with the BCP 14 keywords it uses as properties. Not made or endorsed by its authors."
+    },
+    "groups": [
+      {
+        "id": "in-toto-spec",
+        "class": "document",
+        "title": "in-toto Specification",
+        "parts": [
+          {
+            "id": "in-toto-spec_int",
+            "name": "overview",
+            "prose": "Jun 02, 2023\n\n<https://in-toto.io>\n\nVersion 1.0.0"
+          }
+        ],
+        "controls": [
+          {
+            "id": "in-toto-spec.table-of-contents",
+            "class": "section",
+            "title": "Table of Contents",
+            "parts": [
+              {
+                "id": "in-toto-spec.table-of-contents_smt",
+                "name": "statement",
+                "prose": "- [in-toto Specification](#in-toto-specification)\n  - [Table of Contents](#table-of-contents)\n  - [1 Introduction](#1-introduction)\n    - [1.1 Scope](#11-scope)\n    - [1.2 Motivation](#12-motivation)\n    - [1.3 History and credit](#13-history-and-credit)\n    - [1.4 Context](#14-context)\n    - [1.5 Goals](#15-goals)\n      - [1.5.1 Goals for implementation](#151-goals-for-implementation)\n      - [1.5.2 Defender goals and non-goals](#152-defender-goals-and-non-goals)\n      - [1.5.3 Assumptions](#153-assumptions)\n      - [1.5.4 System properties](#154-system-properties)\n    - [1.6 in-toto Enhancements (ITEs)](#16-in-toto-enhancements-ites)\n    - [1.7 Terminology](#17-terminology)\n  - [2 System overview](#2-system-overview)\n    - [2.1 Involved parties and their roles](#21-involved-parties-and-their-roles)\n      - [2.1.1 Project owner](#211-project-owner)\n      - [2.1.2 Functionaries](#212-functionaries)\n      - [2.1.3 Clients](#213-clients)\n      - [2.1.4 Third-party sublayouts](#214-third-party-sublayouts)\n    - [2.2 in-toto components](#22-in-toto-components)\n    - [2.3 System workflow example](#23-system-workflow-example)\n  - [3 The final product](#3-the-final-product)\n    - [3.1 Contents](#31-contents)\n      - [3.1.1 Supply chain Layout](#311-supply-chain-layout)\n      - [3.1.2 Link metadata](#312-link-metadata)\n      - [3.1.3 Target files](#313-target-files)\n      - [3.1.4 Additional metadata files](#314-additional-metadata-files)\n  - [4 Document formats](#4-document-formats)\n    - [4.1 Metaformat](#41-metaformat)\n    - [4.2 General principles](#42-general-principles)\n      - [4.2.1 Key formats](#421-key-formats)\n      - [4.2.2 Date format](#422-date-format)\n      - [4.2.3 Hash object format](#423-hash-object-format)\n    - [4.3 File formats: layout](#43-file-formats-layout)\n      - [4.3.1 Steps](#431-steps)\n      - [4.3.2 Inspections](#432-inspections)\n        - [4.3.2.1 Inspection interface](#4321-inspection-interface)\n      - [4.3.3 Artifact Rules](#433-artifact-rules)\n        - [4.3.3.1 Rule processing](#4331-rule-processing)\n        - [4.3.3.2 MATCH rule behavior](#4332-match-rule-behavior)\n        - [4.3.3.3 DISALLOW and REQUIRE rule behavior](#4333-disallow-and-require-rule-behavior)\n    - [4.4 File formats: `[name].[KEYID-PREFIX].link`](#44-file-formats-namekeyid-prefixlink)\n      - [4.4.1 Environment Information](#441-environment-information)\n    - [4.5 Specifying sublayouts](#45-specifying-sublayouts)\n      - [4.5.1 Artifact rules in sublayouts](#451-artifact-rules-in-sublayouts)\n      - [4.5.2 Namespacing link metadata](#452-namespacing-link-metadata)\n      - [4.5.3 Inspections on sublayouts](#453-inspections-on-sublayouts)\n  - [5 Detailed workflows](#5-detailed-workflows)\n    - [5.1 Workflow description](#51-workflow-description)\n    - [5.2 Verifying the final product](#52-verifying-the-final-product)\n    - [5.3 Supply chain examples](#53-supply-chain-examples)\n      - [5.3.1 Alice's Python script](#531-alices-python-script)\n      - [`write-code.[ALICE-KEYID-PREFIX].link:`](#write-codealice-keyid-prefixlink)\n      - [`package.[BOB-KEYID-PREFIX].link:`](#packagebob-keyid-prefixlink)\n      - [5.3.2 Alice uses testing (with a threshold of 2)](#532-alice-uses-testing-with-a-threshold-of-2)\n        - [`write-code.[ALICE-KEYID-PREFIX].link`:](#write-codealice-keyid-prefixlink-1)\n        - [`test.[CAROLINES_KEYID_PREFIX].link:`](#testcarolines_keyid_prefixlink)\n        - [`package.[BOB-KEYID-PREFIX].link`:](#packagebob-keyid-prefixlink-1)\n      - [Alice uses a version control system](#alice-uses-a-version-control-system)\n        - [`checkout-vcs.[ALICES-KEYID-PREFIX].link`](#checkout-vcsalices-keyid-prefixlink)\n        - [`compilation.[ELEANORS-KEYID-PREFIX].link`](#compilationeleanors-keyid-prefixlink)\n        - [`package.[BOBS-KEYID-PREFIX].link`](#packagebobs-keyid-prefixlink)\n      - [5.3.3  Alice uses a third party sublayout](#533--alice-uses-a-third-party-sublayout)\n        - [`fetch-upstream.[UPSTREAM-KEYID-PREFIX].link`](#fetch-upstreamupstream-keyid-prefixlink)\n        - [`check-out-vcs.[UPSTREAM-DEV1-KEYID-PREFIX].link`](#check-out-vcsupstream-dev1-keyid-prefixlink)\n        - [`compile-docs.[UPSTREAM-DEV2-KEYID-PREFIX].link`](#compile-docsupstream-dev2-keyid-prefixlink)\n        - [`verify-vcs-commits.[UPSTREAM-KEYID-PREFIX].link` (upstream inspection)](#verify-vcs-commitsupstream-keyid-prefixlink-upstream-inspection)\n        - [`compilation.[ELEANORS-KEYID-PREFIX].link`:](#compilationeleanors-keyid-prefixlink-1)\n        - [`package.[BOBS-KEYID-PREFIX].link`:](#packagebobs-keyid-prefixlink-1)\n  - [6 Learn More](#6-learn-more)"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#table-of-contents",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._1-introduction",
+            "class": "section",
+            "title": "1 Introduction",
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#1-introduction",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._11-scope",
+            "class": "section",
+            "title": "1.1 Scope",
+            "parts": [
+              {
+                "id": "in-toto-spec._11-scope_smt",
+                "name": "statement",
+                "prose": "This document describes in-toto, a system for securing the way in which\nsoftware is developed, built, tested, and packaged (i.e., the software supply\nchain). in-toto attests to the integrity and verifiability of all the actions\nperformed while writing code, compiling, testing, and deploying software. It\ndoes so by making it transparent to the user what steps were performed, by whom\nand in what order. As a result, given guidance by the group creating the\nsoftware, in-toto allows the user to verify if a step in the supply chain was\nintended to be performed, if the step was performed by the right actor, and\nattests that materials (e.g., source code) were not tampered with between\nsteps."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#11-scope",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._12-motivation",
+            "class": "section",
+            "title": "1.2 Motivation",
+            "parts": [
+              {
+                "id": "in-toto-spec._12-motivation_smt",
+                "name": "statement",
+                "prose": "Supply chain security is crucial to the overall security of a software product.\nAn attacker who is able to control a step in the supply chain can alter the\nproduct for malicious intents that range from introducing backdoors in the\nsource code to including vulnerable libraries in the final product. Because of\nits susceptibility to these threats, a supply chain breach is an impactful\nmeans for an attacker to affect multiple users at once.\n\nAlthough many frameworks ensuring security in the \"last mile\" (e.g., software\nupdaters) exist, they may be providing integrity and authentication to a\nproduct that is already vulnerable; it is possible that, by the time the\npackage makes it to a software update repository, it has already been\ncompromised."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#12-motivation",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._13-history-and-credit",
+            "class": "section",
+            "title": "1.3 History and credit",
+            "parts": [
+              {
+                "id": "in-toto-spec._13-history-and-credit_smt",
+                "name": "statement",
+                "prose": "September 19, 2016 -- Version 0.1 of this document is released\n\nApril 11, 2017 -- version 0.9 of this document is released"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#13-history-and-credit",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._14-context",
+            "class": "section",
+            "title": "1.4 Context",
+            "parts": [
+              {
+                "id": "in-toto-spec._14-context_smt",
+                "name": "statement",
+                "prose": "A software supply chain is the series of steps performed when writing, testing,\npackaging, and distributing software. In a typical software supply chain, these\nmultiple steps that transform (e.g., compiling) or verify the state (e.g.,\nlinting) of the project are \"chained\" together in order to drive it to a final\nproduct."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#14-context",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._15-goals",
+            "class": "section",
+            "title": "1.5 Goals",
+            "parts": [
+              {
+                "id": "in-toto-spec._15-goals_smt",
+                "name": "statement",
+                "prose": "in-toto aims to provide integrity, authentication and auditability to the\nsupply chain as a whole. This means that all the steps within the supply chain\nare clearly laid out, that the parties involved in carrying out a step are\nexplicitly stated, and that each step carried out meets the requirements\nspecified by the actor responsible for this software product."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#15-goals",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._151-goals-for-implementation",
+            "class": "section",
+            "title": "1.5.1 Goals for implementation",
+            "parts": [
+              {
+                "id": "in-toto-spec._151-goals-for-implementation_smt",
+                "name": "statement",
+                "prose": "* The client side of the framework must be straightforward to implement in any\n  programming language and for any platform with the requisite cryptographic\nsupport (as described in sections 4.1 and 4.2).\n* The framework should be easy to integrate with existing installers, build\n  systems, testing frameworks, version control systems, and software update\nsystems.\n* The framework should be easily customizable for use with any cryptographic\n  library.\n* The process by which functionaries gather metadata about the steps carried\n  out must be simple and nonintrusive. This should also be true for the process\nby which project owners define the supply chain."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#151-goals-for-implementation",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._152-defender-goals-and-non-goals",
+            "class": "section",
+            "title": "1.5.2 Defender goals and non-goals",
+            "parts": [
+              {
+                "id": "in-toto-spec._152-defender-goals-and-non-goals_smt",
+                "name": "statement",
+                "prose": "In the context of in-toto, a defender is the client (i.e., the person who will\ninstall the software product). We assume the actors performing steps in the\nsupply chain (functionaries) and the actors in charge of a software product\n(project owners) are not acting maliciously. That said, we make it possible to\nassociate a malicious actor with their actions when they are detected. With this\nin mind, we describe the following goals for a defender.\n\n**Goals**:\n\nThe user's goal is to install a target software product that has gone through\nall the steps of the supply chain and is identified as legitimate. This means\nthat no step was changed, removed, or added into the software development\nprocess that the project owner intended. To verify legitimacy, the user also\nwants to make sure that the software installed came from the designated project\nowner.\n\n\n**Non-goals**:\n\nWe are not trying to protect against a functionary (or actor in the supply\nchain)  who unwittingly introduces a vulnerability while following all steps of\nthe supply chain as designed. We are trying to prevent such functionaries from\nperforming operations other than the ones intended for a supply chain. For\nexample, if two people are in charge of running the packaging scripts, in-toto\ncan verify that this is the case by verifying in-toto metadata regarding this\noperation.  We assume that there will not be two colluding (or deceived)\ndevelopers who jointly introduce a vulnerability.\n\nFurther, in-toto's artifact integrity guarantee is based on bit-for-bit\nequivalence of artifact contents. in-toto does not record or verify any\naccompanying artifact metadata such as file permissions and timestamps.\nVerifying the integrity of such metadata and attributes is out of scope for\nin-toto.\n\nWe also assume the project owner laid out the supply chain (using a supply\nchain layout as described in section 4.3) so that testing, code review, and\nverification into the software supply chain gives meaningful security and\nquality guarantees. While we provide auditability properties so third parties\ncan study and assess the steps of the supply chain to ensure that defenders\nfollow best practices regarding software quality, we do not enforce any\nspecific set of rules. For example, it is possible to configure the supply\nchain layout so that no code review is performed and a package is built on an\nuntrusted server --- which is an incredibly insecure configuration.  While this\nmay be visible to users installing the software, in-toto's role is not to judge\nor block layouts  that are insecure. However, tools that integrate into in-toto\nmay independently block or make judgments about the security of a specific\nlayout.\n\nin-toto has been designed to verify the integrity of the software supply chain\nas a whole. However,\n[certain scenarios](https://github.com/in-toto/docs/security/advisories/GHSA-p86f-xmg6-9q4x)\nmay necessitate partial verification of a supply chain as it is executed.\nAdopters may deploy custom verification workflows or create layouts that are a\nsubset of the full layout to enable partial verification of the supply chain\nprior to performing some step. The specifics of these deployments, however, are\nconsidered out of scope for the in-toto specification. Note that such scenarios\nmay also be addressed with sufficient separation between components generating\nin-toto metadata and those executing a supply chain step. For example, in-toto's\nreference implementation provides the in-toto-record tool that can be used for\nsuch separation.\n\nFinally, in-toto inherently does not protect against attackers replaying older,\nas-yet unexpired layouts. To ensure the right layouts are used during the\nverification workflow, we recommend using a system like\n[The Update Framework (TUF)](https://theupdateframework.io/) to securely\nbootstrap the supply chain. We have elaborated how TUF and in-toto can be used\ntogether as [in-toto Enhancements](#16-in-toto-enhancements-ites) 2 and 3."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#152-defender-goals-and-non-goals",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._153-assumptions",
+            "class": "section",
+            "title": "1.5.3 Assumptions",
+            "parts": [
+              {
+                "id": "in-toto-spec._153-assumptions_smt",
+                "name": "statement",
+                "prose": "The client side tools should perform key-management on behalf of the user. Apart\nfrom the layout key, the client is never required to retrieve and provide keys\nfor verification. We have elaborated the use of complementary frameworks such as\nThe Update Framework (TUF) to securely distribute a layout and its keys. This is\ndetailed below in the section about\n[in-toto Enhancements](#16-in-toto-enhancements-ites).\n\nFor cases where trust delegation is meaningful, a functionary should be able to\ndelegate full or limited trust to other functionaries to perform steps on their\nbehalf.\n\nFinally, we recommend separating the mechanisms responsible for in-toto metadata\ngeneration from those executing the steps themselves."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#153-assumptions",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._154-system-properties",
+            "class": "section",
+            "title": "1.5.4 System properties",
+            "parts": [
+              {
+                "id": "in-toto-spec._154-system-properties_smt",
+                "name": "statement",
+                "prose": "To achieve the goals stated above, we present a system with the following\nproperties:\n\n* **Final product authentication and integrity**: the product received by the\n  client was created by the intended functionary. This ensures the final product\n  matches bit-by-bit the contents of the final product reported by the last step\n  in the supply chain.\n* **Process compliance and auditability**: the product received by the client\n  followed the layout specified by the project owner. All steps described have\n  their materials and products correctly linked together, and, if audited by a\n  third party, they can verify that all steps were performed as described.\n  For example, within the in-toto metadata, it is possible to see the unit test\n  server’s signed statement that the software passed all of its unit tests, or\n  check git commit signatures to validate that a certain code review policy was\n  used.\n* **Traceability and attestation**: the conditions under which each step within\n  the supply chain was performed can be identified, as well as the materials\n  used and the resulting products.\n* **Step authentication**: the actor who carries out different steps within the\n  supply chain provides evidence of the step using an unforgeable identifier.\n  This means if Alice tagged a release, the evidence provided could only be\n  produced by Alice.\n* **Task and privilege separation**: the different steps within the supply\n  chain can be assigned to different functionaries. This means, if Alice is the\n  only functionary allowed to tag a release, releases tagged by Bob will not be\n  trusted if present in the supply chain.\n\nIn addition, the framework must provide an interface to interact with client\nsystems that further verify the integrity of each step."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#154-system-properties",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._16-in-toto-enhancements-ites",
+            "class": "section",
+            "title": "1.6 in-toto Enhancements (ITEs)",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              }
+            ],
+            "parts": [
+              {
+                "id": "in-toto-spec._16-in-toto-enhancements-ites_smt",
+                "name": "statement",
+                "prose": "Enhancements to the in-toto specification can be submitted as\n[ITEs](https://github.com/in-toto/ITE).\n[ITE-1](https://github.com/in-toto/ITE/blob/master/ITE/1/README.adoc) describes\nthis process in greater detail. After an ITE is accepted, the changes it\ndescribes MAY be integrated into this document. Each version of the\nspecification indicates the ITEs it adheres to.\n\nThis version of the specification adheres to:\n* [ITE-4](https://github.com/in-toto/ITE/blob/master/ITE/4/README.adoc)\n* [ITE-5](https://github.com/in-toto/ITE/blob/master/ITE/5/README.adoc)\n\nITE-4 adds support to in-toto for artifacts that are not typical files. The ITE\ndetails how such abstract artifacts can be incorporated into in-toto metadata.\n\nITE-5 detaches the signature envelope definition from the in-toto specification.\nThis makes in-toto agnostic to the signature wrapper used, though ITE-5\nrecommends the use of [DSSE](https://github.com/secure-systems-lab/dsse).\n\nFinally, this version of the specification is aware of and recommends the use of\nsemantics described in the following ITEs:\n* [ITE-2](https://github.com/in-toto/ITE/blob/master/ITE/2/README.adoc)\n* [ITE-3](https://github.com/in-toto/ITE/blob/master/ITE/3/README.adoc)\n\nITE-2 and ITE-3 describe semantics for bootstrapping trust for in-toto layouts\nand their public keys. The same mechanisms are used to associate link metadata\nfiles with each artifact being verified."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#16-in-toto-enhancements-ites",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._17-terminology",
+            "class": "section",
+            "title": "1.7 Terminology",
+            "parts": [
+              {
+                "id": "in-toto-spec._17-terminology_smt",
+                "name": "statement",
+                "prose": "* **Software supply chain (or SSC)**: the series of actions performed to create\n  a software product. These steps usually begin with users committing to a\n  version control system and end with the software product's installation on a\n  client's system.\n* **Supply chain layout (or simply layout, or layout metadata)**: a signed file\n  that dictates the series of steps that need to be carried out in the SSC to\n  create a final product. The layout includes ordered steps, requirements for\n  such steps, and the list of actors (or functionaries) in charge of carrying\n  out every step. The steps within the supply chain are laid out by a project\n  owner.\n* **Sublayout**: A supply chain layout that describes steps as part of another\n  supply chain layout.\n* **Project owner**: the authoritative figure within a project. The project\n  owner will dictate which steps are to be carried out in the supply chain, and\n  who is authorized to carry out each step  (i.e., define the layout).\n* **Functionary**:  an individual or automated script that will perform an\n  action within the supply chain. For example, the actor in charge of compiling\n  a project's source code is a functionary.\n* **Supply chain step**: a single action in the software supply chain, which is\n  performed by a functionary.\n* **Link**: metadata information gathered while performing a supply chain step\n  or inspection, signed by the functionary that performed the step or the\n  client that performed the inspection. This metadata includes information such\n  as materials, products and byproducts.\n* **Materials**: the elements used (e.g., files) to perform a step in the\n  supply chain. Files generated by one step (e.g., .o files) can be materials\n  for a step further down the chain (e.g., linking).\n* **Product**: the result of carrying out a step. Products are usually\n  persistent (e.g,. files), and are often meant to be used as materials on\n  subsequent steps. Products are recorded as part of link metadata.\n* **Artifact**: a material or a product, as described above.\n* **Byproducts**: indirect results of carrying out a step, often used to verify\n  that a step was performed correctly. A byproduct is information that will not\n  be used as a material in a subsequent step, but may provide insight about the\n  process. For example, the stdout, stderr and return values are common\n  byproducts that can be inspected to verify the correctness of a step.\n  Byproducts are recorded as part of link metadata.\n* **Final product**: the bundle containing all the files required for the\n  software's installation on the client's system. This includes link metadata,\n  layout metadata, target files, and any additional metadata required for the\n  product's verification (e.g., a digital signature over the installation\n  files).\n* **Client inspection step**: a step carried out on the client's machine to\n  verify information contained in the final product. Client inspection steps\n  also produce Link metadata that can be used by sublayouts and other inspection\n  steps.\n* **Verification**: the process by which data and metadata included in the\n  final product is used to ensure its correctness. Verification is performed by\n  the client by checking the supply chain layout and links for correctness, as\n  well as by performing the inspection steps.\n* **Target files**: Any file that is not part of in-toto metadata (i.e., not a\n  layout or a link file).  In the case of an installer, these files will often\n  be unpacked from within the final product and made ready for use on the user’s\n  system."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#17-terminology",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._2-system-overview",
+            "class": "section",
+            "title": "2 System overview",
+            "parts": [
+              {
+                "id": "in-toto-spec._2-system-overview_smt",
+                "name": "statement",
+                "prose": "The main goal of in-toto is to provide authentication, integrity and\nauditability guarantees for the supply chain that created a final product that\na client will install.\n\nTo avoid ambiguity, we will refer to any files in the final product that\nin-toto does not use to verify supply chain integrity as \"target files\". Target\nfiles are opaque to the framework.  Whether target files are packages\ncontaining multiple files, single text files, or executable binaries is\nirrelevant to in-toto.\n\nThe portion of the in-toto layout describing target files is the information\nnecessary to indicate which functionaries are trusted to modify or create such\na file. Additional metadata, besides layout and link metadata, can be provided\nalong with target files to verify other properties of the supply chain (e.g.,\nwas a code review policy applied?) when inspecting the final product.\n\nThe following are the high-level steps for using the framework, as seen from\nthe viewpoint of an operating system’s package manager. This is an error-free\ncase:\n\n1. The project owner creates a layout. This describes the steps that every\n   functionary must perform, as well as the specific inspection steps that must\nbe performed on the client's machine.\n2. Each functionary performs their usual tasks within the supply chain\n   (e.g., the functionary in charge of compilation compiles the binary), and\nrecords link metadata about that action. After all steps are performed by\nfunctionaries, the metadata and target files are aggregated into a final\nproduct.\n3. The client obtains the final product, and verifies that all steps were\n   performed correctly. This is done by checking that all materials used were\nproducts of the intended steps, that each step was performed by the authorized\nfunctionary, and that the layout was created by the right project owner. If\nadditional verification is required on the accompanying metadata (e.g., to\nverify VCS-specific metadata), the client will then perform additional\ninspection steps. If verification is successful, installation is carried out as\nusual."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#2-system-overview",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._21-involved-parties-and-their-roles",
+            "class": "section",
+            "title": "2.1 Involved parties and their roles",
+            "parts": [
+              {
+                "id": "in-toto-spec._21-involved-parties-and-their-roles_smt",
+                "name": "statement",
+                "prose": "In the context of in-toto, a role is a set of duties and actions that an actor\nmust perform.\n\nIn the description of the roles that follows, it is important to remember that\nthe framework has been designed to allow a large amount of flexibility for many\ndifferent use cases. Given that every project uses a very specific set of tools\nand practices, this is a necessary requirement for in-toto.\n\nThere are three roles in the framework:\n\n* **Project owner**: defines the layout of a software supply chain\n* **Functionary**: performs a step in the supply chain and provides a piece of\n  link metadata as a record that such a step was carried out.\n* **Client**: Performs verification on the final product by checking the\n  provided layout and link metadata.\n\nIn addition, there are third-party equivalents of the above roles, which are\nmanaged by the sublayout mechanism, described in section 2.1.3. We will\nelaborate on these roles in depth now."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#21-involved-parties-and-their-roles",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._211-project-owner",
+            "class": "section",
+            "title": "2.1.1 Project owner",
+            "parts": [
+              {
+                "id": "in-toto-spec._211-project-owner_smt",
+                "name": "statement",
+                "prose": "As previously stated, the project owner sets the required steps to be performed\nin the supply chain. For each step, its requirements, and the specific public\nkeys that can sign for evidence of the step are included to ensure compliance\nand accountability. In addition, the layout file will contain the definition of\ninspection steps to be carried out when verifying the final product."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#211-project-owner",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._212-functionaries",
+            "class": "section",
+            "title": "2.1.2 Functionaries",
+            "parts": [
+              {
+                "id": "in-toto-spec._212-functionaries_smt",
+                "name": "statement",
+                "prose": "Functionaries are intended to carry out steps within the supply chain, and to\nprovide evidence of this by means of link metadata.\n\nA functionary is uniquely identified by the public key that they will use\nto sign a piece of link metadata as evidence that a step within the supply\nchain was performed.\n\nA functionary can allow a third-party define a step or series of steps of the\nsupply chain a sublayout. In this case, a subset of the steps to be performed\nare defined by such a functionary, who adopts the role of a project owner for\nthis sublayout."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#212-functionaries",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._213-clients",
+            "class": "section",
+            "title": "2.1.3 Clients",
+            "parts": [
+              {
+                "id": "in-toto-spec._213-clients_smt",
+                "name": "statement",
+                "prose": "Clients are users or automated tools who want to use the product.\n\nThe client will perform verification on the final product. This includes\nverifying the layout metadata, and that the link metadata provided matches the\nspecified layout described in the metadata, and performing inspection steps to\nensure that any additional metadata and target files meet the criteria\nspecified by the layout for this inspection step.\n\nA client will likely not interact with the in-toto framework directly, as it\nshould be integrated into system installation tools, or package managers."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#213-clients",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._214-third-party-sublayouts",
+            "class": "section",
+            "title": "2.1.4 Third-party sublayouts",
+            "parts": [
+              {
+                "id": "in-toto-spec._214-third-party-sublayouts_smt",
+                "name": "statement",
+                "prose": "Sublayouts allow a functionary to further define steps within the supply chain.\nWhen a functionary defines a sublayout, instead of carrying out the next step,\nthey will define the series of steps required as if they were a project owner\nfor the steps in this sublayout. This is helpful if the project owner does not\nknow the specifics of a step, but trusts a functionary to specify them later.\n\nSublayouts can also be used for third-party sections of the supply chain. For\nexample, a package maintainer for a Linux distribution will likely trust all\nthe steps in the version control system as a sublayout defined by upstream\ndevelopers of each package."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#214-third-party-sublayouts",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._22-in-toto-components",
+            "class": "section",
+            "title": "2.2 in-toto components",
+            "parts": [
+              {
+                "id": "in-toto-spec._22-in-toto-components_smt",
+                "name": "statement",
+                "prose": "A in-toto implementation contains three main components:\n\n* A tool to generate and design supply chain layouts. This tool will be used by\n  the project owner to generate a desired supply chain layout file. There are\n  many tools in the reference implementation to aid project owners in creating\n  and signing layouts.\n* A tool that functionaries can use to create link metadata about a step. For\n  example, in the reference implementation, this feature is provided by the\n  \"in-toto-run\" and \"in-toto-record\" tools.\n* A tool to be used by the client to perform verification on the final product.\n  This tool uses all of the link and layout metadata generated by the previous\n  tools. It also performs the inspection steps, as directed by the layout. This\n  tool is often included in a package manager or system installer. In the case\n  of the reference implementation, the tool performing this operation is\n  \"in-toto-verify\"."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#22-in-toto-components",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._23-system-workflow-example",
+            "class": "section",
+            "title": "2.3 System workflow example",
+            "parts": [
+              {
+                "id": "in-toto-spec._23-system-workflow-example_smt",
+                "name": "statement",
+                "prose": "To exemplify how these roles interact, we will describe a simple scenario. We\nprovide more specific scenarios in section 5.3, after we have presented a more\nthorough description of the framework.\n\nConsider a project owner, Alice, and her two functionaries, Diana and Bob.\nAlice wants Diana to write a Python script (foo.py).  Then, Alice wants Bob to\npackage the script into a tarball (foo.tar.gz). This tarball will be sent to\nthe client, Carl, as part of the final product.  Carl’s target file is\nfoo.tar.gz.\n\nWhen providing the tarball to Carl, Alice will create a layout file that Carl\nwill use to make sure of the following:\n\n* That the script was written by Diana\n* That the packaging was done by Bob\n* That the script contained in the tarball matches the one that Diana wrote, so\n  if Bob is malicious or if the packaging program has an error, Carl will\ndetect it.\n\nIn order to do this, Carl will require four files in the final product: first,\nAlice’s layout, describing the requirements listed above.  Then, a piece of\nlink metadata that corresponds to Diana’s action of writing a script, and a\npiece of link metadata for Bob’s step of packaging the script.  Finally, the\ntarget file (foo.tar.gz) must also be contained in the final product.\n\nWhen Carl verifies the final product, his installer will perform the following\nchecks:\n\n1. The layout file exists and is signed with a trusted key (in this case,\n   Alice's).\n1. Every step in the layout has one or more corresponding link metadata files\n   signed by the intended functionaries, as described in the layout (in this\ncase, the link metadata provided by Bob and Diana).\n1. All the materials and products listed in the link metadata match, as\n   specified by the layout. This will be used to prevent packages from being\naltered without a record (missing link metadata), or tampered with while in\ntransit. In this case, the products reported by Diana should match the\nmaterials reported by Bob and so on.\n1. Finally, as is specified in the layout metadata, inspection steps are run on\n   the client side. In this case, the tarball will be inspected to verify that\nthe extracted foo.py matches the one that was written by Diana.\n\nIf all of these verifications pass, then installation continues as usual.\n\n![figure 1](https://raw.githubusercontent.com/in-toto/image-resources/master/diagrams/png/in-toto-metadata.png)\n    <sup>Figure 1: The supply chain pieces for this example</sup>"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#23-system-workflow-example",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._3-the-final-product",
+            "class": "section",
+            "title": "3 The final product",
+            "parts": [
+              {
+                "id": "in-toto-spec._3-the-final-product_smt",
+                "name": "statement",
+                "prose": "The final product is the bundle of link metadata, layout metadata and target\nfiles that will be used by the client's system. Additional, project-specific\nmetadata can be also bundled in the final product for verification during\ninspection steps.\n\nAn installer or package manager uses the framework to inspect the final product\nand verify its contents. Each project will have specific requirements to\nverify. For example, a project may want to impose a review policy on the VCS.\nThus, it requires in-toto to validate additional accompanying link and layout\nmetadata to verify the review policy was followed."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#3-the-final-product",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._31-contents",
+            "class": "section",
+            "title": "3.1 Contents",
+            "parts": [
+              {
+                "id": "in-toto-spec._31-contents_smt",
+                "name": "statement",
+                "prose": "The final product must contain at least these three files:\n\n* The supply chain layout\n* A link metadata file\n* A target file\n\nMore complex and robust supply chain layouts will contain more pieces of link\nmetadata, as well as additional sublayout files. Additional metadata (e.g., a\nsigned git commit log) can also be provided to be used during inspection\nphases."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#31-contents",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._311-supply-chain-layout",
+            "class": "section",
+            "title": "3.1.1 Supply chain Layout",
+            "parts": [
+              {
+                "id": "in-toto-spec._311-supply-chain-layout_smt",
+                "name": "statement",
+                "prose": "The supply chain layout specifies each of the different steps and its\nrequirements, as well as the public keys used by functionaries to sign the link\nmetadata for  steps within the chain.\n\nThe layout will also specify how each piece of link metadata will be verified,\nand how the chain steps are interconnected via their materials and products."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#311-supply-chain-layout",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._312-link-metadata",
+            "class": "section",
+            "title": "3.1.2 Link metadata",
+            "parts": [
+              {
+                "id": "in-toto-spec._312-link-metadata_smt",
+                "name": "statement",
+                "prose": "Link metadata is a statement that a step was carried out. Each piece of link\nmetadata will be used by the framework to ensure that the contents of materials\nand products have not been altered in an unauthorized manner (e.g., while in\ntransit), and, that any alterations have been done only by an intended\nfunctionary.\n\nA step may be performed a single time but it may be a part of multiple supply\nchains. in-toto supports such scenarios by not directly associating link\nmetadata with a specific layout. Multiple layouts, therefore, can use the same\nlink metadata during their respective verifications."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#312-link-metadata",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._313-target-files",
+            "class": "section",
+            "title": "3.1.3 Target files",
+            "parts": [
+              {
+                "id": "in-toto-spec._313-target-files_smt",
+                "name": "statement",
+                "prose": "Target files are the files clients will install and use in their systems. For\nexample, a target file could be an installation disk image, which will be\nbundled with link metadata for each step performed to create the target file."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#313-target-files",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._314-additional-metadata-files",
+            "class": "section",
+            "title": "3.1.4 Additional metadata files",
+            "parts": [
+              {
+                "id": "in-toto-spec._314-additional-metadata-files_smt",
+                "name": "statement",
+                "prose": "Additional metadata files can be shipped within the final product for\nverification. In this case, inspection steps that utilize this metadata can be\ndeclared to determine if this metadata is correct. These metadata files will be\ntreated as regular target files by the framework."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#314-additional-metadata-files",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._4-document-formats",
+            "class": "section",
+            "title": "4 Document formats",
+            "parts": [
+              {
+                "id": "in-toto-spec._4-document-formats_smt",
+                "name": "statement",
+                "prose": "In order to achieve the properties described in Section 1, link and layout\nmetadata must contain information that correctly depicts which operations are\nintended, and that presents specifics of each operation within the supply\nchain. In the following section, we describe which information is gathered and\nhow it is laid out within link and layout metadata."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#4-document-formats",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._41-metaformat",
+            "class": "section",
+            "title": "4.1 Metaformat",
+            "parts": [
+              {
+                "id": "in-toto-spec._41-metaformat_smt",
+                "name": "statement",
+                "prose": "We use JSON to provide descriptive examples of in-toto metadata. Additionally,\nwe use \"canonical JSON,\" as described in\n[http://wiki.laptop.org/go/Canonical\\_JSON](http://wiki.laptop.org/go/Canonical_JSON),\nwhen calculating digests of metadata objects. However, in-toto implementations\nare not required to use this flavor of CJSON.\n\nIndeed, with the acceptance and adoption of ITE-5, in-toto is agnostic to the\nsignature envelope used for metadata. As such, the specification does not\ndescribe the previously used signature envelope. However, several examples still\nmake use of this signature envelope and its specification can be found in the\nappendix of ITE-5 for reference."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#41-metaformat",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._42-general-principles",
+            "class": "section",
+            "title": "4.2 General principles",
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#42-general-principles",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._421-key-formats",
+            "class": "section",
+            "title": "4.2.1 Key formats",
+            "parts": [
+              {
+                "id": "in-toto-spec._421-key-formats_smt",
+                "name": "statement",
+                "prose": "The current reference implementation of in-toto defines three signing methods,\nalthough in-toto is not restricted to any particular key signing method, key\ntype, or cryptographic library:\n\n* \"RSASSA-PSS\": RSA Probabilistic signature scheme with [appendix](http://tools.ietf.org/html/rfc3447#page-29).\nThe underlying hash function is SHA256.\n* \"ed25519\": Elliptic curve digital signature algorithm based on\n    [Twisted Edwards curves](http://ed25519.cr.yp.to/).\n* \"ecdsa\": [Elliptic curve digital signature algorithm](https://tools.ietf.org/html/rfc6979)\n\nAll keys have the format:\n\n```json\n{\n  \"keytype\" : \"<KEYTYPE>\",\n  \"scheme\" : \"<SCHEME>\",\n  \"keyval\" : \"<KEYVAL>\"\n}\n```\n\nKEYTYPE is a string denoting a public key signature system. SCHEME is a string\ndenoting a corresponding signature scheme. KEYVAL is a dictionary containing the\npublic portion of the key. The following table summarizes the expected entries\nfor some signing algorithms supported by the reference implementation. It is not\nan exhaustive list of signing mechanisms supported by in-toto implementations as\nthe in-toto specification does not mandate the use of one or more mechanisms.\nImplementations may communicate separately the mechanisms they support and the\ncorresponding values for KEYTYPE and SCHEME.\n\n| Method | KEYTYPE | SCHEME| Public Key Format | Notes |\n|--------|---------|-------|--------|-------|\n| RSASSA-PSS | rsa | rsassa-pss-sha256 | PEM formatted string | RSA keys must be at least 2048 bits |\n| ED25519 | ed25519 | ed25519 | 512 bit Hexadecimal ASCII string | |\n| ECDSA | ecdsa | ecdsa-sha2-nistp256 | PEM formatted string | |\n\nNote: This key format is for representation of keys in in-toto metadata only.\n\nLink and Layout metadata does not include the private portion of the key\nobject:\n\n```json\n{ \"keytype\" : \"rsa\",\n  \"scheme\" : \"rsassa-pss-sha256\",\n  \"keyval\" : { \"public\" : \"<PUBLIC>\" }\n}\n```\n\nThe KEYID of a key is the hexadecimal encoding of the SHA-256 hash of the\ncanonical JSON form of the public key."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#421-key-formats",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._422-date-format",
+            "class": "section",
+            "title": "4.2.2 Date format",
+            "parts": [
+              {
+                "id": "in-toto-spec._422-date-format_smt",
+                "name": "statement",
+                "prose": "Date-time data follows the ISO 8601 standard.  The expected format of the\ncombined date and time string is \"YYYY-MM-DDTHH:MM:SSZ\".  Time is always in\nUTC, and the \"Z\" time zone designator is attached to indicate a zero UTC\noffset.  An example date-time string is \"1985-10-21T01:21:00Z\"."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#422-date-format",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._423-hash-object-format",
+            "class": "section",
+            "title": "4.2.3 Hash object format",
+            "parts": [
+              {
+                "id": "in-toto-spec._423-hash-object-format_smt",
+                "name": "statement",
+                "prose": "Hashes within in-toto are represented using a hash object. A hash object is a\ndictionary that specifies one or more hashes, including the cryptographic hash\nfunction. For example: `{ \"sha256\": HASH, ... }`, where HASH is the sha256 hash\nencoded in hexadecimal notation."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#423-hash-object-format",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._43-file-formats-layout",
+            "class": "section",
+            "title": "4.3 File formats: layout",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST NOT"
+              }
+            ],
+            "parts": [
+              {
+                "id": "in-toto-spec._43-file-formats-layout_smt",
+                "name": "statement",
+                "prose": "The layout file will be signed by a trusted key (e.g., one that was distributed\nbeforehand) and will indicate which keys are authorized for signing the link\nmetadata, as well as the required steps to perform in this supply chain.\n\nThe format of the layout file is as follows:\n\n```json\n{ \"_type\" : \"layout\",\n  \"expires\" : \"<EXPIRES>\",\n  \"readme\": \"<README>\",\n  \"keys\" : {\n     \"<KEYID>\" : \"<PUBKEY_OBJECT>\"\n  },\n  \"steps\" : [\n    \"<STEP>\",\n    \"...\"\n  ],\n  \"inspect\" : [\n    \"<INSPECTION>\",\n    \"...\"\n  ]\n}\n```\n\nEXPIRES determines when layout metadata should be considered expired and no\nlonger trusted by clients. Clients MUST NOT trust an expired file. Note that\nEXPIRES indicates the time _after_ which the metadata is considered to be\nexpired.\n\nAn optional README text can be added in the `\"readme\"` field. This is used to\nprovide a human-readable description of this supply chain.\n\nThe `\"keys\"` list contains a list of all the public keys used in the steps\nsection, as they are described in 4.2.1.\n\nThe `\"steps\"` section contains a list of restrictions for each step within the\nsupply chain. It is also possible to further define steps by means of\nsublayouts, so that they can further specify requirements to a section of the\nsupply chain (section 4.4.1).  We will describe the contents of the steps list\nin section 4.3.1.\n\nThe `\"inspect\"` section contains a list of checks that are to be executed by\nthe client during verification. We will elaborate on the specifics of this\nprocess in section 4.3.2."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#43-file-formats-layout",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._431-steps",
+            "class": "section",
+            "title": "4.3.1 Steps",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              }
+            ],
+            "parts": [
+              {
+                "id": "in-toto-spec._431-steps_smt",
+                "name": "statement",
+                "prose": "Steps performed by a functionary in the supply chain are declared as follows:\n\n```json\n{ \"_type\": \"step\",\n  \"name\": \"<NAME>\",\n  \"threshold\": \"<THRESHOLD>\",\n  \"expected_materials\": [\n     [ \"<ARTIFACT_RULE>\" ],\n     \"...\"\n  ],\n  \"expected_products\": [\n     [ \"<ARTIFACT_RULE>\" ],\n     \"...\"\n  ],\n  \"pubkeys\": [\n     \"<KEYID>\",\n     \"...\"\n  ],\n  \"expected_command\": \"<COMMAND>\"\n}\n```\n\nThe NAME string will be used to identify this step within the supply chain.\nNAME values are unique and so they MUST not repeat in different step\ndescriptions.\n\nTHRESHOLD must contain an integer value indicating how many pieces of link\nmetadata must be provided to verify this step. This field is intended to be used\nfor steps that require a higher degree of trust, so multiple functionaries must\nperform the operation and report the same results. If only one functionary is\nexpected to perform the step, then THRESHOLD must be set to 1.\n\nThe `\"expected_materials\"` and `\"expected_products\"` fields contain a list of\nARTIFACT_RULES, as they are described in section 4.3.3. These rules are used\nto ensure that no materials or products were altered between steps.\n\nThe `\"pubkeys\"` field will contain a list of KEYIDs (as described in section\n4.2.1) of the keys that can sign the link metadata that corresponds to this\nstep.\n\nFinally, the `\"expected_command\"` field contains a list of strings, COMMAND,\ndescribing the suggested command to run. It is important to mention that, in a\ncase where a functionary’s key is compromised, this field can easily be forged\n(e.g., by changing the PATH environment variable in a host) and thus it should\nnot be trusted for security checks. In addition, commands may be executed with\ndifferent flags at the behest of the functionary's personal preference (e.g., a\ndeveloper may run a command with --color=full or not). Because of this, during\nverification, clients should only show a warning if the expected command field\ndoes not match its counterpart in the link metadata. This warning may help\nauditors check whether something was out of the norm, but will not make\nverification fail, as these changes are not necessarily a problem.\n\nIt is also possible to divide a subchain by having a third-party project owner\ndefine a layout for a section of the supply chain. This can be done by means of\nsublayouts (as described in section 4.5)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#431-steps",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._432-inspections",
+            "class": "section",
+            "title": "4.3.2 Inspections",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST NOT"
+              }
+            ],
+            "parts": [
+              {
+                "id": "in-toto-spec._432-inspections_smt",
+                "name": "statement",
+                "prose": "In contrast to steps, inspect indicate operations that need to be performed\non the final product at the time of verification.  One example of an inspection\nis the unpacking a tar archive to inspect its contents. When indicating\ninspect, a list of ARTIFACT_RULES can be defined to ensure the integrity of the\nfinal product. These are described in section 4.3.3.\n\nAn inspection contains the following fields.\n\n```json\n{ \"_type\": \"inspection\",\n  \"name\": \"<NAME>\",\n  \"expected_materials\": [\n     [ \"<ARTIFACT_RULE>\" ],\n     \"...\"\n  ],\n  \"expected_products\": [\n     [ \"<ARTIFACT_RULE>\" ],\n     \"...\"\n  ],\n  \"run\": \"<COMMAND>\"\n}\n```\n\nSimilar to steps, the NAME string will be used to identify this inspection\nwithin the supply chain. NAME values are unique and so they MUST NOT repeat in\neither steps or inspect.\n\nThe `\"expected_materials\"` and `\"expected_products\"` products fields behave in\nthe same way as they do for the steps as defined in section 4.3.1.\n\nFinally, the `\"run\"` field contains the command to run. This field will be used\nto spawn a new process in the verification system to create a new piece of link\nmetadata that correspond to the inspection steps. After running the indicated\ncommand, the materials and products fields will be verified using the artifact\nrules for materials and products."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#432-inspections",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._4321-inspection-interface",
+            "class": "section",
+            "title": "4.3.2.1 Inspection interface",
+            "parts": [
+              {
+                "id": "in-toto-spec._4321-inspection-interface_smt",
+                "name": "statement",
+                "prose": "Executables used during an inspection need to communicate the result of running\nthe command with in-toto. To do so, in-toto provides a simple inspection\ninterface using the executable's return value:\n\n* If the return value is 0, then the inspection was successful. All the\n  artifacts and the rest of the information is recorded using the in-toto-run\n  tool, in the same fashion as used to collect steps.\n* If the result is not 0, then the inspection was not successful and validation\n  should halt."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#4321-inspection-interface",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._433-artifact-rules",
+            "class": "section",
+            "title": "4.3.3 Artifact Rules",
+            "parts": [
+              {
+                "id": "in-toto-spec._433-artifact-rules_smt",
+                "name": "statement",
+                "prose": "Artifact rules are used to connect steps together through their materials or\nproducts. When connecting steps together, in-toto allows the project owner to\nenforce the existence of certain artifacts within a step (e.g., a \"README.md\"\nfile can only be created in the \"create-documentation\" step) and authorize\noperations on artifacts (e.g., the \"compile\" step can use the materials from the\n\"checkout-vcs\" step). The artifact rule format is as follows:\n\n```bash\n    {MATCH <pattern> [IN <source-path-prefix>] WITH (MATERIALS|PRODUCTS) [IN <destination-path-prefix>] FROM <step> ||\n    CREATE <pattern> ||\n    DELETE <pattern> ||\n    MODIFY <pattern> ||\n    ALLOW <pattern> ||\n    REQUIRE <artifact-name> ||\n    DISALLOW <pattern>}\n```\n\nThe `\"pattern\"` value is a path-pattern that will be matched against artifact\nnames reported in the link metadata. It uses the Unix shell pattern matching\nconventions (see: [glob](https://man7.org/linux/man-pages/man7/glob.7.html)) to\nmatch one or more artifacts with the use of wildcards such as `*` and `?`.\nDespite using glob, pattern matching does not rely on artifacts in link metadata\nto be file paths, and can be applied against abstract artifacts as described in\nITE-4. The following rules can be specified for a step or inspection:\n\n* **MATCH** indicates that the artifacts filtered in using\n`\"source-path-prefix/pattern\"` must be matched to a `\"MATERIAL\"` or `\"PRODUCT\"`\nfrom a destination step with the `\"destination-path-prefix/pattern\"` filter. For\nexample, `\"MATCH foo WITH PRODUCTS FROM compilation\"` indicates that the file\n`\"foo\"`, a product of the step `\"compilation\"`, must correspond to either a\nmaterial or a product in this step (depending on where this artifact rule was\nlisted).  More complex uses of the MATCH rule are presented in the examples of\nsection 5.3. The `\"IN <prefix>\"` clauses are optional, and they are used to\nmatch products and materials whose name differs from the one presented in the\ndestination step. This is the case for steps that relocate files as part of\ntheir tasks. For example\n`\"MATCH foo IN lib WITH PRODUCT IN build/lib FROM compilation\"` will ensure that\nthe file `\"lib/foo\"` matches `\"build/lib/foo\"` from the compilation step.\n* **ALLOW**: indicates that artifacts matched by the pattern are allowed as\n  materials or products of this step.\n* **DISALLOW**: indicates that artifacts matched by the pattern are not allowed\n  as materials or products of this step.\n* **REQUIRE**: indicates that the specified artifact must appear as a material\n  or product of this step.\n* **CREATE**: indicates that products matched by the pattern must not appear as\n  materials of this step.\n* **DELETE**: indicates that materials matched by the pattern must not appear\n  as products of this step.\n* **MODIFY**: indicates that products matched by this pattern must appear as\n  materials of this step, and their hashes must not be the same."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#433-artifact-rules",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._4331-rule-processing",
+            "class": "section",
+            "title": "4.3.3.1 Rule processing",
+            "parts": [
+              {
+                "id": "in-toto-spec._4331-rule-processing_smt",
+                "name": "statement",
+                "prose": "Artifact rules reside in the `\"expected_products\"` and `\"expected_materials\"`\nfields of a step and are applied sequentially on a queue of `\"materials\"` or\n`\"products\"` from the step's corresponding link metadata. They operate in a\nsimilar fashion as firewall rules do. This means if an artifact is successfully\nconsumed by a rule, it is removed from the queue and cannot be consumed by\nsubsequent rules.\n\n**NOTE:** There is an implicit `\"ALLOW *\"` at the end of each rule list. By\nexplicitly specifying `\"DISALLOW *\"`, in-toto verification fails if an artifact\nwas not consumed by an earlier rule. Not including `\"DISALLOW *\"` at the end of\na rule list could allow artifacts to sneak into the step or inspection\nundetected. As such, it is generally recommended that all rule lists include a\n`\"DISALLOW *\"` at the end.\n\nHere, we describe an algorithm to illustrate the behavior of the rules being\napplied:\n\n```python\nVERIFY_EXPECTED_ARTIFACTS(rule_set, link, target_links)\n\n# load the artifacts from the link\nartifacts = load_artifacts_as_queue(link)\n\n# iterate over all the rules\nfor rule in rules:\n  consumed_artifacts, rule_error = apply_rule(rule, artifacts)\n\n  if rule_error:\n    return ERROR(\"Rule failed to verify!\")\n\n  artifacts -= consumed_artifacts\n\nreturn SUCCESS\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#4331-rule-processing",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._4332-match-rule-behavior",
+            "class": "section",
+            "title": "4.3.3.2 MATCH rule behavior",
+            "parts": [
+              {
+                "id": "in-toto-spec._4332-match-rule-behavior_smt",
+                "name": "statement",
+                "prose": "The match rule is used to tie different steps together, by means of their\nmaterials and products. The main rationale behind the match rule is to identify\nthe origins of artifacts as they are passed around in the supply chain. In this\nsense, the match rule will be used to identify which step should be providing a\nmaterial used in a step, as well as force products to match with products of\nprevious steps.\n\nIn order to ensure the correctness of the match rule, it is important to\ndescribe the way it operates. To avoid any ambiguities, this will be done with\nthe following pseudocode:\n\n```python\nMATCH(source_materials_or_products_set, destination_materials_or_products_set,\n  rule)\n\n# Filter source and destination materials using the rule’s patterns\nsource_artifacts_filtered = filter(rule.source_prefix + rule.pattern,\n                                   source_materials_or_products_set)\n\ndestination_artifacts_filtered = \\\n    filter(rule.destination_prefix + rule.pattern,\n             destination_materials_or_products_set)\n\n# Apply the IN clauses, to the artifact names, if any\nfor artifact in source_artifacts_filtered:\n  artifact.name -= rule.source_in_clause\nfor artifact in destination_artifacts_filtered:\n  artifact.name -= rule.destination_in_clause\n\n# Create an empty list for consumed artifacts\nconsumed_artifacts = []\n\n# compare both sets\nfor artifact in source_artifacts_filtered:\n  destination_artifact = find_artifact_by_name(destination_artifacts,\n                                                artifact.name)\n  # the artifact with this name does not exist?\n  if destination_artifact == NULL:\n    continue\n\n  # are the files not the same?\n  if destination_artifact.hash != artifact.hash:\n    continue\n\n  # Only if source and destination artifact match, will we mark it as consumed\n  add_to_consumed_artifacts(artifact)\n\n# Return consumed artifacts to modify the queue for further rule processing\nreturn consumed_artifacts\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#4332-match-rule-behavior",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._4333-disallow-and-require-rule-behavior",
+            "class": "section",
+            "title": "4.3.3.3 DISALLOW and REQUIRE rule behavior",
+            "parts": [
+              {
+                "id": "in-toto-spec._4333-disallow-and-require-rule-behavior_smt",
+                "name": "statement",
+                "prose": "The disallow  and require rules are the only rules that can error out of rule\nprocessing. If a disallow rule pattern matches any remaining artifacts in the\nqueue it means that no prior rule has successfully consumed those artifacts,\ni.e. the artifacts were not authorized by any prior rule.\n\n```python\nDISALLOW(rule, artifacts)\n\nartifacts = filter(rule.pattern, artifacts)\n\nif artifacts:\n  return ERROR\n\nreturn SUCCESS\n```\n\nThe require rule is the only artifact rule that does not accept a pattern to\nmatch against artifacts, instead using the artifact name. If the specified\nartifact name is not present in the queue of remaining artifacts, rule\nprocessing errors out as the constraint on that required artifact is not met.\n\n```python\nREQUIRE(rule, artifacts)\n\nif rule.name not in artifacts:\n  return ERROR\n\nreturn SUCCESS\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#4333-disallow-and-require-rule-behavior",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._44-file-formats-namekeyid-prefixlink",
+            "class": "section",
+            "title": "4.4 File formats: `[name].[KEYID-PREFIX].link`",
+            "parts": [
+              {
+                "id": "in-toto-spec._44-file-formats-namekeyid-prefixlink_smt",
+                "name": "statement",
+                "prose": "The `[name].[KEYID-PREFIX].link` file will contain the information recorded\nfrom the execution of a supply chain step. It lists relevant information, such\nas the command executed, the materials used, and the changes made to such\nmaterials (products), as well as other host information.\n\nThe name for link metadata files must contain two elements: the name of the\nstep, and the first six bytes of the functionary’s keyid separated by a dot.\nThe KEYID portion of the name is used to avoid collisions in steps that have\nthresholds higher than one.\n\nThe format of the `[name].[KEYID-PREFIX].link` file is as follows:\n\n```json\n{ \"_type\" : \"link\",\n  \"name\" :  \"<NAME>\",\n  \"command\" : \"<COMMAND>\",\n  \"materials\": {\n     \"<ARTIFACT_NAME>\": \"<HASH>\",\n     \"...\" : \"...\"\n  },\n  \"products\": {\n     \"<ARTIFACT_NAME>\": \"<HASH>\",\n     \"...\" : \"...\"\n  },\n  \"byproducts\": {\n    \"stderr\": \"\",\n    \"stdout\": \"\",\n    \"return-value\": null\n  },\n  \"environment\": {\n    \"variables\": \"<ENV>\",\n    \"filesystem\": \"<FS>\",\n    \"workdir\": \"<CWD>\"\n  }\n}\n```\n\nTo identify to which step a piece of link metadata belongs, the NAME field must\nbe set to the same identifier as the step described in the layout, as specified\nin section 4.3.1.\n\nThe COMMAND field contains the command and its arguments as executed by the\nfunctionary.\n\nThe `\"materials\"` and `\"products\"` fields are dictionaries keyed by\nARTIFACT_NAME. For files, this is typically the path of the file. For abstract\nartifacts, it is determined using ITE-4 semantics. Each HASH value is a hash\nobject calculated for the contents of the artifact as described in section\n4.2.3.\n\nThe `\"byproducts\"` field is an opaque dictionary that contains additional\ninformation about the step performed. Byproducts are not verified by in-toto’s\ndefault verification routine. However, the information gathered can be used for\nfurther scrutiny during an inspection step. At a minimum, the byproducts\ndictionary should have standard output (stdout), standard error (stderr) and\nreturn value (return-value), even if no values are filled in. The return value\nshould be stored as integer value.\n\nFinally, the environment dictionary contains information about the environment\nin which the step was carried out. Although the environment dictionary is an\nopaque field, it should at least contain the `\"variables\"`, `\"filesystem\"`, and\n`\"workdir\"` keys, even if no values are filled in for them."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#44-file-formats-namekeyid-prefixlink",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._441-environment-information",
+            "class": "section",
+            "title": "4.4.1 Environment Information",
+            "parts": [
+              {
+                "id": "in-toto-spec._441-environment-information_smt",
+                "name": "statement",
+                "prose": "The format of the environment information is not mandated by the in-toto\nspecification, but we recommend to store the following:\n\n* **variables**: a list of environment variables set in the host system.\n* **filesystem**: a list of filepath/hash values of the relevant files in the\n  filesystem. Another alternative could be to store an MTREE of the relevant\ndirectories. A third alternative would be to use the hashes of the relevant\nfilesystem layers.\n* **workdir**: the path of the current working directory.\n\nThese values can be used to detect mistakes during compilation or invalid hosts\ncarrying out steps.\n\nThe following is a depiction of the previous recommendation:\n\n```json\n{ \"environment\": {\n    \"variables\": [\n      \"LANG=en_US.UTF-8\",\n      \"USER=santiago\",\n      \"PWD=/home/santiago\",\n      \"HOME=/home/santiago\",\n      \"SHELL=/bin/bash\",\n      \"PATH=/home/santiago/bin:/home/santiago/bin:/usr/local/sbin\"\n    ],\n    \"filesystem\": [\" \",\n      \" #           user: (null)\", \n      \" #        machine: LykOS\",\n      \" #           tree: /home/santiago/Documents/personal/programas/in-toto/docs\",\n      \" #           date: Thu Jul 27 16:02:58 2017\",\n      \" \",\n      \" \",\n      \" # .\",\n      \" /set type=file uid=1000 gid=1000 mode=0644 nlink=1 flags=none\",\n      \" .               type=dir mode=0755 nlink=3 size=4096 \\\\\",\n      \"                 time=1495734432.214631931\",\n      \"     LICENSE     size=1086 time=1495734432.214631931\",\n      \"     README.md   size=50 time=1495734432.214631931\",\n      \"     in-toto-spec.pdf \\\\\",\n      \"                 size=220978 time=1495734432.217965320\",\n      \" ..\"],\n      \"workdir\": \"/home/santiago/Documents/personal/programas/in-toto/docs\"\n  }\n}\n```\n\n The previous example contains a list of environment variables as printed out\nby the env command, a list of files as printed out by the mtree -c command and,\nfinally, the output of the pwd command. This information can be used to infer\ninformation about the current execution environment. Operating systems and\ncontainerization solutions could use tools to record and store information\nrelevant to their toolchain (e.g., dpkg-query list for debian, or information\nabout the docker layers in the manifest)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#441-environment-information",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._45-specifying-sublayouts",
+            "class": "section",
+            "title": "4.5 Specifying sublayouts",
+            "parts": [
+              {
+                "id": "in-toto-spec._45-specifying-sublayouts_smt",
+                "name": "statement",
+                "prose": "It is possible that a project owner cannot define all the steps at the\nappropriate level of detail. Such a case might occur with a software project\nthat statically compiles a third-party library or when a vendor is packaging\nsoftware that is written upstream. When this is the case, additional layouts\ncan be used to describe parts of the supply chain with more granularity. We\ncall these additional layouts sublayouts.\n\nTo create a sublayout, a series of steps are declared, and thus the functionary\nwill take the role of a third party project owner. Sublayouts are saved with\nthe `[name].[keyid-prefix].link` format, and they will have the same format\ndescribed for a layout file described in section 4.3 instead of the usual\ncontents of a link metadata file.\n\nFor example, consider a project in which the build step is not completely clear\nfor the project owner (Alice). However, Alice trusts Bob to perform this\noperation. Bob, in turn, trusts additional functionaries to perform\nbuild-related operations. Because of this, Bob will create a sublayout of the\nbuild step by creating a layout file. This newly-created layout file will\ncontain further steps, keyids and artifact rules within the steps.  The\nsignature of this new layout file must match the one the top-level project\nowner intended for this step (in this case, Bob's)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#45-specifying-sublayouts",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._451-artifact-rules-in-sublayouts",
+            "class": "section",
+            "title": "4.5.1 Artifact rules in sublayouts",
+            "parts": [
+              {
+                "id": "in-toto-spec._451-artifact-rules-in-sublayouts_smt",
+                "name": "statement",
+                "prose": "When using sublayouts, the artifact rules that apply to the equivalent step are\napplied to the materials of the first step in the sublayout and the products of\nthe last step of the sublayout. This is, for the upper-layer layout, the\nmaterials and products presented for matching will be derived from the\nmaterials of the first step and the products of the last step.\n\nIn the context of our example above, Alice's layout will define the artifact\nrules that apply to the build step. When Alice's layout is verified, the\nverification algorithm will recurse into Bob's layout, perform verification and\npresent a \"virtual\" piece of link metadata that can be used to verify Alice's\nlayout. The materials of this virtual piece of link metadata will be those of\nthe first step on Bob's sublayout, and the products will be those on the last\nstep of Bob's sublayout."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#451-artifact-rules-in-sublayouts",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._452-namespacing-link-metadata",
+            "class": "section",
+            "title": "4.5.2 Namespacing link metadata",
+            "parts": [
+              {
+                "id": "in-toto-spec._452-namespacing-link-metadata_smt",
+                "name": "statement",
+                "prose": "Link metadata that pertains to a sublayout must be placed in a filesystem\ndirectory for such layout. The name of the directory will have the same\nformat as the link metadata filename without the .link metadata suffix. This is\nnecessary to avoid clashes between step names on layouts and sublayouts, as the\ncreator of a layout may not be aware of the names used by the creators of\nsublayouts.\n\nIn our example above, the layout file would be stored under the name\n`build.BOBS-KEYID-PREFIX.link`, and the corresponding pieces of link metadata\nwill be stored in a directory named `build.BOBS-KEYID-PREFIX`."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#452-namespacing-link-metadata",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._453-inspections-on-sublayouts",
+            "class": "section",
+            "title": "4.5.3 Inspections on sublayouts",
+            "parts": [
+              {
+                "id": "in-toto-spec._453-inspections-on-sublayouts_smt",
+                "name": "statement",
+                "prose": "Inspections in sublayouts can be verified in two ways:\n\n* A piece of signed link metadata is presented for the inspection. The key to\n  sign for this piece of link metadata must be the same key used to sign the\nsublayout file.\n* If the piece of link metadata is not present, the client must perform that\n  inspection upon validation. When this is the case, the inspection must be run\nwhile validating the sublayout. This means when the verification algorithm\nrecurses inside the sublayout.\n\nIf inspections are to be run during verification, its materials and products\nare not presented to the upper layer layout. This is because it is highly\nunlikely the results of the inspections are to be used by the upper-layer\nlayout."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#453-inspections-on-sublayouts",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._5-detailed-workflows",
+            "class": "section",
+            "title": "5 Detailed workflows",
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#5-detailed-workflows",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._51-workflow-description",
+            "class": "section",
+            "title": "5.1 Workflow description",
+            "parts": [
+              {
+                "id": "in-toto-spec._51-workflow-description_smt",
+                "name": "statement",
+                "prose": "To provide further detail of in-toto’s workflow, we describe a detailed case\nthat includes most of the concepts explained in sections 3 and 4. This is an\nerror-free case.\n\n1. The project owner defines the layout to be followed by, e.g. using the\n   in-toto CLI tools. When doing so, they specify who is intended to\n   sign for every piece of link metadata, any sublayouts that may exist, and how\n   to further verify accompanying metadata.\n1. Functionaries perform the intended actions and produce link metadata for\n   each step.\n1. Once all the steps are performed, the final product is shipped to the\n   client.\n1. in-toto's verification tools are run on the final product.\n1. If all these steps are successful, verification is done. The user can now\n   use the final product."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#51-workflow-description",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._52-verifying-the-final-product",
+            "class": "section",
+            "title": "5.2 Verifying the final product",
+            "parts": [
+              {
+                "id": "in-toto-spec._52-verifying-the-final-product_smt",
+                "name": "statement",
+                "prose": "The following algorithm contains an in-depth description of the in-toto\nverification procedure. Prior to initiating this workflow, the client tooling\nmay first perform separate verification to ensure it received the right layout\nand keys, such as the procedure described in ITE-2.\n\n1. in-toto inspects the final product to find a root.layout file that describes\n   the top-level layout for the project. The signature(s) on the file are\n   checked using previously-acquired project owner public key(s).\n1. The expiration time is verified to ensure that this layout is still fresh.\n   If the system's date is newer than the expiration date on the layout's\n   expiration field, verification should fail.\n1. Subsequently, if the layout signature and expiration are valid, the\n   functionaries’ public keys are loaded from the root.layout in the pubkeys\n   field.\n1. The steps, as defined in the layout, are loaded. For each step in the\n   layout, one or more pieces of link or layout metadata is loaded.\n    1. If the loaded metadata file is a link metadata file, a data structure\n       containing the materials and products is populated with the reported\n       values.\n    1. If the loaded metadata file is a layout file instead, the algorithm\n       will recurse into that layout, starting from step 1. All the metadata\n       relevant to that sub-layout should be contained in a subdirectory named\n       after this step.\n1. Artifact rules are applied against the products and materials reported by\n   each step as described by the algorithm in section 4.3.3.1.\n1. Inspection steps are executed, and the corresponding materials and products\n   data structures are populated.\n1. Artifact rules are applied against the products and materials reported by\n   each inspection as described by the algorithm in section 4.3.3.1."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#52-verifying-the-final-product",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._53-supply-chain-examples",
+            "class": "section",
+            "title": "5.3 Supply chain examples",
+            "parts": [
+              {
+                "id": "in-toto-spec._53-supply-chain-examples_smt",
+                "name": "statement",
+                "prose": "To better understand how in-toto works, we provide a series of examples of the\nframework being used in practice. We will start with a simple example to\nshowcase how the relevant aspects of in-toto come into play. After this, we\nwill present a more complete and realistic example. Additional link and layout\nmetadata examples can be found at [in-toto.io](https://in-toto.io).\n\nFile hashes are truncated and ellipsized for the sake of readability. Likewise,\nthe keyid values have been replaced with placeholders for the same reason."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#53-supply-chain-examples",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._531-alices-python-script",
+            "class": "section",
+            "title": "5.3.1 Alice's Python script",
+            "parts": [
+              {
+                "id": "in-toto-spec._531-alices-python-script_smt",
+                "name": "statement",
+                "prose": "This first example covers a simple scenario to show in-toto's elements without\nfocusing on the details of a real-life supply chain.\n\nIn this case, Alice writes a Python script (foo.py) using her editor of choice.\nOnce this is done, she will provide the script to her friend, Bob, who will\npackage the script into a tarball (foo.tar.gz). This tarball will be sent to\nthe client, Carl, as part of the final product.\n\nWhen providing Carl with the tarball, Alice's layout tells Carl's installation\nscript that it must make sure of the following:\n\n* That the script was written by Alice herself\n* That the packaging was done by Bob\n* Finally, since Bob is sometimes sloppy when packaging, Carl must also make\n  sure that the script contained in the tarball matches the one that Alice\n  reported on the link metadata.\n\nAs a result of this, Alice's layout would have two steps and one inspection.\nA `root.layout` file that fulfills these requirements would look like this:\n\n```json\n{ \"signed\" : {\n    \"_type\" : \"layout\",\n    \"expires\" : \"<EXPIRES>\",\n    \"readme\" : \"<README>\",\n    \"keys\" : {\n        \"<BOBS_KEYID>\" : \"<BOBS_PUBKEY>\",\n        \"<ALICES_KEYID>\": \"<ALICES_PUBKEY>\"\n     },\n    \"steps\" : [\n      { \"_type\": \"step\",\n        \"name\": \"write-code\",\n        \"threshold\": 1,\n        \"expected_materials\": [],\n        \"expected_products\": [\n          [\"CREATE\", \"foo.py\"]\n        ],\n        \"pubkeys\": [\n          \"<ALICES_KEYID>\"\n        ],\n        \"expected_command\": [\"vi\"]\n      },\n      { \"_type\": \"step\",\n        \"name\": \"package\",\n        \"threshold\": 1,\n        \"expected_materials\": [\n          [\"MATCH\", \"foo.py\", \"WITH\", \"PRODUCTS\", \"FROM\", \"write-code\"]\n        ],\n        \"expected_products\": [\n          [\"CREATE\", \"foo.tar.gz\"]\n        ],\n        \"pubkeys\": [\n          \"<BOBS_KEYID>\"\n        ],\n        \"expected_command\": [\"tar\", \"zcvf\", \"foo.tar.gz\", \"foo.py\"]\n      }\n    ],\n    \"inspect\": [\n      { \"_type\": \"inspection\",\n        \"name\": \"inspect_tarball\",\n        \"expected_materials\": [\n          [\"MATCH\", \"foo.tar.gz\", \"WITH\", \"PRODUCTS\", \"FROM\", \"package\"]\n        ],\n        \"expected_products\": [\n          [\"MATCH\", \"foo.py\", \"WITH\", \"PRODUCTS\", \"FROM\", \"write-code\"]\n        ],\n        \"run\": [\"inspect_tarball.sh\", \"foo.tar.gz\"]\n      }\n    ]\n  },\n  \"signatures\" : [\n    { \"keyid\" : \"<ALICES_KEYID>\",\n      \"sig\" : \"90d2a06c7a6c2a6a93a9f5771eb2e5ce0c93dd580be...\"\n    }\n  ]\n}\n```\n\nFrom this layout file, we can see that Alice is expected to create a foo.py\nscript using vi. The signed link metadata should be done with Alice's key (for\nsimplicity, the same key is used to sign the layout and the first link\nmetadata). After this, Bob is expected to use `\"tar zcvf ...\"` to create a\ntarball, and ship it to Carl. We assume that Carl’s machine already hosts an\n`inspect_tarball.sh` script, which will be used to inspect the contents of the\ntarball.\n\nAfter both steps are performed, we expect to see the following pieces of link\nmetadata:"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#531-alices-python-script",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec.write-codealice-keyid-prefixlink",
+            "class": "section",
+            "title": "`write-code.[ALICE-KEYID-PREFIX].link:`",
+            "parts": [
+              {
+                "id": "in-toto-spec.write-codealice-keyid-prefixlink_smt",
+                "name": "statement",
+                "prose": "```json\n{ \"signed\" : {\n    \"_type\" : \"link\",\n    \"name\": \"write-code\",\n    \"command\" : [\"vi\", \"foo.py\"],\n    \"materials\": { },\n    \"products\": {\n      \"foo.py\": { \"sha256\": \"2a0ffef5e9709e6164c629e8b31bae0d...\" }\n    },\n    \"byproducts\": {\n      \"stderr\": \"\",\n      \"stdout\": \"\",\n      \"return-value\": 0\n    },\n    \"environment\": {\n      \"variables\": [\"\"],\n      \"filesystem\" : \"\",\n      \"workdir\": \"\"\n    } \n  },\n  \"signatures\" : [\n    { \"keyid\" : \"<ALICES_KEYID>\",\n      \"sig\" : \"94df84890d7ace3ae3736a698e082e12c300dfe5aee92e...\"\n      }\n    ]\n}\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#write-codealice-keyid-prefixlink",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec.packagebob-keyid-prefixlink",
+            "class": "section",
+            "title": "`package.[BOB-KEYID-PREFIX].link:`",
+            "parts": [
+              {
+                "id": "in-toto-spec.packagebob-keyid-prefixlink_smt",
+                "name": "statement",
+                "prose": "```json\n{ \"signed\" : { \n    \"_type\" : \"link\",\n    \"Name\": \"package\",\n    \"command\" : [\"tar\", \"zcvf\", \"foo.tar.gz\", \"foo.py\"],\n    \"materials\": {\n      \"foo.py\": { \"sha256\": \"2a0ffef5e9709e6164c629e8b31bae0d...\"}\n    },\n    \"products\": {\n      \"foo.tar.gz\": { \"sha256\": \"78a73f2e55ef15930b137e43b9e90a0b...\"}\n    },\n    \"byproducts\": {\n      \"stderr\": \"\",\n      \"stdout\": \"foo.py\",\n      \"return-value\": 0\n    },\n    \"environment\": {\n      \"variables\": [\"\"],\n      \"filesystem\" : \"\",\n      \"workdir\": \"\"\n    }\n  },\n  \"signatures\" : [\n    { \"keyid\" : \"<BOBS_KEYID>\",\n      \"sig\" : \"ae3aee92ea33a8f461f736a698e082e12c300dfe5022a06c7a6c2a6a...\"\n      }\n    ]\n}\n```\n\nWith these three pieces of metadata, along with foo.tar.gz, Carl can now\nperform verification and install Alice's foo.py script.\n\nWhen Carl is verifying, his  installer will perform the following checks:\n\n1. The root.layout file exists and is signed with a trusted key (in this case,\n   Alice's).\n1. Every step in the layout has a corresponding `[name].[keyid-prefix].link`\n   metadata file signed by the intended functionary.\n1. All the artifact rules on every step match the rest of the\n   `[name].[keyid-prefix].link` metadata files.\n\nFinally, inspection steps are run on the client side. In this case, the tarball\nwill be extracted using `inspect_tarball.sh` and the contents will be checked\nagainst the script that Alice reported in the link metadata.\n\nIf all of these verifications pass, then installation continues as usual."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#packagebob-keyid-prefixlink",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._532-alice-uses-testing-with-a-threshold-of-2",
+            "class": "section",
+            "title": "5.3.2 Alice uses testing (with a threshold of 2)",
+            "parts": [
+              {
+                "id": "in-toto-spec._532-alice-uses-testing-with-a-threshold-of-2_smt",
+                "name": "statement",
+                "prose": "The first example covered a simple scenario to show in-toto's elements without\nfocusing on the details of a real-life supply chain. We will complicate things\na little bit further now by adding a testing step. Given that tests are\ncritical, Alice will want two people to independently run the tests. This will\nbe done by using the threshold field, as described in section 4.xxx.\n\nIn this case, Alice uses the same Python script as before, which will be\npackaged again by Bob. However, in order to guarantee that things are proper,\nAlice writes a test script (test.py) and asks her friends Caroline and Alfred\nto run it. Given that she wants to be extra sure things work, both her friends\nmust provide link metadata showing that the tests completed successfully.\n\nWhen providing Carl with the tarball, Alice's layout tells Carl's installation\nscript that it must make sure of the following:\n\n* That the script was written by Alice herself\n* That the test suite was run by Caroline and Alfred\n* That the packaging was done by Bob\n* Finally, since Bob is sometimes sloppy when packaging, Carl must also make\n  sure that the script contained in the tarball matches the one that Alice\nreported on the link metadata.\n\nAs a result of this, Alice's layout would have two steps and one inspection.\n\nA `root.layout` file that fulfills these requirements would look like this:\n\n```json\n{ \"signed\" : {\n    \"_type\" : \"layout\",\n    \"expires\" : \"<EXPIRES>\",\n    \"readme\" : \"<README>\",\n    \"keys\" : {\n      \"<BOBS_KEYID>\" : \"<BOBS_PUBKEY>\",\n      \"<ALICES_KEYID>\" : \"<ALICES_PUBKEY>\",\n      \"<CAROLINES_KEYID>\" : \"<CAROLINES_PUBKEY>\",\n      \"<ALFREDS_KEYID>\" : \"<ALFREDS_PUBKEY>\"\n     },\n    \"steps\" : [\n      { \"_type\": \"step\",\n        \"name\": \"write-code\",\n        \"threshold\": 1,\n        \"expected_materials\": [ ],\n        \"expected_products\": [\n          [\"CREATE\", \"foo.py\"]\n          [\"CREATE\", \"test.py\"]\n        ],\n        \"pubkeys\": [\n          \"<ALICES_KEYID>\"\n        ],\n        \"expected_command\": [\"vi\"]\n      },\n      { \"_type\": \"step\",\n        \"name\": \"test\",\n        \"threshold\": 2,\n        \"expected_materials\": [\n            [\"MATCH\", \"foo.py\", \"WITH\", \"PRODUCTS\", \"FROM\", \"write-code\"],\n            [\"MATCH\", \"test.py\", \"WITH\", \"PRODUCTS\", \"FROM\", \"write-code\"]\n        ],\n        \"expected_products\": [],\n        \"pubkeys\": [\n          \"<CAROLINES_KEYID>\",\n          \"<ALFREDS_KEYID>\"\n        ],\n        \"expected_command\": [\"python\", \"test.py\"]\n      },\n      { \"_type\": \"step\",\n        \"name\": \"package\",\n        \"threshold\": 1,\n        \"expected_materials\": [\n          [\"MATCH\", \"foo.py\", \"WITH\", \"PRODUCTS\", \"FROM\", \"write-code\"]\n        ],\n        \"expected_products\": [\n          [\"CREATE\", \"foo.tar.gz\"]\n        ],\n        \"pubkeys\": [\n          \"<BOBS_KEYID>\"\n        ],\n        \"expected_command\": [\"tar\", \"zcvf\", \"foo.tar.gz\", \"foo.py\"]\n      }\n    ],\n    \"inspect\": [\n       { \"_type\": \"inspection\",\n         \"name\": \"inspect_tarball\",\n         \"expected_materials\": [\n            [[\"MATCH\", \"foo.tar.gz\", \"WITH\", \"PRODUCTS\", \"FROM\", \"package\"]]\n         ],\n         \"expected_products\": [\n            [\"MATCH\", \"foo.py\", \"WITH\", \"PRODUCTS\", \"FROM\", \"write-code\"]\n         ],\n         \"run\": [\"inspect_tarball.sh\", \"foo.tar.gz\"]\n       }\n    ]\n  },\n  \"signatures\" : [\n      { \"keyid\" : \"<ALICES_KEYID>\",\n        \"sig\" : \"90d2a06c7a6c2a6a93a9f5771eb2e5ce0c93dd580bebc2080...\"\n      }\n  ]\n}\n```\n\nFrom this layout file, we can see that Alice is expected to create a foo.py\nscript using vi. The signed link metadata should be done with Alice's key (for\nsimplicity, the same key is used to sign the layout and the first link\nmetadata). After this, Bob is expected to use `\"tar zcvf ...\"` to create a\ntarball, and ship it to Carl. We assume that Carl’s machine already hosts an\n`inspect_tarball.sh` script, which will be used to inspect the contents of the\ntarball.\n\nAfter both steps are performed, we expect to see the following pieces of link\nmetadata:"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#532-alice-uses-testing-with-a-threshold-of-2",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec.write-codealice-keyid-prefixlink-2",
+            "class": "section",
+            "title": "`write-code.[ALICE-KEYID-PREFIX].link`:",
+            "parts": [
+              {
+                "id": "in-toto-spec.write-codealice-keyid-prefixlink-2_smt",
+                "name": "statement",
+                "prose": "```json\n{ \"signed\" : {\n    \"_type\" : \"link\",\n    \"name\": \"write-code\",\n    \"command\" : [\"vi\", \"foo.py\"],\n    \"materials\": { },\n    \"products\": {\n       \"foo.py\": { \"sha256\": \"2a0ffef5e9709e6164c629e8b31bae0d...\"},\n       \"test.py\": { \"sha256\": \"e3ae3736a698e082e12c300dfe5aeee7cb...\"}\n    },\n    \"byproducts\": {\n      \"stderr\": \"\",\n      \"stdout\": \"\",\n      \"return-value\": 0\n    },\n    \"environment\": {\n      \"variables\": [\"\"],\n      \"filesystem\" : \"\",\n      \"workdir\": \"\"\n    }\n  },\n  \"signatures\" : [\n    { \"keyid\" : \"<ALICES_KEYID>\",\n      \"sig\" : \"94df84890d7ace3ae3736a698e082e12c300dfe5aee92ea33a8f461f...\"\n      }\n    ]\n}\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#write-codealice-keyid-prefixlink-2",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec.testcarolines_keyid_prefixlink",
+            "class": "section",
+            "title": "`test.[CAROLINES_KEYID_PREFIX].link:`",
+            "parts": [
+              {
+                "id": "in-toto-spec.testcarolines_keyid_prefixlink_smt",
+                "name": "statement",
+                "prose": "```json\n{ \"signed\" : {\n    \"_type\" : \"link\",\n    \"Name\": \"package\",\n    \"command\" : [\"python\", \"test.py\"],\n    \"materials\": {\n       \"foo.py\": { \"sha256\": \"2a0ffef5e9709e6164c629e8b31bae0d\"},\n       \"test.py\": { \"sha256\": \"e3ae3736a698e082e12c300dfe5aeee7cb\"}\n    },\n    \"products\": { },\n    \"byproducts\": {\n      \"stderr\": \"\",\n      \"stdout\": \"....\\nOk\",\n      \"return-value\": 0\n    },\n    \"environment\": {\n      \"variables\": [\"\"],\n      \"filesystem\" : \"\",\n      \"workdir\": \"\"\n    }\n  },\n  \"signatures\" : [\n      { \"keyid\" : \"<CAROLINES_KEYID>\",\n        \"sig\" : \"a2e5ce0c9e3aee92ea33a8cfd6eaedf1d5aa3efec2080d1094df8...\"\n      }\n    ]\n}\n```\n\nTo avoid repetition, we omit Alfred's version of the link metadata, which looks\nvery similar (modulo the signature and the filename)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#testcarolines_keyid_prefixlink",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec.packagebob-keyid-prefixlink-2",
+            "class": "section",
+            "title": "`package.[BOB-KEYID-PREFIX].link`:",
+            "parts": [
+              {
+                "id": "in-toto-spec.packagebob-keyid-prefixlink-2_smt",
+                "name": "statement",
+                "prose": "```json\n{ \"signed\" : { \"_type\" : \"link\",\n    \"Name\": \"package\",\n    \"command\" : [\"tar\", \"zcvf\", \"foo.tar.gz foo.py\"],\n    \"materials\": {\n       \"foo.py\": { \"sha256\": \"2a0ffef5e9709e6164c629e8b31bae0d...\"}\n    },\n    \"products\": {\n       \"foo.tar.gz\": { \"sha256\": \"78a73f2e55ef15930b137e43b9e90a0b...\"}\n    },\n    \"byproducts\": {\n      \"stderr\": \"\",\n      \"stdout\": \"foo.py\",\n      \"return-value\": 0\n    },\n    \"environment\": {\n      \"variables\": [\"\"],\n      \"filesystem\" : \"\",\n      \"workdir\": \"\"\n    }\n  },\n  \"signatures\" : [\n      { \"keyid\" : \"<BOBS_KEYID>\",\n        \"sig\" : \"ae3aee92ea33a8f461f736a698e082e12c300dfe5022a06c7a6c2...\"\n      }\n    ]\n}\n```\n\nWith these five pieces of metadata, along with foo.tar.gz, Carl can now perform\nverification and install Alice's `foo.py` script.\n\nWhen Carl is verifying, his  installer will perform the following checks:\n\n1. The root.layout file exists and is signed with a trusted key (in this case,\n   Alice's).\n1. The code that Alice wrote was tested by two people, in this case, Caroline\n   and Alfred.\n1. Every step in the layout has a corresponding `[name].[keyid-prefix].link`\n   metadata file signed by the intended functionary.\n1. All the artifact rules on every step match the rest of the\n   `[name].[keyid-prefix].link` metadata files.\n\nFinally, inspection steps are run on the client side. In this case, the tarball\nwill be extracted using `inspect_tarball.sh` and the contents will be checked\nagainst the script that Alice reported in the link metadata.\n\nIf all of these verifications pass, then installation continues as usual."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#packagebob-keyid-prefixlink-2",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec.alice-uses-a-version-control-system",
+            "class": "section",
+            "title": "Alice uses a version control system",
+            "parts": [
+              {
+                "id": "in-toto-spec.alice-uses-a-version-control-system_smt",
+                "name": "statement",
+                "prose": "This time, Alice uses a Version Control System (VCS) to ease collaboration with\nDiana, a new developer on the team. Since efficiency is now an issue, Alice\nalso ported her Python script to C. Lastly, a third-party (Eleanor) has been\nassigned to compile the binary.\n\nIn this case, Alice and Diana commit to their central repository, and update\ntheir source file (src/foo.c). When all the milestones are met, Alice --- and\nonly Alice ---  will tag the sources and send them to Eleanor for compilation.\n\nWhen Eleanor receives the tarball, she is required to compile the source code\ninto the binary (foo), and send it over to Bob, who is still in charge of\npackaging. Bob will package and send foo.tar.gz to Carl, so he can install and\nuse the product.\n\nWhen providing Carl with the tarball, Alice's layout tells Carl that he must\nmake sure of the following:\n\n* That the source code was written by Alice and Diana\n* That tagging was done by Alice\n* That compilation was done by Eleanor\n* That Eleanor's binary was packaged by Bob\n\nFinally, since Bob is sometimes sloppy when packaging, Carl must also make sure\nthat the binary contained in the tarball matches the one that Eleanor reported\nat the end of her step. Also, in order to ensure that the VCS was only altered\nby Diana and Alice, an additional piece of metadata (a signed log) is provided\nthat Carl will inspect to ensure it is correct. Both of these operations are to\nbe done when performing inspection steps.\n\nAs a result of this, Alice's layout would have three steps and two inspections.\n\nA `root.layout` file that fulfills these requirements would look like this:\n\n```json\n{ \"signed\" : {\n    \"_type\" : \"layout\",\n    \"expires\" : \"<EXPIRES>\",\n    \"readme\" : \"<README>\",\n    \"keys\" : {\n      \"<BOBS_KEYID>\" : \"<BOBS_PUBKEY>\",\n      \"<DIANAS_KEYID>\" : \"<DIANAS_PUBKEY>\",\n      \"<ELEANORS_KEYID>\" : \"<ELEANORS_PUBKEY>\",\n      \"<ALICES_KEYID>\" : \"<ALICES_PUBKEY>\"\n    },\n    \"steps\" : [\n      { \"_type\": \"step\",\n        \"name\": \"checkout-vcs\",\n        \"threshold\": 1,\n        \"expected_materials\": [ ],\n        \"expected_products\": [\n           [\"CREATE\", \"src/foo.c\"],\n           [\"CREATE\", \"vcs.log\"]\n        ],\n        \"pubkeys\": [\n          \"<ALICES_KEYID>\"\n        ],\n        \"expected_command\": [\"git\", \"tag\"]\n      },\n      { \"_type\": \"step\",\n        \"name\": \"compilation\",\n        \"threshold\": 1,\n        \"expected_materials\": [\n           [\"MATCH\", \"src/foo.c\", \"WITH\", \"PRODUCTS\", \"FROM\", \"checkout-vcs\"]\n        ],\n        \"expected_products\": [\n           [\"CREATE\", \"foo\"]\n        ],\n        \"pubkeys\": [\n           \"<ELEANORS_KEYID>\"\n        ],\n        \"expected_command\": [\"gcc\", \"-o\", \"foo\", \"src/foo.c\"]\n      },\n      { \"_type\": \"step\",\n        \"name\": \"package\",\n        \"threshold\": 1,\n        \"expected_materials\": [\n           [\"MATCH\", \"foo\", \"WITH\", \"PRODUCTS\", \"FROM\", \"compilation\"]\n        ],\n        \"expected_products\": [\n           [\"CREATE\", \"foo.tar.gz\"]\n        ],\n        \"pubkeys\": [\n           \"<BOBS_KEYID>\"\n        ],\n        \"expected_command\": [\"tar\", \"-zcvf\", \"foo.tar.gz\", \"foo\"]\n      }\n    ],\n    \"inspect\": [\n      { \"_type\": \"inspection\",\n        \"name\": \"check-package\",\n        \"expected_materials\": [\n           [\"MATCH\", \"foo.tar.gz\", \"WITH\", \"PRODUCTS\",\"FROM\", \"package\"]\n        ],\n        \"expected_products\": [\n           [\"MATCH\", \"src/foo.c\", \"WITH\", \"PRODUCTS\", \"FROM\", \"checkout-vcs\"]\n        ],\n        \"run\": [\"inspect_tarball.sh\", \"foo.tar.gz\"]\n      },\n      { \"_type\": \"inspection\",\n        \"name\": \"verify-vcs-commits\",\n        \"expected_materials\": [\n           [\"MATCH\", \"vcs.log\", \"WITH\", \"PRODUCTS\", \"FROM\", \"checkout-vcs\"]\n        ],\n        \"expected_products\": [\n           [\"MATCH\", \"src/foo.c\", \"WITH\", \"PRODUCTS\", \"FROM\", \"checkout-vcs\"]\n        ],\n        \"run\": [\"inspect_vcs_log\", \"-l\", \"vcs.log\", \"-P\", \"ALICES_PUBKEY\", \"-P\", \"DIANAS_PUBKEY\"]\n      }\n    ]\n  },\n  \"signatures\" : [\n  { \"keyid\" : \"<ALICES_KEYID>\",\n    \"sig\" : \"90d2a06c7a6c2a6a93a9f5771eb2e5ce0c93dd580bebc2080d...\"\n    }\n  ]\n}\n```\n\nIn contrast to the previous example, Carl will perform two different\ninspections on the final product. While the inspection of the tarball will be\nperformed in the same manner as in the previous example, there is a new\ninspection phase that must verify a signed log from the VCS.\n\nBecause of this, the `vcs.log` is listed as a product from the first step. It\nwill be used to verify the operations within the VCS by executing a\nVCS-specific script that was shipped along with the client. It is worth noting,\nhowever, that the relevant public keys are passed as arguments to the script,\nfor the script and its parameters are agnostic to in-toto.\n\nWhen the three steps are carried out, we expect to see the following pieces of\nlink metadata:"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#alice-uses-a-version-control-system",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec.checkout-vcsalices-keyid-prefixlink",
+            "class": "section",
+            "title": "`checkout-vcs.[ALICES-KEYID-PREFIX].link`",
+            "parts": [
+              {
+                "id": "in-toto-spec.checkout-vcsalices-keyid-prefixlink_smt",
+                "name": "statement",
+                "prose": "```json\n{ \"signed\" : {\n    \"_type\" : \"link\",\n    \"name\": \"checkout-vcs\",\n    \"command\" : [\"git\", \"tag\", \"1.0\"],\n    \"materials\": { },\n    \"products\": {\n       \"src/foo.c\": { \"sha256\": \"2a0ffef5e9709e6164c629e8b31bae0d...\"},\n       \"vcs.log\": { \"sha256\": \"e64589ab156f325a4ab2bc5d532737d5a7...\"}\n    },\n    \"byproducts\": {\n      \"stderr\": \"\",\n      \"stdout\": \"\",\n      \"return-value\": 0\n     },\n    \"environment\": {\n      \"variables\": [\"\"],\n      \"filesystem\" : \"\",\n      \"workdir\": \"\"\n    }\n  },\n  \"signatures\" : [\n    { \"keyid\" : \"<ALICES_KEYID>\",\n      \"sig\" : \"94df84890d7ace3ae3736a698e082e12c300dfe5aee92ea33a8f461f...\"\n    }\n  ]\n}\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#checkout-vcsalices-keyid-prefixlink",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec.compilationeleanors-keyid-prefixlink",
+            "class": "section",
+            "title": "`compilation.[ELEANORS-KEYID-PREFIX].link`",
+            "parts": [
+              {
+                "id": "in-toto-spec.compilationeleanors-keyid-prefixlink_smt",
+                "name": "statement",
+                "prose": "```json\n{ \"signed\" : {\n    \"_type\" : \"link\",\n    \"name\": \"compilation\",\n    \"command\" : [\"gcc\", \"-o\", \"foo\", \"foo.c\"],\n    \"materials\": {\n      \"src/foo.c\": { \"sha256\": \"2a0ffef5e9709e6164c629e8b31bae0d...\"}\n    },\n    \"products\": {\n      \"foo\": { \"sha256\": \"78a73f2e55ef15930b137e43b9e90a0b...\"}\n    },\n    \"byproducts\": {\n      \"stderr\": \"\",\n      \"stdout\": \"\",\n      \"return-value\": 0\n     },\n    \"environment\": {\n      \"variables\": [\"\"],\n      \"filesystem\" : \"\",\n      \"workdir\": \"\"\n    }\n   },\n  \"signatures\" : [\n    { \"keyid\" : \"<ELEANORS_KEYID>\",\n      \"sig\" : \"ae3aee92ea33a8f461f736a698e082e12c300dfe5022a06c...\"\n    }\n  ]\n}\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#compilationeleanors-keyid-prefixlink",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec.packagebobs-keyid-prefixlink",
+            "class": "section",
+            "title": "`package.[BOBS-KEYID-PREFIX].link`",
+            "parts": [
+              {
+                "id": "in-toto-spec.packagebobs-keyid-prefixlink_smt",
+                "name": "statement",
+                "prose": "```json\n{ \"signed\" : {\n    \"_type\" : \"link\",\n    \"name\": \"package\",\n    \"command\" : [\"tar\", \"zcvf\", \"foo.tar.gz\", \"foo\"],\n    \"materials\": {\n       \"foo\": { \"sha256\": \"78a73f2e55ef15930b137e43b9e90a0b...\"}\n    },\n    \"products\": {\n       \"foo.tar.gz\": { \"sha256\": \"f73c9cd37d8a6e2035d0eed767f9cd5e...\"}\n    },\n    \"byproducts\":  {\n      \"stderr\": \"\",\n      \"stdout\": \"\",\n      \"return-value\": 0\n    },\n    \"environment\": {\n      \"variables\": [\"\"],\n      \"filesystem\" : \"\",\n      \"workdir\": \"\"\n    }\n  },\n  \"signatures\" : [\n    { \"keyid\" : \"<BOBS_KEYID>\",\n      \"sig\" : \"ae3aee92ea33a8f461f736a699e082e12c300dfe5022a06c7a6c2...\"\n    }\n  ]\n}\n```\n\nWith these three pieces of metadata, along with foo.tar.gz, Carl can now\nperform verification as we described in the previous example."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#packagebobs-keyid-prefixlink",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._533-alice-uses-a-third-party-sublayout",
+            "class": "section",
+            "title": "5.3.3 Alice uses a third party sublayout",
+            "parts": [
+              {
+                "id": "in-toto-spec._533-alice-uses-a-third-party-sublayout_smt",
+                "name": "statement",
+                "prose": "A common scenario in software distributions is that source code is produced\nupstream. For example, in Linux distributions, the source code for bash (the\ndefault shell in many distributions) is written by the Free Software\nFoundation. Given this, the task of writing the source code, is left to the\nthird-party, often referred to as \"upstream,\" to define.\n\nIn this example, the maintainer will let the upstream developers define  the\n\"write-code\" task in a sublayout, while the compilation and package steps will\nbe performed by local contributors to the project. For brevity, we will skip\nthe pieces of link metadata that are relevant to the sublayout. In addition,\ninspect on the top-level layout will be omitted to simplify both layouts.\n\nA root.layout file that fulfills these requirements would look like this:\n\n```json\n{ \"signed\" : { \n    \"_type\" : \"layout\",\n    \"expires\" : \"<EXPIRES>\",\n    \"readme\" : \"<README>\",\n    \"keys\" : {\n        \"<BOBS_KEYID>\" : \"<BOBS_PUBKEY>\",\n        \"<DIANAS_KEYID>\" : \"<DIANAS_PUBKEY>\",\n        \"<ELEANORS_KEYID>\" : \"<ELEANORS_PUBKEY>\",\n        \"<UPSTREAM_KEYID>\" : \"<UPSTREAM_KEYID>\"\n     },\n    \"steps\" : [\n      { \"_type\": \"step\",\n        \"name\": \"fetch-upstream\",\n        \"threshold\": 1,\n        \"expected_materials\": [ ],\n        \"expected_products\": [\n           [\"CREATE\", \"src/*\"]\n        ],\n        \"pubkeys\": [\n          \"<UPSTREAM_KEYID>\"\n        ],\n        \"expected_command\": []\n      },\n      { \"_type\": \"step\",\n        \"name\": \"compilation\",\n        \"threshold\": 1,\n        \"expected_materials\": [\n          [\"MATCH\", \"src/*\", \"WITH\", \"PRODUCTS\", \"FROM\", \"fetch-upstream\"]\n        ],\n        \"expected_products\": [\n          [\"CREATE\", \"foo\"]\n        ],\n        \"pubkeys\": [\n          \"<ELEANORS_KEYID>\"\n        ],\n        \"expected_command\": [\"gcc\", \"-o\", \"foo\", \"src/*\"]\n      },\n      { \"_type\": \"step\",\n        \"name\": \"package\",\n        \"threshold\": 1,\n        \"expected_materials\": [\n           [\"MATCH\",\"foo\", \"WITH\", \"PRODUCTS\", \"FROM\", \"compilation\"]\n        ],\n        \"expected_products\": [\n           [\"CREATE\", \"foo.tar.gz\"]\n        ],\n        \"pubkeys\": [\n           \"<BOBS_KEYID>\"\n        ],\n        \"expected_command\": [\"tar\", \"-zcvf\", \"foo.tar.gz\", \"foo\"]\n      }\n     ],\n     \"inspect\": []\n  },\n  \"signatures\" : [\n    { \"keyid\" : \"<ALICES_KEYID>\",\n      \"sig\" : \"90d2a06c7a6c2a6a93a9f5771eb2e5ce0c93dd580bebc2080d1089...\"\n    }\n  ]\n}\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#533-alice-uses-a-third-party-sublayout",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec.fetch-upstreamupstream-keyid-prefixlink",
+            "class": "section",
+            "title": "`fetch-upstream.[UPSTREAM-KEYID-PREFIX].link`",
+            "parts": [
+              {
+                "id": "in-toto-spec.fetch-upstreamupstream-keyid-prefixlink_smt",
+                "name": "statement",
+                "prose": "```json\n{ \"signed\" : {\n    \"_type\" : \"layout\",\n    \"expires\" : \"<EXPIRES>\",\n    \"readme\" : \"<README>\",\n    \"keys\" : {\n        \"<UPSTREAM_DEV1_KEYID>\" : \"<UPSTREAM_DEV1_KEY>\",\n        \"<UPSTREAM_DEV2_KEYID>\" : \"<UPSTREAM_DEV2_KEY>\"\n     },\n    \"steps\" : [\n      { \"_type\": \"step\",\n        \"name\": \"checkout-vcs\",\n        \"threshold\": 1,\n        \"expected_materials\": [ ],\n        \"expected_products\": [\n          [\"CREATE\", \"src/*\"],\n          [\"CREATE\", \"vcs.log\"]\n        ],\n        \"pubkeys\": [\n          \"<UPSTREAM_DEV1_KEYID>\"\n        ],\n        \"expected_command\": [\"git\", \"tag\", \"-s\"]\n      },\n      { \"_type\": \"step\",\n        \"name\": \"compile-docs\",\n        \"threshold\": 1,\n        \"expected_materials\": [\n          [\"MATCH\", \"src/*\", \"WITH\", \"PRODUCTS\", \"FROM\", \"check-out-vcs\"]\n        ],\n        \"expected_products\": [\n          [\"CREATE\", \"doc/*\"]\n        ],\n        \"pubkeys\": [\n          \"UPSTREAM_DEV2_KEYID\"\n        ],\n        \"expected_command\": [\"sphinx\"]\n      }\n     ],\n     \"inspect\": [\n      { \"_type\": \"inspection\",\n        \"name\": \"verify-vcs-commits\",\n        \"expected_materials\": [\n           [\"MATCH\", \"vcs.log\", \"WITH\", \"PRODUCTS\", \"FROM\", \"check-out-vcs\"]\n        ],\n        \"expected_products\": [\n           [\"MATCH\", \"src/*\", \"WITH\", \"PRODUCTS\", \"FROM\", \"check-out-vcs\"]\n        ],\n        \"run\": [\"inspect_vcs_log\", \"-l\", \"vcs.log\", \"-P\", \"UPSTREAM_PUBKEY\", \"-P\", \"UPSTREAM_PUBKEY\"]\n      }\n    ]\n  },\n  \"signatures\" : [\n    { \"keyid\" : \"<UPSTREAM_KEYID>\",\n      \"sig\" : \"90d2a06c7a6c2a6a93a9f5771eb2e5ce0c93dd5...\"\n    }\n  ]\n}\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#fetch-upstreamupstream-keyid-prefixlink",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec.check-out-vcsupstream-dev1-keyid-prefixlink",
+            "class": "section",
+            "title": "`check-out-vcs.[UPSTREAM-DEV1-KEYID-PREFIX].link`",
+            "parts": [
+              {
+                "id": "in-toto-spec.check-out-vcsupstream-dev1-keyid-prefixlink_smt",
+                "name": "statement",
+                "prose": "```json\n{ \"signed\" : {\n    \"_type\" : \"link\",\n    \"name\": \"compilation\",\n    \"command\" : [\"gcc\", \"-o\", \"foo\", \"foo.c\"],\n    \"materials\": { },\n    \"products\": {\n      \"src/foo.c\": { \"sha256\": \"2a0ffef5e9709e6164c629e8b31bae0d...\"},\n      \"vcs.log\": { \"sha256\": \"78a73f2e55ef15930b137e43b9e90a0b...\"}\n    },\n    \"byproducts\":  {\n      \"stderr\": \"\",\n      \"stdout\": \"\",\n      \"return-value\": 0\n    },\n    \"environment\": {\n      \"variables\": [\"\"],\n      \"filesystem\" : \"\",\n      \"workdir\": \"\"\n    }\n  },\n  \"signatures\" : [\n    { \"keyid\" : \"<UPSTREAM_DEV1_KEYID>\",\n      \"sig\" : \"a6a93a9f5771eb2e5ce0c93dd580bebc2080d10894623cfd6eaed...\"\n    }\n  ]\n}\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#check-out-vcsupstream-dev1-keyid-prefixlink",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec.compile-docsupstream-dev2-keyid-prefixlink",
+            "class": "section",
+            "title": "`compile-docs.[UPSTREAM-DEV2-KEYID-PREFIX].link`",
+            "parts": [
+              {
+                "id": "in-toto-spec.compile-docsupstream-dev2-keyid-prefixlink_smt",
+                "name": "statement",
+                "prose": "```json\n{ \"signed\" : {\n    \"_type\" : \"link\",\n    \"name\": \"package\",\n    \"command\" : [],\n    \"materials\": {\n      \"foo\": { \"sha256\": \"78a73f2e55ef15930b137e43b9e90a0b...\"}\n    },\n    \"products\": {\n      \"foo/doc/index.html\": { \"sha256\": \"f73c9cd37d8a6e2035d0eed767f9cd5e...\"}\n    },\n    \"byproducts\":  {\n      \"stderr\": \"\",\n      \"stdout\": \"\",\n      \"return-value\": 0\n     },\n    \"environment\": {\n      \"variables\": [\"\"],\n      \"filesystem\" : \"\",\n      \"workdir\": \"\"\n    }\n  },\n  \"signatures\" : [\n    { \"keyid\" : \"<UPSTREAM_DEV2_KEYID>\",\n      \"sig\" : \"ae3aee92ea33a8f461f736a698e082e12c300dfe5022a06c7a6c2...\"\n    }\n  ]\n}\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#compile-docsupstream-dev2-keyid-prefixlink",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec.verify-vcs-commitsupstream-keyid-prefixlink-upstream-inspection",
+            "class": "section",
+            "title": "`verify-vcs-commits.[UPSTREAM-KEYID-PREFIX].link` (upstream inspection)",
+            "parts": [
+              {
+                "id": "in-toto-spec.verify-vcs-commitsupstream-keyid-prefixlink-upstream-inspection_smt",
+                "name": "statement",
+                "prose": "```json\n{\"signed\" : {\n    \"_type\" : \"link\",\n    \"name\": \"package\",\n    \"command\" : [\"inspect_vcs_log\", \"-l\", \"vcs.log\", \"-P\", \"UPSTREAM_PUBKEY\", \"-P\", \"UPSTREAM_PUBKEY\"],\n    \"materials\": {\n      \"vcs.log\": { \"sha256\": \"f62774ae9fd8bb655c48cee7f0f09e44...\"}\n    },\n    \"products\": {\n      \"foo/foo.c\": { \"sha256\": \"78a73f2e55ef15930b137e43b9e90a0b...\"}\n    },\n    \"byproducts\": {\n      \"stderr\": \"\",\n      \"stdout\": \"\",\n      \"return-value\": 0\n    },\n    \"environment\": {\n      \"variables\": [\"\"],\n      \"filesystem\" : \"\",\n      \"workdir\": \"\"\n    }\n  },\n  \"signatures\" : [\n    { \"keyid\" : \"<UPSTREAM_DEV2_KEYID>\",\n      \"sig\" : \"ae3aee92ea33a8f461f736a698e082e12c300dfe5022a06c7a6c2...\"\n    }\n  ]\n}\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#verify-vcs-commitsupstream-keyid-prefixlink-upstream-inspection",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec.compilationeleanors-keyid-prefixlink-2",
+            "class": "section",
+            "title": "`compilation.[ELEANORS-KEYID-PREFIX].link`:",
+            "parts": [
+              {
+                "id": "in-toto-spec.compilationeleanors-keyid-prefixlink-2_smt",
+                "name": "statement",
+                "prose": "```json\n{ \"signed\" : { \n    \"_type\" : \"link\",\n    \"name\": \"compilation\",\n    \"command\" : [\"gcc\", \"-o\", \"foo\", \"foo.c\"],\n    \"materials\": {\n      \"src/foo.c\": { \"sha256\": \"2a0ffef5e9709e6164c629e8b31bae0d...\"}\n    },\n    \"products\": {\n       \"foo\": { \"sha256\": \"78a73f2e55ef15930b137e43b9e90a0b...\"}\n    },\n    \"byproducts\":  {\n     \"stderr\": \"\",\n     \"stdout\": \"\",\n     \"return-value\": 0\n    },\n    \"environment\": {\n      \"variables\": [\"\"],\n      \"filesystem\" : \"\",\n      \"workdir\": \"\"\n    }\n  },\n  \"signatures\" : [\n    { \"keyid\" : \"<ELEANORS_KEYID>\",\n      \"sig\" : \"ae3aee92ea33a8f461f736a698e082e12c300dfe5022a06c7a6c2...\"\n    }\n  ]\n}\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#compilationeleanors-keyid-prefixlink-2",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec.packagebobs-keyid-prefixlink-2",
+            "class": "section",
+            "title": "`package.[BOBS-KEYID-PREFIX].link`:",
+            "parts": [
+              {
+                "id": "in-toto-spec.packagebobs-keyid-prefixlink-2_smt",
+                "name": "statement",
+                "prose": "```json\n{ \"signed\" : {\n    \"_type\" : \"link\",\n    \"name\": \"package\",\n    \"command\" : [\"tar\", \"zcvf\", \"foo.tar.gz\", \"foo\"],\n    \"materials\": {\n      \"foo\": { \"sha256\": \"78a73f2e55ef15930b137e43b9e90a0b...\"}\n    },\n    \"products\": {\n      \"foo.tar.gz\": { \"sha256\": \"f73c9cd37d8a6e2035d0eed767f9cd5e...\"}\n    },\n    \"byproducts\":  {\n      \"stderr\": \"\",\n      \"stdout\": \"\",\n      \"return-value\": 0\n    },\n    \"environment\": {\n      \"variables\": [\"\"],\n      \"filesystem\" : \"\",\n      \"workdir\": \"\"\n    }\n  },\n  \"signatures\" : [\n    { \"keyid\" : \"<BOBS_KEYID>\",\n      \"sig\" : \"ae3aee92ea33a8f461f736a698e082e12c300dfe5022a06c7a6c2...\"\n    }\n  ]\n}\n```\n\nFrom this example, we can see that the \"fetch-upstream\" link is actually a\nlayout file that further defines two steps: check-out-vcs and compile docs.\nThese two steps are performed and verified in the same way as the top-level\nlink metadata.\n\nNotice also, that the inspection is run by the upstream developer, and produces\nlink metadata that is signed with the same key as the layout. If this piece of\nlink metadata was missing, the client would be in charge of running the\ninspection (which would require the vcs.log file to be shipped along with the\nfinal product)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#packagebobs-keyid-prefixlink-2",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "in-toto-spec._6-learn-more",
+            "class": "section",
+            "title": "6 Learn More",
+            "parts": [
+              {
+                "id": "in-toto-spec._6-learn-more_smt",
+                "name": "statement",
+                "prose": "This document introduced in-toto, a framework to secure the integrity of\nsoftware supply chains. Although minimal, this framework aims to be easily\nextensible to include further restrictions (by means of inspections) that are\nspecific to each supply chain. This allows the framework to offer a large\ndegree of flexibility to meet varied applications.\n\nWe invite all interested parties to test our reference implementation of\nin-toto here, take a look at our examples, or read more about in-toto\n[here](https://in-toto.io)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/in-toto/specification/blob/926031f40be8db78f992f02f3e50e97a09db5320/in-toto-spec.md#6-learn-more",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -600,8 +600,9 @@ def build(name: str, facts: dict, folder: Path) -> dict:
     order = facts.get("pages") or pages
     if sorted(order) != pages:
         raise Failure("the list of pages and the files differ")
+    # utf-8-sig: a byte order mark at the start of a file says how it is encoded; it is not part of the text.
     groups = [
-        convert_page(page, (folder / f"{page}.md").read_text(encoding="utf-8"), facts["kind"], facts.get("links", {}).get(f"{page}.md", ""))
+        convert_page(page, (folder / f"{page}.md").read_text(encoding="utf-8-sig"), facts["kind"], facts.get("links", {}).get(f"{page}.md", ""))
         for page in order
     ]
     if "requirements.json" in files and facts["kind"] == "asvs":

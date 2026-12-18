@@ -1,0 +1,906 @@
+{
+  "catalog": {
+    "uuid": "ec0f10b8-9801-5b74-a841-387577ac6861",
+    "metadata": {
+      "title": "OpenVEX Specification v0.2.0 — OSCAL Catalog",
+      "last-modified": "2023-08-22T00:00:00Z",
+      "version": "v0.2.0",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "source-commit",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "7667061835da09300f913e26be10ee03c05e784d"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "2abdc5d06f2254fea39830e23e482c65d1631e9564a259dd884559a4a21ce330",
+          "remarks": "openvex-spec.md"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://github.com/openvex/spec/tree/7667061835da09300f913e26be10ee03c05e784d",
+          "rel": "canonical"
+        },
+        {
+          "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "rel": "license"
+        }
+      ],
+      "remarks": "Material: the OpenVEX Specification v0.2.0, by the OpenVEX project, from https://github.com/openvex/spec (OPENVEX-SPEC.md) at tag v0.2.0, dedicated to the public domain under CC0 1.0. Changes: converted from Markdown to OSCAL, words unchanged; a control for each section, with the BCP 14 keywords it uses as properties. Not made or endorsed by its authors."
+    },
+    "groups": [
+      {
+        "id": "openvex-spec",
+        "class": "document",
+        "title": "OpenVEX Specification v0.2.0",
+        "controls": [
+          {
+            "id": "openvex-spec.overview",
+            "class": "section",
+            "title": "Overview",
+            "parts": [
+              {
+                "id": "openvex-spec.overview_smt",
+                "name": "statement",
+                "prose": "OpenVEX is an implementation of Vulnerability Exploitability eXchange (VEX)\ndesigned to be lightweight, and embeddable while meeting all requirements of\na valid VEX implementation as defined in the [Minimum Requirements for VEX]\ndocument published on April 2023 as defined by the VEX Working Group coordinated\nby the [Cybersecurity & Infrastructure Security Agency](https://www.cisa.gov/) (CISA)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#overview",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.the-vex-statement",
+            "class": "section",
+            "title": "The VEX Statement",
+            "parts": [
+              {
+                "id": "openvex-spec.the-vex-statement_smt",
+                "name": "statement",
+                "prose": "VEX centers on the notion of a _statement_. In short, a statement can be defined\nas an assertion intersecting product, a vulnerability, and an impact status:\n\n```\n   statement = product(s)             + vulnerability              + status\n               │                        │                            │\n               └ The software product   └ Typically a CVE related    └ One of the impact\n                 we are talking about     to one of the product's      statuses as identified\n                                          components                   by the VEX working group.\n```\n\nThe `product` is a piece of software that can be correlated to an entry in an\nSBOM (see [Product](#Product) below). `vulnerability` is the ID of a security \nvulnerability as understood by scanners, which can be looked up in a vulnerability\ntracking system. `status` is one of the impact status labels defined by VEX\n(see [Status](#Status)).\n\nAnother key part of VEX is time. It matters _when_ statements are made. VEX is\ndesigned to be a sequence of statements, each overriding, but also enriching \nthe previous ones with new information. Each statement has a timestamp\nassociated with it, either exlicitly in the markup or derived from containint\nstructures (see [Inheritance Flow](#Inheritance-Flow))."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#the-vex-statement",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.vex-documents",
+            "class": "section",
+            "title": "VEX Documents",
+            "parts": [
+              {
+                "id": "openvex-spec.vex-documents_smt",
+                "name": "statement",
+                "prose": "A VEX document is a data structure grouping one or more VEX statements.\nDocuments also have timestamps, which may cascade down to statements (see \n[Inheritance Flow](#Inheritance-Flow)). Documents can also be versioned."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#vex-documents",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.a-sample-scenario",
+            "class": "section",
+            "title": "A Sample Scenario",
+            "parts": [
+              {
+                "id": "openvex-spec.a-sample-scenario_smt",
+                "name": "statement",
+                "prose": "As an example, consider the following evolution of a hypothetical impact analysis:\n\n1. A software author becomes aware of a new CVE related to their product.\nImmediately, the author starts to check if it affects them.\n2. The investigation determines the product is affected.\n3. To protect their users, the author mitigates the CVE impact via a patch or\nother method before the vulnerable component issues a patch.\n\nWithout VEX data, users scanning the author's software will simply get\na third party alert with no details on how the status is evolving. Most critically,\nwhen the product is patched (in #3), the alert becomes a false positive.\n\nTo inform consumers downstream of the vulnerability evolution, the author can\nissue a VEX document (in #1) when the CVE is published to let their users\nknow it is under investigation. In #2, when the product is known to be affected,\nthe author can ship a new VEX document, stating the product is affected and\npossibly some additional advice, like temporary mitigation instructions. Finally\nwhen the product is patched, its SBOM can be complemented with a new VEX document\ninforming it is no longer affected by the CVE. Scanners could consume this\ndocument and stop alerting about the CVE as it no longer impacts the product."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#a-sample-scenario",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.openvex-specification",
+            "class": "section",
+            "title": "OpenVEX Specification",
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#openvex-specification",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.definitions",
+            "class": "section",
+            "title": "Definitions",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST NOT"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "REQUIRED"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHALL"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHALL NOT"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD NOT"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "RECOMMENDED"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "OPTIONAL"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openvex-spec.definitions_smt",
+                "name": "statement",
+                "prose": "The following definitions are used throughout this document.\n\nThe keywords \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\",\n\"SHOULD NOT\", \"RECOMMENDED\", \"MAY\", and \"OPTIONAL\" are to be interpreted as\ndescribed in [RFC2119](https://www.ietf.org/rfc/rfc2119.txt)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#definitions",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.document",
+            "class": "section",
+            "title": "Document",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openvex-spec.document_smt",
+                "name": "statement",
+                "prose": "A data structure that groups together one or more VEX statements. A document\nMUST define a timestamp to express when it was issued."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#document",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.encapsulating-document",
+            "class": "section",
+            "title": "Encapsulating Document",
+            "parts": [
+              {
+                "id": "openvex-spec.encapsulating-document_smt",
+                "name": "statement",
+                "prose": "While OpenVEX defines a self-sustaining document format, VEX data can often be\nfound embedded or incorporated in other formats, examples of this include \nin-toto attestations or CSAF and CycloneDX documents. \"Encapsulating document\"\nrefers to these formats that can contain VEX data."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#encapsulating-document",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.product",
+            "class": "section",
+            "title": "Product",
+            "parts": [
+              {
+                "id": "openvex-spec.product_smt",
+                "name": "statement",
+                "prose": "A logical unit representing a piece of software. The concept is intentionally\nbroad to allow for a wide variety of use cases but generally speaking, anything\nthat can be described in a Software Bill of Materials (SBOM) can be thought of \nas a product."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#product",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.status",
+            "class": "section",
+            "title": "Status",
+            "parts": [
+              {
+                "id": "openvex-spec.status_smt",
+                "name": "statement",
+                "prose": "The known relationship a vulnerability has to a software product. The status\nexpresses if the product is impacted by the vulnerability or not, if the authors\nare investigating it, or if it has already been fixed."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#status",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.vulnerability",
+            "class": "section",
+            "title": "Vulnerability",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openvex-spec.vulnerability_smt",
+                "name": "statement",
+                "prose": "A cataloged defect in a software product. Documents SHOULD use global, well-known\nidentifying schemas. For internal identifying schemes, the only requirement\nfor a vulnerability to be listed in a VEX document is that it needs to have an ID\nstring to address it. Public identifiers (such as CVE IDs) are the most\ncommon case, but private internal identifiers can be used if they are\nunderstood by all participants of the supply chain where the VEX metadata is\nexpected to flow."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#vulnerability",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.subcomponent",
+            "class": "section",
+            "title": "Subcomponent",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openvex-spec.subcomponent_smt",
+                "name": "statement",
+                "prose": "Any components possibly included in the product where the vulnerability originates.\nThe subcomponents SHOULD also list software identifiers and they SHOULD also be\nlisted in the product SBOM. `subcomponents` will most often be one or more of the\nproduct's dependencies."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#subcomponent",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.document-2",
+            "class": "section",
+            "title": "Document",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openvex-spec.document-2_smt",
+                "name": "statement",
+                "prose": "A VEX document consists of two parts: The document metadata and a collection\nof statements. Some fields in the document metadata are required. \n\nOpenVEX documents are serialized in json-ld structs. File encoding MUST be UTF8.\n\nHere is a sample of a minimal OpenVEX document:\n\n```json\n{\n  \"@context\": \"https://openvex.dev/ns\",\n  \"@id\": \"https://openvex.dev/docs/example/vex-9fb3463de1b57\",\n  \"author\": \"Wolfi J Inkinson\",\n  \"role\": \"Document Creator\",\n  \"timestamp\": \"2023-01-08T18:02:03.647787998-06:00\",\n  \"version\": 1,\n  \"statements\": [\n    {\n      \"vulnerability\": {\n        \"name\": \"CVE-2023-12345\"\n      },\n      \"products\": [\n        {\"@id\": \"pkg:apk/wolfi/git@2.39.0-r1?arch=armv7\"},\n        {\"@id\": \"pkg:apk/wolfi/git@2.39.0-r1?arch=x86_64\"}\n      ],\n      \"status\": \"fixed\"\n    }\n  ]\n}\n\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#document-2",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.document-struct-fields",
+            "class": "section",
+            "title": "Document Struct Fields",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openvex-spec.document-struct-fields_smt",
+                "name": "statement",
+                "prose": "The following table lists the fields in the document struct\n\n| Field | Required | Description |\n| --- | --- | --- |\n| @context | ✓ | The URL linking to the OpenVEX context definition. Fixed to `https://openvex.dev/ns` before 1.0 is released. | \n| @id | ✓ | The IRI identifying the VEX document. |\n| author | ✓ | Author is the identifier for the author of the VEX statement. This field should ideally be a machine readable identifier such as an IRI, email address, etc. `author` MUST be an individual or organization. `author` identity SHOULD be cryptographically associated with the signature of the VEX document or other exchange mechanism. |\n| role | ✕ | role describes the role of the document author.  | \n| timestamp | ✓ | Timestamp defines the time at which the document was issued. | \n| last_updated | ✕ | Date of last modification to the document. | \n| version | ✓ | Version is the document version. It must be incremented when any content within the VEX document changes, including any VEX statements included within the VEX document. |\n| tooling | ✕ | Tooling expresses how the VEX document and contained VEX statements were generated. It may specify tools or automated processes used in the document or statement generation. |"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#document-struct-fields",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.statement",
+            "class": "section",
+            "title": "Statement",
+            "parts": [
+              {
+                "id": "openvex-spec.statement_smt",
+                "name": "statement",
+                "prose": "A statement is an assertion made by the document's author about the impact\na vulnerability has on one or more software \"products\". The statement has\nthree key components that are valid at a point in time: `status`, a `vulnerability`,\nand the `product` to which these apply (see diagram above).\n\nA statement in an OpenVEX document looks like the following snippet:\n\n```json\n  \"statements\": [\n    {\n      \"vulnerability\": {\n        \"name\": \"CVE-2023-12345\"\n      },\n      \"products\": [\n        {\"@id\": \"pkg:apk/wolfi/git@2.39.0-r1?arch=armv7\"},\n        {\"@id\": \"pkg:apk/wolfi/git@2.39.0-r1?arch=x86_64\"}\n      ],\n      \"status\": \"fixed\"\n    }\n  ]\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#statement",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.statement-fields",
+            "class": "section",
+            "title": "Statement Fields",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openvex-spec.statement-fields_smt",
+                "name": "statement",
+                "prose": "The following table lists the fields of the OpenVEX statement struct.\n\n| Field | Required | Description |\n| --- | --- | --- |\n| @id | ✕ | Optional IRI identifying the statement to make it externally referenceable. |\n| version | ✕ | Optional integer representing the statement's version number. Defaults to zero, required when incremented. |\n| vulnerability | ✓ | A struct identifying the vulnerability. See the [Vulnerability Data Structure] section below for the complete data structure reference. |\n| timestamp | ✕ | Timestamp is the time at which the information expressed in the Statement was known to be true. Cascades down from the document, see [Inheritance](#Inheritance). |\n| last_updated | ✕ | Timestamp when the statement was last updated. |\n| products | ✕ | List of product structs that the statement applies to. See the [Product Data Structure] section below for the full description. While a product is required to have a complete statement, this field is optional as it can cascade down from the encapsulating document, see [Inheritance](#Inheritance). |\n| status | ✓ | A VEX statement MUST provide the status of the vulnerabilities with respect to the products and components listed in the statement. `status` MUST be one of the labels defined by VEX (see [Status](#Status-Labels)), some of which have further options and requirements. | \n| supplier | ✕ | Supplier of the product or subcomponent. |\n| status_notes | ✕ | A statement MAY convey information about how `status` was determined and MAY reference other VEX information. |\n| justification | ✓/✕ | For statements conveying a `not_affected` status, a VEX statement MUST include either a status justification or an impact_statement informing why the product is not affected by the vulnerability. Justifications are fixed labels defined by VEX. See [Status Justifications](#Status-Justifications) below for valid values. |\n| impact_statement | ✓/✕ | For statements conveying a `not_affected` status, a VEX statement MUST include either a status justification or an impact_statement informing why the product is not affected by the vulnerability. An impact statement is a free form text containing a description of why the vulnerability cannot be exploited. This field is not intended to be machine readable so its use is highly discouraged for automated systems. |\n| action_statement | ✕ | For a statement with \"affected\" status, a VEX statement MUST include a statement that SHOULD describe actions to remediate or mitigate the vulnerability. |\n| action_statement_timestamp | ✕ | The timestamp when the action statement was issued. |"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#statement-fields",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.note-on-justification-and-impact_statement",
+            "class": "section",
+            "title": "Note on `justification` and `impact_statement`",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              },
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "SHOULD"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openvex-spec.note-on-justification-and-impact_statement_smt",
+                "name": "statement",
+                "prose": "The Minimal Requirements for VEX document states that a `not_affected` statement \nMUST provide either a machine readable `justification` label or a free form\ntext `impact_statement`. OpenVEX defines both required fields but highly discourages\nthe use of the impact statement textual form as it breaks VEX automation and\ninteroperability.\n\nThe recommended pattern from OpenVEX is that issuers SHOULD use the machine\nreadable justification labels and optionally enrich the statement with an\n`impact_statement`:\n\n```json\n    {\n      \"vulnerability\": {\n        \"name\": \"CVE-2023-12345\",\n      }\n      \"products\": [\n        {\"@id\": \"pkg:apk/wolfi/product@1.23.0-r1?arch=armv7\"}\n      ],\n      \"status\": \"not_affected\",\n      \"justification\": \"component_not_present\",\n      \"impact_statement\": \"The vulnerable code was removed with a custom patch\"\n    }\n\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#note-on-justification-and-impact_statement",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.product-data-structure",
+            "class": "section",
+            "title": "Product Data Structure",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openvex-spec.product-data-structure_smt",
+                "name": "statement",
+                "prose": "The subject of an VEX statement is the _product_, a piece of software that MUST be\naddressable via one of the mechanisms offered by OpenVEX. The spec provides an\nexpressive `product` struct with fields to address the product using identifiers,\nhashes. Note that all mechanisms to address the product are optional but a \nvalid statement MUST identify a product to be valid.\n\nThe optional `@id` field takes an [IRI](#IRI) to make the product referenceable\ninside the document and addressable externally. As Package URLs are valid IRIs,\nthe `@id` can take a purl as a value.\n\nThe product field should list as many software identifiers as possible to\nhelp VEX processors when matching the product. The use of\n[Package URLs](https://github.com/package-url/purl-spec) (purls) is recommended. \n\nThe product and its subcomponents fields share an abstract type called\n`Component` that defines the fields that can be used to identify them.\nThe only difference in `product` is the nested `subcomponents` field."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#product-data-structure",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.example-product-struct",
+            "class": "section",
+            "title": "Example Product Struct",
+            "parts": [
+              {
+                "id": "openvex-spec.example-product-struct_smt",
+                "name": "statement",
+                "prose": "```json\n{\n  \"@id\": \"pkg:apk/wolfi/product@1.23.0-r1?arch=armv7\",\n  \"identifiers\": {\n    \"purl\": \"pkg:maven/org.apache.logging.log4j/log4j-core@2.4\",\n    \"cpe23\": \"cpe:2.3:a:apache:log4j:2.4:-:*:*:*:*:*:*\",\n    \"cpe22\": \"cpe:/a:apache:log4j:2.4:-\",\n  },\n  \"hashes\": {\n    \"sha-256\": \"402fa523b96591d4450ace90e32d9f779fcfd938903e1c5bf9d3701860b8f856\",\n    \"sha-512\": \"d2eb65b083923d90cf55111c598f81d3d9c66f4457dfd173f01a6b7306f3b222541be42a35fe47191a9ca00e017533e8c07ca192bd22954e125557c72d2a3178\"\n  },\n  \"subcomponents\": []\n}\n\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#example-product-struct",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.component-fields",
+            "class": "section",
+            "title": "Component Fields",
+            "parts": [
+              {
+                "id": "openvex-spec.component-fields_smt",
+                "name": "statement",
+                "prose": "These fields are shared by both the `product` and `subcomponent` structs:\n\n| Field | Required | Description |\n| --- | --- | --- |\n| @id | ✕ | Optional [IRI](#IRI) identifying the component to make it externally referenceable. |\n| identifiers | ✕ | A map of software identifiers where the key is the type and the value the identifier. OpenVEX favors the use of purl but others are recognized (see the Identifiers Labels table below) |\n| hashes | ✕ | Map of cryptographic hashes of the component. The key is the algorithm name based on the [Hash Function Textual Names](https://www.iana.org/assignments/named-information/named-information.xhtml) from IANA. See [Hash Names Table] for the full supported list. |\n\nThe `product` struct uses the above listed fields but has a list of subcomponents,\neach itself a `component` subclass:\n\n| Field | Required | Description |\n| --- | --- | --- |\n| subcomponents | ✕ | List of `component` structs describing the subcomponents subject of the VEX statement. |"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#component-fields",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.vulnerability-data-structure",
+            "class": "section",
+            "title": "Vulnerability Data Structure",
+            "parts": [
+              {
+                "id": "openvex-spec.vulnerability-data-structure_smt",
+                "name": "statement",
+                "prose": "The vulnerability field in an OpenVEX statement takes the value of a struct that\nhas the capability to enumerate the vulnerability name and other aliases that may\nbe used to track it in different databases and systems.\n\nAs with the product field, the vulberability has an optional \"@id\" field that\ntakes an IRI to make the field referenceable in the document and linkable from\nother linked data resources."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#vulnerability-data-structure",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.example-vulnerability-struct",
+            "class": "section",
+            "title": "Example Vulnerability Struct",
+            "parts": [
+              {
+                "id": "openvex-spec.example-vulnerability-struct_smt",
+                "name": "statement",
+                "prose": "```json\n{\n  \"vulnerability\": {\n    \"@id\": \"https://nvd.nist.gov/vuln/detail/CVE-2019-17571\",\n    \"name\": \"CVE-2019-17571\",\n    \"description\": \"The product deserializes untrusted data without sufficiently verifying that the resulting data will be valid.\",\n    \"aliases\": [\n        \"GHSA-2qrg-x229-3v8q\",\n        \"openSUSE-SU-2020:0051-1\",\n        \"SNYK-RHEL7-LOG4J-1472071\",\n        \"DSA-4686-1\",\n        \"USN-4495\",\n        \"DLA-2065-1\",\n    ],\n  }\n}\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#example-vulnerability-struct",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.vulnerability-struct-fields",
+            "class": "section",
+            "title": "Vulnerability Struct Fields",
+            "parts": [
+              {
+                "id": "openvex-spec.vulnerability-struct-fields_smt",
+                "name": "statement",
+                "prose": "The only required field in the vulnerability field is `name`, the main identifier\nof the vulnerability. Note that it is not an error to include the identifier used\nin the `name` field in the list of aliases.\n\n| Field | Required | Description |\n| --- | --- | --- |\n| @id | ✕ | An Internationalized Resource Identifier (IRI) identifying the struct. Used to reference and link the vulnerability data. |\n| name | ✓ | A string with the main identifier used to name the vulnerability. |\n| description | ✕ | Optional free form text describing the vulnerability. |\n| aliases | x | A list of strings enumerating other names under which the vulnerability may be known. |"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#vulnerability-struct-fields",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.status-labels",
+            "class": "section",
+            "title": "Status Labels",
+            "parts": [
+              {
+                "id": "openvex-spec.status-labels_smt",
+                "name": "statement",
+                "prose": "Status labels inform the impact of a vulnerability in the products listed \nin a statement. Security tooling such as vulnerability scanners consuming OpenVEX\ndocuments can key on the status labels to alter their behavior when a vulnerable\ncomponent is detected. Security dashboards can provide users and auditors \nwith contextual data about the evolution of the vulnerability impact.\n\n| Label | Description |\n| --- | --- |\n| `not_affected` | No remediation is required regarding this vulnerability. A `not_affected` status required the addition of a `justification` to the statement. |\n| `affected` | Actions are recommended to remediate or address this vulnerability. |\n| `fixed` | These product versions contain a fix for the vulnerability. |\n| `under_investigation` | It is not yet known whether these product versions are affected by the vulnerability. Updates should be provided in further VEX documents as knowledge evolves. |\n\nAny of these key data points are required to form a valid statement but\nthey are not necessarily required to be defined in the statement's data struct. \nConsider the following scenarios:"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#status-labels",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.status-justifications",
+            "class": "section",
+            "title": "Status Justifications",
+            "parts": [
+              {
+                "id": "openvex-spec.status-justifications_smt",
+                "name": "statement",
+                "prose": "When assessing risk, consumers of a `not_affected` software product can know\nwhy the vulnerability is not affected by reading the justification label\nassociated with the VEX statement. These labels are predefined and machine-readable\nto enable automated uses such as deployment policies. The current label catalog\nwas defined by the VEX Working Group and published in the \n[Status Justifications] document on July 2022.\n\n\n| Label | Description |\n| --- | --- | \n| `component_not_present` | The product is not affected by the vulnerability because the component is not included. The status justification may be used to preemptively inform product users who are seeking to understand a vulnerability that is widespread, receiving a lot of attention, or is in similar products.  |\n| `vulnerable_code_not_present` | The vulnerable component is included in artifact, but the vulnerable code is not present. Typically, this case occurs when source code is configured or built in a way that excluded the vulnerable code. |\n| `vulnerable_code_not_in_execute_path` | The vulnerable code (likely in `subcomponents`) can not be executed as it is used by the product.<br><br>Typically, this case occurs when the product includes the vulnerable `subcomponent` but does not call or use the vulnerable code. |\n| `vulnerable_code_cannot_be_controlled_by_adversary` | The vulnerable code cannot be controlled by an attacker to exploit the vulnerability.<br><br> This justification could  be difficult to prove conclusively. | \n| `inline_mitigations_already_exist` | The product includes built-in protections or features that prevent exploitation of the vulnerability. These built-in protections cannot be subverted by the attacker and cannot be configured or disabled by the user. These mitigations completely prevent exploitation based on known attack vectors.<br><br>This justification could be difficult to prove conclusively. History is littered with examples of mitigation bypasses, typically involving minor modifications of existing exploit code."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#status-justifications",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.data-inheritance",
+            "class": "section",
+            "title": "Data Inheritance",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openvex-spec.data-inheritance_smt",
+                "name": "statement",
+                "prose": "VEX statements can inherit values from their document and/or, when embedded or \nincorporated into another format, from its [encapsulating document](#encapsulating-document).\n\nA valid VEX statement needs to have four key data points which act as \nthe grammatical parts of a sentence:\n\n- One or more products. These are the direct objects of the statement.\n- A status. The status can be thought of as the verb.\n- A vulnerability. The vulnerability is the indirect object.\n- A timestamp. This is the time complement of the statement. A statement is useless without a timestamp as it cannot be related to others talking about the same subject.\n\nIn OpenVEX, timestamps and product identifiers can be defined outside the\nstatements to avoid defining redundant info or to leverage external features.\n\n__Note:__  While this specification lists these data fields as optional in the\nstatement data struct, the data MUST be defined to have complete statements. A\ndocument with incomplete statements is not valid."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#data-inheritance",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.data-economy",
+            "class": "section",
+            "title": "Data Economy",
+            "parts": [
+              {
+                "id": "openvex-spec.data-economy_smt",
+                "name": "statement",
+                "prose": "A document defining multiple statements, all issued at the same time can be\nmade less verbose by just inferring the statement timestamps from the date the\ndocument was issued."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#data-economy",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.encapsulating-format",
+            "class": "section",
+            "title": "Encapsulating Format",
+            "parts": [
+              {
+                "id": "openvex-spec.encapsulating-format_smt",
+                "name": "statement",
+                "prose": "VEX is designed to be encapsulated in other document formats which may have\nredundant features or be better at expressing the required data points. For \nexample, an in-toto attestation can contain a VEX document in its predicate\nwhile its subject section lists the software the VEX data applies to.\n\nAnother example is CSAF. The format defines a sophisticated tree that\ncan specify complex groups and families of products. In this case, product\nidentification can be left blank in the VEX statement and leverage CSAF's\npowerful product tree features."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#encapsulating-format",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.inheritance-flow",
+            "class": "section",
+            "title": "Inheritance Flow",
+            "parts": [
+              {
+                "id": "openvex-spec.inheritance-flow_smt",
+                "name": "statement",
+                "prose": "As mentioned data specifying a statement's product or timestamp can originate\noutside. As the data cascades, more specific elements can override the data\ndefined in more general ones. The following two phrases define how the \ninheritance flow works:"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#inheritance-flow",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.timestamps",
+            "class": "section",
+            "title": "Timestamps",
+            "parts": [
+              {
+                "id": "openvex-spec.timestamps_smt",
+                "name": "statement",
+                "prose": "A timestamp in a `statement` entry overrides a timestamp defined at the \ndocument level which in turn overrides timestamps defined on the encapsulating\ndocument."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#timestamps",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.product-id",
+            "class": "section",
+            "title": "Product ID",
+            "parts": [
+              {
+                "id": "openvex-spec.product-id_smt",
+                "name": "statement",
+                "prose": "A product identifier defined in a `statement` entry overrides any product\nidentification data defined on the encapsulating document."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#product-id",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.updating-statements-with-inherited-data",
+            "class": "section",
+            "title": "Updating Statements with Inherited Data",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MUST"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openvex-spec.updating-statements-with-inherited-data_smt",
+                "name": "statement",
+                "prose": "When updating a document with statements with data implied via inheritance, \nthe integrity of the untouched statements MUST be preserved. In the following\nexample, the sole statement has its timestamp data derived from the document:\n\n```json\n{\n  \"@context\": \"https://openvex.dev/ns\",\n  \"@id\": \"https://openvex.dev/docs/example/vex-9fb3463de1b57\",\n  \"author\": \"Wolfi J Inkinson\",\n  \"role\": \"Document Creator\",\n  \"timestamp\": \"2023-01-08T18:02:03-06:00\",\n  \"version\": 1,\n  \"statements\": [\n    {\n      \"vulnerability\": {\n        \"name\": \"CVE-2023-12345\"\n      },\n      \"products\": [\n        {\"@id\": \"pkg:apk/wolfi/git@2.39.0-r1?arch=armv7\"}\n      ],\n      \"status\": \"under_investigation\"\n    }\n  ]\n}\n```\n\nWhen adding a second statement, the document date needs to be updated, but to\npreserve the integrity of the original statement we need to keep the original\ndocument timestamp. The newly added statement can inherit the document's date\nto avoid duplication:\n\n```json\n{\n  \"@context\": \"https://openvex.dev/ns\",\n  \"@id\": \"https://openvex.dev/docs/example/vex-84822c4e5028c\",\n  \"author\": \"Wolfi J Inkinson\",\n  \"role\": \"Document Creator\",\n  \"timestamp\": \"2023-01-09T09:08:42-06:00\",\n  \"version\": 1,\n  \"statements\": [\n    {\n      \"timestamp\": \"2023-01-08T18:02:03-06:00\",\n      \"vulnerability\": {\n        \"name\": \"CVE-2023-12345\"\n      },\n      \"products\": [\n        {\"@id\": \"pkg:apk/wolfi/git@2.39.0-r1?arch=armv7\"},\n      ],\n      \"status\": \"under_investigation\"\n    },\n    {\n      \"vulnerability\": {\n        \"name\": \"CVE-2023-12345\"\n      },\n      \"products\": [\n        {\"@id\": \"pkg:apk/wolfi/git@2.39.0-r1?arch=armv7\"}\n      ],\n      \"status\": \"fixed\"\n    },\n  ]\n}\n```"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#updating-statements-with-inherited-data",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.openvex-and-json-ld",
+            "class": "section",
+            "title": "OpenVEX and JSON-LD",
+            "parts": [
+              {
+                "id": "openvex-spec.openvex-and-json-ld_smt",
+                "name": "statement",
+                "prose": "OpenVEX documents express data that is by nature interlinked. Documents and are\ndesigned to be understood by [JSON-LD](https://www.w3.org/TR/json-ld11/) parsers,\nthis lets them reference resources expressed in other json-ld formats such as\n[SPDX 3](https://github.com/spdx/spdx-3-model)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#openvex-and-json-ld",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.vex-extensions",
+            "class": "section",
+            "title": "VEX Extensions",
+            "parts": [
+              {
+                "id": "openvex-spec.vex-extensions_smt",
+                "name": "statement",
+                "prose": "To make VEX documents JSON-LD compatible, OpenVEX extends the VEX minimum\nrequirements in the the following two ways:\n\n1. OpenVEX extends the document identifier required by VEX to make the strings\ncompatible with the Internationalized Resource Identifier (IRI) specification\n(see [RFC3987](https://www.rfc-editor.org/rfc/rfc3987)). \n\n2. Addition of the `@context` field at the document level. The additional field is\nnot required by VEX but it is added to make the documents parseable by json-ld\nprocessors."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#vex-extensions",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.public-iri-namespaces",
+            "class": "section",
+            "title": "Public IRI Namespaces",
+            "props": [
+              {
+                "name": "keyword",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "MAY"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openvex-spec.public-iri-namespaces_smt",
+                "name": "statement",
+                "prose": "As all documents are required to be identified by an IRI, OpenVEX defines a \npublic namespace that can be used by documents. Users of OpenVEX MAY choose to\nuse the shared namespace.\n\nThe shared namespace is defined under the openvex.dev domain name:\n\n`    https://openvex.dev/docs/[name]    `\n\nUsers can start issuing IRIs for their documents by appending a IRI valid string\nto the shared namespace:\n\n`    https://openvex.dev/docs/[myproject]    `\n\nThere are two reserved shared namespaces with special meanings:\n\n- `public` this is a public shared name where anybody that needs a valid IRI can\nissue identifiers. Only recommended for demos or experiments where name collisions\ndo not matter.\n- `example` a namespace for documentation, demos or other uses where no systems\nare expected to run.\n\nPlease note that initially, OpenVEX does not provide a registry of namespaces or\nhosting or redirection of IRIs. \n\nFor more information check the OpenVEX [JSON-LD](JSON-LD.md) document and the\nW3C's [JSON-LD reommendation](https://www.w3.org/TR/json-ld11/)."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#public-iri-namespaces",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.example",
+            "class": "section",
+            "title": "Example",
+            "parts": [
+              {
+                "id": "openvex-spec.example_smt",
+                "name": "statement",
+                "prose": "To illustrate how OpenVEX can specify a document switching off a false positive,\nlet's look at an example. According to the\n[Spring Blog](https://spring.io/blog/2021/12/10/log4j2-vulnerability-and-spring-boot),\nthe included log4j library in Spring Boot 2.6.0 is within the versions affected by\nthe [log4shell vulnerability](https://nvd.nist.gov/vuln/detail/CVE-2021-44228).\nIn the post, however the project maintainers explain that it is not exploitable \nas shipped and they provide some details and guidance to users. \n\nTo capture Spring's advise in an OpenVEX document and fend off any false positives,\nthe project could issue an OpenVEX document as follows:\n\n```json\n{\n  \"@context\": \"https://openvex.dev/ns\",\n  \"@id\": \"https://openvex.dev/docs/public/vex-2e67563e128250cbcb3e98930df948dd053e43271d70dc50cfa22d57e03fe96f\",\n  \"author\": \"Spring Builds <spring-builds@users.noreply.github.com>\",\n  \"role\": \"Project Release Bot\",\n  \"timestamp\": \"2023-01-16T19:07:16.853479631-06:00\",\n  \"version\": 1,\n  \"statements\": [\n    {\n      \"vulnerability\": {\n        \"@id\": \"https://nvd.nist.gov/vuln/detail/CVE-2021-44228\",\n        \"name\": \"CVE-2021-44228\",\n        \"description\": \"Remote code injection in Log4j\",\n        \"aliases\": [\n          \"GHSA-jfh8-c2jp-5v3q\"\n        ]\n      },\n      \"products\": [\n        {\n          \"@id\": \"pkg:maven/org.springframework.boot/spring-boot@2.6.0-M3\",\n          \"identifiers\": {\n            \"purl\": \"pkg:maven/org.springframework.boot/spring-boot@2.6.0-M3\",\n          }\n          \"hashes\":{\n            \"sha-256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n          }\n        }\n      ],\n      \"status\": \"not_affected\",\n      \"justification\": \"vulnerable_code_not_in_execute_path\"\n      \"impact_statement\": \"Spring Boot users are only affected by this vulnerability if they have switched the default logging system to Log4J2. The log4j-to-slf4j and log4j-api jars that we include in spring-boot-starter-logging cannot be exploited on their own. Only applications using log4j-core and including user input in log messages are vulnerable.\",\n    }\n  ]\n}\n```\n\nVEX-enabled security scanners could use the vex document to turn off the security\nalert and dashboards could present users with the official guidance from the project."
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#example",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.appendix-a-hash-names-table",
+            "class": "section",
+            "title": "Appendix A: Hash Names Table",
+            "parts": [
+              {
+                "id": "openvex-spec.appendix-a-hash-names-table_smt",
+                "name": "statement",
+                "prose": "The following list of hash names can be used as keys in the `hashes` field of the\nproduct field. These labels follow and extend the\n[Hash Function Textual Names](https://www.iana.org/assignments/named-information/named-information.xhtml)\ndocument from IANA.\n\n| Hash Label |\n| --- |\n| md5 |\n| sha1 |\n| sha-256 |\n| sha-384 |\n| sha-512 |\n| sha3-224 |\n| sha3-256 |\n| sha3-384 |\n| sha3-512 |\n| blake2s-256 |\n| blake2b-256 |\n| blake2b-512 |"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#appendix-a-hash-names-table",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.appendix-b-software-identifier-types-table",
+            "class": "section",
+            "title": "Appendix B: Software Identifier Types Table",
+            "parts": [
+              {
+                "id": "openvex-spec.appendix-b-software-identifier-types-table_smt",
+                "name": "statement",
+                "prose": "The following labels can be used as keys when enumerating software identifiers\nin the product data structure.\n\n| Type Label | Identifier type | \n| --- | --- |\n| purl | [Package URL](https://github.com/package-url/purl-spec/blob/master/PURL-SPECIFICATION.rst) |\n|\tcpe22 | [Common Platform Enumeration v2.2](https://cpe.mitre.org/files/cpe-specification_2.2.pdf) |\n| cpe23 | [Common Platform Enumeration v2.3](https://csrc.nist.gov/pubs/ir/7695/final) |"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#appendix-b-software-identifier-types-table",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.revisions",
+            "class": "section",
+            "title": "Revisions",
+            "parts": [
+              {
+                "id": "openvex-spec.revisions_smt",
+                "name": "statement",
+                "prose": "| Date | Revision |\n| --- | --- | \n| 2023-07-18 | Added hash and identifier label catalog tables |\n| 2023-07-18 | Updated spec to reflect changes in [OPEV-0015: Expansion of the Vulnerability Field](https://github.com/openvex/community/blob/main/enhancements/opev-0015.md) |\n| 2023-07-18 | Updated spec to reflect changes in [OPEV-0014: Expansion of the VEX Product Field](https://github.com/openvex/community/blob/main/enhancements/opev-0014.md) |\n| 2023-07-18 | Bumped version of the spec to v0.0.2 after update to meet the VEX-WG doc. |\n| 2023-06-01 | Removed supplier from the document level (following VEX-WG doc). |\n| 2023-05-29 | Specification updated to reflect the published [Minimum Requirements for VEX] document. |\n| 2023-01-08 | First Draft of the OpenVEX Specification. |\n| 2023-01-16 | Updated specx draft to reflect initial review. |\n| 2023-01-16 | Added JSON-LD and namespace section. |\n| 2023-01-16 | Add example section. |\n| 2023-05-29 | Added missing fields to match the VEX-WG's [Minimum Requirements for VEX] document. |"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#revisions",
+                "rel": "reference"
+              }
+            ]
+          },
+          {
+            "id": "openvex-spec.sources",
+            "class": "section",
+            "title": "Sources",
+            "parts": [
+              {
+                "id": "openvex-spec.sources_smt",
+                "name": "statement",
+                "prose": "* Vulnerability Exploitability eXchange (VEX) - [Status Justifications]\n* [Minimum Requirements for VEX] document, published by CISA.\n\n[Status Justifications]: https://www.cisa.gov/sites/default/files/publications/VEX_Status_Justification_Jun22.pdf\n[Minimum Requirements for VEX]: https://www.cisa.gov/sites/default/files/2023-04/minimum-requirements-for-vex-508c.pdf\n[IRI]: https://www.ietf.org/rfc/rfc3987.txt"
+              }
+            ],
+            "links": [
+              {
+                "href": "https://github.com/openvex/spec/blob/7667061835da09300f913e26be10ee03c05e784d/OPENVEX-SPEC.md#sources",
+                "rel": "reference"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
