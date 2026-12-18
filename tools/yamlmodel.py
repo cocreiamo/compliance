@@ -1,4 +1,4 @@
-"""OWASP standards that publish themselves as YAML data: MASVS and SAMM.
+"""Standards that publish themselves as YAML data: OWASP MASVS and SAMM, and the checks of OpenSSF Scorecard.
 
 Every value is read as the text it is (YAML would turn an answer "No" into false). Each text the publisher writes
 for a reader is in the catalog, as it is; the build stops if a file has a field it does not know, so that nothing is
@@ -7,6 +7,8 @@ left out without a decision. Identifiers, colours, logos and order are structure
 MASVS: a group for each control group, a control for each control, with its description.
 SAMM: a group for each business function, practice and stream; a control for each activity, with its maturity level,
 benefit, description and the question and quality criteria that assess it.
+Scorecard: a control for each check, with its risk, tags and platforms as properties, its short text as statement,
+its description as guidance and its remediation steps as items.
 """
 
 from __future__ import annotations
@@ -69,6 +71,29 @@ def masvs(facts: dict, folder: Path) -> list[dict]:
             "parts": [part(f"{identifier}_ovw", "overview", group["description"])], "controls": controls,
         })
     return groups
+
+
+# ---- OpenSSF Scorecard
+
+def scorecard(facts: dict, folder: Path) -> list[dict]:
+    data = load(verify(folder / facts["file"], facts["sha256"][facts["file"]]))
+    known("checks.yaml", data, {"checks"})
+    controls = []
+    for name, check in data["checks"].items():
+        known(name, check, {"risk", "tags", "repos", "short", "description", "remediation"})
+        cid = f"scorecard-{name.lower()}"
+        controls.append({
+            "id": cid, "class": "check", "title": name,
+            "props": [{"name": "label", "value": name}, {"name": "risk", "ns": NS, "value": check["risk"]},
+                      {"name": "tags", "ns": NS, "value": check["tags"]}, {"name": "repos", "ns": NS, "value": check["repos"]}],
+            "parts": [
+                part(f"{cid}_smt", "statement", check["short"]),
+                part(f"{cid}_gdn", "guidance", check["description"]),
+                {"id": f"{cid}_rem", "name": "remediation", "parts": [
+                    part(f"{cid}_rem.{index}", "item", step) for index, step in enumerate(check["remediation"], 1)]},
+            ],
+        })
+    return [{"id": "scorecard-checks", "class": "group", "title": "Checks", "controls": controls}]
 
 
 # ---- SAMM
@@ -220,13 +245,15 @@ def check(facts: dict, folder: Path, groups: list[dict]) -> None:
         data = load((folder / file).read_bytes())
         if facts["kind"] == "masvs":
             data = data["groups"]
+        elif facts["kind"] == "scorecard":
+            data = data["checks"]
         missing = [each for each in texts(data) if each not in ours and not any(each in title for title in ours)]
         if missing:
             raise Failure(f"{file}: text not in the catalog: {missing[:3]}")
 
 
 def build(name: str, facts: dict, folder: Path) -> dict:
-    groups = masvs(facts, folder) if facts["kind"] == "masvs" else samm(facts, folder)
+    groups = {"masvs": masvs, "samm": samm, "scorecard": scorecard}[facts["kind"]](facts, folder)
     check(facts, folder, groups)
     return {
         "catalog": {
@@ -250,7 +277,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 
 def fetch(name: str, facts: dict, folder: Path) -> None:
     """Take the files again from the release or commit that source.json names, and record their SHA-256."""
-    if facts["kind"] == "masvs":
+    if facts["kind"] in ("masvs", "scorecard"):
         content = subprocess.run(["curl", "-sSL", "--max-time", "120", facts["download"]], check=True, capture_output=True).stdout
         (folder / facts["file"]).write_bytes(content)
         facts["sha256"][facts["file"]] = sha256(content)
@@ -275,4 +302,5 @@ def every(groups: list[dict]) -> list[dict]:
 
 def summary(catalog: dict) -> str:
     controls = every(catalog["catalog"]["groups"])
-    return f"{'controls' if controls and controls[0]['class'] == 'control' else 'activities'} {len(controls)}, word for word"
+    kind = {"control": "controls", "check": "checks"}.get(controls[0]["class"] if controls else "", "activities")
+    return f"{kind} {len(controls)}, word for word"

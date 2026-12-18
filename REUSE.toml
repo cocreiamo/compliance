@@ -74,6 +74,13 @@ precedence = "override"
 SPDX-FileCopyrightText = ["The CloudEvents Authors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "Apache-2.0"
 
+# OpenSSF Scorecard: its checks documentation is under the Apache License 2.0, and so is its OSCAL version.
+[[annotations]]
+path = ["sources/openssf-scorecard/**", "catalogs/openssf-scorecard/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["OpenSSF Scorecard Authors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
 # OASIS specifications: copied in part under the OASIS notice, which each catalog carries.
 [[annotations]]
 path = "sources/odata-*/**"

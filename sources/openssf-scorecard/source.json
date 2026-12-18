@@ -1,0 +1,15 @@
+{
+  "kind": "scorecard",
+  "title": "OpenSSF Scorecard checks v5.7.0",
+  "version": "v5.7.0",
+  "modified": "2026-11-19",
+  "url": "https://github.com/ossf/scorecard/blob/v5.7.0/docs/checks.md",
+  "download": "https://raw.githubusercontent.com/ossf/scorecard/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks/internal/checks.yaml",
+  "commit": "d7552fb3cdc05e9f6426177d3328887304fce554",
+  "file": "checks.yaml",
+  "licence": "https://www.apache.org/licenses/LICENSE-2.0",
+  "remarks": "Copyright OpenSSF Scorecard Authors, licensed under the Apache License 2.0; this catalog has the same licence. Source: docs/checks/internal/checks.yaml at tag v5.7.0 of ossf/scorecard, the file from which the project generates its checks documentation. Changes: converted from YAML to OSCAL, words unchanged; the short text of each check is its statement, its description the guidance, its remediation steps items; risk, tags and platforms are properties. Scorecard defines no levels, so there are no profiles. Not made or endorsed by the OpenSSF.",
+  "sha256": {
+    "checks.yaml": "9690a648d8c043d5ccb074be2138c03f268387e7141901a616b13f837f356610"
+  }
+}
