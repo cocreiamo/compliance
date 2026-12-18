@@ -1,0 +1,20 @@
+{
+  "kind": "nist-ai-pdf",
+  "prefix": "gai",
+  "title": "NIST AI 600-1, Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile — OSCAL Catalog",
+  "version": "NIST AI 600-1 (July 2024)",
+  "modified": "2024-07-26",
+  "url": "https://doi.org/10.6028/NIST.AI.600-1",
+  "download": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+  "file": "NIST.AI.600-1.pdf",
+  "pdftotext": "24.02.0",
+  "first": [
+    "1.",
+    "Introduction"
+  ],
+  "last": "Appendix B. References",
+  "remarks": "Generated word for word from the PDF of NIST AI 600-1 by tools/build.py. Left out: the cover, the table of contents, page numbers, footnotes and the marks that point to them, the header rows of the tables, and Appendix B (References). The Generative AI Profile is a profile of the AI RMF in NIST's sense; here it is a catalog of its own, and its suggested actions are not OSCAL profiles. A work of the U.S. Government, not subject to copyright in the United States. Not made or endorsed by NIST.",
+  "sha256": {
+    "NIST.AI.600-1.pdf": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a"
+  }
+}
