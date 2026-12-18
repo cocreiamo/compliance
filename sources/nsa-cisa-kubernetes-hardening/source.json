@@ -1,0 +1,35 @@
+{
+  "kind": "pdf-clauses",
+  "file": "CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.pdf",
+  "sha256": {
+    "CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.pdf": "5738e33f80064ab3fe465f513a7b698bc88e1538e53d35e43b2cab4171d1d509"
+  },
+  "pdftotext": "24.02.0",
+  "frame": [
+    "^\\s*National\\s+Cybersecurity$",
+    "^\\s*Security$",
+    "^\\s*Agency$",
+    "^\\s*and Infrastructure$",
+    "^\\s*Security Agency\\s+Kubernetes Hardening Guidance$",
+    "^U/OO/168286-21 \\| PP-22-0324 \\| August 2022 Ver\\. 1\\.2\\s+(?:\\d+|[ivx]+)$",
+    "^\\s*▲Return to Contents$"
+  ],
+  "margin": "frame",
+  "contents": "Introduction\\s*\\.+\\s*1",
+  "contents-end": "Figures",
+  "contents-levels": "indent",
+  "body": "Introduction",
+  "lists": "nested",
+  "footnote": "\\d+ https?://\\S+$",
+  "code": {
+    "clauses": "^Appendix ",
+    "indent": 3
+  },
+  "prefix": "k8s-hardening",
+  "title": "NSA and CISA, Kubernetes Hardening Guide",
+  "modified": "2022-08-29",
+  "version": "1.2 (August 2022)",
+  "url": "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF",
+  "obtained": "Downloaded by a person in a web browser from the url on 2026-12-18: the server refuses automated downloads, so build.py fetch cannot reproduce it, and the file is checked by its SHA-256.",
+  "remarks": "Generated word for word from the Kubernetes Hardening Guide, version 1.2 (August 2022), Cybersecurity Technical Report U/OO/168286-21, PP-22-0324 of the National Security Agency (NSA) and the Cybersecurity and Infrastructure Security Agency (CISA), by tools/build.py: the text of its PDF as pdftotext -layout gives it. The PDF was downloaded by a person in a web browser from the official address, which refuses automated downloads: build.py fetch cannot reproduce it, and its SHA-256 is checked. Left out: the front matter before the Introduction (cover, notices and history, publication information, executive summary, contents, lists of figures and tables), the lines of the page frame and the links \"Return to Contents\". The sections have no numbers: their levels are those of the contents, a group for each chapter and appendix, a control for each section inside it. Lists keep their nesting; tables are kept as the PDF lays them out; the examples of the appendices (Dockerfile, YAML, commands) are blocks of code as the PDF lays them out, with its line breaks; figures are pictures, and only their titles are here. A work of the United States government, not subject to copyright in the United States (17 U.S.C. 105); its information, examples and figures are based on the Kubernetes Documentation by The Kubernetes Authors, published under the Creative Commons Attribution 4.0 license, as the guide says. Not made or endorsed by NSA or CISA."
+}

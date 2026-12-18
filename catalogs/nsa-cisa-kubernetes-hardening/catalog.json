@@ -1,0 +1,2527 @@
+{
+  "catalog": {
+    "uuid": "2049c133-594d-5b59-a36d-a27903f3e725",
+    "metadata": {
+      "title": "NSA and CISA, Kubernetes Hardening Guide — OSCAL Catalog",
+      "last-modified": "2022-08-29T00:00:00Z",
+      "version": "1.2 (August 2022)",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "5738e33f80064ab3fe465f513a7b698bc88e1538e53d35e43b2cab4171d1d509",
+          "remarks": "CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.pdf"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF",
+          "rel": "canonical"
+        }
+      ],
+      "remarks": "Generated word for word from the Kubernetes Hardening Guide, version 1.2 (August 2022), Cybersecurity Technical Report U/OO/168286-21, PP-22-0324 of the National Security Agency (NSA) and the Cybersecurity and Infrastructure Security Agency (CISA), by tools/build.py: the text of its PDF as pdftotext -layout gives it. The PDF was downloaded by a person in a web browser from the official address, which refuses automated downloads: build.py fetch cannot reproduce it, and its SHA-256 is checked. Left out: the front matter before the Introduction (cover, notices and history, publication information, executive summary, contents, lists of figures and tables), the lines of the page frame and the links \"Return to Contents\". The sections have no numbers: their levels are those of the contents, a group for each chapter and appendix, a control for each section inside it. Lists keep their nesting; tables are kept as the PDF lays them out; the examples of the appendices (Dockerfile, YAML, commands) are blocks of code as the PDF lays them out, with its line breaks; figures are pictures, and only their titles are here. A work of the United States government, not subject to copyright in the United States (17 U.S.C. 105); its information, examples and figures are based on the Kubernetes Documentation by The Kubernetes Authors, published under the Creative Commons Attribution 4.0 license, as the guide says. Not made or endorsed by NSA or CISA."
+    },
+    "groups": [
+      {
+        "id": "k8s-hardening-introduction",
+        "title": "Introduction",
+        "parts": [
+          {
+            "id": "k8s-hardening-introduction_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-introduction_ovw.1",
+                "name": "paragraph",
+                "prose": "Kubernetes, frequently abbreviated “K8s” because there are 8 letters between K and S, is an open-source container-orchestration system used to automate deploying, scaling, and managing containerized applications. As illustrated in the following figure, it manages all elements that make up a cluster, from each microservice in an application to entire clusters. Using containerized applications as microservices provides more flexibility and security benefits compared to monolithic software platforms, but also can introduce other complexities."
+              },
+              {
+                "id": "k8s-hardening-introduction_ovw.2",
+                "name": "paragraph",
+                "prose": "Figure 1: High-level view of Kubernetes cluster components"
+              },
+              {
+                "id": "k8s-hardening-introduction_ovw.3",
+                "name": "paragraph",
+                "prose": "This guide focuses on security challenges and suggests hardening strategies for administrators of National Security Systems and critical infrastructure. Although this guide is tailored to National Security Systems and critical infrastructure organizations, NSA and CISA also encourage administrators of federal and state, local, tribal, and territorial (SLTT) government networks to implement the recommendations in this guide. Kubernetes clusters can be complex to secure and are often abused in compromises that exploit their misconfigurations. This guide offers specific security configurations that can help build more secure Kubernetes clusters."
+              }
+            ]
+          }
+        ],
+        "controls": [
+          {
+            "id": "k8s-hardening-recommendations",
+            "title": "Recommendations",
+            "parts": [
+              {
+                "id": "k8s-hardening-recommendations_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-recommendations_smt.1",
+                    "name": "paragraph",
+                    "prose": "A summary of the key recommendations from each section are:"
+                  },
+                  {
+                    "id": "k8s-hardening-recommendations_smt.2",
+                    "name": "item",
+                    "prose": " Kubernetes Pod security",
+                    "parts": [
+                      {
+                        "id": "k8s-hardening-recommendations_smt.2.1",
+                        "name": "item",
+                        "prose": " Use containers built to run applications as non-root users."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.2.2",
+                        "name": "item",
+                        "prose": " Where possible, run containers with immutable file systems."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.2.3",
+                        "name": "item",
+                        "prose": " Scan container images for possible vulnerabilities or misconfigurations."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.2.4",
+                        "name": "item",
+                        "prose": " Use a technical control to enforce a minimum level of security including:",
+                        "parts": [
+                          {
+                            "id": "k8s-hardening-recommendations_smt.2.4.1",
+                            "name": "item",
+                            "prose": " Preventing privileged containers."
+                          },
+                          {
+                            "id": "k8s-hardening-recommendations_smt.2.4.2",
+                            "name": "item",
+                            "prose": " Denying container features frequently exploited to breakout, such as hostPID, hostIPC, hostNetwork, allowedHostPath."
+                          },
+                          {
+                            "id": "k8s-hardening-recommendations_smt.2.4.3",
+                            "name": "item",
+                            "prose": " Rejecting containers that execute as the root user or allow elevation to root."
+                          },
+                          {
+                            "id": "k8s-hardening-recommendations_smt.2.4.4",
+                            "name": "item",
+                            "prose": " Hardening applications against exploitation using security services such as SELinux®, AppArmor®, and secure computing mode (seccomp)."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "k8s-hardening-recommendations_smt.3",
+                    "name": "item",
+                    "prose": " Network separation and hardening",
+                    "parts": [
+                      {
+                        "id": "k8s-hardening-recommendations_smt.3.1",
+                        "name": "item",
+                        "prose": " Lock down access to control plane nodes using a firewall and role-based access control (RBAC). Use separate networks for the control plane components and nodes."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.3.2",
+                        "name": "item",
+                        "prose": " Further limit access to the Kubernetes etcd server."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.3.3",
+                        "name": "item",
+                        "prose": " Configure control plane components to use authenticated, encrypted communications using Transport Layer Security (TLS) certificates."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.3.4",
+                        "name": "item",
+                        "prose": " Encrypt etcd at rest and use a separate TLS certificate for communication."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.3.5",
+                        "name": "item",
+                        "prose": " Set up network policies to isolate resources. Pods and services in different namespaces can still communicate with each other unless additional separation is enforced."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.3.6",
+                        "name": "item",
+                        "prose": " Create an explicit deny network policy."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.3.7",
+                        "name": "item",
+                        "prose": " Place all credentials and sensitive information encrypted in Kubernetes Secrets rather than in configuration files. Encrypt Secrets using a strong encryption method. Secrets are not encrypted by default."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "k8s-hardening-recommendations_smt.4",
+                    "name": "item",
+                    "prose": " Authentication and authorization",
+                    "parts": [
+                      {
+                        "id": "k8s-hardening-recommendations_smt.4.1",
+                        "name": "item",
+                        "prose": " Disable anonymous login (enabled by default)."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.4.2",
+                        "name": "item",
+                        "prose": " Use strong user authentication."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.4.3",
+                        "name": "item",
+                        "prose": " Create RBAC policies with unique roles for users, administrators, developers, service accounts, and infrastructure team."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "k8s-hardening-recommendations_smt.5",
+                    "name": "item",
+                    "prose": " Audit Logging and Threat Detection",
+                    "parts": [
+                      {
+                        "id": "k8s-hardening-recommendations_smt.5.1",
+                        "name": "item",
+                        "prose": " Enable audit logging (disabled by default)."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.5.2",
+                        "name": "item",
+                        "prose": " Persist logs to ensure availability in the case of node, Pod, or container- level failure."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.5.3",
+                        "name": "item",
+                        "prose": " Configure logging throughout the environment (e.g., cluster application program interface (API) audit event logs, cluster metric logs, application logs, Pod seccomp logs, repository audit logs, etc.)."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.5.4",
+                        "name": "item",
+                        "prose": " Aggregate logs external to the cluster."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.5.5",
+                        "name": "item",
+                        "prose": " Implement a log monitoring and alerting system tailored to the organization’s cluster."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "k8s-hardening-recommendations_smt.6",
+                    "name": "item",
+                    "prose": " Upgrading and application security practices",
+                    "parts": [
+                      {
+                        "id": "k8s-hardening-recommendations_smt.6.1",
+                        "name": "item",
+                        "prose": " Promptly apply security patches and updates."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.6.2",
+                        "name": "item",
+                        "prose": " Perform periodic vulnerability scans and penetration tests."
+                      },
+                      {
+                        "id": "k8s-hardening-recommendations_smt.6.3",
+                        "name": "item",
+                        "prose": " Uninstall and delete unused components from the environment."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k8s-hardening-architectural-overview",
+            "title": "Architectural overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-architectural-overview_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-architectural-overview_smt.1",
+                    "name": "paragraph",
+                    "prose": "Kubernetes uses a cluster architecture. A Kubernetes cluster comprises many control planes and one or more physical or virtual machines called “worker nodes.” The worker nodes host Pods, which contain one or more containers."
+                  },
+                  {
+                    "id": "k8s-hardening-architectural-overview_smt.2",
+                    "name": "paragraph",
+                    "prose": "A container is a runtime environment containing a software package and all its dependencies. Container images are standalone collections of the executable code and content that are used to populate a container environment as illustrated in the following figure:"
+                  },
+                  {
+                    "id": "k8s-hardening-architectural-overview_smt.3",
+                    "name": "paragraph",
+                    "prose": "Figure 2: Kubernetes architecture"
+                  },
+                  {
+                    "id": "k8s-hardening-architectural-overview_smt.4",
+                    "name": "paragraph",
+                    "prose": "The control plane makes decisions about the cluster. This includes scheduling containers to run, detecting/responding to failures, and starting new Pods when the number of replicas listed in a Deployment file is unsatisfied. The following logical components are all part of the control plane:"
+                  },
+                  {
+                    "id": "k8s-hardening-architectural-overview_smt.5",
+                    "name": "item",
+                    "prose": " Controller manager – Monitors the Kubernetes cluster to detect and maintain several aspects of the Kubernetes environment including joining Pods to services, maintaining the correct number of Pods in a set, and responding to the loss of nodes."
+                  },
+                  {
+                    "id": "k8s-hardening-architectural-overview_smt.6",
+                    "name": "item",
+                    "prose": " Cloud controller manager – An optional component used for cloud-based deployments. The cloud controller interfaces with the cloud service provider (CSP) to manage load balancers and virtual networking for the cluster."
+                  },
+                  {
+                    "id": "k8s-hardening-architectural-overview_smt.7",
+                    "name": "item",
+                    "prose": " Kubernetes application programming interface (API) server – The interface through which administrators direct Kubernetes. As such, the API server is typically exposed outside of the control plane. It is designed to scale and may exist on multiple control plane nodes."
+                  },
+                  {
+                    "id": "k8s-hardening-architectural-overview_smt.8",
+                    "name": "item",
+                    "prose": " Etcd® – The persistent backing store where all information regarding the state of the cluster is kept. Etcd is not intended to be manipulated directly but should be managed through the API server."
+                  },
+                  {
+                    "id": "k8s-hardening-architectural-overview_smt.9",
+                    "name": "item",
+                    "prose": " Scheduler – Tracks the status of worker nodes and determines where to run Pods. Kube-scheduler is intended to be accessible only from within the control plane."
+                  },
+                  {
+                    "id": "k8s-hardening-architectural-overview_smt.10",
+                    "name": "paragraph",
+                    "prose": "Kubernetes worker nodes are physical or virtual machines dedicated to running containerized applications for the cluster. In addition to running a container engine, worker nodes host the following two services that allow orchestration from the control plane:"
+                  },
+                  {
+                    "id": "k8s-hardening-architectural-overview_smt.11",
+                    "name": "item",
+                    "prose": " Kubelet – Runs on each worker node to orchestrate and verify Pod execution."
+                  },
+                  {
+                    "id": "k8s-hardening-architectural-overview_smt.12",
+                    "name": "item",
+                    "prose": " Kube-proxy – A network proxy that uses the host’s packet filtering capability to ensure correct packet routing in the Kubernetes cluster."
+                  },
+                  {
+                    "id": "k8s-hardening-architectural-overview_smt.13",
+                    "name": "paragraph",
+                    "prose": "Clusters are commonly hosted using a CSP Kubernetes service or an on-premises Kubernetes service; CSPs often provide additional features. They administer most aspects of managed Kubernetes services; however, organizations may need to handle some Kubernetes service aspects, such as authentication and authorization, because default CSP configurations are typically not secure. When designing a Kubernetes environment, organizations should understand their responsibilities in securely maintaining the cluster."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-threat-model",
+        "title": "Threat model",
+        "parts": [
+          {
+            "id": "k8s-hardening-threat-model_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-threat-model_ovw.1",
+                "name": "paragraph",
+                "prose": "Kubernetes can be a valuable target for data or compute power theft. While data theft is traditionally the primary motivation, cyber actors seeking computational power (often for cryptocurrency mining) are also drawn to Kubernetes to harness the underlying infrastructure. In addition to resource theft, cyber actors may target Kubernetes to cause a denial of service. The following threats represent some of the most likely sources of compromise for a Kubernetes cluster:"
+              },
+              {
+                "id": "k8s-hardening-threat-model_ovw.2",
+                "name": "item",
+                "prose": " Supply Chain – Attack vectors to the supply chain are diverse and challenging to mitigate. The risk is that an adversary may subvert any element that makes up a system. This includes product components, services, or personnel that help supply the end product. Additional supply chain risks can include third-party software and vendors used to create and manage the Kubernetes cluster. Supply chain compromises can affect Kubernetes at multiple levels including:",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-threat-model_ovw.2.1",
+                    "name": "item",
+                    "prose": " Container/application level – The security of applications and their third- party dependencies running in Kubernetes rely on the trustworthiness of the developers and the defense of the development infrastructure. A malicious container or application from a third party could provide cyber actors with a foothold in the cluster."
+                  },
+                  {
+                    "id": "k8s-hardening-threat-model_ovw.2.2",
+                    "name": "item",
+                    "prose": " Container runtime – Each node has a container runtime installed to load container images from the repository. It monitors local system resources, isolates system resources for each container, and manages container lifecycle. A vulnerability in the container runtime could lead to insufficient separation between containers."
+                  },
+                  {
+                    "id": "k8s-hardening-threat-model_ovw.2.3",
+                    "name": "item",
+                    "prose": " Infrastructure – The underlying systems hosting Kubernetes have their own software and hardware dependencies. Any compromise of systems used as worker nodes or as part of the control plane could provide cyber actors with a foothold in the cluster. Figure 3: Example of container supply chain dependencies introducing malicious code into a cluster"
+                  }
+                ]
+              },
+              {
+                "id": "k8s-hardening-threat-model_ovw.3",
+                "name": "item",
+                "prose": " Malicious Threat Actor – Malicious actors often exploit vulnerabilities or stolen credentials from social engineering to gain access from a remote location. Kubernetes architecture exposes several APIs that cyber actors could potentially leverage for remote exploitation including:",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-threat-model_ovw.3.1",
+                    "name": "item",
+                    "prose": " Control plane – The Kubernetes control plane has many components that communicate to track and manage the cluster. Cyber actors frequently take advantage of exposed control plane components lacking appropriate access controls."
+                  },
+                  {
+                    "id": "k8s-hardening-threat-model_ovw.3.2",
+                    "name": "item",
+                    "prose": " Worker nodes – In addition to running a container engine, worker nodes host the kubelet and kube-proxy service, which are potentially exploitable by cyber actors. Additionally, worker nodes exist outside of the locked- down control plane and may be more accessible to cyber actors."
+                  },
+                  {
+                    "id": "k8s-hardening-threat-model_ovw.3.3",
+                    "name": "item",
+                    "prose": " Containerized applications – Applications running inside the cluster are common targets. They are frequently accessible outside of the cluster, making them reachable by remote cyber actors. An actor can then pivot from an already compromised Pod or escalate privileges within the cluster using an exposed application’s internally accessible resources."
+                  }
+                ]
+              },
+              {
+                "id": "k8s-hardening-threat-model_ovw.4",
+                "name": "item",
+                "prose": " Insider Threat – Threat actors can exploit vulnerabilities or use privileges given to the individual while working within the organization. Individuals from within the organization have special knowledge and privileges that can be used against Kubernetes clusters.",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-threat-model_ovw.4.1",
+                    "name": "item",
+                    "prose": " Administrator – Kubernetes administrators have control over running containers, including executing arbitrary commands inside containerized environments. Kubernetes-enforced RBAC authorization can reduce the risk by restricting access to sensitive capabilities. However, because Kubernetes lacks two-person integrity controls, at least one administrative account must be capable of gaining control of the cluster. Administrators often have physical access to the systems or hypervisors, which could also be used to compromise the Kubernetes environment."
+                  },
+                  {
+                    "id": "k8s-hardening-threat-model_ovw.4.2",
+                    "name": "item",
+                    "prose": " User – Containerized application users may know and have credentials to access containerized services in the Kubernetes cluster. This level of access could provide sufficient means to exploit either the application itself or other cluster components."
+                  },
+                  {
+                    "id": "k8s-hardening-threat-model_ovw.4.3",
+                    "name": "item",
+                    "prose": " Cloud service or infrastructure provider – Access to physical systems or hypervisors managing Kubernetes nodes could be used to compromise a Kubernetes environment. CSPs often have layers of technical and administrative controls to protect systems from privileged administrators."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-kubernetes-pod-security",
+        "title": "Kubernetes Pod security",
+        "parts": [
+          {
+            "id": "k8s-hardening-kubernetes-pod-security_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-kubernetes-pod-security_ovw.1",
+                "name": "paragraph",
+                "prose": "Pods are the smallest deployable Kubernetes unit and consist of one or more containers. Pods are often a cyber actor’s initial execution environment upon exploiting a container. For this reason, Pods should be hardened to make exploitation more difficult and to limit the impact of a successful compromise. The following figure illustrates the components of a Pod and possible attack surface. Figure 4: Pod components with sidecar proxy as logging container"
+              }
+            ]
+          }
+        ],
+        "controls": [
+          {
+            "id": "k8s-hardening-non-root-containers-and-rootless-container-engines",
+            "title": "“Non-root” containers and “rootless” container engines",
+            "parts": [
+              {
+                "id": "k8s-hardening-non-root-containers-and-rootless-container-engines_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-non-root-containers-and-rootless-container-engines_smt.1",
+                    "name": "paragraph",
+                    "prose": "By default, many container services run as the privileged root user, and applications execute inside the container as root despite not requiring privileged execution. Preventing root execution by using non-root containers or a rootless container engine limits the impact of a container compromise. Both methods affect the runtime environment significantly, so applications should be thoroughly tested to ensure compatibility."
+                  },
+                  {
+                    "id": "k8s-hardening-non-root-containers-and-rootless-container-engines_smt.2",
+                    "name": "paragraph",
+                    "prose": "Non-root containers – Container engines allow containers to run applications as a non-root user with non-root group membership. Typically, this non-default setting is configured when the container image is built. For an example Dockerfile that runs an application as a non-root user, refer to Appendix A: Example Dockerfile for non- root application. Alternatively, Kubernetes can load containers into a Pod with SecurityContext:runAsUser specifying a non-zero user. While the runAsUser directive effectively forces non-root execution at deployment, NSA and CISA encourage developers to build container applications to execute as a non-root user. Having non-root execution integrated at build time provides better assurance that applications will function correctly without root privileges. Rootless container engines – Some container engines can run in an unprivileged context rather than using a daemon running as root. In this scenario, execution would appear to use the root user from the containerized application’s perspective, but execution is remapped to the engine’s user context on the host. While rootless container engines add an effective layer of security, many are currently released as experimental and should not be used in a production environment. Administrators should be aware of this emerging technology and adopt rootless container engines when vendors release a stable version compatible with Kubernetes."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k8s-hardening-immutable-container-file-systems",
+            "title": "Immutable container file systems",
+            "parts": [
+              {
+                "id": "k8s-hardening-immutable-container-file-systems_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-immutable-container-file-systems_smt.1",
+                    "name": "paragraph",
+                    "prose": "By default, containers are permitted mostly unrestricted execution within their own context. A cyber actor who has gained execution in a container can create files, download scripts, and modify the application within the container. Kubernetes can lock down a container’s file system, thereby preventing many post-exploitation activities. However, these limitations also affect legitimate container applications and can potentially result in crashes or anomalous behavior."
+                  },
+                  {
+                    "id": "k8s-hardening-immutable-container-file-systems_smt.2",
+                    "name": "paragraph",
+                    "prose": "To prevent damaging legitimate applications, Kubernetes administrators can mount secondary read/write file systems for specific directories where applications require write access. For an example immutable container with a writable directory, refer to Appendix B: Example deployment template for read-only filesystem."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k8s-hardening-building-secure-container-images",
+            "title": "Building secure container images",
+            "parts": [
+              {
+                "id": "k8s-hardening-building-secure-container-images_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-building-secure-container-images_smt.1",
+                    "name": "paragraph",
+                    "prose": "Container images are usually created by either building a container from scratch or by building on top of an existing image pulled from a repository. Repository controls within the developer environment can be used to restrict developers to using only trusted repositories. Specific controls vary depending on the environment but may include both platform-level restrictions, such as admission controls, and network-level restrictions. Kubernetes admission controllers, third-party tools, and some CSP-native solutions can restrict entry so that only digitally signed images can execute in the cluster."
+                  },
+                  {
+                    "id": "k8s-hardening-building-secure-container-images_smt.2",
+                    "name": "paragraph",
+                    "prose": "In addition to using trusted repositories to build containers, image scanning is key to ensuring deployed containers are secure. Throughout the container build workflow, images should be scanned to identify outdated libraries, known vulnerabilities, or misconfigurations, such as insecure ports or permissions. Scanning should also provide the flexibility to disregard false positives for vulnerability detection where knowledgeable cybersecurity professionals have deemed alerts to be inaccurate. As illustrated in the following figure, one approach to implementing image scanning is to use an admission controller. An admission controller is a Kubernetes-native feature that can intercept and process requests to the Kubernetes API prior to persistence of the object, but after the request is authenticated and authorized. A custom or proprietary webhook can be implemented to scan any image before it is deployed in the cluster. This admission controller can block deployments if the image does not comply with the organization’s security policies defined in the webhook configuration [4]."
+                  },
+                  {
+                    "id": "k8s-hardening-building-secure-container-images_smt.3",
+                    "name": "paragraph",
+                    "prose": "Figure 5: A hardened container build workflow"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k8s-hardening-pod-security-enforcement",
+            "title": "Pod security enforcement",
+            "parts": [
+              {
+                "id": "k8s-hardening-pod-security-enforcement_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-pod-security-enforcement_smt.1",
+                    "name": "paragraph",
+                    "prose": "Enforcing security requirements on Pods can be accomplished natively in Kubernetes through two mechanisms:"
+                  },
+                  {
+                    "id": "k8s-hardening-pod-security-enforcement_smt.2",
+                    "name": "item",
+                    "prose": "1. A beta1 release feature called Pod Security Admission – Production Kubernetes administrators should adopt Pod Security Admission, as the feature is enabled by default in Kubernetes version 1.23. Pod Security Admission is based around categorizing pods as privileged, baseline, and restricted and provides a more straightforward implementation than PSPs. More information about Pod Security Admission is available in the online documentation2."
+                  },
+                  {
+                    "id": "k8s-hardening-pod-security-enforcement_smt.3",
+                    "name": "item",
+                    "prose": "2. A deprecated feature called Pod Security Policies (PSPs) – Administrators using PSPs while transitioning to Pod Security Admission can use information in Appendix C: Pod Security Policies to enhance their PSPs."
+                  },
+                  {
+                    "id": "k8s-hardening-pod-security-enforcement_smt.4",
+                    "name": "paragraph",
+                    "prose": "In addition to native Kubernetes solutions, third-party solutions often implemented as Kubernetes admission controllers can provide additional fine-grained policy control. While these solutions are beyond the scope of this document, administrators may explore the products available for their environment to determine the best solution for their needs."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k8s-hardening-protecting-pod-service-account-tokens",
+            "title": "Protecting Pod service account tokens",
+            "parts": [
+              {
+                "id": "k8s-hardening-protecting-pod-service-account-tokens_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-protecting-pod-service-account-tokens_smt.1",
+                    "name": "paragraph",
+                    "prose": "By default, Kubernetes automatically provisions a service account when creating a Pod and mounts the account’s secret token within the Pod at runtime. Many containerized applications do not require direct access to the service account as Kubernetes orchestration occurs transparently in the background. If an application is compromised, account tokens in Pods can be gleaned by cyber actors and used to further compromise the cluster. When an application does not need to access the service account directly, Kubernetes administrators should ensure that Pod specifications disable the secret token being mounted. This can be accomplished using the “automountServiceAccountToken: false” directive in the Pod’s YAML specification."
+                  },
+                  {
+                    "id": "k8s-hardening-protecting-pod-service-account-tokens_smt.2",
+                    "name": "paragraph",
+                    "prose": "In some cases, containerized applications use provisioned service account tokens to authenticate to external services, such as cloud platforms. In these cases, it can be"
+                  },
+                  {
+                    "id": "k8s-hardening-protecting-pod-service-account-tokens_smt.3",
+                    "name": "paragraph",
+                    "prose": "1 Beta releases of software have generally passed some level of quality assurance and contain most planned functionality"
+                  },
+                  {
+                    "id": "k8s-hardening-protecting-pod-service-account-tokens_smt.4",
+                    "name": "footnote",
+                    "prose": "2 https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+                  },
+                  {
+                    "id": "k8s-hardening-protecting-pod-service-account-tokens_smt.5",
+                    "name": "paragraph",
+                    "prose": "infeasible to disable the account token. Instead, cluster administrators should ensure that RBAC is implemented to restrict Pod privileges within the cluster. For more information on RBAC, refer to the section on authentication and authorization."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k8s-hardening-hardening-container-environments",
+            "title": "Hardening container environments",
+            "parts": [
+              {
+                "id": "k8s-hardening-hardening-container-environments_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-hardening-container-environments_smt.1",
+                    "name": "paragraph",
+                    "prose": "Some platforms and container engines provide additional options or tools to harden containerized environments. For example:"
+                  },
+                  {
+                    "id": "k8s-hardening-hardening-container-environments_smt.2",
+                    "name": "item",
+                    "prose": " Hypervisor-backed containerization – Hypervisors rely on hardware to enforce the virtualization boundary rather than the operating system. Hypervisor isolation is more secure than traditional container isolation. Container engines running on the Windows® operating system can be configured to use the built-in Windows hypervisor, Hyper-V®, to enhance security. Additionally, some security-focused container engines natively deploy each container within a lightweight hypervisor for defense-in-depth. Hypervisor-backed containers mitigate container breakouts."
+                  },
+                  {
+                    "id": "k8s-hardening-hardening-container-environments_smt.3",
+                    "name": "item",
+                    "prose": " Kernel-based solutions – The seccomp tool, which is disabled by default, can be used to limit a container’s system call abilities, thereby lowering the kernel’s attack surface. Seccomp can be enforced through a previously described Pod policy. For more information on Seccomp, refer to Audit Logging and Threat Detection."
+                  },
+                  {
+                    "id": "k8s-hardening-hardening-container-environments_smt.4",
+                    "name": "item",
+                    "prose": " Application sandboxes – Some container engine solutions offer the option to add a layer of isolation between the containerized application and the host kernel. This isolation boundary forces the application to operate within a virtual sandbox thereby protecting the host operating system from malicious or destructive operations."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-network-separation-and-hardening",
+        "title": "Network separation and hardening",
+        "parts": [
+          {
+            "id": "k8s-hardening-network-separation-and-hardening_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-network-separation-and-hardening_ovw.1",
+                "name": "paragraph",
+                "prose": "Cluster networking is a central concept of Kubernetes. Communication among containers, Pods, services, and external services must be taken into consideration. By default, Kubernetes resources are not isolated and do not prevent lateral movement or escalation if a cluster is compromised. Resource separation and encryption can be an effective way to limit a cyber actor’s movement and escalation within a cluster."
+              },
+              {
+                "id": "k8s-hardening-network-separation-and-hardening_ovw.2",
+                "name": "paragraph",
+                "prose": "Key points"
+              },
+              {
+                "id": "k8s-hardening-network-separation-and-hardening_ovw.3",
+                "name": "item",
+                "prose": " Use network policies and firewalls to separate and isolate resources."
+              },
+              {
+                "id": "k8s-hardening-network-separation-and-hardening_ovw.4",
+                "name": "item",
+                "prose": " Secure the control plane."
+              },
+              {
+                "id": "k8s-hardening-network-separation-and-hardening_ovw.5",
+                "name": "item",
+                "prose": " Encrypt traffic and sensitive data (such as Secrets) at rest."
+              }
+            ]
+          }
+        ],
+        "controls": [
+          {
+            "id": "k8s-hardening-namespaces",
+            "title": "Namespaces",
+            "parts": [
+              {
+                "id": "k8s-hardening-namespaces_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-namespaces_smt.1",
+                    "name": "paragraph",
+                    "prose": "Kubernetes namespaces are one way to partition cluster resources among multiple individuals, teams, or applications within the same cluster. By default, namespaces are not automatically isolated. However, namespaces do assign a label to a scope, which can be used to specify authorization rules via RBAC and networking policies. In addition to policies that limit access to resources by namespace, resource policies can limit storage and compute resources to provide better control over Pods at the namespace level."
+                  },
+                  {
+                    "id": "k8s-hardening-namespaces_smt.2",
+                    "name": "paragraph",
+                    "prose": "There are three namespaces by default, and they cannot be deleted:"
+                  },
+                  {
+                    "id": "k8s-hardening-namespaces_smt.3",
+                    "name": "item",
+                    "prose": " kube-system (for Kubernetes components)"
+                  },
+                  {
+                    "id": "k8s-hardening-namespaces_smt.4",
+                    "name": "item",
+                    "prose": " kube-public (for public resources)"
+                  },
+                  {
+                    "id": "k8s-hardening-namespaces_smt.5",
+                    "name": "item",
+                    "prose": " default (for user resources)"
+                  },
+                  {
+                    "id": "k8s-hardening-namespaces_smt.6",
+                    "name": "paragraph",
+                    "prose": "User Pods should not be placed in kube-system or kube-public, as these are reserved for cluster services. A YAML file, shown in Appendix E: Example namespace, can be used to create new namespaces. Pods and services in different namespaces can still communicate with each other unless additional separation is enforced."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k8s-hardening-network-policies",
+            "title": "Network policies",
+            "parts": [
+              {
+                "id": "k8s-hardening-network-policies_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-network-policies_smt.1",
+                    "name": "paragraph",
+                    "prose": "Every Pod gets its own cluster-private IP address and can be treated similarly to virtual machines (VMs) or physical hosts with regard to port allocation, naming, service discovery, and load balancing. Kubernetes can shift Pods to other nodes and recreate Pods in a Deployment that have died. When that happens, the Pod IP addresses can change, which means applications should not depend on the Pod IP being static."
+                  },
+                  {
+                    "id": "k8s-hardening-network-policies_smt.2",
+                    "name": "paragraph",
+                    "prose": "A Kubernetes Service is used to solve the issue of changing IP addresses. A Service is an abstract way to assign a unique IP address to a logical set of Pods selected using a label in the Pod configuration. The address is tied to the lifespan of the Service and will not change while the Service is alive. The communication to a Service is automatically load-balanced among the Pods that are members of the Service."
+                  },
+                  {
+                    "id": "k8s-hardening-network-policies_smt.3",
+                    "name": "paragraph",
+                    "prose": "Services can be exposed externally using NodePorts or LoadBalancers, and internally. To expose a Service externally, configure the Service to use TLS certificates to encrypt traffic. Once TLS is configured, Kubernetes supports two ways to expose the Service to the Internet: NodePorts and LoadBalancers."
+                  },
+                  {
+                    "id": "k8s-hardening-network-policies_smt.4",
+                    "name": "table",
+                    "prose": "```\nAdding type: NodePort to the Service specification file will assign a random port to\nbe exposed to the Internet using the cluster’s public IP address. The NodePort can also\nbe assigned manually if desired. Changing the type to LoadBalancer can be used in\nconjunction with an external load balancer. Ingress and egress traffic can be controlled\nwith network policies. Although Services cannot be selected by name in a network\npolicy, the Pods can be selected using the label that is used in the configuration to\nselect the Pods for the Service.\nNetwork policies control traffic flow between Pods,\n                                                                     Network Policies Checklist\nnamespaces, and external IP addresses. By default,\nno network policies are applied to Pods or                      Use a CNI plugin that supports\n                                                                  NetworkPolicy API\nnamespaces, resulting in unrestricted ingress and\negress traffic within the Pod network. Pods become              Create policies that select Pods using\nisolated through a network policy that applies to the             podSelector and/or the\nPod or the Pod’s namespace. Once a Pod is                         namespaceSelector\n```"
+                  },
+                  {
+                    "id": "k8s-hardening-network-policies_smt.5",
+                    "name": "table",
+                    "prose": "```\nselected in a network policy, it rejects any                    Use a default policy to deny all ingress\nconnections that are not specifically allowed by any              and egress traffic. Ensures unselected\napplicable policy object.                                         Pods are isolated to all namespaces\n                                                                  except kube-system\nTo create network policies, a container network   Use LimitRange and ResourceQuota\ninterface (CNI) plugin that supports the           policies to limit resources on a\nNetworkPolicy API is required. Pods are selected   namespace or Pod level\nusing the podSelector and/or the\nnamespaceSelector options. For an example network policy, refer to Appendix F:\nExample network policy.\n```"
+                  },
+                  {
+                    "id": "k8s-hardening-network-policies_smt.6",
+                    "name": "paragraph",
+                    "prose": "Network policy formatting may differ depending on the CNI plugin used for the cluster. Administrators should use a default policy selecting all Pods to deny all ingress and egress traffic and ensure any unselected Pods are isolated. Additional policies could then relax these restrictions for permissible connections."
+                  },
+                  {
+                    "id": "k8s-hardening-network-policies_smt.7",
+                    "name": "paragraph",
+                    "prose": "External IP addresses can be used in ingress and egress policies using ipBlock, but different CNI plugins, cloud providers, or service implementations may affect the order of NetworkPolicy processing and the rewriting of addresses within the cluster."
+                  },
+                  {
+                    "id": "k8s-hardening-network-policies_smt.8",
+                    "name": "paragraph",
+                    "prose": "Network policies can also be used in conjunction with firewalls and other external tools to create network segmentation. Splitting the network into separate sub-networks or security zones helps isolate public-facing applications from sensitive internal resources. One of the major benefits to network segmentation is limiting the attack surface and opportunity for lateral movement. In Kubernetes, network segmentation can be used to separate applications or types of resources to limit the attack surface."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k8s-hardening-resource-policies",
+            "title": "Resource policies",
+            "parts": [
+              {
+                "id": "k8s-hardening-resource-policies_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-resource-policies_smt.1",
+                    "name": "paragraph",
+                    "prose": "LimitRanges, ResourceQuotas, and Process ID Limits restrict resource usage for namespaces, nodes, or Pods. These policies are important to reserve compute and storage space for a resource and avoid resource exhaustion."
+                  },
+                  {
+                    "id": "k8s-hardening-resource-policies_smt.2",
+                    "name": "paragraph",
+                    "prose": "A LimitRange policy constrains individual resources per Pod or container within a particular namespace, e.g., by enforcing maximum compute and storage resources. Only one LimitRange constraint can be created per namespace. For an example YAML file, refer to Appendix G: Example LimitRange."
+                  },
+                  {
+                    "id": "k8s-hardening-resource-policies_smt.3",
+                    "name": "paragraph",
+                    "prose": "Unlike LimitRange policies that apply to each Pod or container individually, ResourceQuotas are restrictions placed on the aggregate resource usage for an entire namespace, such as limits placed on total CPU and memory usage. For an example ResourceQuota policy, refer to Appendix H: Example ResourceQuota. If a user tries to create a Pod that violates a LimitRange or ResourceQuota policy, the Pod creation fails."
+                  },
+                  {
+                    "id": "k8s-hardening-resource-policies_smt.4",
+                    "name": "paragraph",
+                    "prose": "Process IDs (PIDs) are a fundamental resource on nodes and can be exhausted without violating other resource limits. PID exhaustion prevents host daemons (such as kubelet and kube-proxy) from running. Administrators can use node PID limits to reserve a specified number of PIDs for system use and Kubernetes system daemons. Pod PID limits are used to limit the number of processes running on each Pod. Eviction policies can be used to terminate a Pod that is misbehaving and consuming abnormal resources. However, eviction policies are calculated and enforced periodically and do not enforce the limit."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k8s-hardening-control-plane-hardening",
+            "title": "Control plane hardening",
+            "parts": [
+              {
+                "id": "k8s-hardening-control-plane-hardening_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-control-plane-hardening_smt.1",
+                    "name": "table",
+                    "prose": "```\nThe control plane is the core of Kubernetes and allows       Steps to secure the control plane\nusers to view containers, schedule new Pods, read           1. Set up TLS encryption\nSecrets, and execute commands in the cluster. Because 2. Set up strong authentication\n                                                                methods\nof these sensitive capabilities, the control plane should\n                                                            3. Disable access to internet and\nbe highly protected. In addition to secure configurations\n                                                                unnecessary, or untrusted networks\nsuch as TLS encryption, RBAC, and a strong                  4. Use RBAC policies to restrict\nauthentication method, network separation can help              access\nprevent unauthorized users from accessing the control       5. Secure the etcd datastore with\nplane. The Kubernetes API server runs on port 6443,             authentication and RBAC policies\nwhich should be protected by a firewall to accept only      6. Protect kubeconfig files from\n                                                                unauthorized modifications\nexpected traffic. The Kubernetes API server should not\nbe exposed to the Internet or an untrusted network.\nNetwork policies can be applied to the kube-system namespace to limit internet access\nto the kube-system. If a default deny policy is implemented to all namespaces, the\nkube-system namespace must still be able to communicate with other control plane\nsegments and worker nodes.\n```"
+                  },
+                  {
+                    "id": "k8s-hardening-control-plane-hardening_smt.2",
+                    "name": "paragraph",
+                    "prose": "The following table lists the control plane ports and services: Table I: Control plane ports"
+                  },
+                  {
+                    "id": "k8s-hardening-control-plane-hardening_smt.3",
+                    "name": "table",
+                    "prose": "```\nProtocol             Direction            Port Range           Purpose\nTCP                  Inbound              6443                 Kubernetes API server\nTCP                  Inbound              2379-2380            etcd server client API\nTCP                  Inbound              10250                kubelet API\nTCP                  Inbound              10259                kube-scheduler\nTCP                  Inbound              10257                kube-controller-manager\n```"
+                  }
+                ]
+              }
+            ],
+            "controls": [
+              {
+                "id": "k8s-hardening-etcd",
+                "title": "Etcd",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-etcd_smt",
+                    "name": "statement",
+                    "parts": [
+                      {
+                        "id": "k8s-hardening-etcd_smt.1",
+                        "name": "table",
+                        "prose": "```\nThe etcd backend database stores state information and cluster Secrets. It is a critical\ncontrol plane component, and gaining write access to etcd could give a cyber actor root\naccess to the entire cluster. The etcd server should be configured to trust only\ncertificates assigned to the API server. Etcd can be run on a separate control plane\nnode, allowing a firewall to limit access to only the API servers. This limits the attack\nsurface when the API server is protected\nwith the cluster’s authentication method           The etcd backend database\nand RBAC policies to restrict users.\nAdministrators should set up TLS                            is a critical control plane\ncertificates to enforce Hypertext Transfer                  component and the most\nProtocol Secure (HTTPS) communication\nbetween the etcd server and API servers.                    important piece to secure\nUsing a separate certificate authority (CA)                 within the control plane.\nfor etcd may also be beneficial, as it trusts\nall certificates issued by the root CA by\ndefault.\n```"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "k8s-hardening-kubeconfig-files",
+                "title": "Kubeconfig Files",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-kubeconfig-files_smt",
+                    "name": "statement",
+                    "parts": [
+                      {
+                        "id": "k8s-hardening-kubeconfig-files_smt.1",
+                        "name": "paragraph",
+                        "prose": "The kubeconfig files contain sensitive information about clusters, users, namespaces, and authentication mechanisms. Kubectl uses the configuration files stored in the $HOME/.kube directory on the worker node and control plane local machines. Cyber actors can exploit access to this configuration directory to gain access to and modify configurations or credentials to further compromise the cluster. The configuration files should be protected from unintended changes, and unauthenticated non-root users should be blocked from accessing the files."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k8s-hardening-worker-node-segmentation",
+            "title": "Worker node segmentation",
+            "parts": [
+              {
+                "id": "k8s-hardening-worker-node-segmentation_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-worker-node-segmentation_smt.1",
+                    "name": "paragraph",
+                    "prose": "A worker node can be a virtual or physical machine, depending on the cluster’s implementation. Because nodes run the microservices and host the web applications for the cluster, they are often the target of exploits. If a node becomes compromised, an administrator should proactively limit the attack surface by separating the worker nodes from other network segments that do not need to communicate with the worker nodes or Kubernetes services. Depending on the network, a firewall can be used to separate internal network segments from the external-facing worker nodes or the entire Kubernetes service. Examples of services that may need to be separated from the possible attack surface of the worker nodes are confidential databases or internal services that would not need to be internet accessible."
+                  },
+                  {
+                    "id": "k8s-hardening-worker-node-segmentation_smt.2",
+                    "name": "paragraph",
+                    "prose": "The following table lists the worker node ports and services: Table II: Worker node ports"
+                  },
+                  {
+                    "id": "k8s-hardening-worker-node-segmentation_smt.3",
+                    "name": "table",
+                    "prose": "```\nProtocol                      Direction                Port Range     Purpose\nTCP                           Inbound                  10250          kubelet API\nTCP                           Inbound                  30000-32767    NodePort Services\n```"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k8s-hardening-encryption",
+            "title": "Encryption",
+            "parts": [
+              {
+                "id": "k8s-hardening-encryption_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-encryption_smt.1",
+                    "name": "paragraph",
+                    "prose": "Administrators should configure all traffic in the Kubernetes cluster—including between components, nodes, and the control plane—to use TLS 1.2 or 1.3 encryption. Encryption can be set up during installation or afterward using TLS bootstrapping, detailed in the Kubernetes documentation, to create and distribute certificates to nodes. For all methods, certificates must be distributed among nodes to communicate securely."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k8s-hardening-secrets",
+            "title": "Secrets",
+            "parts": [
+              {
+                "id": "k8s-hardening-secrets_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-secrets_smt.1",
+                    "name": "paragraph",
+                    "prose": "Kubernetes Secrets maintain sensitive information, such as passwords, OAuth tokens, and Secure Shell (SSH) keys. Storing sensitive information in Secrets provides greater access control than storing passwords or tokens in YAML files, container images, or environment variables. By default, Kubernetes stores Secrets as unencrypted base64- encoded strings that can be retrieved by anyone with API access. Access can be restricted by applying RBAC policies to the secrets resource."
+                  },
+                  {
+                    "id": "k8s-hardening-secrets_smt.2",
+                    "name": "table",
+                    "prose": "```\nSecrets can be encrypted by configuring data-\nat-rest encryption on the API server or by                  By default, Secrets are\nusing an external key management service\n(KMS), which may be available through a                     stored as unencrypted\ncloud provider. To enable Secret data-at-rest               base64-encoded strings and\nencryption using the API server,\nadministrators should change the kube-                      can be retrieved by anyone\napiserver manifest file to execute using the\n                                                            with API access.\n--encryption-provider-config\nargument.\nFor an example encryption-provider-config file, refer to Appendix I: Example\nencryption. Using a KMS provider prevents the raw encryption key from being stored\non the local disk. To encrypt Secrets with a KMS provider, the encryption-\nprovider-config file should specify the KMS provider. For an example, refer to\nAppendix J: Example KMS configuration.\n```"
+                  },
+                  {
+                    "id": "k8s-hardening-secrets_smt.3",
+                    "name": "paragraph",
+                    "prose": "After applying the encryption-provider-config file, administrators should run the following command to read and encrypt all Secrets: kubectl get secrets --all-namespaces -o json | kubectl replace -f -"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k8s-hardening-protecting-sensitive-cloud-infrastructure",
+            "title": "Protecting sensitive cloud infrastructure",
+            "parts": [
+              {
+                "id": "k8s-hardening-protecting-sensitive-cloud-infrastructure_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-protecting-sensitive-cloud-infrastructure_smt.1",
+                    "name": "paragraph",
+                    "prose": "Kubernetes is often deployed on VMs in a cloud environment. As such, administrators should carefully consider the attack surface of the VMs on which the Kubernetes worker nodes are running. In many cases, Pods running on these VMs have access to sensitive cloud metadata services on a non-routable address. These metadata services provide cyber actors with information about the cloud infrastructure and possibly even short-lived credentials for cloud resources."
+                  },
+                  {
+                    "id": "k8s-hardening-protecting-sensitive-cloud-infrastructure_smt.2",
+                    "name": "paragraph",
+                    "prose": "Cyber actors abuse these metadata services for privilege escalation [5]. Kubernetes administrators should prevent Pods from accessing cloud metadata services by using network policies or through the cloud configuration policy. Because these services vary based on the cloud provider, administrators should follow vendor guidance to harden these access vectors."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-authentication-and-authorization",
+        "title": "Authentication and authorization",
+        "parts": [
+          {
+            "id": "k8s-hardening-authentication-and-authorization_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-authentication-and-authorization_ovw.1",
+                "name": "paragraph",
+                "prose": "Authentication and authorization are the primary mechanisms to restrict access to cluster resources. Cyber actors can scan for well-known Kubernetes ports and access the cluster’s database or make API calls without being authenticated if the cluster is misconfigured. Several user authentication mechanisms are supported but not enabled by default."
+              }
+            ]
+          }
+        ],
+        "controls": [
+          {
+            "id": "k8s-hardening-authentication",
+            "title": "Authentication",
+            "parts": [
+              {
+                "id": "k8s-hardening-authentication_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-authentication_smt.1",
+                    "name": "paragraph",
+                    "prose": "Kubernetes clusters have two types of users:"
+                  },
+                  {
+                    "id": "k8s-hardening-authentication_smt.2",
+                    "name": "item",
+                    "prose": " Service accounts"
+                  },
+                  {
+                    "id": "k8s-hardening-authentication_smt.3",
+                    "name": "item",
+                    "prose": " Normal user accounts"
+                  },
+                  {
+                    "id": "k8s-hardening-authentication_smt.4",
+                    "name": "paragraph",
+                    "prose": "Service accounts handle API requests on behalf of Pods. Authentication is typically managed automatically by Kubernetes through the ServiceAccount Admission Controller using bearer tokens. When the admission controller is active, it checks whether Pods have an attached service account. If the Pod definition does not specify a service account, the admission controller attaches the default service account for the namespace. The admission controller will not attach the default service account if the Pod definition prohibits the addition of the service token by setting automountServiceAccountToken or automountServiceAccounttoken to false. Service accounts can also be individually created to grant specific permissions. When Kubernetes creates the service account, it creates a service account Secret and automatically modifies the Pod to use the Secret. The service account token Secret contains credentials for accessing the API. If left unsecured or unencrypted, service account tokens could be used from outside of the cluster by attackers. Because of this risk, access to Pod Secrets should be restricted to those with a need to view them, using Kubernetes RBAC."
+                  },
+                  {
+                    "id": "k8s-hardening-authentication_smt.5",
+                    "name": "table",
+                    "prose": "```\nFor normal users and admin accounts, there is not an automatic authentication method.\nAdministrators must implement an authentication method or delegate authentication to a\nthird-party service. Kubernetes assumes that a cluster-independent service manages\nuser authentication. The Kubernetes documentation lists several ways to implement\nuser authentication including X509 client certificates, bootstrap tokens, and OpenID\ntokens. At least one user authentication method should be implemented. When multiple\nauthentication methods are implemented, the first module to successfully authenticate\nthe request short-circuits the evaluation.\nAdministrators should not use weak\nmethods, such as static password files, as        Kubernetes assumes that a\nweak methods could allow cyber actors to          cluster-independent service\nauthenticate as legitimate users.\n                                                            manages user\nAnonymous requests are requests that are\nnot rejected by other configured\n                                                  authentication.\nauthentication methods and are not tied to\nany individual user or Pod. In a server setup\nfor token authentication with anonymous requests enabled, a request without a token\npresent would be performed as an anonymous request. In Kubernetes 1.6 and newer,\nanonymous requests are enabled by default. When RBAC is enabled, anonymous\nrequests require explicit authorization of the system:anonymous user or\nsystem:unauthenticated group. Anonymous requests should be disabled by\npassing the --anonymous-auth=false option to the API server. Leaving anonymous\nrequests enabled could allow a cyber actor to access cluster resources without\nauthentication.\n```"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k8s-hardening-role-based-access-control",
+            "title": "Role-based access control",
+            "parts": [
+              {
+                "id": "k8s-hardening-role-based-access-control_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-role-based-access-control_smt.1",
+                    "name": "paragraph",
+                    "prose": "RBAC, enabled by default, is one method to control access to cluster resources based on the roles of individuals within an organization. RBAC can be used to restrict access for user accounts and service accounts. To check if RBAC is enabled in a cluster using kubectl, execute kubectl api-version. The API version for .rbac.authorization.k8s.io/v1 should be listed if RBAC is enabled. Cloud Kubernetes services may have a different way of checking whether RBAC is enabled for the cluster. If RBAC is not enabled, start the API server with the --authorization- mode flag in the following command: kube-apiserver --authorization-mode=RBAC Leaving authorization-mode flags, such as AlwaysAllow, in place allows all authorization requests, effectively disabling all authorization and limiting the ability to enforce least privilege for access."
+                  },
+                  {
+                    "id": "k8s-hardening-role-based-access-control_smt.2",
+                    "name": "paragraph",
+                    "prose": "Two types of permissions can be set:"
+                  },
+                  {
+                    "id": "k8s-hardening-role-based-access-control_smt.3",
+                    "name": "item",
+                    "prose": " Roles – Set permissions for particular namespaces"
+                  },
+                  {
+                    "id": "k8s-hardening-role-based-access-control_smt.4",
+                    "name": "item",
+                    "prose": " ClusterRoles – Set permissions across all cluster resources regardless of namespace"
+                  },
+                  {
+                    "id": "k8s-hardening-role-based-access-control_smt.5",
+                    "name": "paragraph",
+                    "prose": "Both Roles and ClusterRoles can only be used to add permissions. There are no deny rules. If a cluster is configured to use RBAC and anonymous access is disabled, the Kubernetes API server will deny permissions not explicitly allowed. For an example RBAC Role, refer to Appendix K: Example pod-reader RBAC Role."
+                  },
+                  {
+                    "id": "k8s-hardening-role-based-access-control_smt.6",
+                    "name": "paragraph",
+                    "prose": "A Role or ClusterRole defines a permission but does not tie the permission to a user. As illustrated in the following figure, RoleBindings and ClusterRoleBindings are used to tie a Role or ClusterRole to a user, group, or service account. RoleBindings grant permissions in Roles or ClusterRoles to users, groups, or service accounts in a defined namespace. ClusterRoles are created independent of namespaces and can be used multiple times in conjunction with a RoleBinding to limit the namespace scope."
+                  },
+                  {
+                    "id": "k8s-hardening-role-based-access-control_smt.7",
+                    "name": "paragraph",
+                    "prose": "This is useful when users, groups, or service accounts require similar permissions in multiple namespaces. One ClusterRole can be used several times with different RoleBindings to limit scope to different individual users, groups, or service accounts. ClusterRoleBindings grant users, groups, or service accounts ClusterRoles across all cluster resources. For an example of RBAC RoleBinding and ClusterRoleBinding, refer to Appendix L: Example RBAC RoleBinding and ClusterRoleBinding. Figure 6: Possible Role, ClusterRole, RoleBinding, and ClusterRoleBinding combinations to assign access"
+                  },
+                  {
+                    "id": "k8s-hardening-role-based-access-control_smt.8",
+                    "name": "paragraph",
+                    "prose": "To create or update Roles and ClusterRoles, a user must have the permissions contained in the new role at the same scope or possess explicit permission to perform the escalate verb on the Roles or ClusterRoles resources in the rbac.authorization.k8s.io API group. After a binding is created, the Role or ClusterRole is immutable. The binding must be deleted to change a role."
+                  },
+                  {
+                    "id": "k8s-hardening-role-based-access-control_smt.9",
+                    "name": "paragraph",
+                    "prose": "Privileges assigned to users, groups, and service accounts should follow the principle of least privilege, allowing only required permissions to complete tasks. User groups can make creating Roles easier to manage. Unique permissions are required for different groups, such as users, administrators, developers, and the infrastructure team. Each group needs access to different resources and should not have permissions to edit or view other groups’ resources. Users, user groups, and service accounts should be limited to interact and view specific namespaces where required resources reside. Access to the Kubernetes API is limited by creating an RBAC Role or ClusterRole with the appropriate API request verb and desired resource on which the action can be applied. Tools exist that can help audit RBAC policies by printing users, groups, and service accounts with their associated assigned Roles and ClusterRoles."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-audit-logging-and-threat-detection",
+        "title": "Audit Logging and Threat Detection",
+        "parts": [
+          {
+            "id": "k8s-hardening-audit-logging-and-threat-detection_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-audit-logging-and-threat-detection_ovw.1",
+                "name": "paragraph",
+                "prose": "Audit logs capture attributed activity in the cluster. An effective logging solution and log reviewing are necessary, not only for ensuring that services are operating and configured as intended, but also for ensuring the security of the system. Systematic security audit requirements mandate consistent and thorough checks of security settings to help identify compromises. Kubernetes is capable of capturing audit logs for tracking attributed cluster actions, and monitoring basic CPU and memory usage information; however, it does not natively provide full featured monitoring or alerting services."
+              },
+              {
+                "id": "k8s-hardening-audit-logging-and-threat-detection_ovw.2",
+                "name": "paragraph",
+                "prose": "Key points"
+              },
+              {
+                "id": "k8s-hardening-audit-logging-and-threat-detection_ovw.3",
+                "name": "item",
+                "prose": " Establish Pod baselines at creation to enable anomalous activity identification."
+              },
+              {
+                "id": "k8s-hardening-audit-logging-and-threat-detection_ovw.4",
+                "name": "item",
+                "prose": " Perform logging at all levels of the environment."
+              },
+              {
+                "id": "k8s-hardening-audit-logging-and-threat-detection_ovw.5",
+                "name": "item",
+                "prose": " Integrate existing network security tools for aggregate scans, monitoring, alerts, and analysis."
+              },
+              {
+                "id": "k8s-hardening-audit-logging-and-threat-detection_ovw.6",
+                "name": "item",
+                "prose": " Set up fault-tolerant policies to prevent log loss in case of a failure."
+              }
+            ]
+          }
+        ],
+        "controls": [
+          {
+            "id": "k8s-hardening-logging",
+            "title": "Logging",
+            "parts": [
+              {
+                "id": "k8s-hardening-logging_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-logging_smt.1",
+                    "name": "paragraph",
+                    "prose": "System administrators running applications within Kubernetes should establish an effective logging and monitoring system for their environment. Logging Kubernetes events alone is not enough to provide a full picture of the actions occurring on the system. Logging should be performed at all levels of the environment, including on the host, application, container, container engine, image registry, api-server, and the cloud, as applicable. Once captured, these logs should all be aggregated to a single service to provide security auditors, network defenders, and incident responders a full view of the actions taken throughout the environment."
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.2",
+                    "name": "paragraph",
+                    "prose": "Within the Kubernetes environment, some events that administrators should monitor/log include the following:"
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.3",
+                    "name": "item",
+                    "prose": " API request history"
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.4",
+                    "name": "item",
+                    "prose": " Performance metrics"
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.5",
+                    "name": "item",
+                    "prose": " Deployments"
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.6",
+                    "name": "item",
+                    "prose": " Resource consumption"
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.7",
+                    "name": "item",
+                    "prose": " Operating system calls"
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.8",
+                    "name": "item",
+                    "prose": " Protocols, permission changes"
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.9",
+                    "name": "item",
+                    "prose": " Network traffic"
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.10",
+                    "name": "item",
+                    "prose": " Pod scaling"
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.11",
+                    "name": "item",
+                    "prose": " Volume mount actions"
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.12",
+                    "name": "item",
+                    "prose": " Image and container modification"
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.13",
+                    "name": "item",
+                    "prose": " Privilege changes"
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.14",
+                    "name": "item",
+                    "prose": " Scheduled job (cronjob) creations and modifications"
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.15",
+                    "name": "paragraph",
+                    "prose": "When administrators create or update a Pod, they should capture detailed logs of the network communications, response times, requests, resource consumption, and any other relevant metrics to establish a baseline. RBAC policy configurations should also be reviewed periodically and whenever personnel changes occur in the organization’s system administrators. Doing so ensures access controls remain in compliance with the RBAC policy-hardening guidance outlined in the role-based access control section of this guide."
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.16",
+                    "name": "paragraph",
+                    "prose": "Routine system security audits should include comparisons of current logs to the baseline measurements of normal activities to identify significant changes in any of the logged metrics and events. System administrators should investigate significant changes to determine the root cause. For example, a significant increase in resource consumption could be indicative of a change in application usage or the installation of malicious processes such as a cryptominer."
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.17",
+                    "name": "paragraph",
+                    "prose": "Audits of internal and external traffic logs should be conducted to ensure all intended security constraints on connections have been configured properly and are working as intended. Administrators can also use these audits as systems evolve to evaluate where external access may be restricted."
+                  },
+                  {
+                    "id": "k8s-hardening-logging_smt.18",
+                    "name": "paragraph",
+                    "prose": "Streaming logs to an external logging service will help to ensure availability to security professionals outside of the cluster, enabling them to identify abnormalities in as close to real time as possible. If using this method, logs should be encrypted during transit with TLS 1.2 or 1.3 to ensure cyber actors cannot access the logs in transit and gain valuable information about the environment. Another precaution to take when utilizing an external log server is to configure the log forwarder within Kubernetes with append-only access to the external storage. This protects the externally stored logs from being deleted or overwritten from within the cluster."
+                  }
+                ]
+              }
+            ],
+            "controls": [
+              {
+                "id": "k8s-hardening-kubernetes-native-audit-logging-configuration",
+                "title": "Kubernetes native audit logging configuration",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-kubernetes-native-audit-logging-configuration_smt",
+                    "name": "statement",
+                    "parts": [
+                      {
+                        "id": "k8s-hardening-kubernetes-native-audit-logging-configuration_smt.1",
+                        "name": "table",
+                        "prose": "```\nThe kube-apiserver resides on the Kubernetes control plane and acts as the front\nend, handling internal and external requests for a cluster. Each request, whether\ngenerated by a user, an application, or the control plane,\nproduces an audit event at each stage in its execution. When\n                                                                   Kubernetes audit\nan audit event registers, the kube-apiserver checks for an logging capabilities\naudit policy file and applicable rule. If such a rule exists, the\nserver logs the event at the level defined by the first matched       are disabled by\nrule. Kubernetes’ built-in audit logging capabilities perform no      default\nlogging by default.\n```"
+                      },
+                      {
+                        "id": "k8s-hardening-kubernetes-native-audit-logging-configuration_smt.2",
+                        "name": "paragraph",
+                        "prose": "Cluster administrators must write an audit policy YAML file to establish the rules and specify the desired audit level at which to log each type of audit event. This audit policy file is then passed to the kube-apiserver with the appropriate flags. For a rule to be considered valid, it must specify one of the four audit levels:"
+                      },
+                      {
+                        "id": "k8s-hardening-kubernetes-native-audit-logging-configuration_smt.3",
+                        "name": "item",
+                        "prose": " None"
+                      },
+                      {
+                        "id": "k8s-hardening-kubernetes-native-audit-logging-configuration_smt.4",
+                        "name": "item",
+                        "prose": " Metadata"
+                      },
+                      {
+                        "id": "k8s-hardening-kubernetes-native-audit-logging-configuration_smt.5",
+                        "name": "item",
+                        "prose": " Request"
+                      },
+                      {
+                        "id": "k8s-hardening-kubernetes-native-audit-logging-configuration_smt.6",
+                        "name": "item",
+                        "prose": " RequestResponse"
+                      },
+                      {
+                        "id": "k8s-hardening-kubernetes-native-audit-logging-configuration_smt.7",
+                        "name": "paragraph",
+                        "prose": "Logging all events at the RequestResponse level will give administrators the maximum amount of information available for incident responders should a breach occur. However, this may result in capturing base64-encoded Secrets in the logs. NSA and CISA recommend reducing the logging level of requests involving Secrets to the Metadata level to avoid capturing Secrets in logs."
+                      },
+                      {
+                        "id": "k8s-hardening-kubernetes-native-audit-logging-configuration_smt.8",
+                        "name": "paragraph",
+                        "prose": "Additionally, logging all other events at the highest level will produce a large quantity of logs, especially in a production cluster. If an organization’s constraints require it, the audit policy can be tailored to the environment, reducing the logging level of non-critical, routine events. The specific rules necessary for such an audit policy will vary by deployment. It is vital to log all security-critical events, paying close attention to the organization’s specific cluster configuration and threat model to indicate where to focus logging. The goal of refining an audit policy should be to remove redundancy, while still providing a clear picture and attribution of the events occurring in the cluster."
+                      },
+                      {
+                        "id": "k8s-hardening-kubernetes-native-audit-logging-configuration_smt.9",
+                        "name": "paragraph",
+                        "prose": "For some examples of general critical and non-critical audit event types and stages, as well as an example of an audit policy file that logs Secrets at the metadata level, and all other events at the RequestResponse level, refer to Appendix M: Audit Policy"
+                      },
+                      {
+                        "id": "k8s-hardening-kubernetes-native-audit-logging-configuration_smt.10",
+                        "name": "paragraph",
+                        "prose": "For an example where the kube-apiserver configuration file is located and an example of the flags by which the audit policy file can be passed to the kube- apiserver, refer to Appendix N: Example Flags to Enable Audit Logging. For directions on how to mount the volumes and configure the host path, if necessary, refer to Appendix N: Example Flags to Enable Audit Logging."
+                      },
+                      {
+                        "id": "k8s-hardening-kubernetes-native-audit-logging-configuration_smt.11",
+                        "name": "paragraph",
+                        "prose": "The kube-apiserver includes configurable logging and webhook backends for audit logging. The logging backend writes the audit events specified to a log file, and the webhook backend can be configured to send the file to an external HTTP API. The --audit-log-path and --audit-log-maxage flags, set in the example in Appendix N: Example Flags to Enable Audit Logging, are two examples of the flags that can be used to configure the logging backend, which writes audit events to a file. The log-path flag is the minimum configuration required to enable logging and the only configuration necessary for the logging backend. The default format for these log files is Java Script Object Notation (JSON), though this can also be changed if necessary. Additional configuration options for the logging backend can be found in the Kubernetes documentation. Kubernetes also provides a webhook backend option that administrators can manually configure via a YAML file submitted to the kube- apiserver to push logs to an external backend. An exhaustive list of the configuration options, which can be set in the kube-apiserver for the webhook backend, can be found in the Kubernetes documentation. Further details on how the webhook backend works and how to set it up can also be found in the Kubernetes documentation. There are also many external tools available to perform log aggregation, some of which are discussed briefly in the following sections."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "k8s-hardening-worker-node-and-container-logging",
+                "title": "Worker node and container logging",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-worker-node-and-container-logging_smt",
+                    "name": "statement",
+                    "parts": [
+                      {
+                        "id": "k8s-hardening-worker-node-and-container-logging_smt.1",
+                        "name": "paragraph",
+                        "prose": "There are many ways for logging capabilities to be configured within a Kubernetes architecture. In the built-in method of log management, the kubelet on each node is responsible for managing logs. It stores and rotates log files locally based on its policies for individual file length, storage duration, and storage capacity. These logs are controlled by the kubelet and can be accessed from the command line. The following command prints the logs of a container within a Pod: kubectl logs [-f] [-p] POD [-c CONTAINER] The -f flag may be used if the logs are to be streamed, the -p flag may be used if logs from previous instances of a container exist and are desired, and the -c flag can be used to specify a container if there are more than one in the Pod. If an error occurs that causes a container, Pod, or node to die, the native logging solution in Kubernetes does not provide a method to preserve logs stored in the failed object. NSA and CISA recommend configuring a remote logging solution to preserve logs should a node fail. Options for remote logging include: Table III: Remote logging configuration"
+                      },
+                      {
+                        "id": "k8s-hardening-worker-node-and-container-logging_smt.2",
+                        "name": "table",
+                        "prose": "```\nRemote logging option               Reason to use                     Configuration implementation\n```"
+                      },
+                      {
+                        "id": "k8s-hardening-worker-node-and-container-logging_smt.3",
+                        "name": "table",
+                        "prose": "```\n                                    Gives the node the ability to     Configure an independent container in a\nRun a logging agent on              expose logs or push logs to a     Pod to run as a logging agent, giving it\nevery node to push logs to          backend, preserving them          access to the node’s application log\na backend                           outside of the node in the        files and configuring it to forward logs to\n                                    case of a failure.                the organization’s SIEM.\n```"
+                      },
+                      {
+                        "id": "k8s-hardening-worker-node-and-container-logging_smt.4",
+                        "name": "table",
+                        "prose": "```\n                                                                      Configure a sidecar container for each\n                                    Used to push logs to separate\n                                                                      log type and use them to redirect these\n                                    output streams. This can be a\nUse a sidecar container in                                            log files to their individual output\n                                    useful option when\neach Pod to push logs to                                              streams, where the kubelet can\n                                    application containers write\nan output stream                                                      manage them. The node-level logging\n                                    multiple log files of different\n                                                                      agent can then forward these logs onto\n                                    formats.\n                                                                      the SIEM or other backend.\n```"
+                      },
+                      {
+                        "id": "k8s-hardening-worker-node-and-container-logging_smt.5",
+                        "name": "table",
+                        "prose": "```\n                                                                      Configure for each Pod to push logs\nUse a logging agent                 When more flexibility is\n                                                                      directly to the backend. This is a\nsidecar in each Pod to push         needed than the node-level\n                                                                      common method for attaching third-\nlogs to a backend                   logging agent can provide.\n                                                                      party logging agents and backends.\n```"
+                      },
+                      {
+                        "id": "k8s-hardening-worker-node-and-container-logging_smt.6",
+                        "name": "table",
+                        "prose": "```\n                                     Allows logs to go directly to     Kubernetes does not have built-in\n                                     the aggregation platform. Can     mechanisms for exposing or pushing\n Push logs directly to a             be useful if the organization     logs to a backend directly.\n backend from within an              has separate teams                Organizations will need to either build\n application                         responsible for managing          this functionality into their application or\n                                     application security vs the       attach a reputable third-party tool to\n                                     Kubernetes platform security.     enable this.\nTo ensure continuity of logging agents across worker nodes, it is common to run them\nas a DaemonSet. Configuring a DaemonSet for this method ensures that there is a copy\nof the logging agent on every node at all times and that any changes made to the\nlogging agent are consistent across the cluster.\n```"
+                      },
+                      {
+                        "id": "k8s-hardening-worker-node-and-container-logging_smt.7",
+                        "name": "paragraph",
+                        "prose": "Large organizations with multiple teams running their own Kubernetes clusters should establish logging requirements and a standard architecture to ensure that all teams have an effective solution in place."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "k8s-hardening-seccomp-audit-mode",
+                "title": "Seccomp: audit mode",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-seccomp-audit-mode_smt",
+                    "name": "statement",
+                    "parts": [
+                      {
+                        "id": "k8s-hardening-seccomp-audit-mode_smt.1",
+                        "name": "paragraph",
+                        "prose": "In addition to the node and container logging previously described, it can be highly beneficial to log system calls. One method for auditing container system calls in Kubernetes is to use the seccomp tool. This tool is disabled by default but can be used to limit a container’s system call abilities, thereby lowering the kernel’s attack surface. Seccomp can also log what calls are being made by using an audit profile."
+                      },
+                      {
+                        "id": "k8s-hardening-seccomp-audit-mode_smt.2",
+                        "name": "paragraph",
+                        "prose": "A custom seccomp profile defines which system calls are allowed, denied, or logged, and default actions for calls not specified. To enable a custom seccomp profile within a Pod, Kubernetes admins can write their seccomp profile JSON file to the /var/lib/kubelet/seccomp/ directory and add a seccompProfile to the Pod’s securityContext."
+                      },
+                      {
+                        "id": "k8s-hardening-seccomp-audit-mode_smt.3",
+                        "name": "paragraph",
+                        "prose": "A custom seccompProfile should also include two fields: Type: Localhost and localhostProfile: myseccomppolicy.json. Logging all system calls can help administrators know what system calls are needed for standard operations allowing them to restrict the seccomp profile further without losing system functionality. It can also help administrators establish a baseline for a Pod’s standard operation patterns, allowing them to identify any major deviances from this pattern that could be indicative of malicious activity."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "k8s-hardening-syslog",
+                "title": "Syslog",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-syslog_smt",
+                    "name": "statement",
+                    "parts": [
+                      {
+                        "id": "k8s-hardening-syslog_smt.1",
+                        "name": "paragraph",
+                        "prose": "Kubernetes, by default, writes kubelet logs and container runtime logs to journald if the service is available. If organizations wish to utilize syslog utilities—or to collect logs from across the cluster and forward them to a syslog server or other log storage and aggregation platform—they can configure that capability manually. Syslog protocol defines a log message-formatting standard. Syslog messages include a header and a message written in plaintext. Syslog daemons such as syslog-ng® and rsyslog are capable of collecting and aggregating logs from across a system in a unified format. Many Linux operating systems by default use rsyslog or journald—an event logging daemon that optimizes log storage and output logs in syslog format via journalctl. The syslog utility logs events, on nodes running certain Linux distributions by default at the host level."
+                      },
+                      {
+                        "id": "k8s-hardening-syslog_smt.2",
+                        "name": "paragraph",
+                        "prose": "Containers running these Linux distributions will, by default, collect logs using syslog as well. Syslog utilities store logs in the local file system on each applicable node or container unless a log aggregation platform is configured to collect them. The syslog daemon or another such tool should be configured to aggregate both these and all other logs being collected across the cluster and forward them to an external backend for storage and monitoring."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "k8s-hardening-siem-platforms",
+                "title": "SIEM platforms",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-siem-platforms_smt",
+                    "name": "statement",
+                    "parts": [
+                      {
+                        "id": "k8s-hardening-siem-platforms_smt.1",
+                        "name": "paragraph",
+                        "prose": "Security information and event management (SIEM) software collects logs from across an organization’s network. It brings together firewall logs, application logs, and more, parsing them out to provide a centralized platform from which analysts can monitor system security. SIEM tools have variations in their capabilities. Generally, these platforms provide log collection, aggregation, threat detection, and alerting capabilities. Some include machine-learning capabilities, which can better predict system behavior and help to reduce false alerts. Organizations using these platforms in their environment should integrate them with Kubernetes to better monitor and secure clusters. Open- source platforms for managing logs from a Kubernetes environment exist as alternatives to SIEM platforms."
+                      },
+                      {
+                        "id": "k8s-hardening-siem-platforms_smt.2",
+                        "name": "paragraph",
+                        "prose": "Containerized environments have many interdependencies between nodes, Pods, containers, and services. In these environments, Pods and containers are constantly being deleted and redeployed on different nodes. This type of environment presents an extra challenge for traditional SIEMs, which typically use IP addresses to correlate logs. Even next-generation SIEM platforms may not always be suited to the complex Kubernetes environment. However, as Kubernetes has emerged as the most widely used container orchestration platform, many of the organizations developing SIEM tools have developed variations of their products specifically designed to work with the Kubernetes environment, providing full monitoring solutions for these containerized environments. Administrators should be aware of their platform’s capabilities and ensure that their logging sufficiently captures the environment to support future incident responses."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "k8s-hardening-service-meshes",
+                "title": "Service meshes",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-service-meshes_smt",
+                    "name": "statement",
+                    "parts": [
+                      {
+                        "id": "k8s-hardening-service-meshes_smt.1",
+                        "name": "paragraph",
+                        "prose": "Service meshes are platforms that streamline micro-service communications within an application by allowing for the logic of these communications to be coded into the service mesh rather than within each micro-service. Coding this communication logic into individual micro-services is difficult to scale, difficult to debug as failures occur, and difficult to secure. Using a service mesh can simplify this coding for developers. Log collection at this level can also give cluster administrators insight into the standard service-to-service communication flow throughout the cluster. The mesh can:"
+                      },
+                      {
+                        "id": "k8s-hardening-service-meshes_smt.2",
+                        "name": "item",
+                        "prose": " Redirect traffic when a service is down,"
+                      },
+                      {
+                        "id": "k8s-hardening-service-meshes_smt.3",
+                        "name": "item",
+                        "prose": " Gather performance metrics for optimizing communications,"
+                      },
+                      {
+                        "id": "k8s-hardening-service-meshes_smt.4",
+                        "name": "item",
+                        "prose": " Allow management of service-to-service communication encryption,"
+                      },
+                      {
+                        "id": "k8s-hardening-service-meshes_smt.5",
+                        "name": "item",
+                        "prose": " Collect logs for service-to-service communication,"
+                      },
+                      {
+                        "id": "k8s-hardening-service-meshes_smt.6",
+                        "name": "item",
+                        "prose": " Collect logs from each service,"
+                      },
+                      {
+                        "id": "k8s-hardening-service-meshes_smt.7",
+                        "name": "item",
+                        "prose": " Help developers diagnose problems and failures of micro-services or communication mechanisms, and"
+                      },
+                      {
+                        "id": "k8s-hardening-service-meshes_smt.8",
+                        "name": "item",
+                        "prose": " Help with migrating services to hybrid or multi-cloud environments."
+                      },
+                      {
+                        "id": "k8s-hardening-service-meshes_smt.9",
+                        "name": "paragraph",
+                        "prose": "While service meshes are not necessary, they are an option that is highly suitable to the Kubernetes environment. Their logging capabilities can also be useful in mapping the service-to-service communications, helping administrators see what their standard cluster operation looks like and identify anomalies easier. Managed Kubernetes services often include their own service mesh; however, several other platforms are also available and, if desired, are highly customizable."
+                      },
+                      {
+                        "id": "k8s-hardening-service-meshes_smt.10",
+                        "name": "paragraph",
+                        "prose": "Another major benefit of modern service meshes is encryption of service-to-service communications. Many service meshes manage keys and generate and rotate certificates, allowing for secure TLS authentication between services, without requiring developers to set this up for each individual service and manage it themselves. Some service meshes even perform this service-to-service encryption by default. If administrators deploy a service mesh within a Kubernetes cluster, it is important to keep up with updates and security alerts for the service mesh as illustrated in the following figure: Figure 7: Cluster leveraging service mesh to integrate logging with network security"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "k8s-hardening-fault-tolerance",
+                "title": "Fault tolerance",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-fault-tolerance_smt",
+                    "name": "statement",
+                    "parts": [
+                      {
+                        "id": "k8s-hardening-fault-tolerance_smt.1",
+                        "name": "paragraph",
+                        "prose": "Organizations should put fault tolerance policies in place. These policies could differ depending on the specific Kubernetes use case. One such policy is to allow new logs to overwrite the oldest log files, if absolutely necessary, in the event of storage capacity being exceeded. Another such policy that can be used if logs are being sent to an external service is to establish a place for logs to be stored locally if a communication loss or an external service failure occurs. Once communication to the external service is restored, a policy should be in place for the locally stored logs to be pushed up to the external server."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k8s-hardening-threat-detection",
+            "title": "Threat Detection",
+            "parts": [
+              {
+                "id": "k8s-hardening-threat-detection_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-threat-detection_smt.1",
+                    "name": "paragraph",
+                    "prose": "An effective logging solution comprises two critical components: collecting all necessary data and then actively monitoring the collected data for red flags in as close to real time as possible. The best logging solution in the world is useless if the data is never examined. Much of the process of log examination can be automated; however, when either writing log parsing policies or manually examining logs, it is vital to know what to look for. When attackers try to exploit the cluster, they will leave traces of their actions in the logs."
+                  },
+                  {
+                    "id": "k8s-hardening-threat-detection_smt.2",
+                    "name": "paragraph",
+                    "prose": "The following table contains some of the ways attackers may try to exploit the cluster and how that may present in the logs. (Caveat: This table lists some known suspicious indicators. Administrators should also be aware of, and alert to, specific concerns and emerging threats in their environments. The most effective alerts are tailored to identify abnormal activity for a specific cluster.)"
+                  },
+                  {
+                    "id": "k8s-hardening-threat-detection_smt.3",
+                    "name": "paragraph",
+                    "prose": "Table IV: Detection recommendations"
+                  },
+                  {
+                    "id": "k8s-hardening-threat-detection_smt.4",
+                    "name": "table",
+                    "prose": "```\nAttacker Action                                            Log Detection\n```"
+                  },
+                  {
+                    "id": "k8s-hardening-threat-detection_smt.5",
+                    "name": "table",
+                    "prose": "```\nAttackers may try to deploy a Pod or container to\nrun their own malicious software or to use as a            Watch for atypical Pod and container deployments.\nstaging ground/pivot point for their attack.               Use image IDs and layer hashes for comparisons\nAttackers may try to masquerade their deployment           of suspected image deployments against the valid\nas a legitimate image by copying names and                 images. Watch for Pods or application containers\nnaming conventions. They may also try to start a           being started with root permissions\ncontainer with root privileges to escalate privileges.\n```"
+                  },
+                  {
+                    "id": "k8s-hardening-threat-detection_smt.6",
+                    "name": "table",
+                    "prose": "```\n                                                           This may be detectable in the container engine or\nAttackers may try to import a malicious image into         image repository logs. Network defenders should\nthe victim organization’s registry, either to give         investigate any variations from the standard\nthemselves access to their image for deployment,           deployment process. Depending on the specific\nor to trick legitimate parties into deploying their        case this may also be detectible through changes\nmalicious image instead of the legitimate ones.            in containers’ behavior after being redeployed\n                                                           using the new image version.\n```"
+                  },
+                  {
+                    "id": "k8s-hardening-threat-detection_smt.7",
+                    "name": "table",
+                    "prose": "```\nIf an attacker manages to exploit an application to        Unusual API requests (from the Kubernetes audit\nthe point of gaining command execution                     logs) or unusual system calls (from seccomp logs)\ncapabilities on the container, then depending on           originating from inside a Pod. This could also show\nthe configuration of the Pod, they may be able to          as pod creation requests registering a Pod IP\nmake API requests from within the Pod, potentially         address as its source IP.\nAttacker Action                                                 Log Detection\n```"
+                  },
+                  {
+                    "id": "k8s-hardening-threat-detection_smt.8",
+                    "name": "paragraph",
+                    "prose": "escalating privileges, moving laterally within the cluster, or breaking out onto the host."
+                  },
+                  {
+                    "id": "k8s-hardening-threat-detection_smt.9",
+                    "name": "paragraph",
+                    "prose": "While they work to determine what initial Attackers who have gained initial access to a permissions they have, they may end up making Kubernetes cluster will likely start attempting to several failed requests to the API server. Repeated penetrate further into the cluster, which will require failed API requests and request patterns that are interacting with the kube-apiserver. atypical for a given account would be red flags."
+                  },
+                  {
+                    "id": "k8s-hardening-threat-detection_smt.10",
+                    "name": "table",
+                    "prose": "```\nAttackers may attempt to compromise a cluster in                If an attacker were to successfully start a\norder to use the victim’s resources to run their own            cryptojacking attack it would likely show in the logs\ncryptominer (i.e., a cryptojacking attack).                     as a sudden spike in resource consumption.\n```"
+                  },
+                  {
+                    "id": "k8s-hardening-threat-detection_smt.11",
+                    "name": "paragraph",
+                    "prose": "Attackers may attempt to use anonymous accounts Watch for any anonymous actions in the cluster. to avoid attribution of their activities in the cluster."
+                  },
+                  {
+                    "id": "k8s-hardening-threat-detection_smt.12",
+                    "name": "paragraph",
+                    "prose": "Attackers may try to add a volume mount to a Volume mount actions should be closely monitored container they have compromised or are creating, for abnormalities. to gain access to the host"
+                  },
+                  {
+                    "id": "k8s-hardening-threat-detection_smt.13",
+                    "name": "table",
+                    "prose": "```\nAttackers with the ability to create scheduled jobs\n(aka Kubernetes CronJobs) may attempt to use                    Scheduled job creations and modifications should\nthis to get Kubernetes to automatically and                     be closely monitored.\nrepetitively run malware on the cluster [8].\n```"
+                  },
+                  {
+                    "id": "k8s-hardening-threat-detection_smt.14",
+                    "name": "paragraph",
+                    "prose": "The enormous quantity of logs generated in an environment such as this makes it infeasible for administrators to review all of the logs manually and even more important for administrators to know what indicators to look for. This knowledge can be used to configure automated responses and refine the criteria for triggering alerts."
+                  }
+                ]
+              }
+            ],
+            "controls": [
+              {
+                "id": "k8s-hardening-alerting",
+                "title": "Alerting",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-alerting_smt",
+                    "name": "statement",
+                    "parts": [
+                      {
+                        "id": "k8s-hardening-alerting_smt.1",
+                        "name": "paragraph",
+                        "prose": "Kubernetes does not natively support alerting; however, several monitoring tools with alerting capabilities are compatible with Kubernetes. If Kubernetes administrators choose to configure an alerting tool to work within a Kubernetes environment, administrators can use several metrics to monitor and configure alerts."
+                      },
+                      {
+                        "id": "k8s-hardening-alerting_smt.2",
+                        "name": "paragraph",
+                        "prose": "Examples of actionable events that could trigger alerts include but are not limited to:"
+                      },
+                      {
+                        "id": "k8s-hardening-alerting_smt.3",
+                        "name": "item",
+                        "prose": " Low disk space on any of the machines in the environment,"
+                      },
+                      {
+                        "id": "k8s-hardening-alerting_smt.4",
+                        "name": "item",
+                        "prose": " Available storage space on a logging volume running low,"
+                      },
+                      {
+                        "id": "k8s-hardening-alerting_smt.5",
+                        "name": "item",
+                        "prose": " External logging service going offline,"
+                      },
+                      {
+                        "id": "k8s-hardening-alerting_smt.6",
+                        "name": "item",
+                        "prose": " A Pod or application running with root permissions,"
+                      },
+                      {
+                        "id": "k8s-hardening-alerting_smt.7",
+                        "name": "item",
+                        "prose": " Requests being made by an account for resources they do not have permission for,"
+                      },
+                      {
+                        "id": "k8s-hardening-alerting_smt.8",
+                        "name": "item",
+                        "prose": " Anonymous requests being submitted to the API server,"
+                      },
+                      {
+                        "id": "k8s-hardening-alerting_smt.9",
+                        "name": "item",
+                        "prose": " Pod or Worker Node IP addresses being listed as the source ID of a Pod creation request,"
+                      },
+                      {
+                        "id": "k8s-hardening-alerting_smt.10",
+                        "name": "item",
+                        "prose": " Unusual system calls or failed API calls,"
+                      },
+                      {
+                        "id": "k8s-hardening-alerting_smt.11",
+                        "name": "item",
+                        "prose": " User/admin behavior that is abnormal (i.e. at unusual times or from an unusual location), and"
+                      },
+                      {
+                        "id": "k8s-hardening-alerting_smt.12",
+                        "name": "item",
+                        "prose": " Significant deviations from the standard operation metrics baseline."
+                      },
+                      {
+                        "id": "k8s-hardening-alerting_smt.13",
+                        "name": "paragraph",
+                        "prose": "In their 2021 Kubernetes blog post, contributors to the Kubernetes project made the following three additions to this list [7]:"
+                      },
+                      {
+                        "id": "k8s-hardening-alerting_smt.14",
+                        "name": "item",
+                        "prose": " Changes to a Pod’s securityContext,"
+                      },
+                      {
+                        "id": "k8s-hardening-alerting_smt.15",
+                        "name": "item",
+                        "prose": " Updates to admission controller configs, and"
+                      },
+                      {
+                        "id": "k8s-hardening-alerting_smt.16",
+                        "name": "item",
+                        "prose": " Accessing certain sensitive files/URLs."
+                      },
+                      {
+                        "id": "k8s-hardening-alerting_smt.17",
+                        "name": "paragraph",
+                        "prose": "Where possible, systems should be configured to take steps to mitigate compromises while administrators respond to alerts. In the case of a Pod IP being listed as the source ID of a Pod creation request, automatically evicting the Pod is one mitigation that could be implemented to keep the application available but temporarily stop any compromises of the cluster. Doing so would allow a clean version of the Pod to be rescheduled onto one of the nodes. Investigators could examine the logs to determine if a breach occurred and, if so, how the malicious actors executed the compromise so that a patch can be deployed. Automating such responses can help improve security professionals’ response time to critical events."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "k8s-hardening-tools",
+            "title": "Tools",
+            "parts": [
+              {
+                "id": "k8s-hardening-tools_smt",
+                "name": "statement",
+                "parts": [
+                  {
+                    "id": "k8s-hardening-tools_smt.1",
+                    "name": "paragraph",
+                    "prose": "Kubernetes does not natively include extensive auditing capabilities. However, the system is built to be extensible, allowing users the freedom to develop their own custom solution or to choose an existing add-on that suits their needs. Kubernetes cluster administrators commonly connect additional backend services to their cluster to perform additional functions for users, such as extended search parameters, data mapping features, and alerting functionality. Organizations that already use SIEM platforms can integrate Kubernetes with these existing capabilities. Open-source monitoring tools— such as the Cloud Native Computing Foundation’s Prometheus®, Grafana Labs’ Grafana®, and Elasticsearch’s Elastic Stack (ELK)®—are also available. The tools can conduct event monitoring, run threat analytics, manage alerting, and collect resource isolation parameters, historical usage, and network statistics on running containers. Scanning tools can be used when auditing the access control and permission configurations to identify risky permission configurations in RBAC."
+                  },
+                  {
+                    "id": "k8s-hardening-tools_smt.2",
+                    "name": "paragraph",
+                    "prose": "NSA and CISA encourage organizations utilizing Intrusion Detection Systems (IDSs) on their existing environment to consider integrating that service into their Kubernetes environment as well. This integration would allow an organization to monitor for—and potentially kill containers showing signs of—unusual behavior so the containers can be restarted from the initial clean image. Many CSPs also provide container monitoring services for those wanting more managed and scalable solutions."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-upgrading-and-application-security-practices",
+        "title": "Upgrading and application security practices",
+        "parts": [
+          {
+            "id": "k8s-hardening-upgrading-and-application-security-practices_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-upgrading-and-application-security-practices_ovw.1",
+                "name": "paragraph",
+                "prose": "Following the hardening guidance outlined in this document is a step toward ensuring the security of applications running on Kubernetes orchestrated containers. However, security is an ongoing process, and it is vital to keep up with patches, updates, and upgrades. The specific software components vary depending on the individual configuration, but each piece of the overall system must be kept as secure as possible. This includes updating Kubernetes, hypervisors, virtualization software, plugins, operating systems on which the environment is running, applications running on the servers, all elements of the organization’s continuous integration/continuous delivery (CI/CD) pipeline and any other software hosted in the environment. Companies who need to maintain 24/7 uptime for their services can consider using high-availability clusters, so that services can be off-loaded from physical machines one at a time, allowing for firmware, kernel, and operating system updates to be deployed in a timely manner while still maintaining service availability."
+              },
+              {
+                "id": "k8s-hardening-upgrading-and-application-security-practices_ovw.2",
+                "name": "paragraph",
+                "prose": "The Center for Internet Security (CIS) publishes benchmarks for securing software. Administrators should adhere to the CIS benchmarks for Kubernetes and any other relevant system components. Administrators should periodically check to ensure their system's security is compliant with the current cybersecurity best practices. Periodic vulnerability scans and penetration tests should be performed on the various system components to proactively look for insecure configurations and zero-day vulnerabilities. Any discoveries should be promptly remediated before potential cyber actors can discover and exploit them."
+              },
+              {
+                "id": "k8s-hardening-upgrading-and-application-security-practices_ovw.3",
+                "name": "paragraph",
+                "prose": "As administrators deploy updates, they should also keep up with uninstalling any old, unused components from the environment and deployment pipeline. This practice will help reduce the attack surface and the risk of unused tools remaining on the system and falling out of date. Using a managed Kubernetes service can help to automate upgrades and patches for Kubernetes, operating systems, and networking protocols. However, administrators must still ensure that their deployments are up to date and developers properly tag new images to avoid accidental deployments of outdated images."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-works-cited",
+        "title": "Works cited",
+        "parts": [
+          {
+            "id": "k8s-hardening-works-cited_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-works-cited_ovw.1",
+                "name": "paragraph",
+                "prose": "[1] Center for Internet Security, \"CIS Benchmarks Securing Kubernetes,\" 2021. [Online]. Available: https://cisecurity.org/benchmark/kubernetes/."
+              },
+              {
+                "id": "k8s-hardening-works-cited_ovw.2",
+                "name": "paragraph",
+                "prose": "[2] DISA, \"Kubernetes STIG,\" 2021. [Online]. Available: https://public.cyber.mil/stigs/downloads/."
+              },
+              {
+                "id": "k8s-hardening-works-cited_ovw.3",
+                "name": "paragraph",
+                "prose": "[3] The Linux Foundation, \"Kubernetes Documnetation,\" 2021. [Online]. Available: https://kubernetes.io/docs/ . [Accessed 02 2021]."
+              },
+              {
+                "id": "k8s-hardening-works-cited_ovw.4",
+                "name": "paragraph",
+                "prose": "[4] The Linux Foundation, \"11 Ways (Not) to Get Hacked,\" 18 07 2018. [Online]. Available: https://kubernetes.io/blog/2018/07/18/11-ways-not-to-get-hacked/#10-scan-images-and-run- ids. [Accessed 03 2021]."
+              },
+              {
+                "id": "k8s-hardening-works-cited_ovw.5",
+                "name": "paragraph",
+                "prose": "[5] MITRE, \"MITRE ATT&CK,\" 2021. [Online]. Available: https://attack.mitre.org/techniques/T1552/005/. [Accessed 7 May 2021]."
+              },
+              {
+                "id": "k8s-hardening-works-cited_ovw.6",
+                "name": "paragraph",
+                "prose": "[6] CISA, \"Analysis Report (AR21-013A),\" 14 January 2021. [Online]. Available: https://www.cisa.gov/uscert/ncas/analysis-reports/ar21-013a. [Accessed 26 May 2021]."
+              },
+              {
+                "id": "k8s-hardening-works-cited_ovw.7",
+                "name": "paragraph",
+                "prose": "[7] Kubernetes, \"A Closer Look at NSA/CISA Kubernetes Hardening Guidance,\" 5 October"
+              },
+              {
+                "id": "k8s-hardening-works-cited_ovw.8",
+                "name": "item",
+                "prose": "2021. [Online]. Available: https://www.kubernetes.io/blog/2021/10/05/nsa-cisa-kubernetes- hardening-guidance/ 2021."
+              },
+              {
+                "id": "k8s-hardening-works-cited_ovw.9",
+                "name": "paragraph",
+                "prose": "[8] MITRE ATT&CK, \"Scheduled Task/Job: Container Orchestration Job,\" 27 7 2021. [Online]. Available: https://attack.mitre.org/techniques/T1053/007/. [Accessed 9 11 2021]."
+              },
+              {
+                "id": "k8s-hardening-works-cited_ovw.10",
+                "name": "paragraph",
+                "prose": "[9] The Kubernetes Authors, \"Pod Security Admission,\" [Online]. Available: https://kubernetes.io/docs/concepts/security/pod-security-admission/."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-appendix-a",
+        "title": "Appendix A: Example Dockerfile for non-root application",
+        "props": [
+          {
+            "name": "label",
+            "value": "Appendix A"
+          }
+        ],
+        "parts": [
+          {
+            "id": "k8s-hardening-appendix-a_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-appendix-a_ovw.1",
+                "name": "paragraph",
+                "prose": "The following example is a Dockerfile that runs an application as a non-root user with non-group membership. The lines highlighted in red below are the portion specific to using non-root."
+              },
+              {
+                "id": "k8s-hardening-appendix-a_ovw.2",
+                "name": "code",
+                "prose": "```\nFROM ubuntu:latest\n\n#Update and install the make utility\nRUN apt update && apt install -y make\n\n#Copy the source from a folder called “code” and build the application with\nthe make utility\nCOPY . /code\nRUN make /code\n\n#Create a new user (user1) and new group (group1); then switch into that\nuser’s context\nRUN useradd user1 && groupadd group1\nUSER user1:group1\n\n#Set the default entrypoint for the container\nCMD /code/app\n```"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-appendix-b",
+        "title": "Appendix B: Example deployment template for read-only file system",
+        "props": [
+          {
+            "name": "label",
+            "value": "Appendix B"
+          }
+        ],
+        "parts": [
+          {
+            "id": "k8s-hardening-appendix-b_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-appendix-b_ovw.1",
+                "name": "paragraph",
+                "prose": "The following example is a Kubernetes deployment template that uses a read-only root file system. The lines highlighted in red below are the portion specific to making the container’s filesystem read-only. The lines highlighted in blue are the portion showing how to create a writeable volume for applications requiring this capability."
+              },
+              {
+                "id": "k8s-hardening-appendix-b_ovw.2",
+                "name": "code",
+                "prose": "```\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  labels:\n    app: web\n  name: web\nspec:\n  selector:\n    matchLabels:\n      app: web\n  template:\n    metadata:\n      labels:\n        app: web\n      name: web\n    spec:\n      containers:\n      - command: [\"sleep\"]\n        args: [\"999\"]\n        image: ubuntu:latest\n        name: web\n        securityContext:\n          readOnlyRootFilesystem: true\n        volumeMounts:\n          - mountPath: /writeable/location/here\n            name: volName\n      volumes:\n      - emptyDir: {}\n        name: volName\n```"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-appendix-c",
+        "title": "Appendix C: Pod Security Policies (deprecated)",
+        "props": [
+          {
+            "name": "label",
+            "value": "Appendix C"
+          }
+        ],
+        "parts": [
+          {
+            "id": "k8s-hardening-appendix-c_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-appendix-c_ovw.1",
+                "name": "paragraph",
+                "prose": "A Pod Security Policy (PSP) is a cluster-wide policy that specifies security requirements/defaults for Pods to execute within the cluster. While security mechanisms are often specified within Pod/deployment configurations, PSPs establish a minimum security threshold to which all Pods must adhere. Some PSP fields provide default values used when a Pod’s configuration omits a field. Other PSP fields are used to deny the creation of non-conformant Pods. PSPs are enforced through a Kubernetes admission controller, so PSPs can only enforce requirements during Pod creation. PSPs do not affect Pods already running in the cluster."
+              },
+              {
+                "id": "k8s-hardening-appendix-c_ovw.2",
+                "name": "paragraph",
+                "prose": "PSPs are useful technical controls to enforce security measures in the cluster. PSPs are particularly effective for clusters managed by admins with tiered roles. In these cases, top-level admins can impose defaults to enforce requirements on lower-level admins. NSA and CISA encourage organizations to adapt the Kubernetes hardened PSP template in Appendix D: Example Pod Security Policy to their needs. The following table describes some widely applicable PSP components."
+              },
+              {
+                "id": "k8s-hardening-appendix-c_ovw.3",
+                "name": "paragraph",
+                "prose": "Table V: Pod Security Policy components3"
+              },
+              {
+                "id": "k8s-hardening-appendix-c_ovw.4",
+                "name": "table",
+                "prose": "```\nField Name(s)                                 Usage                                 Recommendations\n                                              Controls whether Pods can run\nprivileged                                                                          Set to false.\n                                              privileged containers.\n                                              Controls whether containers can\nhostPID, hostIPC                                                                    Set to false.\n                                              share host process namespaces.\nhostNetwork                                   Controls whether containers can\n                                                                                    Set to false.\n                                              use the host network.\nallowedHostPaths                              Limits containers to specific paths   Use a “dummy” path name (such\n                                              of the host file system.              as “/foo” marked as read-only).\n                                                                                    Omitting this field results in no\n                                                                                    admission restrictions being placed\n                                                                                    on containers.\nreadOnlyRootFilesystem                        Requires the use of a read only\n                                                                                    Set to true when possible.\n                                              root file system.\nrunAsUser, runAsGroup,                        Controls whether container            - Set runAsUser to\nsupplementalGroups,                           applications can run with root        MustRunAsNonRoot.\nfsGroup                                       privileges or with root group         - Set runAsGroup to non-zero (See\n                                              membership.                           the example in Appendix D:\n                                                                                    Example Pod Security Policy).\n                                                                                    - Set supplementalGroups to non-\n                                                                                    zero (see example in appendix D).\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-c_ovw.5",
+                "name": "footnote",
+                "prose": "3 https://kubernetes.io/docs/concepts/policy/pod-security-policy"
+              },
+              {
+                "id": "k8s-hardening-appendix-c_ovw.6",
+                "name": "table",
+                "prose": "```\nField Name(s)                     Usage                               Recommendations\n                                                                      - Set fsGroup to non-zero (See the\n                                                                      example in Appendix D: Example\n                                                                      Pod Security Policy).\nallowPrivilegeEscalation          Restricts escalation to root        Set to false. This measure is\n                                  privileges.                         required to effectively enforce\n                                                                      “runAsUser: MustRunAsNonRoot”\n                                                                      settings.\nseLinux                           Sets the SELinux context of the     If the environment supports\n                                  container.                          SELinux, consider adding SELinux\n                                                                      labeling to further harden the\n                                                                      container.\nAppArmor annotations              Sets the AppArmor profile used by   Where possible, harden\n                                  containers.                         containerized applications by\n                                                                      employing AppArmor to constrain\n                                                                      exploitation.\nseccomp annotations               Sets the seccomp profile used to    Where possible, use a seccomp\n                                  sandbox containers.                 auditing profile to identify required\n                                                                      syscalls for running applications;\n                                                                      then enable a seccomp profile to\n                                                                      block all other syscalls.\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-c_ovw.7",
+                "name": "paragraph",
+                "prose": "Note: PSPs do not automatically apply to the entire cluster for the following reasons:"
+              },
+              {
+                "id": "k8s-hardening-appendix-c_ovw.8",
+                "name": "item",
+                "prose": " First, before PSPs can be applied, the PodSecurityPolicy plugin must be enabled for the Kubernetes admission controller, part of kube-apiserver."
+              },
+              {
+                "id": "k8s-hardening-appendix-c_ovw.9",
+                "name": "item",
+                "prose": " Second, the policy must be authorized through RBAC. Administrators should verify the correct functionality of implemented PSPs from each role within their cluster’s organization."
+              },
+              {
+                "id": "k8s-hardening-appendix-c_ovw.10",
+                "name": "paragraph",
+                "prose": "Administrators should be cautious in environments with multiple PSPs as Pod creation adheres to the least restrictive authorized policy. The following command describes all Pod Security Policies for the given namespace, which can help to identify problematic overlapping policies:"
+              },
+              {
+                "id": "k8s-hardening-appendix-c_ovw.11",
+                "name": "code",
+                "prose": "```\nkubectl get psp -n <namespace>\n```"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-appendix-d",
+        "title": "Appendix D: Example Pod Security Policy",
+        "props": [
+          {
+            "name": "label",
+            "value": "Appendix D"
+          }
+        ],
+        "parts": [
+          {
+            "id": "k8s-hardening-appendix-d_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-appendix-d_ovw.1",
+                "name": "paragraph",
+                "prose": "The following example is a Kubernetes Pod Security Policy that enforces strong security requirements for containers running in the cluster. This example is based on official Kubernetes documentation: https://kubernetes.io/docs/concepts/policy/pod-security- policy/. Administrators are encouraged to tailor the policy to meet their organization’s requirements."
+              },
+              {
+                "id": "k8s-hardening-appendix-d_ovw.2",
+                "name": "code",
+                "prose": "```\napiVersion: policy/v1beta1\nkind: PodSecurityPolicy\nmetadata:\n  name: restricted\n  annotations:\n    seccomp.security.alpha.kubernetes.io/allowedProfileNames:\n'docker/default,runtime/default'\n    apparmor.security.beta.kubernetes.io/allowedProfileNames:\n'runtime/default'\n    seccomp.security.alpha.kubernetes.io/defaultProfileName:\n'runtime/default'\n    apparmor.security.beta.kubernetes.io/defaultProfileName:\n'runtime/default'\nspec:\n  privileged: false # Required to prevent escalations to root.\n    allowPrivilegeEscalation: false\n  requiredDropCapabilities:\n    - ALL\n  volumes:\n    - 'configMap'\n    - 'emptyDir'\n    - 'projected'\n    - 'secret'\n    - 'downwardAPI'\n    - 'persistentVolumeClaim' # Assume persistentVolumes set up by admin\nare safe\n  hostNetwork: false\n  hostIPC: false\n  hostPID: false\n  runAsUser:\n    rule: 'MustRunAsNonRoot' # Require the container to run without root\n  seLinux:\n    rule: 'RunAsAny' # This assumes nodes are using AppArmor rather than\nSELinux\n  supplementalGroups:\n    rule: 'MustRunAs'\n    ranges: # Forbid adding the root group.\n      - min: 1\n         max: 65535\n  runAsGroup:\n    rule: 'MustRunAs'\n    ranges: # Forbid adding the root group.\n      - min: 1\n         max: 65535\n  fsGroup:\n    rule: 'MustRunAs'\n    ranges: # Forbid adding the root group.\n      - min: 1\n        max: 65535\nreadOnlyRootFilesystem: true\n```"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-appendix-e",
+        "title": "Appendix E: Example namespace",
+        "props": [
+          {
+            "name": "label",
+            "value": "Appendix E"
+          }
+        ],
+        "parts": [
+          {
+            "id": "k8s-hardening-appendix-e_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-appendix-e_ovw.1",
+                "name": "paragraph",
+                "prose": "The following example is for each team or group of users, a Kubernetes namespace can be created using either a kubectl command or YAML file. Any name with the prefix kube- should be avoided as it may conflict with Kubernetes system reserved namespaces."
+              },
+              {
+                "id": "k8s-hardening-appendix-e_ovw.2",
+                "name": "paragraph",
+                "prose": "Kubectl command to create a namespace:"
+              },
+              {
+                "id": "k8s-hardening-appendix-e_ovw.3",
+                "name": "code",
+                "prose": "```\nkubectl create namespace <insert-namespace-name-here>\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-e_ovw.4",
+                "name": "paragraph",
+                "prose": "To create namespace using YAML file, create a new file called my-namespace.yaml with the contents:"
+              },
+              {
+                "id": "k8s-hardening-appendix-e_ovw.5",
+                "name": "code",
+                "prose": "```\napiVersion: v1\nkind: Namespace\nmetadata:\n  name: <insert-namespace-name-here>\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-e_ovw.6",
+                "name": "paragraph",
+                "prose": "Apply the namespace using:"
+              },
+              {
+                "id": "k8s-hardening-appendix-e_ovw.7",
+                "name": "code",
+                "prose": "```\nkubectl create –f ./my-namespace.yaml\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-e_ovw.8",
+                "name": "paragraph",
+                "prose": "To create new Pods in an existing namespace, switch to the desired namespace using:"
+              },
+              {
+                "id": "k8s-hardening-appendix-e_ovw.9",
+                "name": "code",
+                "prose": "```\nkubectl config use-context <insert-namespace-here>\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-e_ovw.10",
+                "name": "paragraph",
+                "prose": "Apply new deployment using:"
+              },
+              {
+                "id": "k8s-hardening-appendix-e_ovw.11",
+                "name": "code",
+                "prose": "```\nkubectl apply -f deployment.yaml\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-e_ovw.12",
+                "name": "paragraph",
+                "prose": "Alternatively, the namespace can be added to the kubectl command using:"
+              },
+              {
+                "id": "k8s-hardening-appendix-e_ovw.13",
+                "name": "code",
+                "prose": "```\nkubectl apply -f deployment.yaml --namespace=<insert-namespace-here>\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-e_ovw.14",
+                "name": "paragraph",
+                "prose": "or specify namespace: <insert-namespace-here> under metadata in the YAML declaration."
+              },
+              {
+                "id": "k8s-hardening-appendix-e_ovw.15",
+                "name": "paragraph",
+                "prose": "Once created, resources cannot be moved between namespaces. The resource must be deleted, then created in the new namespace."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-appendix-f",
+        "title": "Appendix F: Example network policy",
+        "props": [
+          {
+            "name": "label",
+            "value": "Appendix F"
+          }
+        ],
+        "parts": [
+          {
+            "id": "k8s-hardening-appendix-f_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-appendix-f_ovw.1",
+                "name": "paragraph",
+                "prose": "Network policies differ depending on the network plugin used. The following example is a network policy to limit access to the nginx service to Pods with the label access using the Kubernetes documentation: https://kubernetes.io/docs/tasks/administer- cluster/declare-network-policy/"
+              },
+              {
+                "id": "k8s-hardening-appendix-f_ovw.2",
+                "name": "code",
+                "prose": "```\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n name: example-access-nginx\n namespace: prod #this can any namespace or be left out if no\nnamespace is used\nspec:\n    podSelector:\n        matchLabels:\n            app: nginx\n    ingress:\n    -from:\n        -podSelector:\n            matchLabels:\n                access: “true”\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-f_ovw.3",
+                "name": "paragraph",
+                "prose": "The new NetworkPolicy can be applied using:"
+              },
+              {
+                "id": "k8s-hardening-appendix-f_ovw.4",
+                "name": "code",
+                "prose": "```\nkubectl apply -f policy.yaml\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-f_ovw.5",
+                "name": "paragraph",
+                "prose": "A default deny all ingress policy:"
+              },
+              {
+                "id": "k8s-hardening-appendix-f_ovw.6",
+                "name": "code",
+                "prose": "```\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n    name: deny-all-ingress\nspec:\n    podSelector: {}\n    policyType:\n    - Ingress\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-f_ovw.7",
+                "name": "paragraph",
+                "prose": "A default deny all egress policy:"
+              },
+              {
+                "id": "k8s-hardening-appendix-f_ovw.8",
+                "name": "code",
+                "prose": "```\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n    name: deny-all-egress\nspec:\n    podSelector: {}\n    policyType:\n    - Egress\n```"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-appendix-g",
+        "title": "Appendix G: Example LimitRange",
+        "props": [
+          {
+            "name": "label",
+            "value": "Appendix G"
+          }
+        ],
+        "parts": [
+          {
+            "id": "k8s-hardening-appendix-g_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-appendix-g_ovw.1",
+                "name": "paragraph",
+                "prose": "LimitRange support is enabled by default in Kubernetes 1.10 and newer. The following YAML file specifies a LimitRange with a default request and limit, as well as a min and max request, for each container."
+              },
+              {
+                "id": "k8s-hardening-appendix-g_ovw.2",
+                "name": "code",
+                "prose": "```\napiVersion: v1\nkind: LimitRange\nmetadata:\n   name: cpu-min-max-demo-lr\nspec:\n   limits\n   - default:\n         cpu: 1\n      defaultRequest:\n         cpu: 0.5\n      max:\n         cpu: 2\n      min:\n         cpu 0.5\n      type: Container\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-g_ovw.3",
+                "name": "paragraph",
+                "prose": "A LimitRange can be applied to a namespace with:"
+              },
+              {
+                "id": "k8s-hardening-appendix-g_ovw.4",
+                "name": "code",
+                "prose": "```\nkubectl apply -f <example-LimitRange>.yaml --namespace=<Enter-Namespace>\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-g_ovw.5",
+                "name": "paragraph",
+                "prose": "After this example LimitRange configuration is applied, all containers created in the namespace are assigned the default CPU request and limit if not specified. All containers in the namespace must have a CPU request greater than or equal to the minimum value and less than or equal to the maximum CPU value or the container will not be instantiated."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-appendix-h",
+        "title": "Appendix H: Example ResourceQuota",
+        "props": [
+          {
+            "name": "label",
+            "value": "Appendix H"
+          }
+        ],
+        "parts": [
+          {
+            "id": "k8s-hardening-appendix-h_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-appendix-h_ovw.1",
+                "name": "paragraph",
+                "prose": "ResourceQuota objects to limit aggregate resource usage within a namespace are created by applying a YAML file to a namespace or specifying requirements in the configuration file of Pods. The following example is based on official Kubernetes documentation: https://kubernetes.io/docs/tasks/administer-cluster/manage- resources/quota-memory-cpu-namespace/"
+              },
+              {
+                "id": "k8s-hardening-appendix-h_ovw.2",
+                "name": "paragraph",
+                "prose": "Configuration file for a namespace:"
+              },
+              {
+                "id": "k8s-hardening-appendix-h_ovw.3",
+                "name": "code",
+                "prose": "```\napiVersion: v1\nkind: ResourceQuota\nmetadata:\n    name: example-cpu-mem-resourcequota\nspec:\n    hard:\n        requests.cpu: “1”\n        requests.memory: 1Gi\n        limits.cpu: “2”\n        limits.memory: 2Gi\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-h_ovw.4",
+                "name": "paragraph",
+                "prose": "This ResourceQuota can be applied with:"
+              },
+              {
+                "id": "k8s-hardening-appendix-h_ovw.5",
+                "name": "code",
+                "prose": "```\nkubectl apply -f example-cpu-mem-resourcequota.yaml --\nnamespace=<insert-namespace-here>\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-h_ovw.6",
+                "name": "paragraph",
+                "prose": "This ResourceQuota places the following constraints on the chosen namespace:"
+              },
+              {
+                "id": "k8s-hardening-appendix-h_ovw.7",
+                "name": "item",
+                "prose": " Every container must have a memory request, memory limit, CPU request, and CPU limit,"
+              },
+              {
+                "id": "k8s-hardening-appendix-h_ovw.8",
+                "name": "item",
+                "prose": " Aggregate memory request for all containers should not exceed 1 GiB,"
+              },
+              {
+                "id": "k8s-hardening-appendix-h_ovw.9",
+                "name": "item",
+                "prose": " Total memory limit for all containers should not exceed 2 GiB,"
+              },
+              {
+                "id": "k8s-hardening-appendix-h_ovw.10",
+                "name": "item",
+                "prose": " Aggregate CPU request for all containers should not exceed 1 CPU, and"
+              },
+              {
+                "id": "k8s-hardening-appendix-h_ovw.11",
+                "name": "item",
+                "prose": " Total CPU limit for all containers should not exceed 2 CPUs."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-appendix-i",
+        "title": "Appendix I: Example encryption",
+        "props": [
+          {
+            "name": "label",
+            "value": "Appendix I"
+          }
+        ],
+        "parts": [
+          {
+            "id": "k8s-hardening-appendix-i_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-appendix-i_ovw.1",
+                "name": "paragraph",
+                "prose": "To encrypt Secret data at rest, the following encryption configuration file provides an example to specify the type of encryption desired and the encryption key. Storing the encryption key in the encryption file only slightly improves security. The Secrets will be encrypted, but the key will be accessible in the EncryptionConfiguration file. This example is based on official Kubernetes documentation: https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/."
+              },
+              {
+                "id": "k8s-hardening-appendix-i_ovw.2",
+                "name": "code",
+                "prose": "```\napiVersion: apiserver.config.k8s.io/v1\nkind: EncryptionConfiguration\nresources:\n   - resources:\n      - secrets\n      providers:\n      - aescbc:\n            keys:\n            - name: key1\n               secret: <base 64 encoded secret>\n      - identity: {}\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-i_ovw.3",
+                "name": "paragraph",
+                "prose": "To enable encryption at rest with this encryption file, restart the API server with the -- encryption-provider-config flag set with the location to the configuration file."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-appendix-j",
+        "title": "Appendix J: Example KMS configuration",
+        "props": [
+          {
+            "name": "label",
+            "value": "Appendix J"
+          }
+        ],
+        "parts": [
+          {
+            "id": "k8s-hardening-appendix-j_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-appendix-j_ovw.1",
+                "name": "paragraph",
+                "prose": "To encrypt Secrets with a key management service (KMS) provider plugin, the following example encryption configuration YAML file can be used to set the properties for the provider. This example is based on official Kubernetes documentation: https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/."
+              },
+              {
+                "id": "k8s-hardening-appendix-j_ovw.2",
+                "name": "code",
+                "prose": "```\napiVersion: apiserver.config.k8s.io/v1\nkind: EncryptionConfiguration\nresources:\n  - resources:\n       - secrets\n     providers:\n       - kms:\n             name: myKMSPlugin\n             endpoint: unix://tmp/socketfile.sock\n             cachesize: 100\n             timeout: 3s\n       - identity: {}\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-j_ovw.3",
+                "name": "paragraph",
+                "prose": "To configure the API server to use the KMS provider, set the --encryption- provider-config flag with the location of the configuration file and restart the API server."
+              },
+              {
+                "id": "k8s-hardening-appendix-j_ovw.4",
+                "name": "paragraph",
+                "prose": "To switch from a local encryption provider to KMS, add the KMS provider section of the EncryptionConfiguration file above the current encryption method, as shown below."
+              },
+              {
+                "id": "k8s-hardening-appendix-j_ovw.5",
+                "name": "code",
+                "prose": "```\napiVersion: apiserver.config.k8s.io/v1\nkind: EncryptionConfiguration\nresources:\n  - resources:\n       - secrets\n     providers:\n       - kms:\n             name: myKMSPlugin\n             endpoint: unix://tmp/socketfile.sock\n             cachesize: 100\n             timeout: 3s\n       - aescbc:\n             keys:\n                - name: key1\n                   secret: <base64 encoded secret>\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-j_ovw.6",
+                "name": "paragraph",
+                "prose": "Restart the API server and run the command below to re-encrypt all Secrets with the KMS provider."
+              },
+              {
+                "id": "k8s-hardening-appendix-j_ovw.7",
+                "name": "code",
+                "prose": "```\nkubectl get secrets --all-namespaces -o json | kubectl replace -f -\n```"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-appendix-k",
+        "title": "Appendix K: Example pod-reader RBAC Role",
+        "props": [
+          {
+            "name": "label",
+            "value": "Appendix K"
+          }
+        ],
+        "parts": [
+          {
+            "id": "k8s-hardening-appendix-k_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-appendix-k_ovw.1",
+                "name": "paragraph",
+                "prose": "To create the example pod-reader Role, create a YAML file with the following contents:"
+              },
+              {
+                "id": "k8s-hardening-appendix-k_ovw.2",
+                "name": "code",
+                "prose": "```\napiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n namespace: your-namespace-name\n name: pod-reader\nrules:\n- apiGroups: [“”]    # “” indicates the core API group\n   resources: [“pods”]\n   verbs: [“get”, “watch”, “list”]\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-k_ovw.3",
+                "name": "paragraph",
+                "prose": "Apply the Role using:"
+              },
+              {
+                "id": "k8s-hardening-appendix-k_ovw.4",
+                "name": "code",
+                "prose": "```\nkubectl apply --f role.yaml\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-k_ovw.5",
+                "name": "paragraph",
+                "prose": "To create the example global-pod-reader ClusterRole:"
+              },
+              {
+                "id": "k8s-hardening-appendix-k_ovw.6",
+                "name": "code",
+                "prose": "```\napiVersion: rbac.authorization.k8s.io/v1\nkind: ClusterRole\nmetadata: default\n # “namespace” omitted since ClusterRoles are not bound to a\nnamespace\n name: global-pod-reader\nrules:\n- apiGroups: [“”] # “” indicates the core API group\n   resources: [“pods”]\n   verbs: [“get”, “watch”, “list”]\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-k_ovw.7",
+                "name": "paragraph",
+                "prose": "Apply the Role using:"
+              },
+              {
+                "id": "k8s-hardening-appendix-k_ovw.8",
+                "name": "code",
+                "prose": "```\nkubectl apply --f clusterrole.yaml\n```"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-appendix-l",
+        "title": "Appendix L: Example RBAC RoleBinding and ClusterRoleBinding",
+        "props": [
+          {
+            "name": "label",
+            "value": "Appendix L"
+          }
+        ],
+        "parts": [
+          {
+            "id": "k8s-hardening-appendix-l_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-appendix-l_ovw.1",
+                "name": "paragraph",
+                "prose": "To create a RoleBinding, create a YAML file with the following contents:"
+              },
+              {
+                "id": "k8s-hardening-appendix-l_ovw.2",
+                "name": "code",
+                "prose": "```\napiVersion: rbac.authorization.k8s.io/v1\n# This role binding allows “jane” to read Pods in the “your-\nnamespace-name”\n# namespace.\n# You need to already have a Role names “pod-reader” in that\nnamespace.\nkind: RoleBinding\nmetadata:\n    name: read-pods\n    namespace: your-namespace-name\nsubjects:\n# You can specify more than one “subject”\n- kind: User\n   name: jane # “name” is case sensitive\n   apiGroup: rbac.authorization.k8s.io\nroleRef:\n   # “roleRef” specifies the binding to a Role/ClusterRole\n   # kind: Role # this must be a Role or ClusterRole\n   # this must match the name of the Role or ClusterRole you wish to\n  bind\n   # to\n   name: pod-reader\n   apiGroup: rbac.authorization.k8s.io\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-l_ovw.3",
+                "name": "paragraph",
+                "prose": "Apply the RoleBinding using:"
+              },
+              {
+                "id": "k8s-hardening-appendix-l_ovw.4",
+                "name": "code",
+                "prose": "```\nkubectl apply --f rolebinding.yaml\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-l_ovw.5",
+                "name": "paragraph",
+                "prose": "To create a ClusterRoleBinding, create a YAML file with the following contents:"
+              },
+              {
+                "id": "k8s-hardening-appendix-l_ovw.6",
+                "name": "code",
+                "prose": "```\napiVersion: rbac.authorization.k8s.io/v1\n# This cluster role binging allows anyone in the “manager” group to\nread\n# Pod information in any namespace.\nkind: ClusterRoleBinding\nmetadata:\n    name: global-pod-reader\nsubjects:\n# You can specify more than one “subject”\n- kind: Group\n   name: manager # Name is case sensitive\n   apiGroup: rbac.authorization.k8s.io\nroleRef:\n   # “roleRef” specifies the binding to a Role/ClusterRole\n   kind: ClusterRole # this must be a Role or ClusterRole\n   name: global-pod-reader # this must match the name of the Role or\nClusterRole you wish to bind to\n   apiGroup: rbac.authorization.k8s.io\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-l_ovw.7",
+                "name": "paragraph",
+                "prose": "Apply the ClusterRoleBinding using:"
+              },
+              {
+                "id": "k8s-hardening-appendix-l_ovw.8",
+                "name": "code",
+                "prose": "```\nkubectl apply --f clusterrolebinding.yaml\n```"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-appendix-m",
+        "title": "Appendix M: Audit Policy",
+        "props": [
+          {
+            "name": "label",
+            "value": "Appendix M"
+          }
+        ],
+        "parts": [
+          {
+            "id": "k8s-hardening-appendix-m_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-appendix-m_ovw.1",
+                "name": "paragraph",
+                "prose": "The following example is an Audit Policy that logs requests involving Kubernetes Secrets at the Metadata level, and all other audit events at the highest level:"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.2",
+                "name": "code",
+                "prose": "```\napiVersion: audit.k8s.io/v1\nkind: Policy\nrules:\n   - level: Metadata\n       resources:\n          - group:”” #this refers to the core API group\n             resources: [“secrets”]\n   - level: RequestResponse\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.3",
+                "name": "paragraph",
+                "prose": "# This audit policy logs events involving secrets at the metadata level, and all other audit events at the RequestResponse level"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.4",
+                "name": "paragraph",
+                "prose": "If an organization has the resources available to store, parse, and examine a large number of logs, then logging all events, other than those involving Secrets, at the highest level is a good way of ensuring that, when a breach occurs, all necessary contextual information is present in the logs. If resource consumption and availability are a concern, then more logging rules can be established to lower the logging level of non-critical components and routine non-privileged actions, as long as audit logging requirements for the system are being met. As Kubernetes API events consist of multiple stages, logging rules can also specify stages of the request to omit from the log. By default, Kubernetes captures audit events at all stages of the request. The four possible stages of Kubernetes API request are:"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.5",
+                "name": "item",
+                "prose": " RequestReceived"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.6",
+                "name": "item",
+                "prose": " ResponseStarted"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.7",
+                "name": "item",
+                "prose": " ResponseComplete"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.8",
+                "name": "item",
+                "prose": " Panic"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.9",
+                "name": "paragraph",
+                "prose": "Because clusters in organizations expand to meet growing needs, it is important to ensure that the audit policy can still meet logging needs. To ensure that elements of the environment are not overlooked, the audit policy should end with a catch-all rule to log events that the previous rules did not log. Kubernetes logs audit events based on the first rule in the audit policy that applies to the given event; therefore, it is important to be aware of the order in which potentially overlapping rules are written. The rule regarding Secrets should be near the top of the policy file to ensure. This ensures that any overlapping rules do not inadvertently capture Secrets due to logging at a higher level than the Metadata level. Similarly, the catch-all rule should be the last rule in the policy to ensure that all other rules are matched first."
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.10",
+                "name": "paragraph",
+                "prose": "What follows are some examples of critical event types that should be logged at the Request or RequestResponse level. In addition are examples of less critical event types and stages that can be logged at a lower level if necessary to reduce redundancy in the logs and increase the organization’s ability to effectively review the logs as close to real time as possible."
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.11",
+                "name": "paragraph",
+                "prose": "Critical:"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.12",
+                "name": "item",
+                "prose": " Pod deployments and alterations"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.13",
+                "name": "item",
+                "prose": " Authentication requests"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.14",
+                "name": "item",
+                "prose": " Modifications to RBAC resources (clusterrolebindings, clusterroles, etc.)"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.15",
+                "name": "item",
+                "prose": " Scheduled job creations"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.16",
+                "name": "item",
+                "prose": " Edits to Pod Security Admissions or Pod Security Policies"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.17",
+                "name": "paragraph",
+                "prose": "Noncritical:"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.18",
+                "name": "item",
+                "prose": " RequestRecieved stage"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.19",
+                "name": "item",
+                "prose": " Authenticated requests to non-critical, routinely accessed resources"
+              },
+              {
+                "id": "k8s-hardening-appendix-m_ovw.20",
+                "name": "paragraph",
+                "prose": "For an example of how to establish these rules, refer to the official Kubernetes documentation: https://kubernetes.io/docs/tasks/debug-application-cluster/audit/."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k8s-hardening-appendix-n",
+        "title": "Appendix N: Example Flags to Enable Audit Logging",
+        "props": [
+          {
+            "name": "label",
+            "value": "Appendix N"
+          }
+        ],
+        "parts": [
+          {
+            "id": "k8s-hardening-appendix-n_ovw",
+            "name": "overview",
+            "parts": [
+              {
+                "id": "k8s-hardening-appendix-n_ovw.1",
+                "name": "paragraph",
+                "prose": "In the control plane, open the kube-apiserver.yaml file in a text editor. Editing the kube-apiserver configuration requires administrator privileges."
+              },
+              {
+                "id": "k8s-hardening-appendix-n_ovw.2",
+                "name": "code",
+                "prose": "```\nsudo vi /etc/kubernetes/manifests/kube-apiserver.yaml\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-n_ovw.3",
+                "name": "paragraph",
+                "prose": "Add the following text to the kube-apiserver.yaml file:"
+              },
+              {
+                "id": "k8s-hardening-appendix-n_ovw.4",
+                "name": "code",
+                "prose": "```\n--audit-policy-file=/etc/kubernetes/policy/audit-policy.yaml\n--audit-log-path=/var/log/audit.log\n--audit-log-maxage=1825\n```"
+              },
+              {
+                "id": "k8s-hardening-appendix-n_ovw.5",
+                "name": "paragraph",
+                "prose": "The audit-policy-file flag should be set with the path to the audit policy, and the audit-log-path flag should be set with the desired secure location for the audit logs to be written to. Other additional flags exist, such as the audit-log-maxage flag shown here, which stipulates the maximum number of days the logs should be kept, and flags for specifying the maximum number of audit log files to retain, max log file size in megabytes, etc. The only flags necessary to enable logging are the audit-policy- file and audit-log-path flags. The other flags can be used to configure logging to match the organization’s policies."
+              },
+              {
+                "id": "k8s-hardening-appendix-n_ovw.6",
+                "name": "paragraph",
+                "prose": "If a user’s kube-apiserver is run as a Pod, then it is necessary to mount the volume and configure hostPath of the policy and log file locations for audit records to be retained. This can be done by adding the following sections to the kube- apiserver.yaml file as noted in the Kubernetes documentation: https://kubernetes.io/docs/tasks/debug-application-cluster/audit/"
+              },
+              {
+                "id": "k8s-hardening-appendix-n_ovw.7",
+                "name": "code",
+                "prose": "```\nvolumeMounts:\n -mountPath: /etc/kubernetes/audit-policy.yaml\n  name: audit\n  readOnly: true\n -mountPath: /var/log/audit.log\n  name: audit-log\n  readOnly: false\n\nvolumes:\n- hostPath:\n   path: /etc/kubernetes/audit-policy.yaml\n   type: File\nname: audit\n - hostPath:\n   path: /var/log/audit.log\n   type: FileOrCreate\nname: audit-log\n```"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

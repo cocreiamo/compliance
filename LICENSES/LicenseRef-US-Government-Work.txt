@@ -1,0 +1,11 @@
+Works of the United States government, such as the cybersecurity technical reports of the National Security Agency
+(NSA) and of the Cybersecurity and Infrastructure Security Agency (CISA), are not subject to copyright protection in the
+United States (17 U.S.C. 105: "Copyright protection under this title is not available for any work of the United
+States Government").
+
+NSA and CISA, Kubernetes Hardening Guide, version 1.2 (August 2022), "Purpose": "This information may be shared broadly
+to reach all appropriate stakeholders."
+
+Its "Copyright recognition" says: "Information, examples, and figures in this document are based on Kubernetes
+Documentation by The Kubernetes Authors, published under a Creative Commons Attribution 4.0 license." That licence is in
+CC-BY-4.0.txt.
