@@ -1,0 +1,21 @@
+{
+  "kind": "eur-lex",
+  "celex": "32022R2065",
+  "format": "oj",
+  "regulation": "Regulation (EU) 2022/2065",
+  "title": "Digital Services Act",
+  "modified": "2022-10-27T00:00:00Z",
+  "eli": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj/eng",
+  "articles": 93,
+  "sha256": "11b119a7d45f3a10cd41714061f9d907839ef5d1634e41774490f00b95856bbf",
+  "acts": [
+    {
+      "id": "recital",
+      "celex": "32022R2065",
+      "regulation": "Regulation (EU) 2022/2065",
+      "recitals": 156,
+      "file": "dsa-original.xhtml",
+      "sha256": "11b119a7d45f3a10cd41714061f9d907839ef5d1634e41774490f00b95856bbf"
+    }
+  ]
+}

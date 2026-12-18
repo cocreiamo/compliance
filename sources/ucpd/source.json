@@ -1,0 +1,20 @@
+{
+  "kind": "eur-lex",
+  "celex": "02005L0029-20260927",
+  "regulation": "Directive 2005/29/EC",
+  "title": "Unfair Commercial Practices Directive",
+  "modified": "2026-09-27T00:00:00Z",
+  "eli": "https://eur-lex.europa.eu/eli/dir/2005/29/oj/eng",
+  "articles": 22,
+  "sha256": "1ebbb7b9f2c7c7712b0c3bd19f4319cb5a52ac9514dc008bd34084c550f77138",
+  "acts": [
+    {
+      "id": "recital",
+      "celex": "32005L0029",
+      "regulation": "Directive 2005/29/EC",
+      "recitals": 25,
+      "file": "ucpd-original.xhtml",
+      "sha256": "e3bb49ef6c1bc917e05b26032df8d8dd2a37f36fbf1b86bf3f839505419f0c52"
+    }
+  ]
+}

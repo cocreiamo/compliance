@@ -1,0 +1,24 @@
+{
+  "kind": "eur-lex",
+  "celex": "32024R2690",
+  "format": "oj",
+  "regulation": "Commission Implementing Regulation (EU) 2024/2690",
+  "title": "NIS 2 technical and methodological requirements",
+  "modified": "2024-10-18T00:00:00Z",
+  "eli": "https://eur-lex.europa.eu/eli/reg_impl/2024/2690/oj/eng",
+  "articles": 16,
+  "annexes-by-point": [
+    "1"
+  ],
+  "sha256": "1d10f42c31a2b3c6b929b4696a04093ee1d84a298c0c0437a22f8718a9ffb3cd",
+  "acts": [
+    {
+      "id": "recital",
+      "celex": "32024R2690",
+      "regulation": "Commission Implementing Regulation (EU) 2024/2690",
+      "recitals": 43,
+      "file": "nis2-implementing-2024-2690-original.xhtml",
+      "sha256": "1d10f42c31a2b3c6b929b4696a04093ee1d84a298c0c0437a22f8718a9ffb3cd"
+    }
+  ]
+}

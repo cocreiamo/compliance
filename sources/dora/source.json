@@ -1,0 +1,21 @@
+{
+  "kind": "eur-lex",
+  "celex": "32022R2554",
+  "format": "oj",
+  "regulation": "Regulation (EU) 2022/2554",
+  "title": "Digital Operational Resilience Act",
+  "modified": "2022-12-27T00:00:00Z",
+  "eli": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng",
+  "articles": 64,
+  "sha256": "cf50d8f023d23b2a56f535aaee0760eba7f1925ef08a9858c5c31d43d414f46b",
+  "acts": [
+    {
+      "id": "recital",
+      "celex": "32022R2554",
+      "regulation": "Regulation (EU) 2022/2554",
+      "recitals": 106,
+      "file": "dora-original.xhtml",
+      "sha256": "cf50d8f023d23b2a56f535aaee0760eba7f1925ef08a9858c5c31d43d414f46b"
+    }
+  ]
+}

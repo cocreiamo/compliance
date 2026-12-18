@@ -1,0 +1,20 @@
+{
+  "kind": "eur-lex",
+  "celex": "02002L0058-20091219",
+  "regulation": "Directive 2002/58/EC",
+  "title": "Directive on privacy and electronic communications",
+  "modified": "2009-12-19T00:00:00Z",
+  "eli": "https://eur-lex.europa.eu/eli/dir/2002/58/oj/eng",
+  "articles": 23,
+  "sha256": "c2924162f0a6faf98ed18dda78655a2b0ce8c4e80403e1b5db08e76f6915f502",
+  "acts": [
+    {
+      "id": "recital",
+      "celex": "32002L0058",
+      "regulation": "Directive 2002/58/EC",
+      "recitals": 49,
+      "file": "eprivacy-original.html",
+      "sha256": "1b41bc43b88d8e8c2e9ea759e5ba0bad00cad268a5d6ffd1d4cee6fcc262cba8"
+    }
+  ]
+}
