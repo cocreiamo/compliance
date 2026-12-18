@@ -1,4 +1,4 @@
-"""Standards published as Markdown, word for word: OWASP ASVS, SLSA, the Google AIPs and CloudEvents.
+"""Standards published as Markdown, word for word: OWASP ASVS and AISVS, SLSA, the Google AIPs and CloudEvents.
 
 Only the structure is added: groups, controls, identifiers and the levels that the standard gives each requirement.
 No word is written, dropped or changed: every word of a page is in its group as many times as in the page, every
@@ -167,6 +167,91 @@ def scvs_page(name: str, text: str) -> dict:
         del group["parts"]
     if controls:
         group["controls"] = controls
+    return group
+
+
+# ---- OWASP AISVS: a chapter for each page, a section for each numbered heading, a table row for each requirement.
+
+AISVS_ROW = re.compile(r"^\| \*\*(AC\.\d+\.\d+|\d+\.\d+\.\d+)\*\* \| (.*) \| ?([123]?) \|\s*$")
+AISVS_TABLE_HEAD = re.compile(r"^\| # \| Description \| Level \|\s*$")
+AISVS_TABLE_RULE = re.compile(r"^\|(?:\s*:?-+:?\s*\|){3}\s*$")
+
+
+def aisvs_lines(text: str) -> list[str]:
+    """The lines of a page without the heading of each table of requirements and the rule below it."""
+    lines, out, index = text.split("\n"), [], 0
+    while index < len(lines):
+        if AISVS_TABLE_HEAD.match(lines[index]) and index + 1 < len(lines) and AISVS_TABLE_RULE.match(lines[index + 1]):
+            index += 2
+            continue
+        out.append(lines[index])
+        index += 1
+    return out
+
+
+def aisvs_number(requirement: str) -> str:
+    """The canonical form of an identifier, as Appendix B writes it: C5.1.1, and AC.1.1 in Appendix C."""
+    return requirement if requirement.startswith("AC.") else f"C{requirement}"
+
+
+def aisvs_page(name: str, text: str) -> dict:
+    found = sections_of("\n".join(aisvs_lines(text)))
+    chapter, sections = (found[1] if len(found) > 1 else None), found[2:]
+    if "\n".join(found[0]["lines"]).strip() or not chapter or chapter["depth"] != 1:
+        raise Failure(f"{name}: the page does not start with its title")
+    number = re.match(r"(C\d+) ", chapter["title"])
+    appendix = re.match(r"Appendix ([A-Z]):", chapter["title"])
+    if number:
+        identifier = f"aisvs-{number[1].lower()}"
+    elif appendix:
+        identifier = f"aisvs-appendix-{appendix[1].lower()}"
+    else:
+        identifier = f"aisvs-{token(slug(re.sub(r'^0x[0-9a-f]+-', '', name).replace('_', '-')))}"
+    unique = unique_names()
+    group: dict = {"id": identifier, "class": "chapter" if number else "appendix" if appendix else "information",
+                   "title": chapter["title"], "parts": [], "groups": []}
+    for section in [{**chapter, "title": ""}, *sections]:
+        numbered = re.match(r"(C\d+\.\d+|AC\.\d+) ", section["title"])
+        prose, controls = [], []
+        for line in section["lines"]:
+            if row := AISVS_ROW.match(line):
+                requirement, description, level = row.groups()
+                canonical = aisvs_number(requirement)
+                control = {"id": f"aisvs-{canonical.lower()}", "class": "requirement", "title": canonical,
+                           "props": [{"name": "label", "value": canonical}],
+                           "parts": [{"id": f"aisvs-{canonical.lower()}_smt", "name": "statement", "prose": description}]}
+                if level:
+                    control["props"].append({"name": "level", "ns": NS, "value": level})
+                elif description.strip() == "Requirement removed.":
+                    control["props"].append({"name": "status", "value": "withdrawn"})
+                else:
+                    raise Failure(f"{name}: requirement {requirement} has no level")
+                if not numbered or not requirement.startswith(numbered[1].removeprefix("C") + "."):
+                    raise Failure(f"{name}: requirement {requirement} is not under its section")
+                controls.append(control)
+            else:
+                prose.append(line)
+        words = "\n".join(prose).strip()
+        if numbered:
+            section_id = f"aisvs-{numbered[1].lower()}"
+            entry: dict = {"id": section_id, "class": "section", "title": section["title"]}
+            if words:
+                entry["parts"] = [{"id": f"{section_id}_ovw", "name": "overview", "prose": words}]
+            if controls:
+                entry["controls"] = controls
+            group["groups"].append(entry)
+        elif controls:
+            raise Failure(f'{name}: requirements under "{section["title"]}", which has no number')
+        elif section["title"] or words:
+            part: dict = {"id": f"{identifier}_{unique(token(slug(section['title']) or 'intro'))}", "name": "overview"}
+            if section["title"]:
+                part["title"] = section["title"]
+            if words:
+                part["prose"] = words
+            group["parts"].append(part)
+    for key in ("parts", "groups"):
+        if not group[key]:
+            del group[key]
     return group
 
 
@@ -478,7 +563,7 @@ def texts_of(group: dict) -> list[str]:
 
     out = [group["title"], *of_parts(group.get("parts", []))]
     for control in group.get("controls", []):
-        bare_number = control["class"] == "requirement" and re.fullmatch(r"V[\d.]+", control["title"])
+        bare_number = control["class"] == "requirement" and re.fullmatch(r"(?:V|C|AC\.)[\d.]+", control["title"])
         out += ["" if bare_number else control["title"], *of_parts(control.get("parts", []))]
     for inner in group.get("groups", []):
         out += texts_of(inner)
@@ -507,6 +592,8 @@ def check_words(name: str, text: str, group: dict, kind: str) -> None:
         source = "\n".join(ASVS_ROW.sub(r"\2", line, count=1) for line in text.split("\n") if not ASVS_TABLE_HEAD.search(line))
     elif kind == "scvs":
         source = "\n".join(SCVS_ROW.sub(r"\1 \2", line, count=1) for line in text.split("\n") if not SCVS_TABLE_HEAD.search(line))
+    elif kind == "aisvs":
+        source = "\n".join(AISVS_ROW.sub(r"\2", line, count=1) for line in aisvs_lines(text))
     elif kind == "aip":
         source = aip_front(name, text)[1]
     elif kind in ("cloudevents", "spec-markdown") and not text.startswith("---\n"):
@@ -570,13 +657,25 @@ def check_scvs_data(groups: list[dict], data: str) -> None:
         raise Failure("the requirements differ from the published data:\n" + "\n".join(different[:10]))
 
 
+def check_aisvs_inventory(groups: list[dict]) -> None:
+    """Appendix B of AISVS names every requirement of the chapters: the two must name the same ones."""
+    chapters = {control["title"] for group in groups if group["class"] == "chapter" for control in requirements_of(group)
+                if not any(prop["name"] == "status" for prop in control["props"])}
+    appendix = next((group for group in groups if group["id"] == "aisvs-appendix-b"), None)
+    if appendix is None:
+        raise Failure("Appendix B is missing")
+    named = set(re.findall(r"\bC\d+\.\d+\.\d+\b", "\n".join(proses_of(appendix))))
+    if named != chapters:
+        raise Failure(f"Appendix B and the chapters differ: {sorted(named ^ chapters)[:10]}")
+
+
 def convert_page(name: str, text: str, kind: str, url: str = "") -> dict:
     if kind in ("cloudevents", "spec-markdown"):
         group = cloudevents_page(name, text, url)
     elif kind == "clig":
         group = clig_page(name, text, url)
     else:
-        group = {"asvs": asvs_page, "slsa": slsa_page, "aip": aip_page, "scvs": scvs_page}[kind](name, text)
+        group = {"asvs": asvs_page, "slsa": slsa_page, "aip": aip_page, "scvs": scvs_page, "aisvs": aisvs_page}[kind](name, text)
     check_words(name, text, group, kind)
     return group
 
@@ -623,6 +722,8 @@ def build(name: str, facts: dict, folder: Path) -> dict:
         check_against_data(groups, (folder / "requirements.json").read_text(encoding="utf-8"))
     if "requirements.json" in files and facts["kind"] == "scvs":
         check_scvs_data(groups, (folder / "requirements.json").read_text(encoding="utf-8"))
+    if facts["kind"] == "aisvs":
+        check_aisvs_inventory(groups)
     check_identifiers(groups)
     return {
         "catalog": {
@@ -708,6 +809,16 @@ def profiles(name: str, facts: dict, catalog: dict) -> dict[str, dict]:
                 name, facts, f"level-{level}", f"{facts['title']}, Level {level}", ids,
                 f"The requirements of ASVS Level {level}: those of Level {level} and of the levels below it, as the chapter "
                 "'Application Security Verification Levels' says.",
+            )
+    elif facts["kind"] == "aisvs":
+        # "three ascending levels": each level adds to those below it. A requirement removed has no level.
+        for level in ("1", "2", "3"):
+            ids = [identifier for identifier, levels in requirements if int(levels[0]) <= int(level)]
+            out[f"{name}-level-{level}"] = profile(
+                name, facts, f"level-{level}", f"{facts['title']}, Level {level}", ids,
+                f"The requirements of AISVS Level {level}: those of Level {level} and of the levels below it, as the "
+                "chapter 'Using the AISVS' says: 'The AISVS defines three ascending levels of security verification. "
+                "Each level adds depth and complexity'.",
             )
     elif facts["kind"] == "scvs":
         # Each requirement is marked under the levels that need it.
