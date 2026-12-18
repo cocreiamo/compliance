@@ -95,6 +95,16 @@ class Repository(unittest.TestCase):
         tool.run(self.root, "build", [])
         self.assertEqual(self.catalog()["groups"][1]["title"], "1.1. Testing the Lamps Before They Are Sold")
 
+    def test_a_figure_may_start_at_the_margin(self):
+        self.save(TXT.replace("   A test takes a minute.\n", "   A test takes a minute.\n\nOn  ^ Lamp\n    v Test\n"))
+        tool.run(self.root, "build", [])
+        self.assertEqual(self.controls()["rfc8594-1.1-2"]["parts"][0]["prose"], "On ^ Lamp v Test")
+
+    def test_text_at_the_margin_stops_the_build(self):
+        self.save(TXT.replace("   A test takes a minute.\n", "A test takes a minute.\n"))
+        with self.assertRaisesRegex(Failure, "neither a heading nor indented"):
+            tool.run(self.root, "build", [])
+
     def test_a_source_changed_alone_stops_the_build(self):
         self.save(TXT.replace("white", "red"), register=False)
         with self.assertRaisesRegex(Failure, "SHA-256"):

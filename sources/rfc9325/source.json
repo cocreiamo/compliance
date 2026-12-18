@@ -1,0 +1,19 @@
+{
+  "kind": "rfc",
+  "rfc": 9325,
+  "series": "BCP 195",
+  "title": "Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)",
+  "modified": "2022-11-30T05:41:04Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc9325",
+  "sections": 7,
+  "xml": {
+    "file": "rfc9325.xml",
+    "url": "https://www.rfc-editor.org/rfc/rfc9325.xml",
+    "sha256": "fe169e9faadbef80a9c46b9c4f188e559b3a3bbe9ec56bbf0b9dd071104decea"
+  },
+  "txt": {
+    "file": "rfc9325.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc9325.txt",
+    "sha256": "e3475381d056bde1eed65252954cce68250168454387f6799b38660806f215bc"
+  }
+}
