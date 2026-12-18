@@ -12,6 +12,10 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `nis2` | NIS 2 Directive, [Directive (EU) 2022/2555](https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng) | consolidated text CELEX 02022L2555-20221227 |
 | `pld` | Product Liability Directive, [Directive (EU) 2024/2853](https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng) | consolidated text CELEX 02024L2853-20241118 |
 | `data-act` | Data Act, [Regulation (EU) 2023/2854](https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng) | the act as the Official Journal printed it, CELEX 32023R2854: its consolidated text has no English version |
+| `it-codice-privacy` | Codice in materia di protezione dei dati personali, [D.Lgs. 30 giugno 2003, n. 196](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-06-30;196), with its annexes | the text in force of Normattiva, as Akoma Ntoso XML, version of 24 November 2026 |
+| `it-legge-ia` | Disposizioni e deleghe al Governo in materia di intelligenza artificiale, [Legge 23 settembre 2025, n. 132](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132) | the text in force of Normattiva, as Akoma Ntoso XML, version of 27 June 2026 |
+| `it-legge-stanca` | Legge Stanca on accessibility, [Legge 9 gennaio 2004, n. 4](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2004-01-09;4) | the text in force of Normattiva, as Akoma Ntoso XML, version of 16 July 2022 |
+| `it-nis` | NIS 2 in Italy, [D.Lgs. 4 settembre 2024, n. 138](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-04;138), with its annexes | the text in force of Normattiva, as Akoma Ntoso XML, version of 16 October 2024 |
 | `rfc9205` | [RFC 9205](https://www.rfc-editor.org/rfc/rfc9205), Building Protocols with HTTP (BCP 56) | XML and plain text of the RFC Editor |
 | `rfc9110` | [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110), HTTP Semantics (STD 97) | XML and plain text of the RFC Editor |
 | `rfc9457` | [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457), Problem Details for HTTP APIs | XML and plain text of the RFC Editor |
@@ -94,6 +98,7 @@ the reader in `tools/`. The build stops if one word is lost, added or moved. Onl
 | Kind | Reader | Controls |
 |---|---|---|
 | `eur-lex` | `tools/eurlex.py` | one for each paragraph, with its points as parts: `gdpr-17.2`, `ai-act-4a.1`, `cra-annex-i`; recitals have the class `recital`, such as `gdpr-recital-26`. An act with no consolidated text is read as the Official Journal printed it (`"format": "oj"`) |
+| `normattiva` | `tools/normattiva.py` | Italian laws: a group for each capo, titolo or sezione that Normattiva marks, a control for each article, `it-codice-privacy-art-2-ter`, with a part for each comma, `…_smt.1-bis`, and an item for each lettera inside it, `…_smt.4.a`; each annex a control of the group `allegati`. The notes on how a change applies ("AGGIORNAMENTO") are a part of their own, `aggiornamento`. `build.py fetch` asks Normattiva for the text in force on the date `vigenza` of `source.json` |
 | `rfc` | `tools/rfc.py` | one for each paragraph of the body, named after its official anchor: `rfc9205-4.1-4` is Section 4.1, paragraph 4; the words are also compared with the official plain text, where `broken` in `source.json` names the words it breaks across lines (`Aut\|hors`); tables and figures are `rfc9110-table-1`, `rfc9110-figure-1` |
 | `rfc-text` | `tools/rfctext.py` | for RFCs older than their XML: one for each block of the official plain text, named by section and place, `rfc8594-3-2`, counted here since there is no official anchor; a paragraph cut by a page break is joined again |
 | `wcag` | `tools/wcag.py` | one for each success criterion, `wcag-1.4.3`, with its `level` and a group for each principle and guideline; each section of Conformance, `wcag-5.2.1`, each term of the Glossary, `wcag-term-web-page-s`, and the Input Purposes, `wcag-7`; criteria and terms are also compared with the `wcag.json` of the W3C. The profiles `wcag22-level-a`, `-aa` and `-aaa` are the conformance levels of section 5.2.1 |
@@ -115,12 +120,14 @@ the reader in `tools/`. The build stops if one word is lost, added or moved. Onl
 | `clig` | `tools/markdown.py` | a group for each chapter and for each section of Guidelines, `clig-output`; a control for each guideline that opens in bold, `clig-output.use-color-with-intention`, and for each principle of Philosophy, `clig-empathy` |
 | `zalando` | `tools/zalando.py` | one for each numbered rule, `zalando-104`, labelled `#104`, with its `keyword` (MUST, SHOULD, MAY); one for each other section, `zalando-status-code-205`, nested as the page nests them; a group for each chapter, and one for the footnotes |
 
-Left out of laws: footnotes, and the opening and closing formulas. Left out of RFCs: the front matter, the references,
+Left out of laws: footnotes, and the opening and closing formulas; of Italian laws also the notes the administration
+writes to help the reading ("N O T E") and the brackets (( )) with which Normattiva marks changed words. Left out of RFCs: the front matter, the references,
 the index and the authors' addresses. Left out of WCAG: the informative introduction, summaries and appendices, and the
 links to the Understanding documents. Left out of OASIS specifications: the front matter but its Notices, the table
 of contents and the appendices.
 
-This is not legal advice. Only the Official Journal of the European Union is authentic for the laws. None of the
+This is not legal advice. Only the Official Journal of the European Union is authentic for the European laws, and only
+the Gazzetta Ufficiale for the Italian ones. None of the
 publishers has any part in this project, nor endorses it.
 
 ## Licences

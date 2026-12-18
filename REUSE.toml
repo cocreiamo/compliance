@@ -20,6 +20,19 @@ precedence = "override"
 SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
 SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
 
+# Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = "sources/it-*/**"
+precedence = "override"
+SPDX-FileCopyrightText = "Repubblica Italiana"
+SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT"
+
+[[annotations]]
+path = "catalogs/it-*/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["Repubblica Italiana", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT AND LicenseRef-Cocreiamo"
+
 # RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
 [[annotations]]
 path = "sources/rfc*/**"

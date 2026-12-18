@@ -1,0 +1,12 @@
+{
+  "kind": "normattiva",
+  "urn": "urn:nir:stato:decreto.legislativo:2003-06-30;196",
+  "title": "Codice in materia di protezione dei dati personali — D.Lgs. 30 giugno 2003, n. 196",
+  "dataGU": "20030729",
+  "codiceRedaz": "003G0218",
+  "vigenza": "20261218",
+  "version": "2026-11-24",
+  "articles": 222,
+  "file": "it-codice-privacy.xml",
+  "sha256": "c138ad225cb4480dcc4b2acc5eaf51640c49ee0307dc37c7d0c2ed7e3f8766cf"
+}

@@ -1,0 +1,1032 @@
+<?xml version="1.0" encoding="UTF-8"?><akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:eli="http://data.europa.eu/eli/ontology#" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:gu="http://www.gazzettaufficiale.it/eli/" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:na="http://www.normattiva.it/eli/" xmlns:nakn="http://normattiva.it/akn/vocabulary" xmlns:nrdfa="http://www.normattiva.it/rdfa/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfa="http://www.w3.org/1999/xhtml#">
+    <act name="monovigente">
+        <meta>
+            <identification source="">
+                <FRBRWork>
+                    <FRBRthis value="/akn/it/act/legge/stato/2004-01-09/4/!main"/>
+                    <FRBRuri value="/akn/it/act/legge/stato/2004-01-09/4"/>
+                    <FRBRalias name="urn:nir" value="urn:nir:stato:legge:2004-01-09;4"/>
+                    <FRBRalias name="eli" value="eli/id/2004/01/17/004G0015/CONSOLIDATED/20220716"/>
+                    <FRBRdate date="2004-01-09" name=""/>
+                    <FRBRauthor as="#author" href=""/>
+                    <preservation>
+                        <nrdfa:eli about="na:id/2004/01/17/004G0015/CONSOLIDATED/20220716" aknrelname="eli/id/2004/01/17/004G0015/CONSOLIDATED/20220716">
+                            <nrdfa:span property="rdf:type" resource="eli:LegalResource"/>
+                            <nrdfa:span content="((Disposizioni per favorire e semplificare l'accesso degli utenti e, in particolare, delle persone con disabilita' agli strumenti informatici)). " lang="it" property="eli:title" xml:lang="it"/>
+                            <nrdfa:span content="http://www.normattiva.it/eli/id/{yyyy}/{mm}/{dd}/{codiceRedazionale}/{tipoVersione}" property="eli:uri_schema"/>
+                            <nrdfa:span content="004G0015" property="eli:id_local"/>
+                            <nrdfa:span property="eli:type_document" resource="gu:tables/resource-type#LEGGE"/>
+                            <nrdfa:span content="2004-01-09" datatype="xsd:date" property="eli:date_document"/>
+                            <nrdfa:span property="eli:version" resource="gu:tables/versions#ORIGINAL"/>
+                        </nrdfa:eli>
+                    </preservation>
+                    <FRBRcountry value="it"/>
+                </FRBRWork>
+                <FRBRExpression>
+                    <FRBRthis value="/akn/it/act/legge/stato/2004-01-09/4/ita@2022-07-16/!main"/>
+                    <FRBRuri value="/akn/it/act/legge/stato/2004-01-09/4/ita@2022-07-16"/>
+                    <FRBRdate date="2022-07-16" name=""/>
+                    <FRBRauthor as="#author" href=""/>
+                    <preservation>
+                        <nrdfa:eli about="na:id/2004/01/17/004G0015/CONSOLIDATED/20220716/ita">
+                            <nrdfa:span property="rdf:type" resource="eli:LegalExpression"/>
+                            <nrdfa:span property="eli:realizes" resource="na:id/2004/01/17/004G0015/CONSOLIDATED/20220716"/>
+                            <nrdfa:span property="eli:is_embodied_by" resource="na:id/2004/01/17/004G0015/CONSOLIDATED/20220716/ita/akn"/>
+                            <nrdfa:span property="eli:language" resource="http://publications.europa.eu/resource/authority/language/ITA"/>
+                            <nrdfa:span property="eli:publisher_agent" resource="http://www.ipzs.it"/>
+                        </nrdfa:eli>
+                    </preservation>
+                    <FRBRlanguage language="ita"/>
+                </FRBRExpression>
+                <FRBRManifestation>
+                    <FRBRthis value="/akn/it/act/legge/stato/2004-01-09/4/ita@2022-07-16/!main.xml"/>
+                    <FRBRuri value="/akn/it/act/legge/stato/2004-01-09/4/ita@2022-07-16.xml"/>
+                    <FRBRdate date="2004-01-09" name=""/>
+                    <FRBRauthor as="#author" href=""/>
+                    <preservation>
+                        <nrdfa:eli about="na:id/2004/01/17/004G0015/CONSOLIDATED/20220716/ita/akn">
+                            <nrdfa:span property="rdf:type" resource="eli:Format"/>
+                            <nrdfa:span property="eli:format" resource="http://www.iana.org/assignments/media-types/xml"/>
+                        </nrdfa:eli>
+                    </preservation>
+                </FRBRManifestation>
+            </identification>
+            <publication date="2004-01-17" name="" number="13" showAs=""/>
+            <lifecycle source="">
+                <eventRef date="2004-01-17" eId="eventRef_0" source="ro1"/>
+                <eventRef date="2005-04-20" eId="eventRef_1" source="rp1"/>
+                <eventRef date="2012-10-19" eId="eventRef_2" source="rp2"/>
+                <eventRef date="2018-09-11" eId="eventRef_3" source="rp3"/>
+                <eventRef date="2020-07-16" eId="eventRef_4" source="rp4"/>
+                <eventRef date="2020-09-14" eId="eventRef_5" source="rp5"/>
+                <eventRef date="2021-11-06" eId="eventRef_6" source="rp6"/>
+                <eventRef date="2021-12-31" eId="eventRef_7" source="rp7"/>
+                <eventRef date="2022-07-01" eId="eventRef_8" source="rp8"/>
+            </lifecycle>
+            <workflow source="">
+                <step by="#camera" date="2004-01-09" refersTo="#C.232"/>
+                <step by="#camera" date="2004-01-09" refersTo="#C.494"/>
+                <step by="#camera" date="2004-01-09" refersTo="#C.2950"/>
+                <step by="#camera" date="2004-01-09" refersTo="#C.3486"/>
+                <step by="#camera" date="2004-01-09" refersTo="#C.3713"/>
+                <step by="#camera" date="2004-01-09" refersTo="#C.3845"/>
+                <step by="#camera" date="2004-01-09" refersTo="#C.3846"/>
+                <step by="#camera" date="2004-01-09" refersTo="#C.3862"/>
+                <step by="#camera" date="2004-01-09" refersTo="#C.3978"/>
+                <step by="#senato" date="2004-01-09" refersTo="#S.2546"/>
+            </workflow>
+            <analysis source="">
+                <passiveModifications>
+                    <textualMod eId="pmod_0" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_1"/>
+                        <new>
+                            <nakn:text>((, nonche' alle strutture ed ai servizi aperti o forniti al pubblico attraverso i nuovi sistemi e le tecnologie di informazione e comunicazione in rete))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_1" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_2"/>
+                        <new>
+                            <nakn:text>((commi 1 e 1-bis))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_2" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_3"/>
+                        <new>
+                            <nakn:text>((cinquecento))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_3" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_4"/>
+                        <new>
+                            <nakn:text>(( (Principi generali per l'accessibilita'). ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_4" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_5"/>
+                        <new>
+                            <nakn:text>((1. I siti web e le applicazioni mobili dei soggetti erogatori, sono accessibili se sono percepibili, utilizzabili, comprensibili e solidi. 
+ 2. Sono accessibili i servizi realizzati tramite sistemi informatici, inclusi i siti web e le applicazioni mobili, che presentano i seguenti requisiti: 
+ a) accessibilita' al contenuto del servizio da parte dell'utente; 
+ b) fruibilita' delle informazioni offerte, caratterizzata da: 
+ 1) facilita' e semplicita' d'uso, assicurando, fra l'altro, che le azioni da compiere per ottenere servizi e informazioni siano sempre uniformi tra loro; 
+ 2) efficienza nell'uso, assicurando, fra l'altro, la separazione tra contenuto, presentazione e modalita' di funzionamento delle interfacce, nonche' la possibilita' di rendere disponibile l'informazione attraverso differenti canali sensoriali; 
+ 3) efficacia nell'uso e rispondenza alle esigenze dell'utente, assicurando, fra l'altro, che le azioni da compiere per ottenere in modo corretto servizi e informazioni siano indipendenti dal dispositivo utilizzato per l'accesso; 
+ 4) soddisfazione nell'uso, assicurando, fra l'altro, l'accesso al servizio e all'informazione senza ingiustificati disagi o vincoli per l'utente. 
+ 3. Con le linee guida adottate ai sensi dell'articolo 11, sono individuate le regole tecniche necessarie per garantire il rispetto dei principi e dei requisiti di accessibilita' di cui ai commi 1 e 2.))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_5" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_6"/>
+                        <new>
+                            <nakn:text>(( (Individuazione dell'onere sproporzionato per l'accessibilita' dei siti web e delle applicazioni mobili). ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_6" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_7"/>
+                        <new>
+                            <nakn:text>((1. I soggetti erogatori applicano le prescrizioni in materia di accessibilita' previste dalla presente legge sulla base delle linee guida di cui all'articolo 11, salvo che, nei casi di accessibilita' dei siti web e delle applicazioni mobili, cio' imponga un onere sproporzionato. 
+ 2. Per onere sproporzionato si intende un onere organizzativo o finanziario eccessivo per i soggetti erogatori ovvero un onere che pregiudica la capacita' degli stessi di adempiere allo scopo prefissato o di pubblicare le informazioni necessarie o pertinenti per i compiti e servizi, pur tenendo conto del probabile beneficio o pregiudizio che ne deriverebbe per i cittadini e, in particolare, per le persone con disabilita'. Non possono costituire, di per se', un onere sproporzionato i tempi occorrenti per sviluppare i siti web ed applicazioni mobili ovvero la necessita' di acquisire le informazioni occorrenti per garantire il rispetto degli obblighi previsti dalla presente legge e dalle linee guida. 
+ 3. I soggetti erogatori effettuano, sulla base delle Linee guida di cui all'articolo 11, la valutazione relativa alla sussistenza delle circostanze che determinano l'onere sproporzionato. 
+ 4. Nei casi di cui al comma 2, i soggetti erogatori effettuano la dichiarazione di accessibilita' secondo le modalita' di cui all'articolo 3-quater, comma 2, lettera a) ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_7" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_8"/>
+                        <new>
+                            <nakn:text>(( (Dichiarazione di accessibilita'). ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_8" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_9"/>
+                        <new>
+                            <nakn:text>((1. I soggetti erogatori, forniscono e aggiornano periodicamente una dichiarazione di accessibilita' particolareggiata, esaustiva e chiara sulla conformita' dei rispettivi siti web e applicazioni mobili alla presente legge. 
+ 2. La dichiarazione di accessibilita' comprende, altresi', i seguenti elementi: 
+ a) indicazione delle parti di contenuto del sito web o dell'applicazione mobile non accessibili per onere sproporzionato ai sensi dell'articolo 3-ter, con le motivazioni che ne giustificano l'inaccessibilita' e l'indicazione di eventuali soluzioni di accessibilita' alternative fornite dai soggetti erogatori; 
+ b) la descrizione del meccanismo di feedback, e relativo link, istituito per consentire a chiunque di notificare ai soggetti erogatori eventuali difetti dei sistemi informatici, ivi compresi i siti web e le applicazioni mobili, in termini di conformita' ai principi di accessibilita' di cui all'articolo 3-bis e alle prescrizioni in materia di accessibilita' dettate dalle linee guida di cui all'articolo 11, nonche' di richiedere le informazioni non accessibili e l'adeguamento dei sistemi; 
+ c) il link alla procedura di cui all'articolo 3-quinquies cui e' possibile fare ricorso in caso di risposta insoddisfacente o di mancata risposta, nel termine di trenta giorni, alla notifica o alla richiesta di cui alla lettera b). 
+ 3. Il modello di dichiarazione di accessibilita' e' definito con le linee guida di cui all'articolo 11, nel rispetto di quanto stabilito dalla Commissione europea. 
+ 4. La dichiarazione di accessibilita' e' fornita in un formato accessibile ed e' pubblicata sul sito web del soggetto erogatore. 
+ 5. Per le applicazioni mobili la dichiarazione di accessibilita' e' fornita in un formato accessibile e e' resa accessibile nel sito web del soggetto erogatore che ha sviluppato l'applicazione mobile, unitamente ad altre informazioni disponibili al momento di scaricare l'applicazione.))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_9" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_10"/>
+                        <new>
+                            <nakn:text>(( (Procedura di attuazione). ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_10" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_11"/>
+                        <new>
+                            <nakn:text>((1. La dichiarazione di accessibilita' e' verificata dall'Agenzia per l'Italia digitale con riferimento alla conformita' al modello di cui all'articolo 3-quater, comma 3, e ai casi di inaccessibilita'. 
+ 2. In caso di contestazione sulla dichiarazione di accessibilita' ovvero in caso di esito insoddisfacente del monitoraggio di cui all'articolo 7, comma 1, lettere a) e a-bis), il difensore civico digitale di cui all'articolo 17 del decreto legislativo n. 82 del 2005, decide in merito alla corretta attuazione della presente legge e dispone eventuali misure correttive. 
+ 3. Il difensore civico digitale decide, altresi', nei casi di cui all'articolo 3-quater, comma 2, lettera c), su segnalazione dell'utente, disponendo eventuali misure correttive e informando l'Agenzia per l'Italia digitale.))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_11" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_12"/>
+                        <new>
+                            <nakn:text>((2-bis. I siti web e le applicazioni mobili realizzati dai soggetti erogatori di cui all'articolo 3, comma 1-bis, sono adeguati alle disposizioni della presente legge in materia di rispetto dei requisiti di accessibilita' entro il 5 novembre 2022.))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_12" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_13"/>
+                        <new>
+                            <nakn:text>((8))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_13" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_14"/>
+                        <new>
+                            <nakn:text>((anche))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_14" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_15"/>
+                        <new>
+                            <nakn:text>((alunni con disabilita'))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_15" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_16"/>
+                        <new>
+                            <nakn:text>((ARTICOLO ABROGATO DAL D.LGS. 10 AGOSTO 2018, N. 106))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_16" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_17"/>
+                        <new>
+                            <nakn:text>((Nei confronti dei soggetti di cui all'articolo 3, comma 1, l'Agenzia))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_17" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_18"/>
+                        <new>
+                            <nakn:text>((, ivi inclusi quelli relativi alle modalita' di creazione, gestione ed aggiornamento di contenuti accessibili dei siti web e delle applicazioni mobili))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_18" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_19"/>
+                        <new>
+                            <nakn:text>((da parte dei soggetti di cui all'articolo 3, comma 1))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_19" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_20"/>
+                        <new>
+                            <nakn:text>((1-bis. L'inosservanza delle disposizioni della presente legge da parte dei soggetti di cui all'articolo 3, comma 1-bis, e' accertata e sanzionata dall'AgID, fermo restando il diritto del soggetto discriminato di agire ai sensi della legge 1° marzo 2006, n. 67. Si osservano, in quanto applicabili, le disposizioni contenute nel capo I, sezioni I e II, della legge 24 novembre 1981, n. 689. Se a seguito dell'istruttoria l'AgID ravvisa violazioni della presente legge, fissa il termine per l'eliminazione delle infrazioni stesse da parte del trasgressore. In caso di inottemperanza alla diffida di cui al periodo precedente, l'AgID applica la sanzione amministrativa pecuniaria fino al 5 per cento del fatturato.))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_20" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_21"/>
+                        <new>
+                            <nakn:text>((ARTICOLO ABROGATO DAL D.LGS. 10 AGOSTO 2018, N. 106))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_21" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_22"/>
+                        <new>
+                            <nakn:text>(( (Requisiti tecnici). ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_22" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_23"/>
+                        <new>
+                            <nakn:text>((1. L'Agenzia per l'Italia digitale, sentite anche le associazioni maggiormente rappresentative delle persone con disabilita', nonche' quelle del settore industriale coinvolto nella creazione di software per l'accessibilita' di siti web e applicazioni mobili, d'intesa con la Conferenza unificata di cui all'articolo 8 del decreto legislativo 28 agosto 1997, n. 281, emana, in conformita' alle procedure e alle regole tecniche di cui all'articolo 71 del decreto legislativo 7 marzo 2005, n. 82, apposite linee guida con cui, nel rispetto degli atti di esecuzione adottati dalla Commissione europea ai sensi delle direttive sull'accessibilita', sono stabiliti: 
+ a) i requisiti tecnici per l'accessibilita' degli strumenti informatici, ivi inclusi i siti web e le applicazioni mobili, conformemente ai principi di cui all'articolo 3-bis e ai valori di cui al punto 1), lettera d), numero 3, dell'allegato B al decreto del Ministro per l'innovazione e le tecnologie 8 luglio 2005, pubblicato nella Gazzetta Ufficiale n. 183 dell'8 agosto 2005; 
+ b) le metodologie tecniche per la verifica dell'accessibilita' degli strumenti informatici, ivi inclusi i siti web e le applicazioni mobili; 
+ c) il modello della dichiarazione di accessibilita' di cui all'articolo 3-quater; 
+ d) la metodologia di monitoraggio e valutazione della conformita' degli strumenti informatici, ivi inclusi i siti web e le applicazioni mobili, alle prescrizioni in materia di accessibilita'; 
+ e) le circostanze in presenza delle quali, tenuto conto di quanto previsto dall'articolo 5 della direttiva (UE) 2016/2102, si determina un onere sproporzionato, per cui i soggetti erogatori possono ragionevolmente limitare l'accessibilita' di un sito web o applicazione mobile. 
+ 2. Le linee guida sono aggiornate o modificate con la procedura di cui al comma 1.))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_23" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_24"/>
+                        <new>
+                            <nakn:text>((Le linee guida di cui all'articolo 11 sono emanate))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_24" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_25"/>
+                        <new>
+                            <nakn:text>((COMMA ABROGATO DAL D.LGS. 10 AGOSTO 2018, N. 106))</nakn:text>
+                        </new>
+                    </textualMod>
+                </passiveModifications>
+            </analysis>
+            <references source="">
+                <original eId="ro1" href="/akn/it/act/LEGGE/stato/2004-01-09/4/!main" showAs=""/>
+                <passiveRef eId="rp1" href="" showAs=""/>
+                <passiveRef eId="rp2" href="/akn/it/act/DECRETO-LEGGE/stato/2012-10-18/179/!main" showAs=""/>
+                <passiveRef eId="rp3" href="/akn/it/act/DECRETO_LEGISLATIVO/stato/2018-08-10/106/!main" showAs=""/>
+                <passiveRef eId="rp4" href="/akn/it/act/DECRETO-LEGGE/stato/2020-07-16/76/!main" showAs=""/>
+                <passiveRef eId="rp5" href="/akn/it/act/LEGGE/stato/2020-09-11/120/!main" showAs=""/>
+                <passiveRef eId="rp6" href="/akn/it/act/DECRETO-LEGGE/stato/2021-11-06/152/!main" showAs=""/>
+                <passiveRef eId="rp7" href="/akn/it/act/LEGGE/stato/2021-12-29/233/!main" showAs=""/>
+                <passiveRef eId="rp8" href="/akn/it/act/DECRETO_LEGISLATIVO/stato/2022-05-27/82/!main" showAs=""/>
+                <passiveRef eId="C.232" href="/akn/it/camera-it:parlamento:scheda.progetto.legge:camera;14.legislatura;232" showAs=""/>
+                <passiveRef eId="C.494" href="/akn/it/camera-it:parlamento:scheda.progetto.legge:camera;14.legislatura;494" showAs=""/>
+                <passiveRef eId="C.2950" href="/akn/it/camera-it:parlamento:scheda.progetto.legge:camera;14.legislatura;2950" showAs=""/>
+                <passiveRef eId="C.3486" href="/akn/it/camera-it:parlamento:scheda.progetto.legge:camera;14.legislatura;3486" showAs=""/>
+                <passiveRef eId="C.3713" href="/akn/it/camera-it:parlamento:scheda.progetto.legge:camera;14.legislatura;3713" showAs=""/>
+                <passiveRef eId="C.3845" href="/akn/it/camera-it:parlamento:scheda.progetto.legge:camera;14.legislatura;3845" showAs=""/>
+                <passiveRef eId="C.3846" href="/akn/it/camera-it:parlamento:scheda.progetto.legge:camera;14.legislatura;3846" showAs=""/>
+                <passiveRef eId="C.3862" href="/akn/it/camera-it:parlamento:scheda.progetto.legge:camera;14.legislatura;3862" showAs=""/>
+                <passiveRef eId="C.3978" href="/akn/it/camera-it:parlamento:scheda.progetto.legge:camera;14.legislatura;3978" showAs=""/>
+                <passiveRef eId="S.2546" href="/akn/it/senato-it:parl:ddl:senato;14.legislatura;2546" showAs=""/>
+            </references>
+            <proprietary source="">
+                <rdf:RDF>
+                    <rdf:Description rdf:about="na:id/2004/01/17/004G0015/CONSOLIDATED/20220716">
+                        <rdf:type rdf:resource="eli:LegalResource"/>
+                        <eli:title xml:lang="it">((Disposizioni per favorire e semplificare l'accesso degli utenti e, in particolare, delle persone con disabilita' agli strumenti informatici)). </eli:title>
+                        <eli:uri_schema>http://www.normattiva.it/eli/id/{yyyy}/{mm}/{dd}/{codiceRedazionale}/{tipoVersione}</eli:uri_schema>
+                        <eli:id_local>004G0015</eli:id_local>
+                        <eli:type_document rdf:resource="gu:tables/resource-type#LEGGE"/>
+                        <eli:date_document rdf:datatype="xsd:date">2004-01-09</eli:date_document>
+                        <eli:version rdf:resource="gu:tables/versions#ORIGINAL"/>
+                    </rdf:Description>
+                    <rdf:Description rdf:about="na:id/2004/01/17/004G0015/CONSOLIDATED/20220716/ita">
+                        <rdf:type rdf:resource="eli:LegalExpression"/>
+                        <eli:realizes rdf:resource="na:id/2004/01/17/004G0015/CONSOLIDATED/20220716"/>
+                        <eli:is_embodied_by rdf:resource="na:id/2004/01/17/004G0015/CONSOLIDATED/20220716/ita/akn"/>
+                        <eli:language rdf:resource="http://publications.europa.eu/resource/authority/language/ITA"/>
+                        <eli:publisher_agent rdf:resource="http://www.ipzs.it"/>
+                    </rdf:Description>
+                    <rdf:Description rdf:about="na:id/2004/01/17/004G0015/CONSOLIDATED/20220716/ita/akn">
+                        <rdf:type rdf:resource="eli:format"/>
+                        <eli:format rdf:resource="http://www.iana.org/assignments/media-types/xml"/>
+                    </rdf:Description>
+                </rdf:RDF>
+            </proprietary>
+        </meta>
+        <preface>
+            <p>
+                <docType>LEGGE</docType>
+                <docDate date="2004-01-09">09 gennaio 2004</docDate>
+                <docNumber>4</docNumber>
+                <docTitle>((Disposizioni per favorire e semplificare l'accesso degli utenti e,
+in particolare, delle persone con disabilita' agli strumenti
+informatici)).
+</docTitle>
+            </p>
+            <p>
+                <authorialNote eId="atn1" placement="bottom">
+                    <p>Entrata in vigore del provvedimento: 1/2/2004</p>
+                </authorialNote>
+            </p>
+        </preface>
+        <preamble>
+            <formula name="formulaInizialePreambolo">
+                <p>La Camera dei deputati ed il Senato della Repubblica hanno</p>
+            </formula>
+            <p>approvato;</p>
+            <p>IL PRESIDENTE DELLA REPUBBLICA</p>
+            <formula name="formulaFinalePreambolo">
+                <p>Promulga la seguente legge:</p>
+            </formula>
+        </preamble>
+        <body>
+            <article eId="art_1">
+                <num>Art. 1.</num>
+                <heading/>
+                <paragraph>
+                    <content>
+                        <p>
+ (Obiettivi e finalita) 
+ 
+ </p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_1__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>La Repubblica riconosce e tutela il diritto di ogni persona ad accedere a tutte le fonti di informazione e ai relativi servizi, ivi compresi quelli che si articolano attraverso gli strumenti informatici e telematici. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_1__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>E' tutelato e garantito, in particolare, il diritto di accesso ai servizi informatici e telematici della pubblica amministrazione <ins eId="ins_1">((, nonche' alle strutture ed ai servizi aperti o forniti al pubblico attraverso i nuovi sistemi e le tecnologie di informazione e comunicazione in rete))</ins> e ai servizi di pubblica utilita' da parte delle persone con disabilita', in ottemperanza al principio di uguaglianza ai sensi dell'articolo 3 della Costituzione. 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_2">
+                <num>Art. 2.</num>
+                <heading>(Definizioni)</heading>
+                <paragraph eId="art_2__para_1">
+                    <num>1.</num>
+                    <list>
+                        <intro eId="art_2__para_1__intro_1">
+                            <p>Ai fini della presente legge, si intende per: 
+ </p>
+                        </intro>
+                        <point eId="art_2__para_1.__point_a">
+                            <num>a)</num>
+                            <content>
+                                <p>"accessibilita'": la capacita' dei sistemi informatici ivi inclusi i siti web e le applicazioni mobili, nelle forme e nei limiti consentiti dalle conoscenze tecnologiche, di erogare servizi e fornire informazioni fruibili, senza discriminazioni, anche da parte di coloro che a causa di disabilita' necessitano di tecnologie assistive o configurazioni particolari; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_2__para_1.__point_a-bis">
+                            <num>a-bis)</num>
+                            <content>
+                                <p>"applicazioni mobili": il software applicativo progettato e sviluppato da parte o per conto dei soggetti erogatori, per essere utilizzato dagli utenti su dispositivi mobili, quali smartphone e tablet; e' escluso il software che controlla tali dispositivi (sistemi operativi mobili) o lo stesso hardware informatico; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_2__para_1.__point_a-ter">
+                            <num>a-ter)</num>
+                            <content>
+                                <p>"sito Web": insieme strutturato di pagine Web utilizzato per veicolare informazioni o erogare servizi, comunemente definito anche sito internet; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_2__para_1.__point_a-quater">
+                            <num>a-quater)</num>
+                            <content>
+                                <p>contenuti di extranet o intranet: siti web disponibili soltanto per un gruppo chiuso di persone e non per il pubblico; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_2__para_1.__point_a-quinquies">
+                            <num>a-quinquies)</num>
+                            <content>
+                                <p>"soggetti erogatori": i soggetti di cui all'articolo 3, <ins eId="ins_2">((commi 1 e 1-bis))</ins>; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_2__para_1.__point_a-sexies">
+                            <num>a-sexies)</num>
+                            <content>
+                                <p>"dati misurati": i risultati quantificati dell'attivita' di monitoraggio effettuata per verificare la conformita' dei siti web e delle applicazioni mobili dei soggetti erogatori alle prescrizioni in materia di accessibilita' di cui alla presente legge. I dati misurati comprendono informazioni quantitative sul campione di siti web e applicazioni mobili sottoposti a verifiche, tra i quali il numero di siti web e le applicazioni con il numero potenziale di visitatori o utenti, nonche' informazioni quantitative sul livello di accessibilita'; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_2__para_1.__point_b">
+                            <num>b)</num>
+                            <content>
+                                <p>"tecnologie assistive": gli strumenti e le soluzioni tecniche, hardware e software, che permettono alla persona disabile, superando o riducendo le condizioni di svantaggio, di accedere alle informazioni e ai servizi erogati dai sistemi informatici. 
+</p>
+                            </content>
+                        </point>
+                    </list>
+                </paragraph>
+            </article>
+            <article eId="art_3">
+                <num>Art. 3.</num>
+                <heading>(Soggetti erogatori)</heading>
+                <paragraph eId="art_3__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>La presente legge si applica alle pubbliche amministrazioni di cui al <ref eId="content__ref_1" href="/akn/it/act/decretoLegislativo/stato/2001-03-30/165/!main#art_1-com2">comma 2 dell'articolo 1 del decreto legislativo 30 marzo 2001, n. 165</ref>, e successive modificazioni, agli enti pubblici economici, alle aziende private concessionarie di servizi pubblici, alle aziende municipalizzate regionali, agli enti di assistenza e di riabilitazione pubblici, alle aziende di trasporto e di telecomunicazione a prevalente partecipazione di capitale pubblico e alle aziende appaltatrici di servizi informatici, agli organismi di diritto pubblico ai sensi dell'articolo 2, paragrafo 1, punto 4, della <ref eId="content__ref_2" href="/akn/it/act/direttivaUe/eu/2014/24/!main">direttiva 2014/24/UE del Parlamento europeo e del Consiglio, del 26 febbraio 2014</ref> nonche' a tutti i soggetti che usufruiscono di contributi pubblici o agevolazioni per l'erogazione dei propri servizi tramite sistemi informativi o internet. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3__para_1-bis">
+                    <num>1-bis.</num>
+                    <content>
+                        <p>La presente legge si applica altresi' ai soggetti giuridici diversi da quelli di cui al comma 1, che offrono servizi al pubblico attraverso siti web o applicazioni mobili, con un fatturato medio, negli ultimi tre anni di attivita', superiore a <ins eId="ins_3">((cinquecento))</ins> milioni di euro. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Le disposizioni della presente legge in ordine agli obblighi per l'accessibilita' non si applicano ai contenuti che si trovano esclusivamente su dispositivi mobili o programmi utente per dispositivi mobili sviluppati per gruppi chiusi di utenti o per uso specifico in determinati contesti e non disponibili e usati da ampi segmenti di utenti. Le medesime disposizioni non si applicano ai contenuti di extranet o intranet, di cui all'articolo 2, comma 1, lettera a-quater), pubblicati prima del 23 settembre 2019 fino a una loro revisione sostanziale. 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_3-bis">
+                <num>Art. 3-bis.</num>
+                <heading>
+                    <ins eId="ins_4">(( (Principi generali per l'accessibilita'). ))</ins>
+                </heading>
+                <paragraph>
+                    <content>
+                        <p>((</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3-bis__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>I siti web e le applicazioni mobili dei soggetti erogatori, sono accessibili se sono percepibili, utilizzabili, comprensibili e solidi. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3-bis__para_2">
+                    <num>2.</num>
+                    <list>
+                        <intro eId="art_3-bis__para_2__intro_1">
+                            <p>Sono accessibili i servizi realizzati tramite sistemi informatici, inclusi i siti web e le applicazioni mobili, che presentano i seguenti requisiti: 
+ </p>
+                        </intro>
+                        <point eId="art_3-bis__para_2.__point_a">
+                            <num>a)</num>
+                            <content>
+                                <p>accessibilita' al contenuto del servizio da parte dell'utente; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_3-bis__para_2.__point_b">
+                            <num>b)</num>
+                            <content>
+                                <p>fruibilita' delle informazioni offerte, caratterizzata da: 
+ 1) facilita' e semplicita' d'uso, assicurando, fra l'altro, che le azioni da compiere per ottenere servizi e informazioni siano sempre uniformi tra loro; 
+ 2) efficienza nell'uso, assicurando, fra l'altro, la separazione tra contenuto, presentazione e modalita' di funzionamento delle interfacce, nonche' la possibilita' di rendere disponibile l'informazione attraverso differenti canali sensoriali; 
+ 3) efficacia nell'uso e rispondenza alle esigenze dell'utente, assicurando, fra l'altro, che le azioni da compiere per ottenere in modo corretto servizi e informazioni siano indipendenti dal dispositivo utilizzato per l'accesso; 
+ 4) soddisfazione nell'uso, assicurando, fra l'altro, l'accesso al servizio e all'informazione senza ingiustificati disagi o vincoli per l'utente. 
+</p>
+                            </content>
+                        </point>
+                    </list>
+                </paragraph>
+                <paragraph eId="art_3-bis__para_3">
+                    <num>3.</num>
+                    <content>
+                        <p>Con le linee guida adottate ai sensi dell'articolo 11, sono individuate le regole tecniche necessarie per garantire il rispetto dei principi e dei requisiti di accessibilita' di cui ai commi 1 e 2.</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>))</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_3-ter">
+                <num>Art. 3-ter.</num>
+                <heading>
+                    <ins eId="ins_6">(( (Individuazione dell'onere sproporzionato per l'accessibilita' dei siti web e delle applicazioni mobili). ))</ins>
+                </heading>
+                <paragraph>
+                    <content>
+                        <p>((</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3-ter__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>I soggetti erogatori applicano le prescrizioni in materia di accessibilita' previste dalla presente legge sulla base delle linee guida di cui all'articolo 11, salvo che, nei casi di accessibilita' dei siti web e delle applicazioni mobili, cio' imponga un onere sproporzionato. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3-ter__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Per onere sproporzionato si intende un onere organizzativo o finanziario eccessivo per i soggetti erogatori ovvero un onere che pregiudica la capacita' degli stessi di adempiere allo scopo prefissato o di pubblicare le informazioni necessarie o pertinenti per i compiti e servizi, pur tenendo conto del probabile beneficio o pregiudizio che ne deriverebbe per i cittadini e, in particolare, per le persone con disabilita'. Non possono costituire, di per se', un onere sproporzionato i tempi occorrenti per sviluppare i siti web ed applicazioni mobili ovvero la necessita' di acquisire le informazioni occorrenti per garantire il rispetto degli obblighi previsti dalla presente legge e dalle linee guida. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3-ter__para_3">
+                    <num>3.</num>
+                    <content>
+                        <p>I soggetti erogatori effettuano, sulla base delle Linee guida di cui all'articolo 11, la valutazione relativa alla sussistenza delle circostanze che determinano l'onere sproporzionato. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p> 4. Nei casi di cui al comma 2, i soggetti erogatori effettuano la dichiarazione di accessibilita' secondo le modalita' di cui all'articolo 3-quater, comma 2, lettera a) ))</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_3-quater">
+                <num>Art. 3-quater.</num>
+                <heading>
+                    <ins eId="ins_8">(( (Dichiarazione di accessibilita'). ))</ins>
+                </heading>
+                <paragraph>
+                    <content>
+                        <p>((</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3-quater__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>I soggetti erogatori, forniscono e aggiornano periodicamente una dichiarazione di accessibilita' particolareggiata, esaustiva e chiara sulla conformita' dei rispettivi siti web e applicazioni mobili alla presente legge. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3-quater__para_2">
+                    <num>2.</num>
+                    <list>
+                        <intro eId="art_3-quater__para_2__intro_1">
+                            <p>La dichiarazione di accessibilita' comprende, altresi', i seguenti elementi: 
+ </p>
+                        </intro>
+                        <point eId="art_3-quater__para_2.__point_a">
+                            <num>a)</num>
+                            <content>
+                                <p>indicazione delle parti di contenuto del sito web o dell'applicazione mobile non accessibili per onere sproporzionato ai sensi dell'articolo 3-ter, con le motivazioni che ne giustificano l'inaccessibilita' e l'indicazione di eventuali soluzioni di accessibilita' alternative fornite dai soggetti erogatori; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_3-quater__para_2.__point_b">
+                            <num>b)</num>
+                            <content>
+                                <p>la descrizione del meccanismo di feedback, e relativo link, istituito per consentire a chiunque di notificare ai soggetti erogatori eventuali difetti dei sistemi informatici, ivi compresi i siti web e le applicazioni mobili, in termini di conformita' ai principi di accessibilita' di cui all'articolo 3-bis e alle prescrizioni in materia di accessibilita' dettate dalle linee guida di cui all'articolo 11, nonche' di richiedere le informazioni non accessibili e l'adeguamento dei sistemi; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_3-quater__para_2.__point_c">
+                            <num>c)</num>
+                            <content>
+                                <p>il link alla procedura di cui all'articolo 3-quinquies cui e' possibile fare ricorso in caso di risposta insoddisfacente o di mancata risposta, nel termine di trenta giorni, alla notifica o alla richiesta di cui alla lettera b). 
+</p>
+                            </content>
+                        </point>
+                    </list>
+                </paragraph>
+                <paragraph eId="art_3-quater__para_3">
+                    <num>3.</num>
+                    <content>
+                        <p>Il modello di dichiarazione di accessibilita' e' definito con le linee guida di cui all'articolo 11, nel rispetto di quanto stabilito dalla Commissione europea. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3-quater__para_4">
+                    <num>4.</num>
+                    <content>
+                        <p>La dichiarazione di accessibilita' e' fornita in un formato accessibile ed e' pubblicata sul sito web del soggetto erogatore. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3-quater__para_5">
+                    <num>5.</num>
+                    <content>
+                        <p>Per le applicazioni mobili la dichiarazione di accessibilita' e' fornita in un formato accessibile e e' resa accessibile nel sito web del soggetto erogatore che ha sviluppato l'applicazione mobile, unitamente ad altre informazioni disponibili al momento di scaricare l'applicazione.</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>))</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_3-quinquies">
+                <num>Art. 3-quinquies.</num>
+                <heading>
+                    <ins eId="ins_10">(( (Procedura di attuazione). ))</ins>
+                </heading>
+                <paragraph>
+                    <content>
+                        <p>((</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3-quinquies__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>La dichiarazione di accessibilita' e' verificata dall'Agenzia per l'Italia digitale con riferimento alla conformita' al modello di cui all'articolo 3-quater, comma 3, e ai casi di inaccessibilita'. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3-quinquies__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>In caso di contestazione sulla dichiarazione di accessibilita' ovvero in caso di esito insoddisfacente del monitoraggio di cui all'articolo 7, comma 1, lettere a) e a-bis), il difensore civico digitale di cui all'<ref eId="content__ref_3" href="/akn/it/act/decretoLegislativo/stato/2005/82/!main#art_17">articolo 17 del decreto legislativo n. 82 del 2005</ref>, decide in merito alla corretta attuazione della presente legge e dispone eventuali misure correttive. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3-quinquies__para_3">
+                    <num>3.</num>
+                    <content>
+                        <p>Il difensore civico digitale decide, altresi', nei casi di cui all'articolo 3-quater, comma 2, lettera c), su segnalazione dell'utente, disponendo eventuali misure correttive e informando l'Agenzia per l'Italia digitale.</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>))</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_4">
+                <num>Art. 4.</num>
+                <heading/>
+                <paragraph>
+                    <content>
+                        <p>
+ (Obblighi per l'accessibilita) 
+ 
+ </p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_4__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Nelle procedure svolte dai soggetti di cui all'articolo 3, comma 1, per l'acquisto di beni e per la fornitura di servizi informatici, i requisiti di accessibilita' stabiliti con le linee guida di cui all'articolo 11 sono necessari. La mancata considerazione dei requisiti di accessibilita' o l'eventuale acquisizione di beni o fornitura di servizi non accessibili e' consentita nei casi di cui all'articolo 3, comma 2, ovvero in presenza di un onere sproporzionato nei casi di cui all'articolo 3-ter ed e' adeguatamente motivata. La previsione di cui al secondo periodo si applica anche all'acquisizione di beni o alla fornitura di servizi effettuata dai soggetti di cui all'articolo 3, comma 1-bis. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_4__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>I soggetti di cui all'articolo 3, commi 1 e 1-bis, non possono stipulare, a pena di nullita', contratti per la realizzazione e la modifica di siti web e applicazioni mobili quando non e' previsto che essi rispettino i requisiti di accessibilita' stabiliti dalle linee guida di cui all'articolo 11, fatto salvo quanto previsto dall'articolo 3-ter. I contratti in essere alla data di pubblicazione delle linee guida di cui all'articolo 11, in caso di rinnovo, modifica o novazione, sono adeguati, a pena di nullita', alle disposizioni della presente legge circa il rispetto dei requisiti di accessibilita', con l'obiettivo di realizzare tale adeguamento entro dodici mesi dalla medesima data di adozione delle predette linee guida. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>((2-bis. I siti web e le applicazioni mobili realizzati dai soggetti erogatori di cui all'articolo 3, comma 1-bis, sono adeguati alle disposizioni della presente legge in materia di rispetto dei requisiti di accessibilita' entro il 5 novembre 2022.))</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>((8))</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_4__para_3">
+                    <num>3.</num>
+                    <content>
+                        <p>La concessione di contributi pubblici a soggetti privati per l'acquisto di beni e servizi informatici destinati all'utilizzo da parte di lavoratori con disabilita' o del pubblico, anche per la predisposizione di postazioni di telelavoro, e' subordinata alla rispondenza di tali beni e servizi ai requisiti di accessibilita' stabiliti dalle linee guida di cui all'articolo 11. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_4__para_4">
+                    <num>4.</num>
+                    <content>
+                        <p>I datori di lavoro pubblici e privati pongono a disposizione del dipendente con disabilita' la strumentazione hardware e software e la tecnologia assistiva adeguata alla specifica disabilita', anche in caso di telelavoro, in relazione alle mansioni effettivamente svolte. Ai datori di lavoro privati si applica la disposizione di cui all'<ref eId="content__ref_4" href="/akn/it/act/legge/stato/1999-03-12/68/!main#art_13-com1-letc">articolo 13, comma 1, lettera c), della legge 12 marzo 1999, n. 68</ref>. L'Agenzia per l'Italia Digitale stabilisce le specifiche tecniche delle suddette postazioni, nel rispetto della normativa internazionale. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_4__para_5">
+                    <num>5.</num>
+                    <content>
+                        <p>I datori di lavoro pubblici provvedono all'attuazione del comma 4 nell'ambito delle specifiche dotazioni di bilancio destinate alla realizzazione e allo sviluppo del sistema informatico. 
+ 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>---------------</p>
+                        <p>AGGIORNAMENTO (8)</p>
+                        <p>
+ Il <ref eId="5" href="/akn/it/act/decretoLegislativo/stato/2022-05-27/82/!main">D.Lgs. 27 maggio 2022, n. 82</ref> ha disposto (con l'art. 25, comma 1) che "Le disposizioni del presente decreto hanno effetto a decorrere dal 28 giugno 2025. Fino al 28 giugno 2030 i fornitori di servizi possono continuare a prestare i loro servizi utilizzando prodotti che utilizzavano in modo legittimo prima di tale data per fornire servizi analoghi. I contratti di servizi conclusi prima del 28 giugno 2025 possono essere mantenuti invariati fino alla loro scadenza, ma per non piu' di cinque anni da tale data". </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_5">
+                <num>Art. 5.</num>
+                <heading>(Accessibilita' degli strumenti didattici e formativi)</heading>
+                <paragraph eId="art_5__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Le disposizioni della presente legge si applicano, altresi', al materiale formativo e didattico utilizzato nelle scuole di ogni ordine e grado. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_5__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Le convenzioni stipulate tra il Ministero dell'istruzione, dell'universita' e della ricerca e le associazioni di editori per la fornitura di libri alle biblioteche scolastiche prevedono sempre la fornitura di copie su supporto digitale degli strumenti didattici fondamentali, accessibili <ins eId="ins_14">((anche))</ins> agli <ins eId="ins_15">((alunni con disabilita'))</ins> e agli insegnanti di sostegno, nell'ambito delle disponibilita' di bilancio. 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_6">
+                <num>Art. 6.</num>
+                <heading/>
+                <paragraph>
+                    <content>
+                        <p>
+                            <ins eId="ins_16">((ARTICOLO ABROGATO DAL D.LGS. 10 AGOSTO 2018, N. 106))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_7">
+                <num>Art. 7.</num>
+                <heading>(Compiti amministrativi)</heading>
+                <paragraph eId="art_7__para_1">
+                    <num>1.</num>
+                    <list>
+                        <intro eId="art_7__para_1__intro_1">
+                            <p>
+                                <ins eId="ins_17">((Nei confronti dei soggetti di cui all'articolo 3, comma 1, l'Agenzia))</ins> per l'Italia digitale: 
+ </p>
+                        </intro>
+                        <point eId="art_7__para_1.__point_a">
+                            <num>a)</num>
+                            <content>
+                                <p>effettua il monitoraggio dell'attuazione della presente legge; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_7__para_1.__point_a-bis">
+                            <num>a-bis)</num>
+                            <content>
+                                <p>effettua il monitoraggio periodico sulla conformita' dei siti web e delle applicazioni mobili in materia di accessibilita', avvalendosi anche dell'Istituto superiore delle comunicazioni e delle tecnologie dell'informazione (ISCOM) 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_7__para_1.__point_b">
+                            <num>b)</num>
+                            <content>
+                                <p>vigila sul rispetto da parte delle amministrazioni statali delle disposizioni della presente legge; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_7__para_1.__point_c">
+                            <num>c)</num>
+                            <content>
+                                <p>indica i soggetti, pubblici o privati, che, oltre ad avere rispettato i requisiti tecnici indicati dalle linee guida di cui all'articolo 11, si sono anche meritoriamente distinti per l'impegno nel perseguire le finalita' indicate dalla presente legge; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_7__para_1.__point_d">
+                            <num>d)</num>
+                            <content>
+                                <p>promuove, d'intesa con il Ministro per la famiglia e le disabilita' e con il Ministero del lavoro e delle politiche sociali, progetti, iniziative e programmi finalizzati al miglioramento e alla diffusione delle tecnologie assistive e per l'accessibilita'; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_7__para_1.__point_e">
+                            <num>e)</num>
+                            <content>
+                                <p>promuove, con le altre amministrazioni interessate, sentita la Conferenza permanente per i rapporti tra lo Stato, le regioni e le province autonome di Trento e di Bolzano, l'erogazione di finanziamenti finalizzati alla diffusione tra i persone con disabilita' delle tecnologie assistive e degli strumenti informatici, ivi inclusi i siti web e le applicazioni mobili, dotati di configurazioni particolari e al sostegno di progetti di ricerca nel campo dell'innovazione tecnologica per la vita indipendente e le pari opportunita' dei disabili; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_7__para_1.__point_f">
+                            <num>f)</num>
+                            <content>
+                                <p>favorisce, d'intesa con il Ministro per la famiglia e le disabilita' e con il Ministero del lavoro e delle politiche sociali e con il Ministro per le pari opportunita', lo scambio di esperienze e di proposte fra associazioni di persone con disabilita', associazioni di sviluppatori competenti in materia di accessibilita', amministrazioni pubbliche, operatori economici e fornitori di hardware e software, anche per la proposta di nuove iniziative; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_7__para_1.__point_g">
+                            <num>g)</num>
+                            <content>
+                                <p>promuove, d'intesa con il Ministro per la famiglia e le disabilita' e con i Ministeri dell'istruzione, dell'universita' e della ricerca e per i beni e le attivita' culturali, iniziative per favorire l'accessibilita' alle opere multimediali, anche attraverso specifici progetti di ricerca e sperimentazione con il coinvolgimento delle associazioni delle persone con disabilita'; sulla base dei risultati delle sperimentazioni sono indicate, con decreto emanato di intesa dai Ministri interessati, le regole tecniche per l'accessibilita' alle opere multimediali; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_7__para_1.__point_h">
+                            <num>h)</num>
+                            <content>
+                                <p>definisce, d'intesa con il Ministro per la famiglia e le disabilita' e con il Dipartimento della funzione pubblica della Presidenza del Consiglio dei ministri, gli obiettivi di accessibilita' delle pubbliche amministrazioni nello sviluppo dei sistemi informatici, ivi inclusi i siti web e le applicazioni mobili, nonche' l'introduzione delle problematiche relative all'accessibilita' nei programmi di formazione del personale, in conformita' alla legislazione europea vigente; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_7__para_1.__point_h-bis">
+                            <num>h-bis)</num>
+                            <content>
+                                <p>entro il 23 dicembre 2021 e successivamente ogni tre anni, presenta alla Commissione europea una relazione sugli esiti del monitoraggio sulla conformita' dei siti web e delle applicazioni mobili dei soggetti erogatori inclusi nell'ambito di applicazione della <ref eId="content__ref_6" href="/akn/it/act/direttivaUe/eu/2016/2102/!main">direttiva (UE) 2016/2102</ref>, includendo i dati misurati. Il contenuto delle relazioni e' reso pubblico in un formato accessibile. 
+</p>
+                            </content>
+                        </point>
+                    </list>
+                </paragraph>
+                <paragraph eId="art_7__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Le regioni, le province autonome e gli enti locali vigilano sull'attuazione da parte dei propri uffici delle disposizioni della presente legge. (1) 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>--------------</p>
+                        <p>AGGIORNAMENTO (1)</p>
+                        <p>
+ La Corte costituzionale con sentenza 4 - 12 aprile 2005, n. 145 (in G.U. 1a s.s. 20/04/2005, n. 16) ha dichiarato l'illegittimita' costituzionale del comma 2 del presente articolo "nella parte in cui prevede che le Province autonome vigilino sull'attuazione da parte dei propri uffici delle disposizioni della legge". </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_8">
+                <num>Art. 8.</num>
+                <heading>(Formazione)</heading>
+                <paragraph eId="art_8__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Le amministrazioni di cui all'articolo 3, comma 1, nell'ambito delle attivita' di cui al <ref eId="content__ref_7" href="/akn/it/act/decretoLegislativo/stato/2001-03-30/165/!main#art_7-com4">comma 4 dell'articolo 7 del decreto legislativo 30 marzo 2001, n. 165</ref>, nonche' dei corsi di formazione organizzati dalla Scuola superiore della pubblica amministrazione, e nell'ambito delle attivita' per l'alfabetizzazione informatica dei pubblici dipendenti di cui all'<ref eId="content__ref_8" href="/akn/it/act/legge/stato/2003-01-16/3/!main#art_27-com8-letg">articolo 27, comma 8, lettera g), della legge 16 gennaio 2003, n. 3</ref>, inseriscono tra le materie di studio a carattere fondamentale le problematiche relative all'accessibilita' e alle tecnologie assistive. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_8__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>La formazione professionale di cui al comma 1 e' effettuata con tecnologie accessibili. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_8__para_3">
+                    <num>3.</num>
+                    <content>
+                        <p>Le amministrazioni di cui all'articolo 3, comma 1, nell'ambito delle disponibilita' di bilancio, predispongono corsi di aggiornamento professionale sull'accessibilita' <ins eId="ins_18">((, ivi inclusi quelli relativi alle modalita' di creazione, gestione ed aggiornamento di contenuti accessibili dei siti web e delle applicazioni mobili))</ins>. 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_9">
+                <num>Art. 9.</num>
+                <heading/>
+                <paragraph>
+                    <content>
+                        <p>
+ (Responsabilita) 
+ 
+ </p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_9__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>L'inosservanza delle disposizioni della presente legge <ins eId="ins_19">((da parte dei soggetti di cui all'articolo 3, comma 1))</ins> e' rilevante ai fini della misurazione e della valutazione della performance individuale dei dirigenti responsabili e comporta responsabilita' dirigenziale e responsabilita' disciplinare ai sensi degli <ref eId="content__ref_9" href="/akn/it/act/decretoLegislativo/stato/2001-03-30/165/!main#art_21">articoli 21</ref> e <ref eId="content__ref_10" href="/akn/it/act/decretoLegislativo/stato/2001-03-30/165/!main#art_55">55 del decreto legislativo 30 marzo 2001, n. 165</ref>, ferme restando le eventuali responsabilita' penali e civili previste dalle norme vigenti. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>((</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_9__para_1-bis">
+                    <num>1-bis.</num>
+                    <content>
+                        <p>L'inosservanza delle disposizioni della presente legge da parte dei soggetti di cui all'articolo 3, comma 1-bis, e' accertata e sanzionata dall'AgID, fermo restando il diritto del soggetto discriminato di agire ai sensi della <ref eId="content__ref_11" href="/akn/it/act/legge/stato/2006-03-01/67/!main">legge 1° marzo 2006, n. 67</ref>. Si osservano, in quanto applicabili, le disposizioni contenute nel capo I, sezioni I e II, della <ref eId="content__ref_12" href="/akn/it/act/legge/stato/1981-11-24/689/!main">legge 24 novembre 1981, n. 689</ref>. Se a seguito dell'istruttoria l'AgID ravvisa violazioni della presente legge, fissa il termine per l'eliminazione delle infrazioni stesse da parte del trasgressore. In caso di inottemperanza alla diffida di cui al periodo precedente, l'AgID applica la sanzione amministrativa pecuniaria fino al 5 per cento del fatturato.</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>))</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_10">
+                <num>Art. 10.</num>
+                <heading/>
+                <paragraph>
+                    <content>
+                        <p>
+                            <ins eId="ins_21">((ARTICOLO ABROGATO DAL D.LGS. 10 AGOSTO 2018, N. 106))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_11">
+                <num>Art. 11.</num>
+                <heading>
+                    <ins eId="ins_22">(( (Requisiti tecnici). ))</ins>
+                </heading>
+                <paragraph>
+                    <content>
+                        <p>((</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_11__para_1">
+                    <num>1.</num>
+                    <list>
+                        <intro eId="art_11__para_1__intro_1">
+                            <p>L'Agenzia per l'Italia digitale, sentite anche le associazioni maggiormente rappresentative delle persone con disabilita', nonche' quelle del settore industriale coinvolto nella creazione di software per l'accessibilita' di siti web e applicazioni mobili, d'intesa con la Conferenza unificata di cui all'<ref eId="content__ref_13" href="/akn/it/act/decretoLegislativo/stato/1997-08-28/281/!main#art_8">articolo 8 del decreto legislativo 28 agosto 1997, n. 281</ref>, emana, in conformita' alle procedure e alle regole tecniche di cui all'<ref eId="content__ref_14" href="/akn/it/act/decretoLegislativo/stato/2005-03-07/82/!main#art_71">articolo 71 del decreto legislativo 7 marzo 2005, n. 82</ref>, apposite linee guida con cui, nel rispetto degli atti di esecuzione adottati dalla Commissione europea ai sensi delle direttive sull'accessibilita', sono stabiliti: 
+ </p>
+                        </intro>
+                        <point eId="art_11__para_1.__point_a">
+                            <num>a)</num>
+                            <content>
+                                <p>i requisiti tecnici per l'accessibilita' degli strumenti informatici, ivi inclusi i siti web e le applicazioni mobili, conformemente ai principi di cui all'articolo 3-bis e ai valori di cui al punto 1), lettera d), numero 3, dell'allegato B al decreto del Ministro per l'innovazione e le tecnologie 8 luglio 2005, pubblicato nella Gazzetta Ufficiale n. 183 dell'8 agosto 2005; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_11__para_1.__point_b">
+                            <num>b)</num>
+                            <content>
+                                <p>le metodologie tecniche per la verifica dell'accessibilita' degli strumenti informatici, ivi inclusi i siti web e le applicazioni mobili; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_11__para_1.__point_c">
+                            <num>c)</num>
+                            <content>
+                                <p>il modello della dichiarazione di accessibilita' di cui all'articolo 3-quater; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_11__para_1.__point_d">
+                            <num>d)</num>
+                            <content>
+                                <p>la metodologia di monitoraggio e valutazione della conformita' degli strumenti informatici, ivi inclusi i siti web e le applicazioni mobili, alle prescrizioni in materia di accessibilita'; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_11__para_1.__point_e">
+                            <num>e)</num>
+                            <content>
+                                <p>le circostanze in presenza delle quali, tenuto conto di quanto previsto dall'<ref eId="content__ref_15" href="/akn/it/act/direttivaUe/eu/2016/2102/!main">articolo 5 della direttiva (UE) 2016/2102</ref>, si determina un onere sproporzionato, per cui i soggetti erogatori possono ragionevolmente limitare l'accessibilita' di un sito web o applicazione mobile. 
+</p>
+                            </content>
+                        </point>
+                    </list>
+                </paragraph>
+                <paragraph eId="art_11__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Le linee guida sono aggiornate o modificate con la procedura di cui al comma 1.</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>))</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_12">
+                <num>Art. 12.</num>
+                <heading>(Normative internazionali)</heading>
+                <paragraph eId="art_12__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>
+                            <ins eId="ins_24">((Le linee guida di cui all'articolo 11 sono emanate))</ins> osservando le linee guida indicate nelle comunicazioni, nelle raccomandazioni e nelle direttive sull'accessibilita' dell'Unione europea, nonche' nelle normative internazionalmente riconosciute e tenendo conto degli indirizzi forniti dagli organismi pubblici e privati, anche internazionali, operanti nel settore. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_12__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>
+                            <ins eId="ins_25">((COMMA ABROGATO DAL D.LGS. 10 AGOSTO 2018, N. 106))</ins>. 
+ 
+ </p>
+                    </content>
+                </paragraph>
+            </article>
+        </body>
+        <conclusions>
+            <formula name="formulaFinaleConclusioni">
+                <p>La presente legge, munita del sigillo dello Stato, sara' inserita nella Raccolta ufficiale degli atti normativi della Repubblica italiana. E' fatto obbligo a chiunque spetti di osservarla e di farla osservare come legge dello Stato. </p>
+            </formula>
+            <p> Data a Roma, addi' 9 gennaio 2004 </p>
+            <p>CIAMPI Berlusconi, Presidente del Consiglio dei Ministri Stanca, Ministro per l'innovazione e le tecnologie Visto, il Guardasigilli: Castelli ----</p>
+        </conclusions>
+    </act>
+</akomaNtoso>

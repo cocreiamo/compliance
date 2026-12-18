@@ -1,0 +1,1082 @@
+{
+  "catalog": {
+    "uuid": "5778bb4f-5401-5ce4-b3e1-49458dcb0b1e",
+    "metadata": {
+      "title": "Disposizioni per favorire e semplificare l'accesso degli utenti e, in particolare, delle persone con disabilità agli strumenti informatici (Legge Stanca) — Legge 9 gennaio 2004, n. 4 — OSCAL Catalog",
+      "last-modified": "2022-07-16T00:00:00Z",
+      "version": "2022-07-16",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "38893b1e1bbb4daeaca08b7dddb88b36983da236a97233cf76bf1fa1c2cda4f3",
+          "remarks": "it-legge-stanca.xml"
+        },
+        {
+          "name": "urn-nir",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "urn:nir:stato:legge:2004-01-09;4"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2004-01-09;4",
+          "rel": "canonical",
+          "text": "Normattiva"
+        }
+      ],
+      "remarks": "Generated word for word from the Akoma Ntoso XML of Normattiva, the text in force on the date of its version, by tools/build.py. Italian legal texts have no copyright (art. 5 of Law 633/1941). Only the Gazzetta Ufficiale is authentic. Not legal advice."
+    },
+    "controls": [
+      {
+        "id": "it-legge-stanca-art-1",
+        "title": "(Obiettivi e finalita)",
+        "props": [
+          {
+            "name": "label",
+            "value": "Art. 1"
+          }
+        ],
+        "parts": [
+          {
+            "id": "it-legge-stanca-art-1_smt",
+            "name": "statement",
+            "parts": [
+              {
+                "id": "it-legge-stanca-art-1_smt.1",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1."
+                  }
+                ],
+                "prose": "La Repubblica riconosce e tutela il diritto di ogni persona ad accedere a tutte le fonti di informazione e ai relativi servizi, ivi compresi quelli che si articolano attraverso gli strumenti informatici e telematici."
+              },
+              {
+                "id": "it-legge-stanca-art-1_smt.2",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2."
+                  }
+                ],
+                "prose": "E' tutelato e garantito, in particolare, il diritto di accesso ai servizi informatici e telematici della pubblica amministrazione , nonche' alle strutture ed ai servizi aperti o forniti al pubblico attraverso i nuovi sistemi e le tecnologie di informazione e comunicazione in rete e ai servizi di pubblica utilita' da parte delle persone con disabilita', in ottemperanza al principio di uguaglianza ai sensi dell'articolo 3 della Costituzione."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it-legge-stanca-art-2",
+        "title": "(Definizioni)",
+        "props": [
+          {
+            "name": "label",
+            "value": "Art. 2"
+          }
+        ],
+        "parts": [
+          {
+            "id": "it-legge-stanca-art-2_smt",
+            "name": "statement",
+            "parts": [
+              {
+                "id": "it-legge-stanca-art-2_smt.1",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1."
+                  }
+                ],
+                "prose": "Ai fini della presente legge, si intende per:",
+                "parts": [
+                  {
+                    "id": "it-legge-stanca-art-2_smt.1.a",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "a)"
+                      }
+                    ],
+                    "prose": "\"accessibilita'\": la capacita' dei sistemi informatici ivi inclusi i siti web e le applicazioni mobili, nelle forme e nei limiti consentiti dalle conoscenze tecnologiche, di erogare servizi e fornire informazioni fruibili, senza discriminazioni, anche da parte di coloro che a causa di disabilita' necessitano di tecnologie assistive o configurazioni particolari;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-2_smt.1.a-bis",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "a-bis)"
+                      }
+                    ],
+                    "prose": "\"applicazioni mobili\": il software applicativo progettato e sviluppato da parte o per conto dei soggetti erogatori, per essere utilizzato dagli utenti su dispositivi mobili, quali smartphone e tablet; e' escluso il software che controlla tali dispositivi (sistemi operativi mobili) o lo stesso hardware informatico;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-2_smt.1.a-ter",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "a-ter)"
+                      }
+                    ],
+                    "prose": "\"sito Web\": insieme strutturato di pagine Web utilizzato per veicolare informazioni o erogare servizi, comunemente definito anche sito internet;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-2_smt.1.a-quater",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "a-quater)"
+                      }
+                    ],
+                    "prose": "contenuti di extranet o intranet: siti web disponibili soltanto per un gruppo chiuso di persone e non per il pubblico;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-2_smt.1.a-quinquies",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "a-quinquies)"
+                      }
+                    ],
+                    "prose": "\"soggetti erogatori\": i soggetti di cui all'articolo 3, commi 1 e 1-bis ;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-2_smt.1.a-sexies",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "a-sexies)"
+                      }
+                    ],
+                    "prose": "\"dati misurati\": i risultati quantificati dell'attivita' di monitoraggio effettuata per verificare la conformita' dei siti web e delle applicazioni mobili dei soggetti erogatori alle prescrizioni in materia di accessibilita' di cui alla presente legge. I dati misurati comprendono informazioni quantitative sul campione di siti web e applicazioni mobili sottoposti a verifiche, tra i quali il numero di siti web e le applicazioni con il numero potenziale di visitatori o utenti, nonche' informazioni quantitative sul livello di accessibilita';"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-2_smt.1.b",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "b)"
+                      }
+                    ],
+                    "prose": "\"tecnologie assistive\": gli strumenti e le soluzioni tecniche, hardware e software, che permettono alla persona disabile, superando o riducendo le condizioni di svantaggio, di accedere alle informazioni e ai servizi erogati dai sistemi informatici."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it-legge-stanca-art-3",
+        "title": "(Soggetti erogatori)",
+        "props": [
+          {
+            "name": "label",
+            "value": "Art. 3"
+          }
+        ],
+        "parts": [
+          {
+            "id": "it-legge-stanca-art-3_smt",
+            "name": "statement",
+            "parts": [
+              {
+                "id": "it-legge-stanca-art-3_smt.1",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1."
+                  }
+                ],
+                "prose": "La presente legge si applica alle pubbliche amministrazioni di cui al comma 2 dell'articolo 1 del decreto legislativo 30 marzo 2001, n. 165, e successive modificazioni, agli enti pubblici economici, alle aziende private concessionarie di servizi pubblici, alle aziende municipalizzate regionali, agli enti di assistenza e di riabilitazione pubblici, alle aziende di trasporto e di telecomunicazione a prevalente partecipazione di capitale pubblico e alle aziende appaltatrici di servizi informatici, agli organismi di diritto pubblico ai sensi dell'articolo 2, paragrafo 1, punto 4, della direttiva 2014/24/UE del Parlamento europeo e del Consiglio, del 26 febbraio 2014 nonche' a tutti i soggetti che usufruiscono di contributi pubblici o agevolazioni per l'erogazione dei propri servizi tramite sistemi informativi o internet."
+              },
+              {
+                "id": "it-legge-stanca-art-3_smt.1-bis",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1-bis."
+                  }
+                ],
+                "prose": "La presente legge si applica altresi' ai soggetti giuridici diversi da quelli di cui al comma 1, che offrono servizi al pubblico attraverso siti web o applicazioni mobili, con un fatturato medio, negli ultimi tre anni di attivita', superiore a cinquecento milioni di euro."
+              },
+              {
+                "id": "it-legge-stanca-art-3_smt.2",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2."
+                  }
+                ],
+                "prose": "Le disposizioni della presente legge in ordine agli obblighi per l'accessibilita' non si applicano ai contenuti che si trovano esclusivamente su dispositivi mobili o programmi utente per dispositivi mobili sviluppati per gruppi chiusi di utenti o per uso specifico in determinati contesti e non disponibili e usati da ampi segmenti di utenti. Le medesime disposizioni non si applicano ai contenuti di extranet o intranet, di cui all'articolo 2, comma 1, lettera a-quater), pubblicati prima del 23 settembre 2019 fino a una loro revisione sostanziale."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it-legge-stanca-art-3-bis",
+        "title": "(Principi generali per l'accessibilita').",
+        "props": [
+          {
+            "name": "label",
+            "value": "Art. 3-bis"
+          }
+        ],
+        "parts": [
+          {
+            "id": "it-legge-stanca-art-3-bis_smt",
+            "name": "statement",
+            "parts": [
+              {
+                "id": "it-legge-stanca-art-3-bis_smt.1",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1."
+                  }
+                ],
+                "prose": "I siti web e le applicazioni mobili dei soggetti erogatori, sono accessibili se sono percepibili, utilizzabili, comprensibili e solidi."
+              },
+              {
+                "id": "it-legge-stanca-art-3-bis_smt.2",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2."
+                  }
+                ],
+                "prose": "Sono accessibili i servizi realizzati tramite sistemi informatici, inclusi i siti web e le applicazioni mobili, che presentano i seguenti requisiti:",
+                "parts": [
+                  {
+                    "id": "it-legge-stanca-art-3-bis_smt.2.a",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "a)"
+                      }
+                    ],
+                    "prose": "accessibilita' al contenuto del servizio da parte dell'utente;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-3-bis_smt.2.b",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "b)"
+                      }
+                    ],
+                    "prose": "fruibilita' delle informazioni offerte, caratterizzata da: 1) facilita' e semplicita' d'uso, assicurando, fra l'altro, che le azioni da compiere per ottenere servizi e informazioni siano sempre uniformi tra loro; 2) efficienza nell'uso, assicurando, fra l'altro, la separazione tra contenuto, presentazione e modalita' di funzionamento delle interfacce, nonche' la possibilita' di rendere disponibile l'informazione attraverso differenti canali sensoriali; 3) efficacia nell'uso e rispondenza alle esigenze dell'utente, assicurando, fra l'altro, che le azioni da compiere per ottenere in modo corretto servizi e informazioni siano indipendenti dal dispositivo utilizzato per l'accesso; 4) soddisfazione nell'uso, assicurando, fra l'altro, l'accesso al servizio e all'informazione senza ingiustificati disagi o vincoli per l'utente."
+                  }
+                ]
+              },
+              {
+                "id": "it-legge-stanca-art-3-bis_smt.3",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3."
+                  }
+                ],
+                "prose": "Con le linee guida adottate ai sensi dell'articolo 11, sono individuate le regole tecniche necessarie per garantire il rispetto dei principi e dei requisiti di accessibilita' di cui ai commi 1 e 2."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it-legge-stanca-art-3-ter",
+        "title": "(Individuazione dell'onere sproporzionato per l'accessibilita' dei siti web e delle applicazioni mobili).",
+        "props": [
+          {
+            "name": "label",
+            "value": "Art. 3-ter"
+          }
+        ],
+        "parts": [
+          {
+            "id": "it-legge-stanca-art-3-ter_smt",
+            "name": "statement",
+            "parts": [
+              {
+                "id": "it-legge-stanca-art-3-ter_smt.1",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1."
+                  }
+                ],
+                "prose": "I soggetti erogatori applicano le prescrizioni in materia di accessibilita' previste dalla presente legge sulla base delle linee guida di cui all'articolo 11, salvo che, nei casi di accessibilita' dei siti web e delle applicazioni mobili, cio' imponga un onere sproporzionato."
+              },
+              {
+                "id": "it-legge-stanca-art-3-ter_smt.2",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2."
+                  }
+                ],
+                "prose": "Per onere sproporzionato si intende un onere organizzativo o finanziario eccessivo per i soggetti erogatori ovvero un onere che pregiudica la capacita' degli stessi di adempiere allo scopo prefissato o di pubblicare le informazioni necessarie o pertinenti per i compiti e servizi, pur tenendo conto del probabile beneficio o pregiudizio che ne deriverebbe per i cittadini e, in particolare, per le persone con disabilita'. Non possono costituire, di per se', un onere sproporzionato i tempi occorrenti per sviluppare i siti web ed applicazioni mobili ovvero la necessita' di acquisire le informazioni occorrenti per garantire il rispetto degli obblighi previsti dalla presente legge e dalle linee guida."
+              },
+              {
+                "id": "it-legge-stanca-art-3-ter_smt.3",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3."
+                  }
+                ],
+                "prose": "I soggetti erogatori effettuano, sulla base delle Linee guida di cui all'articolo 11, la valutazione relativa alla sussistenza delle circostanze che determinano l'onere sproporzionato."
+              },
+              {
+                "id": "it-legge-stanca-art-3-ter_smt.4",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4."
+                  }
+                ],
+                "prose": "Nei casi di cui al comma 2, i soggetti erogatori effettuano la dichiarazione di accessibilita' secondo le modalita' di cui all'articolo 3-quater, comma 2, lettera a)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it-legge-stanca-art-3-quater",
+        "title": "(Dichiarazione di accessibilita').",
+        "props": [
+          {
+            "name": "label",
+            "value": "Art. 3-quater"
+          }
+        ],
+        "parts": [
+          {
+            "id": "it-legge-stanca-art-3-quater_smt",
+            "name": "statement",
+            "parts": [
+              {
+                "id": "it-legge-stanca-art-3-quater_smt.1",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1."
+                  }
+                ],
+                "prose": "I soggetti erogatori, forniscono e aggiornano periodicamente una dichiarazione di accessibilita' particolareggiata, esaustiva e chiara sulla conformita' dei rispettivi siti web e applicazioni mobili alla presente legge."
+              },
+              {
+                "id": "it-legge-stanca-art-3-quater_smt.2",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2."
+                  }
+                ],
+                "prose": "La dichiarazione di accessibilita' comprende, altresi', i seguenti elementi:",
+                "parts": [
+                  {
+                    "id": "it-legge-stanca-art-3-quater_smt.2.a",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "a)"
+                      }
+                    ],
+                    "prose": "indicazione delle parti di contenuto del sito web o dell'applicazione mobile non accessibili per onere sproporzionato ai sensi dell'articolo 3-ter, con le motivazioni che ne giustificano l'inaccessibilita' e l'indicazione di eventuali soluzioni di accessibilita' alternative fornite dai soggetti erogatori;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-3-quater_smt.2.b",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "b)"
+                      }
+                    ],
+                    "prose": "la descrizione del meccanismo di feedback, e relativo link, istituito per consentire a chiunque di notificare ai soggetti erogatori eventuali difetti dei sistemi informatici, ivi compresi i siti web e le applicazioni mobili, in termini di conformita' ai principi di accessibilita' di cui all'articolo 3-bis e alle prescrizioni in materia di accessibilita' dettate dalle linee guida di cui all'articolo 11, nonche' di richiedere le informazioni non accessibili e l'adeguamento dei sistemi;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-3-quater_smt.2.c",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "c)"
+                      }
+                    ],
+                    "prose": "il link alla procedura di cui all'articolo 3-quinquies cui e' possibile fare ricorso in caso di risposta insoddisfacente o di mancata risposta, nel termine di trenta giorni, alla notifica o alla richiesta di cui alla lettera b)."
+                  }
+                ]
+              },
+              {
+                "id": "it-legge-stanca-art-3-quater_smt.3",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3."
+                  }
+                ],
+                "prose": "Il modello di dichiarazione di accessibilita' e' definito con le linee guida di cui all'articolo 11, nel rispetto di quanto stabilito dalla Commissione europea."
+              },
+              {
+                "id": "it-legge-stanca-art-3-quater_smt.4",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4."
+                  }
+                ],
+                "prose": "La dichiarazione di accessibilita' e' fornita in un formato accessibile ed e' pubblicata sul sito web del soggetto erogatore."
+              },
+              {
+                "id": "it-legge-stanca-art-3-quater_smt.5",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "5."
+                  }
+                ],
+                "prose": "Per le applicazioni mobili la dichiarazione di accessibilita' e' fornita in un formato accessibile e e' resa accessibile nel sito web del soggetto erogatore che ha sviluppato l'applicazione mobile, unitamente ad altre informazioni disponibili al momento di scaricare l'applicazione."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it-legge-stanca-art-3-quinquies",
+        "title": "(Procedura di attuazione).",
+        "props": [
+          {
+            "name": "label",
+            "value": "Art. 3-quinquies"
+          }
+        ],
+        "parts": [
+          {
+            "id": "it-legge-stanca-art-3-quinquies_smt",
+            "name": "statement",
+            "parts": [
+              {
+                "id": "it-legge-stanca-art-3-quinquies_smt.1",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1."
+                  }
+                ],
+                "prose": "La dichiarazione di accessibilita' e' verificata dall'Agenzia per l'Italia digitale con riferimento alla conformita' al modello di cui all'articolo 3-quater, comma 3, e ai casi di inaccessibilita'."
+              },
+              {
+                "id": "it-legge-stanca-art-3-quinquies_smt.2",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2."
+                  }
+                ],
+                "prose": "In caso di contestazione sulla dichiarazione di accessibilita' ovvero in caso di esito insoddisfacente del monitoraggio di cui all'articolo 7, comma 1, lettere a) e a-bis), il difensore civico digitale di cui all'articolo 17 del decreto legislativo n. 82 del 2005, decide in merito alla corretta attuazione della presente legge e dispone eventuali misure correttive."
+              },
+              {
+                "id": "it-legge-stanca-art-3-quinquies_smt.3",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3."
+                  }
+                ],
+                "prose": "Il difensore civico digitale decide, altresi', nei casi di cui all'articolo 3-quater, comma 2, lettera c), su segnalazione dell'utente, disponendo eventuali misure correttive e informando l'Agenzia per l'Italia digitale."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it-legge-stanca-art-4",
+        "title": "(Obblighi per l'accessibilita)",
+        "props": [
+          {
+            "name": "label",
+            "value": "Art. 4"
+          }
+        ],
+        "parts": [
+          {
+            "id": "it-legge-stanca-art-4_smt",
+            "name": "statement",
+            "parts": [
+              {
+                "id": "it-legge-stanca-art-4_smt.1",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1."
+                  }
+                ],
+                "prose": "Nelle procedure svolte dai soggetti di cui all'articolo 3, comma 1, per l'acquisto di beni e per la fornitura di servizi informatici, i requisiti di accessibilita' stabiliti con le linee guida di cui all'articolo 11 sono necessari. La mancata considerazione dei requisiti di accessibilita' o l'eventuale acquisizione di beni o fornitura di servizi non accessibili e' consentita nei casi di cui all'articolo 3, comma 2, ovvero in presenza di un onere sproporzionato nei casi di cui all'articolo 3-ter ed e' adeguatamente motivata. La previsione di cui al secondo periodo si applica anche all'acquisizione di beni o alla fornitura di servizi effettuata dai soggetti di cui all'articolo 3, comma 1-bis."
+              },
+              {
+                "id": "it-legge-stanca-art-4_smt.2",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2."
+                  }
+                ],
+                "prose": "I soggetti di cui all'articolo 3, commi 1 e 1-bis, non possono stipulare, a pena di nullita', contratti per la realizzazione e la modifica di siti web e applicazioni mobili quando non e' previsto che essi rispettino i requisiti di accessibilita' stabiliti dalle linee guida di cui all'articolo 11, fatto salvo quanto previsto dall'articolo 3-ter. I contratti in essere alla data di pubblicazione delle linee guida di cui all'articolo 11, in caso di rinnovo, modifica o novazione, sono adeguati, a pena di nullita', alle disposizioni della presente legge circa il rispetto dei requisiti di accessibilita', con l'obiettivo di realizzare tale adeguamento entro dodici mesi dalla medesima data di adozione delle predette linee guida."
+              },
+              {
+                "id": "it-legge-stanca-art-4_smt.2-bis",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2-bis."
+                  }
+                ],
+                "prose": "I siti web e le applicazioni mobili realizzati dai soggetti erogatori di cui all'articolo 3, comma 1-bis, sono adeguati alle disposizioni della presente legge in materia di rispetto dei requisiti di accessibilita' entro il 5 novembre 2022."
+              },
+              {
+                "id": "it-legge-stanca-art-4_smt.p",
+                "name": "item",
+                "prose": "8"
+              },
+              {
+                "id": "it-legge-stanca-art-4_smt.3",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3."
+                  }
+                ],
+                "prose": "La concessione di contributi pubblici a soggetti privati per l'acquisto di beni e servizi informatici destinati all'utilizzo da parte di lavoratori con disabilita' o del pubblico, anche per la predisposizione di postazioni di telelavoro, e' subordinata alla rispondenza di tali beni e servizi ai requisiti di accessibilita' stabiliti dalle linee guida di cui all'articolo 11."
+              },
+              {
+                "id": "it-legge-stanca-art-4_smt.4",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "4."
+                  }
+                ],
+                "prose": "I datori di lavoro pubblici e privati pongono a disposizione del dipendente con disabilita' la strumentazione hardware e software e la tecnologia assistiva adeguata alla specifica disabilita', anche in caso di telelavoro, in relazione alle mansioni effettivamente svolte. Ai datori di lavoro privati si applica la disposizione di cui all'articolo 13, comma 1, lettera c), della legge 12 marzo 1999, n. 68. L'Agenzia per l'Italia Digitale stabilisce le specifiche tecniche delle suddette postazioni, nel rispetto della normativa internazionale."
+              },
+              {
+                "id": "it-legge-stanca-art-4_smt.5",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "5."
+                  }
+                ],
+                "prose": "I datori di lavoro pubblici provvedono all'attuazione del comma 4 nell'ambito delle specifiche dotazioni di bilancio destinate alla realizzazione e allo sviluppo del sistema informatico."
+              }
+            ]
+          },
+          {
+            "id": "it-legge-stanca-art-4_upd",
+            "name": "aggiornamento",
+            "prose": "---------------\n\nAGGIORNAMENTO (8)\n\nIl D.Lgs. 27 maggio 2022, n. 82 ha disposto (con l'art. 25, comma 1) che \"Le disposizioni del presente decreto hanno effetto a decorrere dal 28 giugno 2025. Fino al 28 giugno 2030 i fornitori di servizi possono continuare a prestare i loro servizi utilizzando prodotti che utilizzavano in modo legittimo prima di tale data per fornire servizi analoghi. I contratti di servizi conclusi prima del 28 giugno 2025 possono essere mantenuti invariati fino alla loro scadenza, ma per non piu' di cinque anni da tale data\"."
+          }
+        ]
+      },
+      {
+        "id": "it-legge-stanca-art-5",
+        "title": "(Accessibilita' degli strumenti didattici e formativi)",
+        "props": [
+          {
+            "name": "label",
+            "value": "Art. 5"
+          }
+        ],
+        "parts": [
+          {
+            "id": "it-legge-stanca-art-5_smt",
+            "name": "statement",
+            "parts": [
+              {
+                "id": "it-legge-stanca-art-5_smt.1",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1."
+                  }
+                ],
+                "prose": "Le disposizioni della presente legge si applicano, altresi', al materiale formativo e didattico utilizzato nelle scuole di ogni ordine e grado."
+              },
+              {
+                "id": "it-legge-stanca-art-5_smt.2",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2."
+                  }
+                ],
+                "prose": "Le convenzioni stipulate tra il Ministero dell'istruzione, dell'universita' e della ricerca e le associazioni di editori per la fornitura di libri alle biblioteche scolastiche prevedono sempre la fornitura di copie su supporto digitale degli strumenti didattici fondamentali, accessibili anche agli alunni con disabilita' e agli insegnanti di sostegno, nell'ambito delle disponibilita' di bilancio."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it-legge-stanca-art-6",
+        "title": "Art. 6",
+        "props": [
+          {
+            "name": "label",
+            "value": "Art. 6"
+          }
+        ],
+        "parts": [
+          {
+            "id": "it-legge-stanca-art-6_smt",
+            "name": "statement",
+            "prose": "ARTICOLO ABROGATO DAL D.LGS. 10 AGOSTO 2018, N. 106"
+          }
+        ]
+      },
+      {
+        "id": "it-legge-stanca-art-7",
+        "title": "(Compiti amministrativi)",
+        "props": [
+          {
+            "name": "label",
+            "value": "Art. 7"
+          }
+        ],
+        "parts": [
+          {
+            "id": "it-legge-stanca-art-7_smt",
+            "name": "statement",
+            "parts": [
+              {
+                "id": "it-legge-stanca-art-7_smt.1",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1."
+                  }
+                ],
+                "prose": "Nei confronti dei soggetti di cui all'articolo 3, comma 1, l'Agenzia per l'Italia digitale:",
+                "parts": [
+                  {
+                    "id": "it-legge-stanca-art-7_smt.1.a",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "a)"
+                      }
+                    ],
+                    "prose": "effettua il monitoraggio dell'attuazione della presente legge;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-7_smt.1.a-bis",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "a-bis)"
+                      }
+                    ],
+                    "prose": "effettua il monitoraggio periodico sulla conformita' dei siti web e delle applicazioni mobili in materia di accessibilita', avvalendosi anche dell'Istituto superiore delle comunicazioni e delle tecnologie dell'informazione (ISCOM)"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-7_smt.1.b",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "b)"
+                      }
+                    ],
+                    "prose": "vigila sul rispetto da parte delle amministrazioni statali delle disposizioni della presente legge;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-7_smt.1.c",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "c)"
+                      }
+                    ],
+                    "prose": "indica i soggetti, pubblici o privati, che, oltre ad avere rispettato i requisiti tecnici indicati dalle linee guida di cui all'articolo 11, si sono anche meritoriamente distinti per l'impegno nel perseguire le finalita' indicate dalla presente legge;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-7_smt.1.d",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "d)"
+                      }
+                    ],
+                    "prose": "promuove, d'intesa con il Ministro per la famiglia e le disabilita' e con il Ministero del lavoro e delle politiche sociali, progetti, iniziative e programmi finalizzati al miglioramento e alla diffusione delle tecnologie assistive e per l'accessibilita';"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-7_smt.1.e",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "e)"
+                      }
+                    ],
+                    "prose": "promuove, con le altre amministrazioni interessate, sentita la Conferenza permanente per i rapporti tra lo Stato, le regioni e le province autonome di Trento e di Bolzano, l'erogazione di finanziamenti finalizzati alla diffusione tra i persone con disabilita' delle tecnologie assistive e degli strumenti informatici, ivi inclusi i siti web e le applicazioni mobili, dotati di configurazioni particolari e al sostegno di progetti di ricerca nel campo dell'innovazione tecnologica per la vita indipendente e le pari opportunita' dei disabili;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-7_smt.1.f",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "f)"
+                      }
+                    ],
+                    "prose": "favorisce, d'intesa con il Ministro per la famiglia e le disabilita' e con il Ministero del lavoro e delle politiche sociali e con il Ministro per le pari opportunita', lo scambio di esperienze e di proposte fra associazioni di persone con disabilita', associazioni di sviluppatori competenti in materia di accessibilita', amministrazioni pubbliche, operatori economici e fornitori di hardware e software, anche per la proposta di nuove iniziative;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-7_smt.1.g",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "g)"
+                      }
+                    ],
+                    "prose": "promuove, d'intesa con il Ministro per la famiglia e le disabilita' e con i Ministeri dell'istruzione, dell'universita' e della ricerca e per i beni e le attivita' culturali, iniziative per favorire l'accessibilita' alle opere multimediali, anche attraverso specifici progetti di ricerca e sperimentazione con il coinvolgimento delle associazioni delle persone con disabilita'; sulla base dei risultati delle sperimentazioni sono indicate, con decreto emanato di intesa dai Ministri interessati, le regole tecniche per l'accessibilita' alle opere multimediali;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-7_smt.1.h",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "h)"
+                      }
+                    ],
+                    "prose": "definisce, d'intesa con il Ministro per la famiglia e le disabilita' e con il Dipartimento della funzione pubblica della Presidenza del Consiglio dei ministri, gli obiettivi di accessibilita' delle pubbliche amministrazioni nello sviluppo dei sistemi informatici, ivi inclusi i siti web e le applicazioni mobili, nonche' l'introduzione delle problematiche relative all'accessibilita' nei programmi di formazione del personale, in conformita' alla legislazione europea vigente;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-7_smt.1.h-bis",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "h-bis)"
+                      }
+                    ],
+                    "prose": "entro il 23 dicembre 2021 e successivamente ogni tre anni, presenta alla Commissione europea una relazione sugli esiti del monitoraggio sulla conformita' dei siti web e delle applicazioni mobili dei soggetti erogatori inclusi nell'ambito di applicazione della direttiva (UE) 2016/2102, includendo i dati misurati. Il contenuto delle relazioni e' reso pubblico in un formato accessibile."
+                  }
+                ]
+              },
+              {
+                "id": "it-legge-stanca-art-7_smt.2",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2."
+                  }
+                ],
+                "prose": "Le regioni, le province autonome e gli enti locali vigilano sull'attuazione da parte dei propri uffici delle disposizioni della presente legge. (1)"
+              }
+            ]
+          },
+          {
+            "id": "it-legge-stanca-art-7_upd",
+            "name": "aggiornamento",
+            "prose": "--------------\n\nAGGIORNAMENTO (1)\n\nLa Corte costituzionale con sentenza 4 - 12 aprile 2005, n. 145 (in G.U. 1a s.s. 20/04/2005, n. 16) ha dichiarato l'illegittimita' costituzionale del comma 2 del presente articolo \"nella parte in cui prevede che le Province autonome vigilino sull'attuazione da parte dei propri uffici delle disposizioni della legge\"."
+          }
+        ]
+      },
+      {
+        "id": "it-legge-stanca-art-8",
+        "title": "(Formazione)",
+        "props": [
+          {
+            "name": "label",
+            "value": "Art. 8"
+          }
+        ],
+        "parts": [
+          {
+            "id": "it-legge-stanca-art-8_smt",
+            "name": "statement",
+            "parts": [
+              {
+                "id": "it-legge-stanca-art-8_smt.1",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1."
+                  }
+                ],
+                "prose": "Le amministrazioni di cui all'articolo 3, comma 1, nell'ambito delle attivita' di cui al comma 4 dell'articolo 7 del decreto legislativo 30 marzo 2001, n. 165, nonche' dei corsi di formazione organizzati dalla Scuola superiore della pubblica amministrazione, e nell'ambito delle attivita' per l'alfabetizzazione informatica dei pubblici dipendenti di cui all'articolo 27, comma 8, lettera g), della legge 16 gennaio 2003, n. 3, inseriscono tra le materie di studio a carattere fondamentale le problematiche relative all'accessibilita' e alle tecnologie assistive."
+              },
+              {
+                "id": "it-legge-stanca-art-8_smt.2",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2."
+                  }
+                ],
+                "prose": "La formazione professionale di cui al comma 1 e' effettuata con tecnologie accessibili."
+              },
+              {
+                "id": "it-legge-stanca-art-8_smt.3",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3."
+                  }
+                ],
+                "prose": "Le amministrazioni di cui all'articolo 3, comma 1, nell'ambito delle disponibilita' di bilancio, predispongono corsi di aggiornamento professionale sull'accessibilita' , ivi inclusi quelli relativi alle modalita' di creazione, gestione ed aggiornamento di contenuti accessibili dei siti web e delle applicazioni mobili ."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it-legge-stanca-art-9",
+        "title": "(Responsabilita)",
+        "props": [
+          {
+            "name": "label",
+            "value": "Art. 9"
+          }
+        ],
+        "parts": [
+          {
+            "id": "it-legge-stanca-art-9_smt",
+            "name": "statement",
+            "parts": [
+              {
+                "id": "it-legge-stanca-art-9_smt.1",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1."
+                  }
+                ],
+                "prose": "L'inosservanza delle disposizioni della presente legge da parte dei soggetti di cui all'articolo 3, comma 1 e' rilevante ai fini della misurazione e della valutazione della performance individuale dei dirigenti responsabili e comporta responsabilita' dirigenziale e responsabilita' disciplinare ai sensi degli articoli 21 e 55 del decreto legislativo 30 marzo 2001, n. 165, ferme restando le eventuali responsabilita' penali e civili previste dalle norme vigenti."
+              },
+              {
+                "id": "it-legge-stanca-art-9_smt.1-bis",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1-bis."
+                  }
+                ],
+                "prose": "L'inosservanza delle disposizioni della presente legge da parte dei soggetti di cui all'articolo 3, comma 1-bis, e' accertata e sanzionata dall'AgID, fermo restando il diritto del soggetto discriminato di agire ai sensi della legge 1° marzo 2006, n. 67. Si osservano, in quanto applicabili, le disposizioni contenute nel capo I, sezioni I e II, della legge 24 novembre 1981, n. 689. Se a seguito dell'istruttoria l'AgID ravvisa violazioni della presente legge, fissa il termine per l'eliminazione delle infrazioni stesse da parte del trasgressore. In caso di inottemperanza alla diffida di cui al periodo precedente, l'AgID applica la sanzione amministrativa pecuniaria fino al 5 per cento del fatturato."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it-legge-stanca-art-10",
+        "title": "Art. 10",
+        "props": [
+          {
+            "name": "label",
+            "value": "Art. 10"
+          }
+        ],
+        "parts": [
+          {
+            "id": "it-legge-stanca-art-10_smt",
+            "name": "statement",
+            "prose": "ARTICOLO ABROGATO DAL D.LGS. 10 AGOSTO 2018, N. 106"
+          }
+        ]
+      },
+      {
+        "id": "it-legge-stanca-art-11",
+        "title": "(Requisiti tecnici).",
+        "props": [
+          {
+            "name": "label",
+            "value": "Art. 11"
+          }
+        ],
+        "parts": [
+          {
+            "id": "it-legge-stanca-art-11_smt",
+            "name": "statement",
+            "parts": [
+              {
+                "id": "it-legge-stanca-art-11_smt.1",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1."
+                  }
+                ],
+                "prose": "L'Agenzia per l'Italia digitale, sentite anche le associazioni maggiormente rappresentative delle persone con disabilita', nonche' quelle del settore industriale coinvolto nella creazione di software per l'accessibilita' di siti web e applicazioni mobili, d'intesa con la Conferenza unificata di cui all'articolo 8 del decreto legislativo 28 agosto 1997, n. 281, emana, in conformita' alle procedure e alle regole tecniche di cui all'articolo 71 del decreto legislativo 7 marzo 2005, n. 82, apposite linee guida con cui, nel rispetto degli atti di esecuzione adottati dalla Commissione europea ai sensi delle direttive sull'accessibilita', sono stabiliti:",
+                "parts": [
+                  {
+                    "id": "it-legge-stanca-art-11_smt.1.a",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "a)"
+                      }
+                    ],
+                    "prose": "i requisiti tecnici per l'accessibilita' degli strumenti informatici, ivi inclusi i siti web e le applicazioni mobili, conformemente ai principi di cui all'articolo 3-bis e ai valori di cui al punto 1), lettera d), numero 3, dell'allegato B al decreto del Ministro per l'innovazione e le tecnologie 8 luglio 2005, pubblicato nella Gazzetta Ufficiale n. 183 dell'8 agosto 2005;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-11_smt.1.b",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "b)"
+                      }
+                    ],
+                    "prose": "le metodologie tecniche per la verifica dell'accessibilita' degli strumenti informatici, ivi inclusi i siti web e le applicazioni mobili;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-11_smt.1.c",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "c)"
+                      }
+                    ],
+                    "prose": "il modello della dichiarazione di accessibilita' di cui all'articolo 3-quater;"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-11_smt.1.d",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "d)"
+                      }
+                    ],
+                    "prose": "la metodologia di monitoraggio e valutazione della conformita' degli strumenti informatici, ivi inclusi i siti web e le applicazioni mobili, alle prescrizioni in materia di accessibilita';"
+                  },
+                  {
+                    "id": "it-legge-stanca-art-11_smt.1.e",
+                    "name": "item",
+                    "props": [
+                      {
+                        "name": "label",
+                        "value": "e)"
+                      }
+                    ],
+                    "prose": "le circostanze in presenza delle quali, tenuto conto di quanto previsto dall'articolo 5 della direttiva (UE) 2016/2102, si determina un onere sproporzionato, per cui i soggetti erogatori possono ragionevolmente limitare l'accessibilita' di un sito web o applicazione mobile."
+                  }
+                ]
+              },
+              {
+                "id": "it-legge-stanca-art-11_smt.2",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2."
+                  }
+                ],
+                "prose": "Le linee guida sono aggiornate o modificate con la procedura di cui al comma 1."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it-legge-stanca-art-12",
+        "title": "(Normative internazionali)",
+        "props": [
+          {
+            "name": "label",
+            "value": "Art. 12"
+          }
+        ],
+        "parts": [
+          {
+            "id": "it-legge-stanca-art-12_smt",
+            "name": "statement",
+            "parts": [
+              {
+                "id": "it-legge-stanca-art-12_smt.1",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "1."
+                  }
+                ],
+                "prose": "Le linee guida di cui all'articolo 11 sono emanate osservando le linee guida indicate nelle comunicazioni, nelle raccomandazioni e nelle direttive sull'accessibilita' dell'Unione europea, nonche' nelle normative internazionalmente riconosciute e tenendo conto degli indirizzi forniti dagli organismi pubblici e privati, anche internazionali, operanti nel settore."
+              },
+              {
+                "id": "it-legge-stanca-art-12_smt.2",
+                "name": "item",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "2."
+                  }
+                ],
+                "prose": "COMMA ABROGATO DAL D.LGS. 10 AGOSTO 2018, N. 106 ."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
