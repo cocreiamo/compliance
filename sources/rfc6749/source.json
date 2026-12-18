@@ -1,0 +1,14 @@
+{
+  "kind": "rfc-text",
+  "rfc": 6749,
+  "title": "The OAuth 2.0 Authorization Framework",
+  "modified": "2012-10-01T00:00:00Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc6749",
+  "sections": 11,
+  "first": "Introduction",
+  "txt": {
+    "file": "rfc6749.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc6749.txt",
+    "sha256": "f204fc8661d6c92d2ec6e0b54808f961a9ad26e792f57f312d9528335519bd71"
+  }
+}

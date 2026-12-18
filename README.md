@@ -35,6 +35,9 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `rfc9651` | [RFC 9651](https://www.rfc-editor.org/rfc/rfc9651), Structured Field Values for HTTP | XML and plain text of the RFC Editor |
 | `rfc9421` | [RFC 9421](https://www.rfc-editor.org/rfc/rfc9421), HTTP Message Signatures | XML and plain text of the RFC Editor |
 | `rfc8594` | [RFC 8594](https://www.rfc-editor.org/rfc/rfc8594), The Sunset HTTP Header Field | plain text of the RFC Editor, its only official form |
+| `rfc6749` | [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749), The OAuth 2.0 Authorization Framework | plain text of the RFC Editor: it has no XML v3 |
+| `rfc8446` | [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446), The Transport Layer Security (TLS) Protocol Version 1.3 | plain text of the RFC Editor: it has no XML v3 |
+| `rfc9325` | [RFC 9325](https://www.rfc-editor.org/rfc/rfc9325) (BCP 195), Recommendations for Secure Use of TLS and DTLS | XML and plain text of the RFC Editor |
 | `wcag22` | [WCAG 2.2](https://www.w3.org/TR/2024/REC-WCAG22-20241212/), Web Content Accessibility Guidelines, with the official profiles Level A, AA and AAA | the W3C Recommendation of 12 December 2024, and its `wcag.json` |
 | `csp3` | [Content Security Policy Level 3](https://www.w3.org/TR/2026/WD-CSP3-20261208/) | W3C Working Draft of 8 December 2026, at its dated address: a draft, which may change |
 | `trusted-types` | [Trusted Types](https://www.w3.org/TR/2026/WD-trusted-types-20261007/) | W3C Working Draft of 7 October 2026, at its dated address: a draft, which may change |

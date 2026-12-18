@@ -1,0 +1,14 @@
+{
+  "kind": "rfc-text",
+  "rfc": 8446,
+  "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+  "modified": "2018-08-01T00:00:00Z",
+  "canonical": "https://www.rfc-editor.org/rfc/rfc8446",
+  "sections": 11,
+  "first": "Introduction",
+  "txt": {
+    "file": "rfc8446.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
+    "sha256": "47871bc8820a2c3b6ea89f061055577058862cf543686b82d10131239702b3bd"
+  }
+}

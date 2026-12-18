@@ -78,7 +78,8 @@ def groups_of(lines: list[str], rfc: int) -> list[dict]:
             continue
         if not groups:
             raise Failure("text before the first section")
-        if block[0][:1] not in (" ",):
+        if not block[0].startswith(" ") and not any(line.startswith(" ") for line in block[1:]):
+            # A figure may start at the margin, but its other lines are indented; text never starts there.
             raise Failure(f"a line that is neither a heading nor indented: {block[0]!r}")
         group = groups[-1]
         number = group["id"].removeprefix(f"rfc{rfc}-section-")
