@@ -201,7 +201,7 @@ SPDX-License-Identifier = "CC0-1.0"
 
 # NIST publishes these with no licence of their own: as works of the United States government they are public.
 [[annotations]]
-path = ["third_party/nist-sp800-63-4-conformance/**", "sources/nist-sp800-63b-4/**"]
+path = ["third_party/nist-sp800-63-4-conformance/**", "sources/nist-sp800-63b-4/**", "sources/nist-ai-600-1/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "National Institute of Standards and Technology"
 SPDX-License-Identifier = "LicenseRef-NIST-Public-Information"
@@ -213,7 +213,7 @@ SPDX-FileCopyrightText = "The OSPS Baseline Authors"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
-path = ["catalogs/nist-sp800-63b-4/**"]
+path = ["catalogs/nist-sp800-63b-4/**", "catalogs/nist-ai-600-1/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["National Institute of Standards and Technology", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
 SPDX-License-Identifier = "LicenseRef-NIST-Public-Information AND LicenseRef-Cocreiamo"
