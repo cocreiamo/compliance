@@ -50,7 +50,8 @@ For guides whose contents have no numbers: "contents-levels": "indent", the leve
 contents set it (see levelled()). "code", with nested lists: the clauses whose number or title its "clauses" finds keep
 the lines indented at least its "indent" as blocks of code, as the PDF lays them out (see coded()); "margin": "frame",
 the margin of a page counts the lines of its frame, so that a page of code keeps its indent. Bullets that a symbol
-font draws, which pdftotext gives as characters of the Private Use Area, mark list items as the others do.
+font draws, which pdftotext gives as characters of the Private Use Area, mark list items as the others do. "front":
+the headings before the first entry of the contents that the contents do not list, such as a foreword.
 """
 
 from __future__ import annotations
@@ -67,8 +68,9 @@ import pdftable
 from common import NS, Failure, sha256, verify
 
 # Pages in Arabic or Roman numbers, after leader dots, or after a leader that the PDF draws with a glyph pdftotext cannot
-# name (U+FFFD), or after a wide space.
-LEADER = re.compile(r"\s*[.\ufffd]{2,}\s*(?:\d+|[ivxlc]+)\s*$|\s{2,}(?:\d+|[ivxlc]+)\s*$")
+# name (U+FFFD), or after a wide space, or after a single dot and a space, where a long title leaves room for
+# no more.
+LEADER = re.compile(r"\s*[.\ufffd]{2,}\s*(?:\d+|[ivxlc]+)\s*$|\s{2,}(?:\d+|[ivxlc]+)\s*$|\s?\.\s+(?:\d+|[ivxlc]+)\s*$")
 # "1 Scope", "1. Scope", "Annex A Title" or "Annex A: Title"
 NUMBERED = re.compile(r"^((?:Annex|Appendix) [A-Z]{1,2}\b|[A-Z]{1,2}\.\d+(?:\.\d+)*|\d+(?:\.\d+)*)[.:]?\s+(.*)$")
 # The marks of list items. A bullet that a symbol font draws (Symbol, Wingdings) is a character of the Private Use Area
@@ -294,6 +296,12 @@ def levelled(entries: list[dict]) -> list[dict]:
     first level, those further in the second, and so on."""
     places = sorted({entry["indent"] for entry in entries})
     return [{**entry, "level": places.index(entry["indent"]) + 1} for entry in entries]
+
+
+def fronted(entries: list[dict], front: list[str]) -> list[dict]:
+    """The headings that come before the first entry of the contents, which the contents do not list, such as a
+    foreword: each a clause of the first level, with no number."""
+    return [{"number": "", "text": text, "level": 1} for text in front] + entries
 
 
 def named(lines: list[str], start: str, headings: list[dict]) -> tuple[list[dict], int]:
@@ -890,6 +898,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
         entries = lettered(entries)
     if facts.get("contents-levels") == "indent":
         entries = levelled(entries)
+    entries = fronted(entries, facts.get("front", []))
     after = start_of_body(lines, after, facts.get("body"))
     # Contents that give a heading in other words than the text: source.json says how the text has it.
     retitled = facts.get("retitled", {})

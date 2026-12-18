@@ -384,6 +384,13 @@ class GuideTest(unittest.TestCase):
             pdfclauses.tree(pdfclauses.sections(GUIDE[after:], pdfclauses.contents(GUIDE, "Contents")[0]), "lamp",
                             code={"clauses": "^Appendix ", "indent": 3})
 
+    def test_headings_before_the_contents_list_them(self):
+        lines = ["Contents", "1 Lamps with a title so long that one dot is left. 1", "", "Foreword", "Made by us.", "1 Lamps with a title so long that one dot is left", "Lamps glow."]
+        entries, after = pdfclauses.contents(lines, "Contents")
+        found = pdfclauses.sections(lines[after:], pdfclauses.fronted(entries, ["Foreword"]))
+        self.assertEqual([(e["text"], body) for e, body in found], [("Foreword", ["Made by us."]), ("1 Lamps with a title so long that one dot is left", ["Lamps glow."])])
+        self.assertEqual(entries[0]["text"], "1 Lamps with a title so long that one dot is left")
+
     def test_the_margin_of_a_page_may_count_its_frame(self):
         text = "Text at the margin.\nFooter 1\f   code: on\nFooter 2"
         self.assertEqual(pdfclauses.lines_of(text, ["^Footer"]), ["Text at the margin.", "code: on"])
