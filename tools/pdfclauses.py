@@ -45,6 +45,12 @@ For the structure: "groups", the numbers of clauses below the first level that a
 them; "props", rules that give a property to clauses, each with the "name" of the property, a regular expression
 "clauses" for the numbers of the clauses it applies to, a "pattern" found in the title or else in the clause's own
 text, and the "value", made from what the pattern found, such as "ID-\\1" or "\\g<1>".
+
+For guides whose contents have no numbers: "contents-levels": "indent", the level of each entry is how far in the
+contents set it (see levelled()). "code", with nested lists: the clauses whose number or title its "clauses" finds keep
+the lines indented at least its "indent" as blocks of code, as the PDF lays them out (see coded()); "margin": "frame",
+the margin of a page counts the lines of its frame, so that a page of code keeps its indent. Bullets that a symbol
+font draws, which pdftotext gives as characters of the Private Use Area, mark list items as the others do.
 """
 
 from __future__ import annotations
@@ -65,10 +71,13 @@ from common import NS, Failure, sha256, verify
 LEADER = re.compile(r"\s*[.\ufffd]{2,}\s*(?:\d+|[ivxlc]+)\s*$|\s{2,}(?:\d+|[ivxlc]+)\s*$")
 # "1 Scope", "1. Scope", "Annex A Title" or "Annex A: Title"
 NUMBERED = re.compile(r"^((?:Annex|Appendix) [A-Z]{1,2}\b|[A-Z]{1,2}\.\d+(?:\.\d+)*|\d+(?:\.\d+)*)[.:]?\s+(.*)$")
-BULLET = re.compile(r"^\s*(?:[•●○▪◦\-–—]|[a-z]\)|\d+\)|[ivx]+\))\s+")
+# The marks of list items. A bullet that a symbol font draws (Symbol, Wingdings) is a character of the Private Use Area
+# for pdftotext, from U+F000 to U+F0FF.
+GLYPHS = "•●○▪◦\\-–—\uf000-\uf0ff"
+BULLET = re.compile(rf"^\s*(?:[{GLYPHS}]|[a-z]\)|\d+\)|[ivx]+\))\s+")
 LEAD = re.compile(r"^\s*\.?\d+\s+")  # the number of a paragraph, such as .12, and the space after it
 NUMBERED_PARAGRAPH = re.compile(r"^\s*\.\d+\s")  # a paragraph that starts with its number, as .12, starts a block
-MARKED = re.compile(r"^\s*(?:([•●○▪◦\-–—])|([a-z])([.)])|(\d+)([.)])|([ivx]+)([.)])|([IVX]+)([.)]))\s+")  # the marks of nested lists
+MARKED = re.compile(rf"^\s*(?:([{GLYPHS}])|([a-z])([.)])|(\d+)([.)])|([ivx]+)([.)])|([IVX]+)([.)]))\s+")  # the marks of nested lists
 NOTE = re.compile(r"^\s*(?:NOTE(?:\s+\d+)?\s*:?|Note \d+ to entry:|EXAMPLE(?:\s+\d+)?\s*:?)\s")
 COLUMNS = re.compile(r"\S {3,}\S")
 # A heading the contents do not list: its number at the margin, perhaps with a dot after it, then its title after a wide
@@ -182,9 +191,11 @@ def boxes(pdf: Path) -> str:
     return subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"], check=True, capture_output=True).stdout.decode("utf-8")
 
 
-def lines_of(text: str, frame: list[str], pages: bool = False) -> list[str]:
+def lines_of(text: str, frame: list[str], pages: bool = False, framed: bool = False) -> list[str]:
     """The lines of every page, without its frame, and without the blank lines at the start and end of a page; with
-    pages, a line that is only a form feed after each page, where a footnote ends."""
+    pages, a line that is only a form feed after each page, where a footnote ends. With framed, the margin of a page is
+    the least indent of all its lines, the frame's too: a page whose text is all indented, such as a page of code, keeps
+    its indent."""
     patterns = [re.compile(each) for each in frame]
     out: list[str] = []
     for page in text.split("\f"):
@@ -195,7 +206,8 @@ def lines_of(text: str, frame: list[str], pages: bool = False) -> list[str]:
         while kept and not kept[-1].strip():
             kept.pop()
         # Left and right pages may have different margins: the margin of a page is its least indent.
-        margin = min((len(line) - len(line.lstrip()) for line in kept if line.strip()), default=0)
+        measured = [INVISIBLE.sub("", line) for line in page.split("\n")] if framed else kept
+        margin = min((len(line) - len(line.lstrip()) for line in measured if line.strip()), default=0)
         out += [line[margin:] for line in kept] + (["\f"] if pages else [])
     return out
 
@@ -225,13 +237,15 @@ def contents(lines: list[str], start: str, end: str | None = None) -> tuple[list
             elif pending:
                 raise Failure(f"an entry of the contents with no page: {' '.join(pending)!r}")
             continue
+        if not pending:
+            at = indent(lines[index - 1])
         pending.append(line)
         if LEADER.search(line):
             entry = LEADER.sub("", " ".join(pending)).strip()
             pending = []
             numbered = NUMBERED.match(entry)
             if listing and (untitled or not re.fullmatch(start, entry)):  # the contents may list themselves
-                entries.append({"number": numbered[1] if numbered else "", "text": entry})
+                entries.append({"number": numbered[1] if numbered else "", "text": entry, "indent": at})
             following = next((l.strip() for l in lines[index:] if l.strip()), "")
             if not LEADER.search(following) and not any(LEADER.search(l) for l in lines[index:index + 4]):
                 break
@@ -273,6 +287,13 @@ def lettered(entries: list[dict]) -> list[dict]:
         if entry["number"]:
             above = entry["number"]
     return out
+
+
+def levelled(entries: list[dict]) -> list[dict]:
+    """Entries of contents with no numbers, whose level is how far in they stand: those at the least indent are the
+    first level, those further in the second, and so on."""
+    places = sorted({entry["indent"] for entry in entries})
+    return [{**entry, "level": places.index(entry["indent"]) + 1} for entry in entries]
 
 
 def named(lines: list[str], start: str, headings: list[dict]) -> tuple[list[dict], int]:
@@ -536,8 +557,46 @@ def laid_out(chunk: list[str]) -> bool:
     return any(COLUMNS.search(MARKED.sub("", LEAD.sub("", line)).strip()) for line in chunk)
 
 
-def nested(body: list[str], footnote: str | None) -> list[dict]:
-    """Paragraphs, footnotes, tables and list items, at the blank lines between them; an item may hold a list."""
+def coded(chunks: list[list[str]], least: int) -> tuple[list[list[str]], list[list[str]]]:
+    """The blocks of text split where code starts and ends, and the blocks of code. A line indented at least `least`
+    starts code, unless it is a list item or goes on with one (it stands further in than the item's mark); the code
+    goes on while the lines are indented that far, list marks or not, and over blank lines. A block whose text has
+    columns is a table, and is kept whole."""
+    out: list[list[str]] = []
+    code: list[list[str]] = []
+    inside = False  # whether the line before was code
+    for chunk in chunks:
+        runs: list[tuple[bool, list[str]]] = []
+        item = None  # the indent of the mark of the list item that the lines go on with
+        for line in chunk:
+            at = indent(line)
+            if inside and at >= least:
+                pass
+            elif MARKED.match(line):
+                item, inside = at, False
+            elif item is not None and at > item:
+                inside = False
+            else:
+                item, inside = None, at >= least
+            if runs and runs[-1][0] == inside:
+                runs[-1][1].append(line)
+            else:
+                runs.append((inside, [line]))
+        if any(laid_out(lines) for is_code, lines in runs if not is_code):
+            out.append(chunk)
+            inside = False
+            continue
+        for is_code, lines in runs:
+            out.append(lines)
+            if is_code:
+                code.append(lines)
+    return out, code
+
+
+def nested(body: list[str], footnote: str | None, code: int | None = None) -> list[dict]:
+    """Paragraphs, footnotes, tables and list items, at the blank lines between them; an item may hold a list. With
+    `code`, the lines indented that far are blocks of code (see coded()), kept as the PDF lays them out; blocks of code
+    with only blank lines between them are one block."""
     # Each line with the number of its page: the indents of two pages cannot be compared, as a page may be laid out
     # further in than the one before it.
     chunks, current, page = [], [], 0
@@ -556,6 +615,9 @@ def nested(body: list[str], footnote: str | None) -> list[dict]:
         elif current:
             chunks.append(current)
             current = []
+    codes: list[list[str]] = []
+    if code is not None:
+        chunks, codes = coded(chunks, code)
 
     def same_page(one: str, other: str) -> bool:
         return getattr(one, "page", 0) == getattr(other, "page", 0)
@@ -586,7 +648,7 @@ def nested(body: list[str], footnote: str | None) -> list[dict]:
         return True
 
     for chunk in chunks:
-        if laid_out(chunk):
+        if laid_out(chunk) or any(chunk is each for each in codes):
             pieces.append(chunk)
             continue
         for line in chunk:
@@ -599,7 +661,19 @@ def nested(body: list[str], footnote: str | None) -> list[dict]:
     chunks = pieces
     parts: list[dict] = []
     stack: list[tuple[str, dict, str, str]] = []  # the open lists: the kind of mark of each, its last item, its last mark and its line
+    program: list[str] = []  # the lines of the block of code that the last part holds
     for chunk in chunks:
+        if any(chunk is each for each in codes):
+            if program and parts and parts[-1]["name"] == "code":
+                program += [""] + chunk
+            else:
+                program = list(chunk)
+                parts.append({"name": "code"})
+            least = min(indent(line) for line in program if line.strip())
+            parts[-1]["prose"] = "```\n" + "\n".join(line[least:] for line in program) + "\n```"
+            stack = []
+            continue
+        program = []
         if footnote and re.match(footnote, chunk[0].strip()):
             parts.append({"name": "footnote", "prose": prose(chunk)})  # a footnote does not end a list
             continue
@@ -645,10 +719,14 @@ def numbered_parts(parts: list[dict], prefix: str) -> list[dict]:
     return out
 
 
-def blocks(body: list[str], prefix: str, lists: str = "", footnote: str | None = None, subheads: list[str] = ()) -> list[dict]:
-    """Paragraphs, notes, list items and tables, at the blank lines between them, and at the subheads."""
+def blocks(body: list[str], prefix: str, lists: str = "", footnote: str | None = None, subheads: list[str] = (),
+           code: int | None = None) -> list[dict]:
+    """Paragraphs, notes, list items and tables, at the blank lines between them, and at the subheads; with nested lists,
+    blocks of code too."""
     if lists == "nested":
-        return numbered_parts(nested(body, footnote), prefix)
+        return numbered_parts(nested(body, footnote, code), prefix)
+    if code is not None:
+        raise Failure("blocks of code are read only with nested lists")
     chunks, current = [], []
     for line in body + [""]:
         if line.strip() in subheads:  # a paragraph of its own: a blank line before and after
@@ -697,11 +775,12 @@ def blocks(body: list[str], prefix: str, lists: str = "", footnote: str | None =
 
 
 def tree(found: list[tuple[dict, list[str]]], prefix: str, lists: str = "", footnote: str | None = None,
-         subheads: list[str] = (), grouped: list[str] = (), props: list[dict] = ()) -> list[dict]:
+         subheads: list[str] = (), grouped: list[str] = (), props: list[dict] = (), code: dict | None = None) -> list[dict]:
     """The clauses as groups and controls: a clause of the first level is a group, and so is each clause that `grouped`
     names, inside the group above it; the others are controls. Each rule of `props` gives a property to the clauses whose
     number matches its "clauses": its "name", and its "value" made from the first match of its "pattern" in the title,
-    or else in the clause's own text."""
+    or else in the clause's own text. With `code`, the clauses whose number or title its "clauses" finds keep the lines
+    indented at least its "indent" as blocks of code (see coded())."""
     groups: list[dict] = []
     rules = [(rule, re.compile(rule["pattern"]), re.compile(rule.get("clauses", ""))) for rule in props]
     stack: list[tuple[int, dict]] = []
@@ -720,7 +799,8 @@ def tree(found: list[tuple[dict, list[str]]], prefix: str, lists: str = "", foot
                 if match := pattern.search(item["title"]) or pattern.search(prose(body)):
                     item.setdefault("props", []).append({"name": rule["name"], "ns": NS, "value": match.expand(rule["value"])})
         group = level == 1 or entry["number"] in grouped
-        parts = blocks(body, f"{ident}_{'ovw' if group else 'smt'}", lists, footnote, subheads)
+        coding = code["indent"] if code and re.search(code["clauses"], entry["number"] or entry["text"]) else None
+        parts = blocks(body, f"{ident}_{'ovw' if group else 'smt'}", lists, footnote, subheads, coding)
         if parts:
             item["parts"] = [{"id": f"{ident}_{'ovw' if group else 'smt'}", "name": "overview" if group else "statement", "parts": parts}]
         while stack and stack[-1][0] >= level:
@@ -754,7 +834,7 @@ def said(groups: list[dict]) -> list[str]:
         if isinstance(value, dict):
             if "title" in value:
                 out.extend(words(value["title"]))
-            if value.get("name") in ("paragraph", "note", "item", "table", "footnote"):
+            if value.get("name") in ("paragraph", "note", "item", "table", "footnote", "code"):
                 out.extend(words(value["prose"].removeprefix("```\n").removesuffix("\n```")))
             for key in ("parts", "groups", "controls"):
                 for inner in value.get(key, []):
@@ -798,7 +878,8 @@ def build(name: str, facts: dict, folder: Path) -> dict:
     text = layout(folder / facts["file"], facts["pdftotext"])
     if "joins" in facts:  # a PDF that spaces out the letters of its words
         text = joined(text, boxes(folder / facts["file"]), facts["joins"])
-    lines = lines_of(text, facts["frame"], facts.get("lists") == "nested" and bool(facts.get("footnote")))
+    lines = lines_of(text, facts["frame"], facts.get("lists") == "nested" and bool(facts.get("footnote")),
+                     facts.get("margin") == "frame")
     if "contents" in facts:
         entries, after = contents(lines, facts["contents"], facts.get("contents-end"))
     else:
@@ -807,6 +888,8 @@ def build(name: str, facts: dict, folder: Path) -> dict:
         entries = chaptered(entries, facts["chapters"])
     if facts.get("lettered"):
         entries = lettered(entries)
+    if facts.get("contents-levels") == "indent":
+        entries = levelled(entries)
     after = start_of_body(lines, after, facts.get("body"))
     # Contents that give a heading in other words than the text: source.json says how the text has it.
     retitled = facts.get("retitled", {})
@@ -824,7 +907,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
     found = sections(text, entries, "joins" in facts, facts.get("clauses"), facts.get("tables", []), moved, facts.get("indent", 0),
                      facts.get("contents-case") == "ignore")
     groups = tree(found, facts["prefix"], facts.get("lists", ""), facts.get("footnote"), facts.get("subheads", []),
-                  facts.get("groups", []), facts.get("props", []))
+                  facts.get("groups", []), facts.get("props", []), facts.get("code"))
     official = words("\n".join(reading(text, moved)))
     ours = said(groups)
     if "joins" in facts:  # where the spaces are not sure, the letters must be the same, in the same order
