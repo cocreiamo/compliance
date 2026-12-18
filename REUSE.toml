@@ -177,3 +177,16 @@ path = ["sources/in-toto-attestation/**", "catalogs/in-toto-attestation/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["2021 in-toto Developers", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "Apache-2.0"
+
+# Copies of OSCAL that others publish, kept as they are; the Copybara configuration is ours.
+[[annotations]]
+path = ["third_party/nist-ssdf/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "National Institute of Standards and Technology"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["third_party/osps-baseline/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "The OSPS Baseline Authors"
+SPDX-License-Identifier = "Apache-2.0"
