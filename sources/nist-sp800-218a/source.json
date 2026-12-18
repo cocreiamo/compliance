@@ -1,0 +1,91 @@
+{
+  "kind": "pdf-clauses",
+  "file": "NIST.SP.800-218A.pdf",
+  "sha256": {
+    "NIST.SP.800-218A.pdf": "e088c8bc75716824dae7c36a987f408364638561d381ed001b5c12254a7b10d8"
+  },
+  "pdftotext": "24.02.0",
+  "frame": [
+    "^NIST SP 800-218A\\s+Secure Software Development Practices for$",
+    "^July 2024\\s+Generative AI and Dual-Use Foundation Models$",
+    "^\\s*(?:\\d+|[ivx]+)\\s*$"
+  ],
+  "contents": "Table of Contents",
+  "contents-end": "List of Tables",
+  "body": "1\\. Introduction",
+  "prefix": "nist-sp800-218a",
+  "title": "NIST SP 800-218A, Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile",
+  "modified": "2024-07-26",
+  "version": "SP 800-218A (July 2024)",
+  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf",
+  "remarks": "Generated word for word from NIST SP 800-218A, Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile (July 2024), https://doi.org/10.6028/NIST.SP.800-218A, by tools/build.py: the text of its PDF as pdftotext -layout gives it. Left out: the front matter before section 1 (cover, notices, abstract, contents, list of tables). The numbers of the subsections of sections 1 and 2 (such as Purpose and Scope) cannot be read from the PDF, so their titles stay in the text of their section. Table 1, the Profile, is read by the place of its words: a group for each group of practices (PO, PS, PW, RV), a control for each practice, and in it a control for each task, with its Priority as a property and its recommendations, considerations and notes and its informative references as parts; its header is kept once. It is meant to be used with SP 800-218 (SSDF 1.1). NIST publications are not subject to copyright in the United States (17 U.S.C. 105).",
+  "entry-tables": [
+    {
+      "caption": "Table 1. SSDF Community Profile for AI Model Development",
+      "until": "References",
+      "clause": "3",
+      "pages": [
+        16,
+        27
+      ],
+      "columns": [
+        "Practice",
+        "Task",
+        "Priority",
+        "Recommendations",
+        "Informative"
+      ],
+      "header": [
+        "Practice",
+        "Task",
+        "Priority",
+        "Recommendations [R], Considerations [C], and Notes [N] Specific to AI Model Development",
+        "Informative References"
+      ],
+      "levels": [
+        {
+          "column": "Practice",
+          "single": true,
+          "start": "(.+) \\(([A-Z]{2})\\)",
+          "id-group": 2,
+          "group": true,
+          "class": "group"
+        },
+        {
+          "column": "Practice",
+          "id": "\\(([A-Z]{2}\\.\\d+)\\)",
+          "class": "practice",
+          "parent": [
+            "^([A-Z]{2})\\.\\d+$",
+            "\\1"
+          ]
+        },
+        {
+          "column": "Task",
+          "start": "^([A-Z]{2}\\.\\d+\\.\\d+):",
+          "class": "task",
+          "parent": [
+            "^([A-Z]{2}\\.\\d+)\\.\\d+$",
+            "\\1"
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "column": "Priority",
+          "name": "priority",
+          "as": "prop"
+        },
+        {
+          "column": "Recommendations",
+          "name": "recommendations",
+          "items": "^[RCN]\\d+:"
+        },
+        {
+          "column": "Informative",
+          "name": "informative-references"
+        }
+      ]
+    }
+  ]
+}
