@@ -111,6 +111,25 @@ class Readers(unittest.TestCase):
         with self.assertRaisesRegex(Failure, "not in the text"):
             pdfclauses.sections(lines[after:], entries)
 
+    def test_the_letters_a_pdf_spaces_out_are_joined_by_the_gaps_between_its_words(self):
+        def word(left, right, text):
+            return f'<word xMin="{left}" yMin="0.0" xMax="{right}" yMax="10.0">{text}</word>'
+
+        def line(top, *words):
+            return f'<line xMin="0.0" yMin="{top}" xMax="99.0" yMax="{top + 10}">{"".join(words)}</line>'
+
+        boxes = ('<page width="99" height="99"><flow><block>'
+                 + line(0.0, word(0, 6, "T"), word(6.5, 17, "he"), word(20, 30, "lamp"), word(30.4, 34, "s"), word(37, 40, "glow"))
+                 + line(20.0, word(0, 5, "2"), word(10, 11, "."), word(16, 20, "1"), word(25, 30, "Gl"), word(30.5, 35, "o"))
+                 + line(21.0, word(35.5, 40, "w"))
+                 + line(40.0, word(0, 10, "lamp")) + line(39.0, word(10.5, 20, ", noun"))
+                 + '</block></flow></page>')
+        text = "T he lamp s glow\n2  .  1  Gl o\n           w\n         , noun\nlamp\n"
+        self.assertEqual(pdfclauses.joined(text, boxes, 0.1), "The lamps glow\n2  .  1  Glow\nlamp, noun\n")
+        # The heading is found by its letters, whatever the spaces.
+        found = pdfclauses.sections(["2  .  1  Glow", "Lamps glow."], [{"number": "2.1", "text": "2.1 Glow"}], letters=True)
+        self.assertEqual([(entry["text"], body) for entry, body in found], [("2.1 Glow", ["Lamps glow."])])
+
 
 if __name__ == "__main__":
     unittest.main()

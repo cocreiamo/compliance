@@ -7,10 +7,15 @@ the start of a line is a heading only where the contents say one comes. Each cla
 control (the levels below); its text is split at blank lines into paragraphs, notes, list items and tables. A table is
 kept as the PDF lays it out, as preformatted text; the rest is joined into lines of prose. The words of the text, after
 the table of contents, are the words of the catalog, in the same order.
+
+Some PDFs place the letters of a word one by one, and pdftotext reads "T he adop tion o f": for them source.json gives
+"joins", a fraction of the height of a line, and two words closer than that are joined again (see joined()). Only
+spaces go, and the pieces of a row that pdftotext breaks over two lines are put back on one: no letter is lost or added.
 """
 
 from __future__ import annotations
 
+import html
 import re
 import subprocess
 import uuid
@@ -42,6 +47,96 @@ def layout(pdf: Path, version: str) -> str:
     if found.strip() != f"pdftotext version {version}":
         raise Failure(f"this text was read with pdftotext {version}, here there is {found.strip()!r}: the layout may differ")
     return subprocess.run(["pdftotext", "-layout", str(pdf), "-"], check=True, capture_output=True).stdout.decode("utf-8")
+
+
+BOX_LINE = re.compile(r'<line xMin="[-\d.]+" yMin="([-\d.]+)" xMax="[-\d.]+" yMax="([-\d.]+)">(.*?)</line>', re.S)
+BOX_WORD = re.compile(r'<word xMin="([-\d.]+)" yMin="[-\d.]+" xMax="([-\d.]+)" yMax="[-\d.]+">(.*?)</word>')
+SPACE = re.compile(r"\s+")
+
+
+def rows(page: str, ratio: float) -> dict[str, list[set[int]]]:
+    """The rows of a page of `pdftotext -bbox-layout`, by their letters without spaces; for each, the places, counted
+    in letters, where two words are closer than `ratio` times the height of their line: there they are one word."""
+    found = []
+    for top, bottom, body in BOX_LINE.findall(page):
+        boxes = [(float(left), float(right), html.unescape(text)) for left, right, text in BOX_WORD.findall(body)]
+        if boxes:
+            found.append((float(top), float(bottom), boxes))
+    found.sort(key=lambda line: line[0] + line[1])
+    merged: list[list] = []  # the lines whose middle is in a row are on that row: pdftotext may split a row
+    for top, bottom, boxes in found:
+        height = bottom - top
+        if merged and merged[-1][0] <= (top + bottom) / 2 <= merged[-1][1]:
+            merged[-1][0], merged[-1][1] = min(merged[-1][0], top), max(merged[-1][1], bottom)
+            merged[-1][2] += [(box, height) for box in boxes]
+        else:
+            merged.append([top, bottom, [(box, height) for box in boxes]])
+    out: dict[str, list[set[int]]] = {}
+    for _, _, boxes in merged:
+        boxes.sort(key=lambda each: each[0][0])
+        letters, joins = "", set()
+        for at, ((left, right, text), height) in enumerate(boxes):
+            if at and left - boxes[at - 1][0][1] < ratio * max(height, boxes[at - 1][1]):
+                joins.add(len(letters))
+            letters += SPACE.sub("", text)
+        out.setdefault(letters, []).append(joins)
+    return out
+
+
+def joined(text: str, boxes: str, ratio: float) -> str:
+    """The text of `pdftotext -layout`, with the words that the PDF spaces out letter by letter joined again.
+
+    Some PDFs place each glyph, or a few, on its own, and pdftotext then sees a word in each: "T he adop tion o f". The
+    words of `pdftotext -bbox-layout` give the gaps: where two of them are closer than `ratio` times the height of the
+    line, the space between them in the text goes. A line of the text is matched to a row of the page by its letters;
+    a row that the text breaks over two lines (a piece a little higher than the rest may do it) is put on one line
+    again, in the order of the row. Only spaces are taken away, and such rows put together: no letter is lost or
+    added."""
+    pages = re.findall(r"<page .*?</page>", boxes, re.S)
+    out = []
+    for number, page in enumerate(text.split("\f")):
+        found = rows(pages[number], ratio) if number < len(pages) else {}
+        lines = page.split("\n")
+        kept: list[str] = []
+        at = 0
+        while at < len(lines):
+            line, key = lines[at], SPACE.sub("", lines[at])
+            parts = [line]
+            if key and not found.get(key):
+                # A row broken over two lines: the rest is the next line that is not blank, after it or, where a
+                # piece a little higher came first, before it.
+                after = next((i for i in range(at + 1, min(at + 4, len(lines))) if lines[i].strip()), None)
+                if after is not None:
+                    rest = SPACE.sub("", lines[after])
+                    for whole, pieces in ((key + rest, [line.rstrip(), lines[after].strip()]),
+                                          (rest + key, [lines[after].rstrip(), line.strip()])):
+                        if found.get(whole):
+                            parts, key = pieces, whole
+                            kept += [""] * (after - at - 1)
+                            at = after
+                            break
+            if key and found.get(key):
+                joins = found[key].pop(0)
+                pieces, count = [], 0
+                for piece in re.split(r"(\s+)", " ".join(parts) if len(parts) > 1 else line):
+                    if piece and piece.isspace():
+                        if count in joins and pieces:
+                            continue
+                    else:
+                        count += len(piece)
+                    pieces.append(piece)
+                line = "".join(pieces)
+            kept.append(line)
+            at += 1
+        out.append("\n".join(kept))
+    result = "\f".join(out)
+    if sorted(SPACE.sub("", result)) != sorted(SPACE.sub("", text)):
+        raise Failure("joining the letters of words changed the text")
+    return result
+
+
+def boxes(pdf: Path) -> str:
+    return subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"], check=True, capture_output=True).stdout.decode("utf-8")
 
 
 def lines_of(text: str, frame: list[str]) -> list[str]:
@@ -118,34 +213,44 @@ def follows(new: list, last: list) -> bool:
     return any(isinstance(last[at], int) and new == last[:at] + [last[at] + 1] for at in range(len(last)))
 
 
-def heading(lines: list[str], position: int, wanted: list[str]) -> int | None:
+def starts(got: list[str], wanted: list[str], letters: bool = False) -> bool:
+    """Whether the words got are the first of the words wanted; with `letters`, whether their letters are."""
+    if letters:
+        return "".join(wanted).startswith("".join(got))
+    return got == wanted[:len(got)]
+
+
+def heading(lines: list[str], position: int, wanted: list[str], letters: bool = False) -> int | None:
     """Where a heading of the contents ends if it starts at this line, which may go on over the next lines; None if it
-    does not start here, or if the line only starts like it, such as a reference to the clause ending a sentence."""
+    does not start here, or if the line only starts like it, such as a reference to the clause ending a sentence. With
+    `letters`, for a PDF whose spaces are not sure, a heading is found by its letters, whatever the spaces in between."""
     got = words(lines[position])
-    if not got or got != wanted[:len(got)] or (len(got) < 2 and len(wanted) > 1):
+    if not got or not starts(got, wanted, letters) or (len(got) < 2 and len(wanted) > 1):
         return None
     position += 1
-    while got != wanted:
+    while not (starts(got, wanted, letters) and starts(wanted, got, letters)):
         if position >= len(lines):
             return None
         more = words(lines[position])
-        if more and got + more != wanted[:len(got) + len(more)]:
+        if more and not starts(got + more, wanted, letters):
             return None
         got += more
         position += 1
     return position
 
 
-def sections(lines: list[str], entries: list[dict]) -> list[tuple[dict, list[str]]]:
+def sections(lines: list[str], entries: list[dict], letters: bool = False) -> list[tuple[dict, list[str]]]:
     """Each heading of the contents with the lines of its text, found in order; and the headings the contents do not
-    list: a numbered line at the margin, in or beside the clause the contents name last, whose number comes next."""
+    list: a numbered line at the margin, in or beside the clause the contents name last, whose number comes next. With
+    `letters`, a heading is found by its letters (see heading())."""
     out: list[tuple[dict, list[str]]] = []
     index, position = 0, 0
     listed = {entry["number"] for entry in entries}
     clause = last = ""
     while position < len(lines):
         line = lines[position]
-        term = TERM.match(line)
+        # Where spaces are not sure, the number of an entry may have some: "3 .1.1".
+        term = TERM.match(SPACE.sub("", line) if letters and re.fullmatch(r"[\d. ]+", line.strip()) else line)
         if (out and term and term[1] not in listed and clause and term[1].startswith(clause.rsplit(".", 1)[0] + ".")
                 and follows(numbers(term[1]), numbers(last))):
             position += 1
@@ -174,7 +279,7 @@ def sections(lines: list[str], entries: list[dict]) -> list[tuple[dict, list[str
             number = entries[index]["number"]
             # A numbered clause starts at the margin: a row of a table that lists clauses is further in.
             at_margin = not number or number.startswith("Annex ") or not line[:1].isspace()
-            end = heading(lines, position, words(entries[index]["text"])) if at_margin else None
+            end = heading(lines, position, words(entries[index]["text"]), letters) if at_margin else None
             if end is not None:
                 position = end
                 out.append((entries[index], []))
@@ -294,15 +399,20 @@ def said(groups: list[dict]) -> list[str]:
 
 def build(name: str, facts: dict, folder: Path) -> dict:
     verify(folder / facts["file"], facts["sha256"][facts["file"]])
-    lines = lines_of(layout(folder / facts["file"], facts["pdftotext"]), facts["frame"])
+    text = layout(folder / facts["file"], facts["pdftotext"])
+    if "joins" in facts:  # a PDF that spaces out the letters of its words
+        text = joined(text, boxes(folder / facts["file"]), facts["joins"])
+    lines = lines_of(text, facts["frame"])
     entries, after = contents(lines, facts["contents"])
-    found = sections(lines[after:], entries)
+    found = sections(lines[after:], entries, "joins" in facts)
     groups = tree(found, facts["prefix"])
     official = words("\n".join(lines[after:]))
     ours = said(groups)
+    if "joins" in facts:  # where the spaces are not sure, the letters must be the same, in the same order
+        ours, official = list("".join(ours)), list("".join(official))
     if ours != official:
         at = next((i for i, (a, b) in enumerate(zip(ours, official)) if a != b), min(len(ours), len(official)))
-        raise Failure(f"lost or added words near {' '.join(official[max(0, at - 8):at + 8])!r}")
+        raise Failure(f"lost or added words near {('' if 'joins' in facts else ' ').join(official[max(0, at - 8):at + 8])!r}")
     return {
         "catalog": {
             "uuid": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{NS}/{name}")),
