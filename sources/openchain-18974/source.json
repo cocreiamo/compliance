@@ -1,0 +1,18 @@
+{
+  "kind": "openchain",
+  "prefix": "openchain-18974",
+  "uuid": "52843eb7-8820-51d7-b9bf-ee430ce81aae",
+  "title": "OpenChain Security Assurance Specification (ISO/IEC 18974:2023) — OSCAL Catalog",
+  "version": "ISO/IEC 18974:2023",
+  "modified": "2024-01-29",
+  "url": "https://github.com/OpenChain-Project/Security-Assurance-Specification/blob/5bb0a024ce967720301bfa0e1d4d9e834690066d/Security-Assurance-Specification/ISO-18974/en/ISO-18974.md",
+  "repository": "https://github.com/OpenChain-Project/Security-Assurance-Specification.git",
+  "commit": "5bb0a024ce967720301bfa0e1d4d9e834690066d",
+  "folder": "Security-Assurance-Specification/ISO-18974/en",
+  "path": {},
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "remarks": "Material: the OpenChain Security Assurance Specification as the OpenChain Project publishes it for ISO/IEC 18974:2023, from https://github.com/OpenChain-Project/Security-Assurance-Specification (Security-Assurance-Specification/ISO-18974/en/ISO-18974.md), licensed under CC BY 4.0. The OpenChain Project says it contains the same requirements as ISO/IEC 18974:2023 and is functionally identical, with small differences of formatting; this is the OpenChain Project's text, not ISO's. Changes: converted from Markdown to OSCAL, words unchanged. This catalog is under CC BY 4.0 too. The specification defines no levels, so there are no profiles. Not made or endorsed by the OpenChain Project.",
+  "sha256": {
+    "ISO-18974.md": "180f48d5690267b60be7f2ae8a1c8e8a2b27af300f1873497000e897bbc2f568"
+  }
+}

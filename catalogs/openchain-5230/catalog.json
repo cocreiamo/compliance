@@ -1,0 +1,1049 @@
+{
+  "catalog": {
+    "uuid": "920b1052-02b3-5943-9db5-7f43b74e14d5",
+    "metadata": {
+      "title": "OpenChain License Compliance Specification 2.1 (ISO/IEC 5230:2020) — OSCAL Catalog",
+      "last-modified": "2024-02-02T00:00:00Z",
+      "version": "2.1",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "source-commit",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "968092c97da81a750f03c7b1becbd25bd088b2cb"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "4622fed2d67120a7b83a905e2880bf29f097efaa9741c78c616341f99df8171a",
+          "remarks": "ISO-5230-2020.md"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://github.com/OpenChain-Project/License-Compliance-Specification/blob/968092c97da81a750f03c7b1becbd25bd088b2cb/Official/en/ISO-5230-2020/ISO-5230-2020.md",
+          "rel": "canonical"
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/",
+          "rel": "license"
+        }
+      ],
+      "remarks": "Material: the OpenChain License Compliance Specification 2.1, by the OpenChain Project, from https://github.com/OpenChain-Project/License-Compliance-Specification (Official/en/ISO-5230-2020/ISO-5230-2020.md), licensed under CC BY 4.0. The OpenChain Project says it has exactly the same requirements as ISO/IEC 5230:2020, with differences only of formatting; this is the OpenChain Project's text, not ISO's. Changes: converted from Markdown to OSCAL, words unchanged; the Contents, a list of the headings, left out. This catalog is under CC BY 4.0 too. The specification defines no levels, so there are no profiles. Not made or endorsed by the OpenChain Project."
+    },
+    "groups": [
+      {
+        "id": "openchain-5230-front",
+        "class": "front-matter",
+        "title": "OpenChain License Compliance Specification",
+        "parts": [
+          {
+            "id": "openchain-5230-front_1",
+            "name": "overview",
+            "title": "OpenChain License Compliance Specification"
+          },
+          {
+            "id": "openchain-5230-front_2",
+            "name": "overview",
+            "title": "Version 2.1",
+            "prose": "This Specification is functionally identical to:\n- OpenChain License Compliance Specification 2.0\n- ISO/IEC 5230:2020\n\nLearn More: [htttps://www.openchainproject.org](htttps://www.openchainproject.org)"
+          },
+          {
+            "id": "openchain-5230-front_3",
+            "name": "overview",
+            "title": "Introduction",
+            "prose": "This document defines the key requirements of a quality open source license compliance program. The objective is to provide a benchmark that builds trust between organizations exchanging software solutions comprised of open source software. Specification conformance provides assurance that a program has been designed to produce the required compliance artifacts (i.e., legal notices, source code and so forth) for each software solution. This document focuses on the \"what\" and \"why\" aspects of a program rather than the \"how\" and \"when\". This ensures flexibility for different organizations of different sizes in different markets to choose specific policy and process content that fits their size, goals and scope. For instance, an OpenChain conformant program may address a single product line or the entire organization.\n\nThis introduction provides the context for all potential users. Clause 2 defines key terms used throughout this document. Clause 3 defines the requirements that a program must satisfy to achieve conformance. A requirement consists of one or more verification materials (i.e., records) that must be produced to satisfy the requirement. Verification materials are not required to be made public, though an organization may choose to provide them to others, potentially under a Non-Disclosure Agreement (NDA).\n\nThis document was developed as an open initiative with feedback received from more than 200 contributors. Insight into its historical development can be obtained by reviewing the Specification [mailing list](https://lists.openchainproject.org/g/specification) and [Frequently Asked Questions (FAQs)](https://www.openchainproject.org/resources/faq).\n\nThis specification is licensed under [Creative Commons Attribution License 4.0](https://creativecommons.org/licenses/by/4.0/) (CC-BY-4.0)."
+          },
+          {
+            "id": "openchain-5230-front_4",
+            "name": "overview",
+            "title": "Information technology — OpenChain Specification"
+          }
+        ]
+      },
+      {
+        "id": "openchain-5230-1-group",
+        "class": "single",
+        "title": "Scope",
+        "props": [
+          {
+            "name": "label",
+            "value": "1"
+          }
+        ],
+        "controls": [
+          {
+            "id": "openchain-5230-1",
+            "class": "clause",
+            "title": "Scope",
+            "props": [
+              {
+                "name": "label",
+                "value": "1"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-5230-1_smt",
+                "name": "statement",
+                "prose": "This document specifies the key requirements of a quality open source license compliance program in order to provide a benchmark that builds trust between organizations exchanging software solutions comprised of open source software."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "openchain-5230-2",
+        "class": "clause",
+        "title": "Terms and definitions",
+        "props": [
+          {
+            "name": "label",
+            "value": "2"
+          }
+        ],
+        "parts": [
+          {
+            "id": "openchain-5230-2_ovw",
+            "name": "overview",
+            "prose": "For the purposes of this document, the following terms and definitions apply."
+          }
+        ],
+        "controls": [
+          {
+            "id": "openchain-5230-2.1",
+            "class": "clause",
+            "title": "compliance artifacts",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.1"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-5230-2.1_smt",
+                "name": "statement",
+                "prose": "a collection of artifacts that represent the output of a compliance program and accompany the supplied software\n\nNote: The collection may include (but is not limited to) one or more of the following: attribution notices, source code, build and install scripts, copy of licenses, copyright notices, modification notifications, written offers, open source component bill of materials, and SPDX documents."
+              }
+            ]
+          },
+          {
+            "id": "openchain-5230-2.2",
+            "class": "clause",
+            "title": "identified licenses",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.2"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-5230-2.2_smt",
+                "name": "statement",
+                "prose": "a set of open source software licenses identified as a result of following an appropriate method of identifying open source components from which the supplied software is comprised"
+              }
+            ]
+          },
+          {
+            "id": "openchain-5230-2.3",
+            "class": "clause",
+            "title": "OpenChain conformant",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-5230-2.3_smt",
+                "name": "statement",
+                "prose": "a program that satisfies all the requirements of this document"
+              }
+            ]
+          },
+          {
+            "id": "openchain-5230-2.4",
+            "class": "clause",
+            "title": "open source",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.4"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-5230-2.4_smt",
+                "name": "statement",
+                "prose": "software subject to one or more licenses that meet the Open Source Definition published by the Open Source Initiative (see [opensource.org/osd](https://opensource.org/osd)) or the Free Software Definition published by the Free Software Foundation (see [gnu.org/philosophy/free-sw.html](https://www.gnu.org/philosophy/free-sw.html)) or similar license"
+              }
+            ]
+          },
+          {
+            "id": "openchain-5230-2.5",
+            "class": "clause",
+            "title": "program",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.5"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-5230-2.5_smt",
+                "name": "statement",
+                "prose": "the set of policies, processes and personnel that comprise an organization's open source license compliance activities"
+              }
+            ]
+          },
+          {
+            "id": "openchain-5230-2.6",
+            "class": "clause",
+            "title": "program participants",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.6"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-5230-2.6_smt",
+                "name": "statement",
+                "prose": "any organization employee or contractor that defines, contributes to or has responsibility for preparing supplied software\n\nNote: Depending on the organization, that may include (but is not limited to) software developers, release engineers, quality engineers, product marketing and product management."
+              }
+            ]
+          },
+          {
+            "id": "openchain-5230-2.7",
+            "class": "clause",
+            "title": "SPDX",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.7"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-5230-2.7_smt",
+                "name": "statement",
+                "prose": "the format standard created by the Linux Foundation's SPDX (Software Package Data Exchange) Working Group for exchanging bill of materials for a given software package, including associated license and copyright information (see [spdx.org](https://spdx.org/))"
+              }
+            ]
+          },
+          {
+            "id": "openchain-5230-2.8",
+            "class": "clause",
+            "title": "supplied software",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.8"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-5230-2.8_smt",
+                "name": "statement",
+                "prose": "software that an organization distributes to third parties (e.g., other organizations or individuals)"
+              }
+            ]
+          },
+          {
+            "id": "openchain-5230-2.9",
+            "class": "clause",
+            "title": "verification materials",
+            "props": [
+              {
+                "name": "label",
+                "value": "2.9"
+              }
+            ],
+            "parts": [
+              {
+                "id": "openchain-5230-2.9_smt",
+                "name": "statement",
+                "prose": "materials that demonstrate that a given requirement of the specification is satisfied\n\nISO and IEC maintain terminological databases for use in standardization at the following addresses:\n\n— ISO Online browsing platform: available at [https://www.iso.org/obp](https://www.iso.org/obp)\n\n— IEC Electropedia: available at [http://www.electropedia.org/](http://www.electropedia.org/)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "openchain-5230-3",
+        "class": "clause",
+        "title": "Requirements",
+        "props": [
+          {
+            "name": "label",
+            "value": "3"
+          }
+        ],
+        "groups": [
+          {
+            "id": "openchain-5230-3.1",
+            "class": "clause",
+            "title": "Program foundation",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.1"
+              }
+            ],
+            "controls": [
+              {
+                "id": "openchain-5230-3.1.1",
+                "class": "requirement",
+                "title": "Policy",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.1.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-5230-3.1.1_smt",
+                    "name": "statement",
+                    "prose": "A written open source policy shall exist that governs open source license compliance of the supplied software. The policy shall be internally communicated."
+                  },
+                  {
+                    "id": "openchain-5230-3.1.1_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-5230-3.1.1_vrf.3.1.1.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.1.1.1"
+                          }
+                        ],
+                        "prose": "A documented open source policy."
+                      },
+                      {
+                        "id": "openchain-5230-3.1.1_vrf.3.1.1.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.1.1.2"
+                          }
+                        ],
+                        "prose": "A documented procedure that makes program participants aware of the existence of the open source policy (e.g., via training, internal wiki, or other practical communication method)."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-5230-3.1.1_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure steps are taken to create, record and make program participants aware of the existence of an open source policy. Although no requirements are provided here on what should be included in the policy, other sections may impose requirements on the policy."
+                  }
+                ]
+              },
+              {
+                "id": "openchain-5230-3.1.2",
+                "class": "requirement",
+                "title": "Competence",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.1.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-5230-3.1.2_smt",
+                    "name": "statement",
+                    "prose": "The organization shall\n\n- Identify the roles and the corresponding responsibilities of those roles that affects the performance and effectiveness of the program;\n- Determine the necessary competence of program participants fulfilling each role\n- Ensure that program participants are competent on the basis of appropriate education, training, and/or experience;\n- Where applicable, take actions to acquire the necessary competence; and\n- Retain appropriate documented information as evidence of competence."
+                  },
+                  {
+                    "id": "openchain-5230-3.1.2_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-5230-3.1.2_vrf.3.1.2.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.1.2.1"
+                          }
+                        ],
+                        "prose": "A documented list of roles with corresponding responsibilities for the different participants in the program."
+                      },
+                      {
+                        "id": "openchain-5230-3.1.2_vrf.3.1.2.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.1.2.2"
+                          }
+                        ],
+                        "prose": "A document that identifies the competencies for each role."
+                      },
+                      {
+                        "id": "openchain-5230-3.1.2_vrf.3.1.2.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.1.2.3"
+                          }
+                        ],
+                        "prose": "Documented evidence of assessed competence for each program participant."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-5230-3.1.2_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "Ensure that the program participants have obtained a sufficient level of competence for their respective roles and responsibilities."
+                  }
+                ]
+              },
+              {
+                "id": "openchain-5230-3.1.3",
+                "class": "requirement",
+                "title": "Awareness",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.1.3"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-5230-3.1.3_smt",
+                    "name": "statement",
+                    "prose": "The organization shall ensure that the program participants are aware of:\n\n- The open source policy;\n- Relevant open source objectives;\n- Their contribution to the effectiveness of the program; and\n- The implications of not following the Program's requirements."
+                  },
+                  {
+                    "id": "openchain-5230-3.1.3_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-5230-3.1.3_vrf.3.1.3.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.1.3.1"
+                          }
+                        ],
+                        "prose": "Documented evidence of assessed awareness for the program participants - which should include the program's objectives, one's contribution within the program, and implications of program non-conformance."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-5230-3.1.3_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure the program participants have obtained a sufficient level of awareness for their respective roles and responsibilities within the program."
+                  }
+                ]
+              },
+              {
+                "id": "openchain-5230-3.1.4",
+                "class": "requirement",
+                "title": "Program scope",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.1.4"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-5230-3.1.4_smt",
+                    "name": "statement",
+                    "prose": "Different programs may be governed by different levels of scope. For example, a program could govern a single product line, an entire department or an entire organization. The scope designation needs to be declared for each program."
+                  },
+                  {
+                    "id": "openchain-5230-3.1.4_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-5230-3.1.4_vrf.3.1.4.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.1.4.1"
+                          }
+                        ],
+                        "prose": "A written statement that clearly defines the scope and limits of the program."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-5230-3.1.4_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To provide the flexibility to construct a program that best fits the scope of an organization's needs. Some organizations could choose to maintain a program for a specific product line while others could implement a program to govern the supplied software of the entire organization."
+                  }
+                ]
+              },
+              {
+                "id": "openchain-5230-3.1.5",
+                "class": "requirement",
+                "title": "License obligations",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.1.5"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-5230-3.1.5_smt",
+                    "name": "statement",
+                    "prose": "A process shall exist for reviewing the identified licenses to determine the obligations, restrictions and rights granted by each license."
+                  },
+                  {
+                    "id": "openchain-5230-3.1.5_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-5230-3.1.5_vrf.3.1.5.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.1.5.1"
+                          }
+                        ],
+                        "prose": "A documented procedure to review and document the obligations, restrictions and rights granted by each identified license."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-5230-3.1.5_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure a process exists for reviewing and identifying the license obligations for each identified license for the various use cases an organization may encounter (as defined in §3.3.2)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "openchain-5230-3.2",
+            "class": "clause",
+            "title": "Relevant tasks defined and supported",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.2"
+              }
+            ],
+            "controls": [
+              {
+                "id": "openchain-5230-3.2.1",
+                "class": "requirement",
+                "title": "Access",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.2.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-5230-3.2.1_smt",
+                    "name": "statement",
+                    "prose": "Maintain a process to effectively respond to external open source inquiries. Publicly identify a means by which a third party can make an open source compliance inquiry."
+                  },
+                  {
+                    "id": "openchain-5230-3.2.1_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-5230-3.2.1_vrf.3.2.1.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.2.1.1"
+                          }
+                        ],
+                        "prose": "Publicly visible method that allows any third party to make an open source license compliance inquiry (e.g., via a published contact email address, or the Linux Foundation's Open Compliance Directory)."
+                      },
+                      {
+                        "id": "openchain-5230-3.2.1_vrf.3.2.1.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.2.1.2"
+                          }
+                        ],
+                        "prose": "An internal documented procedure for responding to third party open source license compliance inquiries."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-5230-3.2.1_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure there is a reasonable way for third parties to contact the organization with regard to open source compliance inquiries and that the organization is prepared to effectively respond."
+                  }
+                ]
+              },
+              {
+                "id": "openchain-5230-3.2.2",
+                "class": "requirement",
+                "title": "Effectively resourced",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.2.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-5230-3.2.2_smt",
+                    "name": "statement",
+                    "prose": "Identify and Resource Program Task(s):\n\n- Assign accountability to ensure the successful execution of program tasks.\n- Program tasks are sufficiently resourced:\n  - Time to perform the tasks have been allocated; and\n  - Adequate funding has been allocated.\n- A process exists for reviewing and updating the policy and supporting tasks;\n- Legal expertise pertaining to open source license compliance is accessible to those who may need such guidance; and\n- A process exists for the resolution of open source license compliance issues."
+                  },
+                  {
+                    "id": "openchain-5230-3.2.2_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-5230-3.2.2_vrf.3.2.2.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.2.2.1"
+                          }
+                        ],
+                        "prose": "Document with name of persons, group or function in program role(s) identified."
+                      },
+                      {
+                        "id": "openchain-5230-3.2.2_vrf.3.2.2.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.2.2.2"
+                          }
+                        ],
+                        "prose": "The identified program roles have been properly staffed and adequate funding provided."
+                      },
+                      {
+                        "id": "openchain-5230-3.2.2_vrf.3.2.2.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.2.2.3"
+                          }
+                        ],
+                        "prose": "Identification of legal expertise available to address open source license compliance matters which could be internal or external."
+                      },
+                      {
+                        "id": "openchain-5230-3.2.2_vrf.3.2.2.4",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.2.2.4"
+                          }
+                        ],
+                        "prose": "A documented procedure that assigns internal responsibilities for open source compliance."
+                      },
+                      {
+                        "id": "openchain-5230-3.2.2_vrf.3.2.2.5",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.2.2.5"
+                          }
+                        ],
+                        "prose": "A documented procedure for handling the review and remediation of non-compliant cases."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-5230-3.2.2_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure: i) program responsibilities are effectively supported and resourced and ii) policies and supporting processes are regularly updated to accommodate changes in open source compliance best practices."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "openchain-5230-3.3",
+            "class": "clause",
+            "title": "Open source content review and approval",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.3"
+              }
+            ],
+            "controls": [
+              {
+                "id": "openchain-5230-3.3.1",
+                "class": "requirement",
+                "title": "Bill of materials",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.3.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-5230-3.3.1_smt",
+                    "name": "statement",
+                    "prose": "A process shall exist for creating and managing a bill of materials that includes each open source component (and its identified licenses) from which the supplied software is comprised."
+                  },
+                  {
+                    "id": "openchain-5230-3.3.1_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-5230-3.3.1_vrf.3.3.1.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.3.1.1"
+                          }
+                        ],
+                        "prose": "A documented procedure for identifying, tracking, reviewing, approving, and archiving information about the collection of open source components from which the supplied software is comprised."
+                      },
+                      {
+                        "id": "openchain-5230-3.3.1_vrf.3.3.1.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.3.1.2"
+                          }
+                        ],
+                        "prose": "Open source component records for the supplied software that demonstrates the documented procedure was properly followed."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-5230-3.3.1_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure a process exists for creating and managing an open source component bill of materials used to construct the supplied software. A bill of materials is needed to support the systematic review and approval of each component's license terms to understand the obligations and restrictions as it applies to the distribution of the supplied software."
+                  }
+                ]
+              },
+              {
+                "id": "openchain-5230-3.3.2",
+                "class": "requirement",
+                "title": "License compliance",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.3.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-5230-3.3.2_smt",
+                    "name": "statement",
+                    "prose": "The program shall be capable of managing common open source license use cases encountered by program participants for supplied software, which may include the following use cases (note that the list is neither exhaustive, nor might all of the use cases apply):\n\n- Distributed in binary form;\n- Distributed in source form;\n- Integrated with other open source such that it triggers additional licensing obligations;\n- Contains modified open source;\n- Contains open source or other software under an incompatible license interacting with other components within the Supplied Software; and/or\n- Contains open source with attribution requirements."
+                  },
+                  {
+                    "id": "openchain-5230-3.3.2_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-5230-3.3.2_vrf.3.3.2.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.3.2.1"
+                          }
+                        ],
+                        "prose": "A documented procedure for handling the common open source license use cases for the open source components of the supplied software."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-5230-3.3.2_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure the program is sufficiently robust to handle an organization's common open source license use cases. That a procedure exists to support this activity and that the procedure is followed."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "openchain-5230-3.4",
+            "class": "clause",
+            "title": "Compliance artifact creation and delivery",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.4"
+              }
+            ],
+            "controls": [
+              {
+                "id": "openchain-5230-3.4.1",
+                "class": "requirement",
+                "title": "Compliance artifacts",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.4.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-5230-3.4.1_smt",
+                    "name": "statement",
+                    "prose": "A process shall exist for creating the set of compliance artifacts for the supplied software."
+                  },
+                  {
+                    "id": "openchain-5230-3.4.1_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-5230-3.4.1_vrf.3.4.1.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.4.1.1"
+                          }
+                        ],
+                        "prose": "A documented procedure that describes the process under which the compliance artifacts are prepared and distributed with the supplied software as required by the identified licenses."
+                      },
+                      {
+                        "id": "openchain-5230-3.4.1_vrf.3.4.1.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.4.1.2"
+                          }
+                        ],
+                        "prose": "A documented procedure for archiving copies of the compliance artifacts of the supplied software - where the archive is planned to exist for a reasonable period of time (Determined by domain, legal jurisdiction and/or customer contracts) since the last offer of the supplied software; or as required by the identified licenses (whichever is longer). Records exist that demonstrate the procedure has been properly followed."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-5230-3.4.1_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure reasonable commercial efforts have been instituted in the preparation of the compliance artifacts that accompany the supplied software, as required by the identified licenses."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "openchain-5230-3.5",
+            "class": "clause",
+            "title": "Understanding open source community engagements",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.5"
+              }
+            ],
+            "controls": [
+              {
+                "id": "openchain-5230-3.5.1",
+                "class": "requirement",
+                "title": "Contributions",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.5.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-5230-3.5.1_smt",
+                    "name": "statement",
+                    "prose": "If an organization considers contributions to open source projects, then\n\n- a written policy shall exist that governs contributions to open source projects;\n- the policy shall be internally communicated; and\n- a process shall exist that implements the policy"
+                  },
+                  {
+                    "id": "openchain-5230-3.5.1_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "prose": "If an organization permits contributions to open source projects, then the following shall exist:",
+                    "parts": [
+                      {
+                        "id": "openchain-5230-3.5.1_vrf.3.5.1.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.5.1.1"
+                          }
+                        ],
+                        "prose": "A documented open source contribution policy;"
+                      },
+                      {
+                        "id": "openchain-5230-3.5.1_vrf.3.5.1.2",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.5.1.2"
+                          }
+                        ],
+                        "prose": "A documented procedure that governs open source contributions; and"
+                      },
+                      {
+                        "id": "openchain-5230-3.5.1_vrf.3.5.1.3",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.5.1.3"
+                          }
+                        ],
+                        "prose": "A documented procedure that makes all program participants aware of the existence of the open source contribution policy (e.g., via training, internal wiki, or other practical communication method)."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-5230-3.5.1_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "When an organization permits open source contributions, the intent is that the organization has given reasonable consideration to developing and implementing a contribution policy. The open source contribution policy can be made a part of the overall open source policy or be its own separate policy."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "openchain-5230-3.6",
+            "class": "clause",
+            "title": "Adherence to the specification requirements",
+            "props": [
+              {
+                "name": "label",
+                "value": "3.6"
+              }
+            ],
+            "controls": [
+              {
+                "id": "openchain-5230-3.6.1",
+                "class": "requirement",
+                "title": "Conformance",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.6.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-5230-3.6.1_smt",
+                    "name": "statement",
+                    "prose": "In order for a program to be deemed OpenChain conformant, the organization shall affirm that the program satisfies the requirements presented in this document."
+                  },
+                  {
+                    "id": "openchain-5230-3.6.1_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-5230-3.6.1_vrf.3.6.1.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.6.1.1"
+                          }
+                        ],
+                        "prose": "A document affirming the program specified in §3.1.4 satisfies all the requirements of this document."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-5230-3.6.1_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "To ensure that if an organization declares that it has a program that is OpenChain conforming, that such program has met all the requirements of this document. The mere meeting of a subset of these requirements is not considered sufficient."
+                  }
+                ]
+              },
+              {
+                "id": "openchain-5230-3.6.2",
+                "class": "requirement",
+                "title": "Duration",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "3.6.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "openchain-5230-3.6.2_smt",
+                    "name": "statement",
+                    "prose": "A program that is OpenChain conformant with this version of the specification shall last 18 months from the date conformance validation was obtained. The conformance validation registration procedure can be found on the OpenChain project's website."
+                  },
+                  {
+                    "id": "openchain-5230-3.6.2_vrf",
+                    "name": "verification-materials",
+                    "title": "Verification material(s):",
+                    "parts": [
+                      {
+                        "id": "openchain-5230-3.6.2_vrf.3.6.2.1",
+                        "name": "item",
+                        "props": [
+                          {
+                            "name": "label",
+                            "value": "3.6.2.1"
+                          }
+                        ],
+                        "prose": "A document affirming the program meets all the requirements of this document, within the past 18 months of obtaining conformance validation."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "openchain-5230-3.6.2_gdn",
+                    "name": "guidance",
+                    "title": "Rationale:",
+                    "prose": "It is important for a program to remain current with the specification if an organization wants to assert conformance over time. This requirement ensures that the program's supporting processes and controls do not erode if an organization continues to assert program conformance over time."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

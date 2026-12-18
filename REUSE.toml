@@ -81,6 +81,13 @@ precedence = "override"
 SPDX-FileCopyrightText = ["OpenSSF Scorecard Authors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "Apache-2.0"
 
+# OpenChain specifications: under CC BY 4.0, and so are their OSCAL versions.
+[[annotations]]
+path = ["sources/openchain-*/**", "catalogs/openchain-*/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OpenChain Project", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
 # OASIS specifications: copied in part under the OASIS notice, which each catalog carries.
 [[annotations]]
 path = "sources/odata-*/**"

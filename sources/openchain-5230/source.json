@@ -1,0 +1,18 @@
+{
+  "kind": "openchain",
+  "prefix": "openchain-5230",
+  "uuid": "920b1052-02b3-5943-9db5-7f43b74e14d5",
+  "title": "OpenChain License Compliance Specification 2.1 (ISO/IEC 5230:2020) — OSCAL Catalog",
+  "version": "2.1",
+  "modified": "2024-02-02",
+  "url": "https://github.com/OpenChain-Project/License-Compliance-Specification/blob/968092c97da81a750f03c7b1becbd25bd088b2cb/Official/en/ISO-5230-2020/ISO-5230-2020.md",
+  "repository": "https://github.com/OpenChain-Project/License-Compliance-Specification.git",
+  "commit": "968092c97da81a750f03c7b1becbd25bd088b2cb",
+  "folder": "Official/en/ISO-5230-2020",
+  "path": {},
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "remarks": "Material: the OpenChain License Compliance Specification 2.1, by the OpenChain Project, from https://github.com/OpenChain-Project/License-Compliance-Specification (Official/en/ISO-5230-2020/ISO-5230-2020.md), licensed under CC BY 4.0. The OpenChain Project says it has exactly the same requirements as ISO/IEC 5230:2020, with differences only of formatting; this is the OpenChain Project's text, not ISO's. Changes: converted from Markdown to OSCAL, words unchanged; the Contents, a list of the headings, left out. This catalog is under CC BY 4.0 too. The specification defines no levels, so there are no profiles. Not made or endorsed by the OpenChain Project.",
+  "sha256": {
+    "ISO-5230-2020.md": "4622fed2d67120a7b83a905e2880bf29f097efaa9741c78c616341f99df8171a"
+  }
+}
