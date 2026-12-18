@@ -7,6 +7,7 @@ Nothing is rewritten, so nothing here says who an obligation applies to.
 
 from __future__ import annotations
 
+import html
 import re
 import urllib.request
 import uuid
@@ -153,23 +154,90 @@ def article(law: str, node: ET.Element) -> dict:
     return {"id": f"{law}-article-{number}", "title": f"Article {number} — {title}" if title else f"Article {number}", "controls": controls}
 
 
-def annex(law: str, node: ET.Element) -> dict:
+NUMBERED = re.compile(r"(\d+(?:\.\d+)*)\.")
+HEADING = re.compile(r"(\d+(?:\.\d+)*)\.\s+(.+)")
+
+
+def annex(law: str, node: ET.Element, by_point: bool = False) -> dict:
     number = node.get("id", "").removeprefix("anx_")
     items = blocks(node)
     heading = " — ".join(item[1] for item in items[:2])
     name = f"{law}-annex-{number.lower()}"
+    if by_point:
+        return points(name, heading, re.sub(r"^ANNEX\b", "Annex", items[0][1]), items[2:])
     return {"id": f"{name}-group", "title": heading, "controls": [control(name, heading, f"Annex {number}", items[2:])]}
+
+
+def points(name: str, heading: str, cited: str, items: list) -> dict:
+    """An annex whose points are numbered 1., 1.1., 1.1.1.: a group for each numbered heading, a control for each
+    numbered point, such as annex-1-6.2.2, with its lettered points as parts. Text under a heading that is not a numbered
+    point is a control named after the heading, annex-1-5.2."""
+    top: dict = {"id": f"{name}-group", "title": heading, "controls": [], "groups": []}
+    stack: list[tuple[int, dict]] = [(0, top)]
+    loose: dict[int, tuple[dict, list]] = {}
+
+    def pending(group: dict) -> list:
+        if id(group) not in loose:
+            key = group["id"].removesuffix("-group")
+            label = group["props"][0]["value"] if group is not top else cited
+            loose[id(group)] = (group, [key, group["title"], label, []])
+            group["controls"].append(loose[id(group)][1])
+        return loose[id(group)][1][3]
+
+    for label, prose, children in items:
+        if not label and not children and (match := HEADING.fullmatch(prose)):
+            depth = match[1].count(".") + 1
+            while stack[-1][0] >= depth:
+                stack.pop()
+            group = {"id": f"{name}-{match[1]}-group", "title": match[2],
+                     "props": [{"name": "label", "value": f"{cited}, point {match[1]}"}], "controls": [], "groups": []}
+            stack[-1][1]["groups"].append(group)
+            stack.append((depth, group))
+        elif match := NUMBERED.fullmatch(label):
+            parent = stack[-1][1]
+            parent["controls"].append(control(f"{name}-{match[1]}", parent["title"], f"{cited}, point {match[1]}",
+                                              [("", prose, []), *children] if prose else children))
+        else:
+            pending(stack[-1][1]).append((label, prose, children))
+
+    def finish(group: dict) -> dict:
+        group["controls"] = [control(*each) if isinstance(each, list) else each for each in group["controls"]]
+        group["groups"] = [finish(each) for each in group["groups"]]
+        return {key: value for key, value in group.items() if value}
+
+    return finish(top)
+
+
+def said(group: dict, top: bool = True) -> list[str]:
+    """The words of a group of the catalog in the order of the official text."""
+    ours = words(group["title"])
+    if not top:
+        ours = words(group["props"][0]["value"].rpartition(", point ")[2]) + ours
+    for each in group.get("controls", []):
+        label = each["props"][0]["value"]
+        if match := re.fullmatch(r"Article \d+[a-z]*\((\w+)\)", label):
+            ours.append(match[1])
+        elif ", point " in label and each["id"] + "-group" != group["id"]:
+            ours += words(label.rpartition(", point ")[2])
+        for part in each["parts"]:
+            ours += spoken(part)
+    for each in group.get("groups", []):
+        ours += said(each, top=False)
+    return ours
 
 
 def recitals(law: str, facts: dict, source: bytes) -> dict:
     """The reasons given before the articles. They bind nobody, but courts use them to read the articles."""
-    nodes = [n for n in ET.fromstring(source).iter() if re.fullmatch(r"rct_\d+", n.get("id") or "")]
-    if len(nodes) != facts["recitals"]:
-        raise Failure(f"{law}: expected {facts['recitals']} recitals in {facts['celex']}, found {len(nodes)}")
+    if facts["file"].endswith(".html"):
+        found = legacy(source)
+    else:
+        found = [clean(text(n)) for n in ET.fromstring(source).iter() if re.fullmatch(r"rct_\d+", n.get("id") or "")]
+    if len(found) != facts["recitals"]:
+        raise Failure(f"{law}: expected {facts['recitals']} recitals in {facts['celex']}, found {len(found)}")
     prefix = f"{law}-{facts['id']}"
     controls = []
-    for expected, node in enumerate(nodes, 1):
-        number, prose = re.fullmatch(r"\((\d+)\) (.+)", clean(text(node))).groups()
+    for expected, value in enumerate(found, 1):
+        number, prose = re.fullmatch(r"\((\d+)\) (.+)", value).groups()
         if int(number) != expected:
             raise Failure(f"{law}: recital {expected} is numbered {number}")
         recital = control(f"{prefix}-{number}", f"Recital {number}", f"Recital {number}", [("", prose, [])])
@@ -177,10 +245,31 @@ def recitals(law: str, facts: dict, source: bytes) -> dict:
     return {"id": f"{prefix}s", "title": f"Recitals of {facts['regulation']}", "controls": controls}
 
 
-def download(celex: str) -> bytes:
+def legacy(source: bytes) -> list[str]:
+    """The recitals of an older act that EUR-Lex has only as plain HTML, with no marks: a paragraph that starts with
+    its number, and the next ones until another number. The numbers of the footnotes are written right after a word,
+    as in Commission(1); they count up through the act, and are left out, as in the other acts."""
+    page = html.unescape(source.decode("utf-8"))
+    start, end = page.find("Whereas"), page.find("HAVE ADOPTED")
+    if start < 0 or end < start:
+        raise Failure("no recitals between 'Whereas' and 'HAVE ADOPTED'")
+    paragraphs = [clean(re.sub(r"<[^>]+>", " ", each)) for each in re.findall(r"<p>(.*?)</p>", page[start:end], re.S)]
+    found: list[str] = []
+    for each in paragraphs:
+        if re.match(r"\(\d+\) ", each):
+            found.append(each)
+        elif found and each:
+            found[-1] += " " + each
+    notes = [int(number) for each in found for number in re.findall(r"(?<=[^\W\d]|\))\((\d+)\)", each)]
+    if notes != list(range(notes[0], notes[0] + len(notes))) if notes else False:
+        raise Failure(f"the footnotes of the recitals are not numbered in order: {notes}")
+    return [re.sub(r"(?<=[^\W\d]|\))\(\d+\)", "", each) for each in found]
+
+
+def download(celex: str, kind: str = "application/xhtml+xml") -> bytes:
     request = urllib.request.Request(
         f"http://publications.europa.eu/resource/celex/{celex}",
-        headers={"Accept": "application/xhtml+xml", "Accept-Language": "eng"},
+        headers={"Accept": kind, "Accept-Language": "eng"},
     )
     with urllib.request.urlopen(request, timeout=120) as response:
         return response.read()
@@ -202,7 +291,7 @@ def spoken(value) -> list[str]:
     return out
 
 
-POINT = re.compile(r"\(?[a-z0-9]+\)|[ivx]+\)|—|-|•")
+POINT = re.compile(r"\(?[a-z0-9]+\)|[ivx]+\)|—|-|•|\d+(?:\.\d+)*\.")
 PARAGRAPH = re.compile(r"(\d+[a-z]*)\.\s+")
 
 
@@ -236,6 +325,8 @@ def from_journal(root: ET.Element) -> None:
                 continue
             rows = [row for section in table for row in ([section] if section.tag == X + "tr" else section) if row.tag == X + "tr"]
             cells = [[cell for cell in row if cell.tag == X + "td"] for row in rows]
+            # Some annexes indent their numbered points with an empty first column.
+            cells = [each[1:] if len(each) == 3 and not clean(text(each[0])) else each for each in cells]
             if not rows or any(len(each) != 2 or not POINT.fullmatch(clean(text(each[0]))) for each in cells):
                 continue
             grids = []
@@ -259,19 +350,14 @@ def build(law: str, facts: dict, folder: Path) -> dict:
         from_journal(root)
     nodes = {node.get("id"): node for node in root.iter() if re.fullmatch(r"(art|anx)_[0-9IVXLC]+[a-z]*", node.get("id") or "")}
     articles = [article(law, node) for key, node in nodes.items() if key.startswith("art_")]
-    annexes = [annex(law, node) for key, node in nodes.items() if key.startswith("anx_")]
+    by_point = facts.get("annexes-by-point", [])
+    annexes = [annex(law, node, key.removeprefix("anx_") in by_point) for key, node in nodes.items() if key.startswith("anx_")]
     if len(articles) != facts["articles"]:
         raise Failure(f"expected {facts['articles']} articles, found {len(articles)}")
     # Word for word: nothing lost, added or moved between the official text and the catalog.
     for node, group in zip(nodes.values(), articles + annexes):
         official = words(clean(text(node)))
-        ours = words(group["title"])
-        for each in group["controls"]:
-            label = each["props"][0]["value"]
-            if match := re.fullmatch(r"Article \d+[a-z]*\((\w+)\)", label):
-                ours.append(match[1])
-            for part in each["parts"]:
-                ours += spoken(part)
+        ours = said(group)
         if official != ours:
             raise Failure(f"{group['title']}: {difference(official, ours)}")
     return {
@@ -284,7 +370,7 @@ def build(law: str, facts: dict, folder: Path) -> dict:
                 "oscal-version": "1.1.2",
                 "props": [{"name": "source-sha256", "value": each["sha256"], "ns": NS, "remarks": each["celex"]} for each in [facts, *facts["acts"]]],
                 "links": [{"href": facts["eli"], "rel": "canonical", "text": f"Official Journal version of {facts['regulation']}"}],
-                "remarks": "Generated word for word from the consolidated text of the Publications Office of the European Union by tools/build.py. Only the Official Journal is authentic. Not legal advice.",
+                "remarks": f"Generated word for word from {'the act as the Official Journal printed it' if facts.get('format') == 'oj' else 'the consolidated text of the Publications Office of the European Union'} by tools/build.py. Only the Official Journal is authentic. Not legal advice.",
             },
             "groups": reasons + articles + annexes,
         }
@@ -294,12 +380,15 @@ def build(law: str, facts: dict, folder: Path) -> dict:
 def fetch(law: str, facts: dict, folder: Path) -> None:
     """Download the consolidated text and the original acts, and record their SHA-256 in facts."""
     for each, name in [(facts, f"{law}.xhtml"), *((act, act["file"]) for act in facts["acts"])]:
-        content = download(each["celex"])
+        content = download(each["celex"], "text/html" if name.endswith(".html") else "application/xhtml+xml")
         (folder / name).write_bytes(content)
         each["sha256"] = sha256(content)
 
 
 def summary(catalog: dict) -> str:
-    controls = [control for group in catalog["catalog"]["groups"] for control in group["controls"]]
+    def inside(group: dict) -> list[dict]:
+        return group.get("controls", []) + [each for inner in group.get("groups", []) for each in inside(inner)]
+
+    controls = [control for group in catalog["catalog"]["groups"] for control in inside(group)]
     reasons = sum(control.get("class") == "recital" for control in controls)
     return f"controls {len(controls) - reasons}, recitals {reasons}, word for word"
