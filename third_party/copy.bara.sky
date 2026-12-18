@@ -1,0 +1,30 @@
+# Copies of specifications that their authors already publish as OSCAL, or as data from which their own tool makes
+# OSCAL. Copybara takes the files at a pinned commit, as they are, into a folder of third_party/.
+# To update one: change its ref (the commit of a release, named in the comment), then run
+#   python3 tools/third_party.py update
+# CI runs `python3 tools/third_party.py check`, which copies again and fails if anything differs.
+
+AUTHOR = "Copybara <noreply@github.com>"
+
+core.workflow(
+    name = "nist-ssdf",
+    # usnistgov/oscal-content, release v1.6.0
+    origin = git.origin(url = "https://github.com/usnistgov/oscal-content.git", ref = "f0de6d8d8c059d374f15e0ae07508d82e370fc1d"),
+    origin_files = glob(["nist.gov/SP800-218/ver1/json/NIST_SP800-218_ver1_catalog.json", "LICENSE.md"]),
+    destination = folder.destination(),
+    authoring = authoring.overwrite(AUTHOR),
+    mode = "SQUASH",
+    transformations = [
+        core.move("nist.gov/SP800-218/ver1/json/NIST_SP800-218_ver1_catalog.json", "catalog.json"),
+    ],
+)
+
+core.workflow(
+    name = "osps-baseline",
+    # ossf/security-baseline, release v2026.08.28
+    origin = git.origin(url = "https://github.com/ossf/security-baseline.git", ref = "a26a7963f6fd098c1e82829322ec9e1196a4f294"),
+    origin_files = glob(["baseline/**", "LICENSE"]),
+    destination = folder.destination(),
+    authoring = authoring.overwrite(AUTHOR),
+    mode = "SQUASH",
+)

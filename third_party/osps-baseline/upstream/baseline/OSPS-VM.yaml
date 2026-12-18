@@ -1,0 +1,191 @@
+groups:
+  - id: VM
+    title: Vulnerability Management
+    description: |
+      Vulnerability Management focuses on the
+      processes and practices used to identify and
+      address security vulnerabilities in the project's
+      software dependencies. These controls help ensure
+      that the project is well positioned to respond to
+      security threats and vulnerabilities in the software.
+controls:
+  - id: OSPS-VM-01
+    title: |
+      Publish Coordinated Vulnerability Disclosure Policy
+    objective: |
+      Establish a process for reporting and addressing vulnerabilities in the
+      project, ensuring that security issues are handled promptly and
+      transparently.
+    group: VM
+    assessment-requirements:
+      - id: OSPS-VM-01.01
+        text: |
+          The project documentation MUST
+          include a policy for coordinated vulnerability disclosure (CVD), with a clear
+          timeframe for response.
+        applicability:
+          - maturity-2
+          - maturity-3
+        recommendation: |
+          Create a SECURITY.md file at the root of the directory, outlining the
+          project's policy for coordinated vulnerability disclosure. Include a
+          method for reporting vulnerabilities. Set expectations for how the
+          project will respond and address reported issues.
+
+  - id: OSPS-VM-02
+    title: |
+      Publish Contacts and Process for Reporting Vulnerabilities.
+    objective: |
+      Enable external parties, such as researchers, to easily understand who they 
+      should contact in the event that a vulnerability is found, and what process
+      they should follow.
+    group: VM
+    assessment-requirements:
+      - id: OSPS-VM-02.01
+        text: |
+          The project documentation MUST contain
+          security contacts.
+        applicability:
+          - maturity-1
+        recommendation: |
+          Create a security.md (or similarly-named) file that contains security
+          contacts for the project.
+
+  - id: OSPS-VM-03
+    title: |
+      Maintain Private Vulnerability Reporting Process
+    objective: |
+      Provide a means for reporting privately to the security contacts within
+      the project so that security vulnerabilities are not be shared with the
+      public until the project has been provided time to analyze and prepare
+      remediations to protect users of the project.
+    group: VM
+    assessment-requirements:
+      - id: OSPS-VM-03.01
+        text: |
+          The project documentation MUST
+          provide a means for private vulnerability reporting directly to
+          the security contacts within the project.
+        applicability:
+          - maturity-2
+          - maturity-3
+        recommendation: |
+          Provide a means for security researchers to report vulnerabilities
+          privately to the project. This may be a dedicated email address, a
+          web form, VCS specialized tools, email addresses for security
+          contacts, or other methods.
+
+  - id: OSPS-VM-04
+    title: |
+      Publish Discovered Vulnerabilities
+    objective: |
+      Ensure that project end users have a well known mechanism to understand
+      vulnerabilities found within the project.
+    group: VM
+    assessment-requirements:
+      - id: OSPS-VM-04.01
+        text: |
+          The project documentation MUST
+          publicly publish data about discovered vulnerabilities.
+        applicability:
+          - maturity-2
+          - maturity-3
+        recommendation: |
+          Provide information about known vulnerabilities in a predictable
+          public channel, such as a CVE entry, blog post, or other medium.
+          To the degree possible, this information should include affected
+          version(s), how a consumer can determine if they are vulnerable, and
+          instructions for mitigation or remediation.
+      - id: OSPS-VM-04.02
+        text: |
+          Any vulnerabilities in the
+          software components not affecting the project MUST be accounted for
+          in a VEX document, augmenting the vulnerability report with
+          non-exploitability details.
+        applicability:
+          - maturity-3
+        recommendation: |
+          Establish a VEX feed communicating the exploitability status of
+          known vulnerabilities, including assessment details or any
+          mitigations in place preventing vulnerable code from being
+          executed.
+
+  - id: OSPS-VM-05
+    title: |
+      Publish and Enforce a Dependency Remediation Policy
+    objective: |
+      Identify and address defects and security weaknesses in the project's
+      imported code early in the development process, reducing the risk of
+      shipping insecure software.
+    group: VM
+    assessment-requirements:
+      - id: OSPS-VM-05.01
+        text: |
+          The project documentation MUST include a policy that
+          defines a threshold for remediation of SCA findings related to
+          vulnerabilities and licenses.
+        applicability:
+          - maturity-3
+        recommendation: |
+          Document a policy in the project that defines a threshold for
+          remediation of SCA findings related to vulnerabilities and licenses.
+          Include the process for identifying, prioritizing, and remediating
+          these findings.
+      - id: OSPS-VM-05.02
+        text: |
+          The project documentation MUST include a policy to
+          address SCA violations prior to any release.
+        applicability:
+          - maturity-3
+        recommendation: |
+          Document a policy in the project to address applicable Software
+          Composition Analysis results before any release, and add status checks
+          that verify compliance with that policy prior to release.
+      - id: OSPS-VM-05.03
+        text: |
+          All changes to the project's codebase MUST be
+          automatically evaluated against a documented policy for malicious
+          dependencies and known vulnerabilities in dependencies, then blocked
+          in the event of violations, except when declared and suppressed as
+          non-exploitable.
+        applicability:
+          - maturity-3
+        recommendation: |
+          Create a status check in the project's version control system that
+          runs a Software Composition Analysis tool on all changes
+          to the codebase. Require that the status check passes before changes
+          can be merged.
+
+  - id: OSPS-VM-06
+    title: |
+      Publish and Enforce an Application Security Testing Policy
+    objective: |
+      Identify and address defects and security weaknesses in the project's
+      codebase early in the development process, reducing the risk of shipping
+      insecure software.
+    group: VM
+    assessment-requirements:
+      - id: OSPS-VM-06.01
+        text: |
+          The project documentation MUST include a policy that
+          defines a threshold for remediation of SAST findings.
+        applicability:
+          - maturity-3
+        recommendation: |
+          Document a policy in the project that defines a threshold for
+          remediation of Static Application Security Testing (SAST) findings.
+          Include the process for identifying, prioritizing, and remediating
+          these findings.
+      - id: OSPS-VM-06.02
+        text: |
+          All changes to the project's codebase MUST be
+          automatically evaluated against a documented policy for security
+          weaknesses and blocked in the event of violations except when declared
+          and suppressed as non-exploitable.
+        applicability:
+          - maturity-3
+        recommendation: |
+          Create a status check in the project's version control system that
+          runs a Static Application Security Testing (SAST) tool on all changes
+          to the codebase. Require that the status check passes before changes
+          can be merged.

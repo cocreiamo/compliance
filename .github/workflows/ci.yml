@@ -24,3 +24,36 @@ jobs:
       - run: python tools/build.py check
       - run: pip install compliance-trestle==5.2.2
       - run: trestle validate --all
+
+  third-party:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.4"
+          cache: false
+      # Copies again at the pinned commits and fails if third_party/ differs.
+      - run: python tools/third_party.py check
+        env:
+          GOTOOLCHAIN: local
+      - run: pip install compliance-trestle==5.2.2
+      # trestle validates catalogs inside a workspace of its own.
+      - run: |
+          workspace="$RUNNER_TEMP/third-party"
+          mkdir -p "$workspace" && cd "$workspace" && trestle init
+          for name in nist-ssdf osps-baseline; do
+            mkdir -p "catalogs/$name" && cp "$GITHUB_WORKSPACE/third_party/$name/catalog.json" "catalogs/$name/"
+          done
+          trestle validate --all
