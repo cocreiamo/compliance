@@ -253,6 +253,20 @@ precedence = "override"
 SPDX-FileCopyrightText = ["National Institute of Standards and Technology", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
 SPDX-License-Identifier = "LicenseRef-NIST-Public-Information AND LicenseRef-Cocreiamo"
 
+# The Kubernetes Hardening Guide of NSA and CISA: a work of the United States government, whose examples are based on
+# the Kubernetes Documentation (CC BY 4.0); a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = ["sources/nsa-cisa-kubernetes-hardening/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Security Agency and Cybersecurity and Infrastructure Security Agency", "The Kubernetes Authors"]
+SPDX-License-Identifier = "LicenseRef-US-Government-Work AND CC-BY-4.0"
+
+[[annotations]]
+path = ["catalogs/nsa-cisa-kubernetes-hardening/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Security Agency and Cybersecurity and Infrastructure Security Agency", "The Kubernetes Authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-US-Government-Work AND CC-BY-4.0 AND LicenseRef-Cocreiamo"
+
 # Copies of OSCAL that others publish, kept as they are; the Copybara configuration is ours.
 [[annotations]]
 path = ["third_party/nist-ssdf/**", "third_party/nist-sp800-53/**", "third_party/nist-csf/**", "third_party/nist-ai-rmf/**"]

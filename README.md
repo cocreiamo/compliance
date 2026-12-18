@@ -92,6 +92,7 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `nist-ai-600-1` | [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (July 2024): its 12 risks and 212 suggested actions under 49 subcategories of the AI RMF. NIST calls it a profile of the AI RMF; here it is a catalog, with no OSCAL profiles | the PDF NIST publishes, its only form; NIST publishes no OSCAL of it |
 | `nist-privacy-framework-1.1` | [NIST Privacy Framework 1.1](https://doi.org/10.6028/NIST.CSWP.40) (NIST CSWP 40, December 2026), its Core read into Functions, Categories and Subcategories | the PDF of NIST |
 | `nist-sp800-218a` | [NIST SP 800-218A](https://doi.org/10.6028/NIST.SP.800-218A), Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile, its Profile read into practices and tasks | the PDF of NIST |
+| `nsa-cisa-kubernetes-hardening` | [Kubernetes Hardening Guide](https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF) of NSA and CISA, version 1.2 (August 2022): its chapters, sections and appendices, the examples of the appendices as blocks of code | the PDF of the U.S. Department of Defense, downloaded in a browser: the site refuses automated downloads |
 | `sei-cert-c` | [SEI CERT C Coding Standard](https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard): its rules and recommendations, each with its risk assessment, and the official profiles of its conformance levels (L1, L2, fully conforming) | the Markdown pages of `cmu-sei/secure-coding-standards`, the official project, at a fixed commit |
 | `sei-cert-cpp` | [SEI CERT C++ Coding Standard](https://cmu-sei.github.io/secure-coding-standards/sei-cert-cpp-coding-standard): its rules, with the same profiles | the same pages |
 | `sei-cert-java` | [SEI CERT Oracle Coding Standard for Java](https://cmu-sei.github.io/secure-coding-standards/sei-cert-oracle-coding-standard-for-java): its rules and recommendations, with the same profiles | the same pages |
@@ -172,7 +173,8 @@ does a catalog that quotes it: `REUSE.toml` says which licence each file has, an
 catalogs of WCAG keep the notice that the W3C Document License asks for, that of WAI-ARIA the notice of the W3C Software and Document License, and those of OASIS their Notices. The
 catalogs of ASVS, AISVS and WSTG (CC BY-SA 4.0), SLSA (Community Specification License 1.0), the AIPs and OpenChain (CC BY 4.0, AIP code samples
 Apache 2.0), CloudEvents, OpenSSF Scorecard, MITRE ATLAS and OpenFeature (Apache 2.0), the Model Context Protocol (Apache 2.0, and MIT for the contributions not yet relicensed) are under the licence of their standard. Works of NIST are not subject to copyright in the United States; NIST says that what it publishes is public
-information and may be distributed or copied.
+information and may be distributed or copied. The Kubernetes Hardening Guide of NSA and CISA is a work of the United States government, not subject to
+copyright there; its examples are based on the Kubernetes Documentation, under CC BY 4.0, and so is the catalog.
 
 The catalogs and profiles of the SEI CERT coding standards are under the licences of the standards: CC BY 4.0 for the
 text and MIT for the code examples.
