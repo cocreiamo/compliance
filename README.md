@@ -77,6 +77,7 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
     python3 tools/build.py build        # generate every catalog
     python3 tools/build.py check        # fail if a source or a catalog was changed alone
     python3 -m unittest discover tests
+    python3 tools/build.py --root ../other check   # the same tools, for the sources/ and catalogs/ of another folder
 
 Each catalog has a folder in `sources/`: the official files and `source.json`, which says what kind of text it is and
 holds the SHA-256 of each file. Each catalog repeats them, so it always says which texts it comes from. The kind chooses
@@ -95,6 +96,8 @@ the reader in `tools/`. The build stops if one word is lost, added or moved. Onl
 | `masvs`, `samm` | `tools/yamlmodel.py` | MASVS: one for each control, `masvs-storage-1`, its description as guidance. SAMM: one for each activity, `samm-d-sa-1-a`, with its `maturity-level`, benefit, guidance, related activities as links, and its question, quality criteria and answers as the assessment objective; groups for business functions, practices and streams |
 | `spdx-model` | `tools/spdxmodel.py` | one for each class, property, vocabulary, datatype and individual, `spdx-core-class-element`: summary as statement, description as guidance, Metadata as properties, other sections as parts; a group for each profile |
 | `json-schema` | `tools/jsonspec.py` | one for the document and one for each definition, `cdx-hash`; each field a part with title, description, type, constraints, allowed values and examples; references to definitions are links |
+| `opengroup` | `tools/opengroup.py` | The Open Group's HTML pages, such as a chapter of POSIX: the text between the page's `top` anchor and its link back, read as a Bikeshed page; a control for each section, numbered items and labelled terms as parts |
+| `pdf-clauses` | `tools/pdfclauses.py` | standards published only as PDF, through `pdftotext -layout` at the version `source.json` names: the headings of the table of contents found in order, and the numbered headings and terms it leaves out; paragraphs, notes, list items, and tables as the PDF lays them out |
 | `aip` | `tools/markdown.py` | a group for each AIP, `aip-131`, with its `state`, dates and `category`; a control for each section, `aip-131.guidance`, with each `keyword` it sets in bold (**must**, **should not**) |
 | `cloudevents`, `spec-markdown` | `tools/markdown.py` | a group for each document, a control for each section, `spec.id`, `http-protocol-binding.311-…`, named after its anchor on GitHub, with its BCP 14 `keyword`s |
 | `slsa` | `tools/markdown.py` | one for each requirement, such as `build-requirements.hosted`, with each `level` that needs it, such as `build-l2`, and its BCP 14 keywords; a group for each page |
