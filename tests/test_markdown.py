@@ -152,6 +152,13 @@ class Pages(unittest.TestCase):
         self.assertEqual([p["value"] for p in group["controls"][1]["props"]], ["REQUIRED", "MUST"])
         self.assertEqual(group["controls"][1]["links"][0]["href"], "https://example.org/spec.md#id")
 
+    def test_a_specification_names_its_anchors_itself_when_it_has_them(self):
+        page = ("asyncapi", '# Lamps\n\nIntro.\n\n## <a name="definitionsLamp"></a>Lamp\n\nA lamp MUST glow.\n\n## Lamp\n\nAgain.\n')
+        group = tool.convert_page(*page, "spec-markdown", "https://example.org/spec")
+        self.assertEqual([c["id"] for c in group["controls"]], ["asyncapi.definitionsLamp", "asyncapi.lamp"])
+        self.assertEqual(group["controls"][0]["title"], "Lamp")
+        self.assertEqual(group["controls"][0]["links"][0]["href"], "https://example.org/spec#definitionsLamp")
+
     def test_an_aip_is_a_group_with_a_control_for_each_section_and_its_bold_keywords(self):
         group = tool.convert_page(*AIP, "aip")
         self.assertEqual((group["id"], group["title"]), ("aip-131", "Standard methods: Get"))

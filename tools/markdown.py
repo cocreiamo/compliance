@@ -322,7 +322,9 @@ def cloudevents_page(name: str, text: str, url: str = "") -> dict:
     controls = []
     for section in found[2:]:
         title = plain(section["title"])
-        anchor = unique(slug(title))
+        # The anchor the heading names itself, as AsyncAPI does, or the one GitHub makes from it.
+        named = re.search(r'<a name="([^"]+)"', section["title"])
+        anchor = unique(named[1] if named else slug(title))
         prose = "\n".join(section["lines"]).strip()
         control = slsa_control(f"{identifier}.{token(anchor)}", "section", title, prose, [])
         if url:
@@ -447,7 +449,7 @@ def check_words(name: str, text: str, group: dict, kind: str) -> None:
         source = "\n".join(ASVS_ROW.sub(r"\2", line, count=1) for line in text.split("\n") if not ASVS_TABLE_HEAD.search(line))
     elif kind == "aip":
         source = aip_front(name, text)[1]
-    elif kind == "cloudevents":
+    elif kind in ("cloudevents", "spec-markdown"):
         source = text
     elif kind == "clig":
         source = clig_text(text)
@@ -497,7 +499,7 @@ def check_against_data(groups: list[dict], data: str) -> None:
 
 
 def convert_page(name: str, text: str, kind: str, url: str = "") -> dict:
-    if kind == "cloudevents":
+    if kind in ("cloudevents", "spec-markdown"):
         group = cloudevents_page(name, text, url)
     elif kind == "clig":
         group = clig_page(name, text, url)

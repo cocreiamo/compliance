@@ -1,0 +1,25 @@
+{
+  "kind": "spec-markdown",
+  "uuid": "d5583c43-74fe-5f97-b7a8-030699629550",
+  "title": "OpenAPI Specification 3.2.1 — OSCAL Catalog",
+  "version": "3.2.1",
+  "modified": "2026-09-10",
+  "url": "https://spec.openapis.org/oas/v3.2.1.html",
+  "repository": "https://github.com/OAI/OpenAPI-Specification.git",
+  "commit": "4f86429f134f7e48b6351563549b4502fc69de52",
+  "folder": "versions",
+  "path": {
+    "openapi-3.2.1.md": "versions/3.2.1.md"
+  },
+  "links": {
+    "openapi-3.2.1.md": "https://spec.openapis.org/oas/v3.2.1.html"
+  },
+  "licence": "https://github.com/OAI/OpenAPI-Specification/blob/4f86429f134f7e48b6351563549b4502fc69de52/LICENSE",
+  "remarks": "Material: OpenAPI Specification 3.2.1, by The OpenAPI Initiative, a Linux Foundation project, from https://github.com/OAI/OpenAPI-Specification (versions/3.2.1.md) at commit 4f86429f134f7e48b6351563549b4502fc69de52, under the Apache License 2.0. Changes: converted from Markdown to OSCAL, words unchanged; a control for each section, with the BCP 14 keywords it uses as properties. Not made or endorsed by its authors.",
+  "pages": [
+    "openapi-3.2.1"
+  ],
+  "sha256": {
+    "openapi-3.2.1.md": "01fadb4ce8253fa70b962e1a04cb73c549f2fe98c6311dff2b323cac6e322fad"
+  }
+}

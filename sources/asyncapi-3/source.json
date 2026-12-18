@@ -1,0 +1,25 @@
+{
+  "kind": "spec-markdown",
+  "uuid": "82343c0d-788c-5f17-a403-d9ad588baf3c",
+  "title": "AsyncAPI Specification 3.1.0 — OSCAL Catalog",
+  "version": "3.1.0",
+  "modified": "2026-01-31",
+  "url": "https://www.asyncapi.com/docs/reference/specification/v3.1.0",
+  "repository": "https://github.com/asyncapi/spec.git",
+  "commit": "b3fac5bb522771428ea57b16129b273cd3ea0180",
+  "folder": "spec",
+  "path": {
+    "asyncapi-3.1.0.md": "spec/asyncapi.md"
+  },
+  "links": {
+    "asyncapi-3.1.0.md": "https://www.asyncapi.com/docs/reference/specification/v3.1.0"
+  },
+  "licence": "https://github.com/asyncapi/spec/blob/b3fac5bb522771428ea57b16129b273cd3ea0180/LICENSE",
+  "remarks": "Material: AsyncAPI Specification 3.1.0, by The AsyncAPI Initiative, a Linux Foundation project, from https://github.com/asyncapi/spec (spec/asyncapi.md) at commit b3fac5bb522771428ea57b16129b273cd3ea0180, under the Apache License 2.0. Changes: converted from Markdown to OSCAL, words unchanged; a control for each section, with the BCP 14 keywords it uses as properties. Not made or endorsed by its authors.",
+  "pages": [
+    "asyncapi-3.1.0"
+  ],
+  "sha256": {
+    "asyncapi-3.1.0.md": "983a9c0ccb35412d4f6f254ab1ae9ea09a560664b1e41efb0109b12d0cd91869"
+  }
+}
