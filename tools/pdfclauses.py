@@ -26,8 +26,8 @@ BULLET = re.compile(r"^\s*(?:[•\-–—]|[a-z]\)|\d+\)|[ivx]+\))\s+")
 NOTE = re.compile(r"^\s*(?:NOTE(?:\s+\d+)?\s*:?|Note \d+ to entry:|EXAMPLE(?:\s+\d+)?\s*:?)\s")
 COLUMNS = re.compile(r"\S {3,}\S")
 # A heading the contents do not list: its number at the margin, then its title after a wide space, or after one space
-# when the title starts with a capital.
-INNER = re.compile(r"^((?:[A-Z]{1,2}|\d+)(?:\.\d+)+)(?:\s{2,}|\s(?=[A-Z]))(\S.*)$")
+# when the title starts with a capital or an opening quotation mark.
+INNER = re.compile(r"^((?:[A-Z]{1,2}|\d+)(?:\.\d+)+)(?:\s{2,}|\s(?=[A-Z‘“]))(\S.*)$")
 TERM = re.compile(r"^((?:[A-Z]{1,2}\.)?\d+(?:\.\d+)+)$")  # an entry of terms and definitions: its number alone, the term below
 WORD = re.compile(r"\w+")
 INVISIBLE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f\u200b-\u200f\u2060\ufeff]")
@@ -67,11 +67,15 @@ def contents(lines: list[str], start: str) -> tuple[list[dict], int]:
     if begin is None:
         raise Failure(f"no table of contents: no line is {start!r}")
     entries, pending, index = [], [], begin + 1
+    listing = True  # False in a list of figures or tables after the contents: its entries are not headings
     while index < len(lines):
         line = lines[index].strip()
         index += 1
         if not line:
-            if pending:
+            if len(pending) == 1 and entries and not NUMBERED.match(pending[0]):
+                # A title with no page, such as "List of Figures", alone on its line: another list starts.
+                pending, listing = [], False
+            elif pending:
                 raise Failure(f"an entry of the contents with no page: {' '.join(pending)!r}")
             continue
         pending.append(line)
@@ -79,7 +83,7 @@ def contents(lines: list[str], start: str) -> tuple[list[dict], int]:
             entry = LEADER.sub("", " ".join(pending)).strip()
             pending = []
             numbered = NUMBERED.match(entry)
-            if not re.fullmatch(start, entry):  # the contents may list themselves
+            if listing and not re.fullmatch(start, entry):  # the contents may list themselves
                 entries.append({"number": numbered[1] if numbered else "", "text": entry})
             following = next((l.strip() for l in lines[index:] if l.strip()), "")
             if not LEADER.search(following) and not any(LEADER.search(l) for l in lines[index:index + 4]):
@@ -112,6 +116,24 @@ def follows(new: list, last: list) -> bool:
     if new in (last + [0], last + [1]):  # a clause may start with a .0, such as "General"
         return True
     return any(isinstance(last[at], int) and new == last[:at] + [last[at] + 1] for at in range(len(last)))
+
+
+def heading(lines: list[str], position: int, wanted: list[str]) -> int | None:
+    """Where a heading of the contents ends if it starts at this line, which may go on over the next lines; None if it
+    does not start here, or if the line only starts like it, such as a reference to the clause ending a sentence."""
+    got = words(lines[position])
+    if not got or got != wanted[:len(got)] or (len(got) < 2 and len(wanted) > 1):
+        return None
+    position += 1
+    while got != wanted:
+        if position >= len(lines):
+            return None
+        more = words(lines[position])
+        if more and got + more != wanted[:len(got) + len(more)]:
+            return None
+        got += more
+        position += 1
+    return position
 
 
 def sections(lines: list[str], entries: list[dict]) -> list[tuple[dict, list[str]]]:
@@ -149,24 +171,13 @@ def sections(lines: list[str], entries: list[dict]) -> list[tuple[dict, list[str
             last = inner[1]
             continue
         if index < len(entries):
-            wanted = words(entries[index]["text"])
-            got = words(line)
-            if got and got == wanted[:len(got)] and (len(got) >= 2 or len(wanted) == 1):
-                # The heading may go on over the next lines.
-                position += 1
-                while got != wanted:
-                    if position >= len(lines):
-                        raise Failure(f"the heading {entries[index]['text']!r} does not end")
-                    more = words(lines[position])
-                    if not more:
-                        position += 1
-                        continue
-                    if got + more != wanted[:len(got) + len(more)]:
-                        raise Failure(f"the heading {entries[index]['text']!r} is not as the contents give it")
-                    got += more
-                    position += 1
+            number = entries[index]["number"]
+            # A numbered clause starts at the margin: a row of a table that lists clauses is further in.
+            at_margin = not number or number.startswith("Annex ") or not line[:1].isspace()
+            end = heading(lines, position, words(entries[index]["text"])) if at_margin else None
+            if end is not None:
+                position = end
                 out.append((entries[index], []))
-                number = entries[index]["number"]
                 # Below an annex, its clauses are numbered with its letter: A.1, A.2.
                 clause = last = number[6:] if number.startswith("Annex ") else number
                 index += 1

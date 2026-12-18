@@ -37,6 +37,30 @@ Bulbs are of glass.
 """.split("\n")
 
 
+# Another made-up standard: a list of figures after the contents, a table that lists the clauses, a sentence that ends
+# with a clause number, and a heading the contents leave out whose title starts with a quotation mark.
+LISTED = """Contents
+
+1. Scope\ufffd\ufffd\ufffd\ufffd 3
+2. Light\ufffd\ufffd\ufffd\ufffd 3
+
+List of Figures
+
+Figure 1\u2014A lamp\ufffd\ufffd\ufffd 3
+
+1. Scope
+Lamps shall glow. The clauses are:
+ 1.                 Scope
+ 2.                 Light
+More is in
+2.
+
+2. Light
+2.1 \u2018Bright\u2019 glow
+Some glow more.
+""".split("\n")
+
+
 class PdfClausesTest(unittest.TestCase):
     def read(self):
         entries, after = pdfclauses.contents(LINES, "Contents")
@@ -62,6 +86,16 @@ class PdfClausesTest(unittest.TestCase):
         groups = pdfclauses.tree(found, "lamp")
         self.assertEqual(pdfclauses.said(groups), pdfclauses.words("\n".join(LINES[LINES.index("1. Lamps", 5):])))
 
+
+    def test_lists_after_the_contents_tables_of_clauses_and_references_are_not_headings(self):
+        entries, after = pdfclauses.contents(LISTED, "Contents")
+        self.assertEqual([e["text"] for e in entries], ["1. Scope", "2. Light"])
+        self.assertEqual(next(line for line in LISTED[after:] if line), "1. Scope")
+        found = pdfclauses.sections(LISTED[after:], entries)
+        self.assertEqual([e["text"] for e, _ in found], ["1. Scope", "2. Light", "2.1 \u2018Bright\u2019 glow"])
+        self.assertEqual(found[0][1][-3:], ["More is in", "2.", ""])
+        groups = pdfclauses.tree(found, "lamp")
+        self.assertEqual(pdfclauses.said(groups), pdfclauses.words("\n".join(LISTED[after:])))
 
 if __name__ == "__main__":
     unittest.main()
