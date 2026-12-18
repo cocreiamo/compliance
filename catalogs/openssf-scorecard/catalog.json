@@ -1,0 +1,1169 @@
+{
+  "catalog": {
+    "uuid": "918e7fe9-24bf-56c3-afcd-c5f838899502",
+    "metadata": {
+      "title": "OpenSSF Scorecard checks v5.7.0 — OSCAL Catalog",
+      "last-modified": "2026-11-19T00:00:00Z",
+      "version": "v5.7.0",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "source-commit",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "d7552fb3cdc05e9f6426177d3328887304fce554"
+        },
+        {
+          "name": "source-sha256",
+          "ns": "https://github.com/cocreiamo/compliance/ns",
+          "value": "9690a648d8c043d5ccb074be2138c03f268387e7141901a616b13f837f356610",
+          "remarks": "checks.yaml"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://github.com/ossf/scorecard/blob/v5.7.0/docs/checks.md",
+          "rel": "canonical"
+        },
+        {
+          "href": "https://www.apache.org/licenses/LICENSE-2.0",
+          "rel": "license"
+        }
+      ],
+      "remarks": "Copyright OpenSSF Scorecard Authors, licensed under the Apache License 2.0; this catalog has the same licence. Source: docs/checks/internal/checks.yaml at tag v5.7.0 of ossf/scorecard, the file from which the project generates its checks documentation. Changes: converted from YAML to OSCAL, words unchanged; the short text of each check is its statement, its description the guidance, its remediation steps items; risk, tags and platforms are properties. Scorecard defines no levels, so there are no profiles. Not made or endorsed by the OpenSSF."
+    },
+    "groups": [
+      {
+        "id": "scorecard-checks",
+        "class": "group",
+        "title": "Checks",
+        "controls": [
+          {
+            "id": "scorecard-maintained",
+            "class": "check",
+            "title": "Maintained",
+            "props": [
+              {
+                "name": "label",
+                "value": "Maintained"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "High"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "supply-chain, security"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, GitLab"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-maintained_smt",
+                "name": "statement",
+                "prose": "Determines if the project is \"actively maintained\"."
+              },
+              {
+                "id": "scorecard-maintained_gdn",
+                "name": "guidance",
+                "prose": "Risk: `High` (possibly unpatched vulnerabilities)\n\nThis check determines whether the project is actively maintained. If the project\nis archived, it receives the lowest score. If there is at least one commit per\nweek during the previous 90 days, the project receives the highest score.  If there\nis activity on issues from users who are collaborators, members, or owners of the\nproject, the project receives a partial score.\n\nA project which is not active might not be patched, have its\ndependencies patched, or be actively tested and used. However, a lack\nof active maintenance is not necessarily always a problem. Some software,\nespecially smaller utility functions, does not normally need to be maintained.\nFor example, a library that determines if an integer is even would not normally\nneed maintenance unless an underlying implementation language definition\nchanged. A lack of active maintenance should signal that potential users should\ninvestigate further to judge the situation.\n\nThis check will only succeed if a GitHub project is >90 days old. Projects\nthat are younger than this are too new to assess whether they are maintained\nor not, and users should inspect the contents of those projects to ensure they\nare as expected."
+              },
+              {
+                "id": "scorecard-maintained_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-maintained_rem.1",
+                    "name": "item",
+                    "prose": "There is no remediation work needed from projects with a low score; this check simply provides insight into the project activity and maintenance commitment. External users should determine whether the software is the type that would not normally need active maintenance."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-dependency-update-tool",
+            "class": "check",
+            "title": "Dependency-Update-Tool",
+            "props": [
+              {
+                "name": "label",
+                "value": "Dependency-Update-Tool"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "High"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "supply-chain, security, dependencies"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, GitLab, Azure DevOps, local"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-dependency-update-tool_smt",
+                "name": "statement",
+                "prose": "Determines if the project uses a dependency update tool."
+              },
+              {
+                "id": "scorecard-dependency-update-tool_gdn",
+                "name": "guidance",
+                "prose": "Risk: `High` (possibly vulnerable to attacks on known flaws)\n\nThis check tries to determine if the project uses a dependency update tool,\nspecifically one of:\n- [Dependabot](https://docs.github.com/en/code-security/supply-chain-security/keeping-your-dependencies-updated-automatically/configuration-options-for-dependency-updates)\n- [Renovate bot](https://docs.renovatebot.com/configuration-options/)\nOut-of-date dependencies make a project vulnerable to known flaws and prone to attacks.\nThese tools automate the process of updating dependencies by scanning for\noutdated or insecure requirements, and opening a pull request to update them if\nfound.\n\nThis check can determine only whether the dependency update tool is enabled; it\ndoes not ensure that the tool is run or that the tool's pull requests are\nmerged.\n\nNote: A project that fulfills this criterion with other tools may still receive\na low score on this test. There are many ways to implement dependency updates,\nand it is challenging for an automated tool like Scorecard to detect them all. A\nlow score is therefore not a definitive indication that the project is at risk."
+              },
+              {
+                "id": "scorecard-dependency-update-tool_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-dependency-update-tool_rem.1",
+                    "name": "item",
+                    "prose": "Sign up for automatic dependency updates with one of the previously listed dependency update tools and place the config file in the locations that are recommended by these tools. Due to https://github.com/dependabot/dependabot-core/issues/2804 Dependabot can be enabled for forks where security updates have ever been turned on so projects maintaining stable forks should evaluate whether this behavior is satisfactory before turning it on."
+                  },
+                  {
+                    "id": "scorecard-dependency-update-tool_rem.2",
+                    "name": "item",
+                    "prose": "Unlike Dependabot, Renovate bot has support to migrate dockerfiles' dependencies from version pinning to hash pinning via the [pinDigests setting](https://docs.renovatebot.com/configuration-options/#pindigests) without additional manual effort."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-binary-artifacts",
+            "class": "check",
+            "title": "Binary-Artifacts",
+            "props": [
+              {
+                "name": "label",
+                "value": "Binary-Artifacts"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "High"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "supply-chain, security, dependencies"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, GitLab, Azure DevOps, local"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-binary-artifacts_smt",
+                "name": "statement",
+                "prose": "Determines if the project has generated executable (binary) artifacts in the source repository."
+              },
+              {
+                "id": "scorecard-binary-artifacts_gdn",
+                "name": "guidance",
+                "prose": "Risk: `High` (non-reviewable code)\n\nThis check determines whether the project has generated executable (binary)\nartifacts in the source repository.\n\nIncluding generated executables in the source repository increases user risk.\nMany programming language systems can generate executables from source code\n(e.g., C/C++ generated machine code, Java `.class` files, Python `.pyc` files,\nand minified JavaScript). Users will often directly use executables if they are\nincluded in the source repository, leading to many dangerous behaviors.\n\nProblems with generated executable (binary) artifacts:\n\n  - Binary artifacts cannot be reviewed, allowing possible obsolete or\n    maliciously subverted executables. Reviews generally review source code, not\n    executables, since it's difficult to audit executables to ensure that they\n    correspond to the source code. Over time the included executables might not\n    correspond to the source code.\n  - Generated executables allow the executable generation process to atrophy,\n    which can lead to an inability to create working executables. These problems\n    can be countered with verified reproducible builds, but it's easier to\n    implement verified reproducible builds when executables are not included in\n    the source repository (since the executable generation process is less\n    likely to have atrophied).\n\nAllowed by Scorecard:\n\n  - Files in the source repository that are simultaneously reviewable source\n    code and executables, since these are reviewable. (Some interpretive\n    systems, such as many operating system shells, don't have a mechanism for\n    storing generated executables that are different from the source file.)\n  - Source code in the source repository generated by other tools (e.g., by\n    bison, yacc, flex, and lex). There are potential downsides to generated\n    source code, but generated source code tends to be much easier to review and\n    thus presents a lower risk. Generated source code is also often difficult\n    for external tools to detect.\n  - Generated documentation in source repositories. Generated documentation is\n    intended for use by humans (not computers) who can evaluate the context.\n    Thus, generated documentation doesn't pose the same level of risk."
+              },
+              {
+                "id": "scorecard-binary-artifacts_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-binary-artifacts_rem.1",
+                    "name": "item",
+                    "prose": "Remove the generated executable artifacts from the repository."
+                  },
+                  {
+                    "id": "scorecard-binary-artifacts_rem.2",
+                    "name": "item",
+                    "prose": "Build from source."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-branch-protection",
+            "class": "check",
+            "title": "Branch-Protection",
+            "props": [
+              {
+                "name": "label",
+                "value": "Branch-Protection"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "High"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "supply-chain, security, source-code, code-reviews"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, GitLab, Azure DevOps"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-branch-protection_smt",
+                "name": "statement",
+                "prose": "Determines if the default and release branches are protected with GitHub's branch protection settings."
+              },
+              {
+                "id": "scorecard-branch-protection_gdn",
+                "name": "guidance",
+                "prose": "Risk: `High` (vulnerable to intentional malicious code injection)\n\nThis check determines whether a project's default and release branches are\nprotected with GitHub's [branch protection](https://docs.github.com/github/administering-a-repository/defining-the-mergeability-of-pull-requests/about-protected-branches) \nor [repository rules](https://docs.github.com/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) settings.\nBranch protection allows maintainers to define rules that enforce\ncertain workflows for branches, such as requiring review or passing certain\nstatus checks before acceptance into a main branch, or preventing rewriting of\npublic history.\n\nNote: The following settings queried by the Branch-Protection check require an admin token: `DismissStaleReviews`, `EnforceAdmins`, `RequireLastPushApproval`, `RequiresStatusChecks` and `UpToDateBeforeMerge`. If\nthe provided token does not have admin access, the check will query the branch\nsettings accessible to non-admins and provide results based only on these settings.\nHowever, all of these settings are accessible via Repo Rules. `EnforceAdmins` is calculated slightly differently.\nThis setting is calculated as `false` if any [Bypass Actors](https://docs.github.com/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository#granting-bypass-permissions-for-your-branch-or-tag-ruleset)\n are defined on any rule, regardless of if they are admins.\n\nDifferent types of branch protection protect against different risks:\n\n  - Require code review: \n    - requires at least one reviewer, which greatly\n    reduces the risk that a compromised contributor can inject malicious code.\n    Review also increases the likelihood that an unintentional vulnerability in\n    a contribution will be detected and fixed before the change is accepted.\n\n    - requiring two or more reviewers protects even more from the insider risk \n    whereby a compromised contributor can be used by an attacker to LGTM \n    the attacker PR and inject a malicious code as if it was legit.\n\n  - Prevent force push: prevents use of the `--force` command on public\n    branches, which overwrites code irrevocably. This protection prevents the\n    rewriting of public history without external notice.\n\n  - Require [status checks](https://docs.github.com/en/github/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks):\n    ensures that all required CI tests are met before a change is accepted.\n\nAlthough requiring code review can greatly reduce the chance that\nunintentional or malicious code enters the \"main\" branch, it is not feasible for\nall projects, such as those that don't have many active participants. For more\ndiscussion, see [Code Reviews](https://github.com/ossf/scorecard/blob/main/docs/checks.md#code-review).\n\nAdditionally, in some cases these rules will need to be suspended. For example,\nif a past commit includes illegal content such as child pornography, it may be\nnecessary to use a force push to rewrite the history rather than simply hide the\ncommit.\n\nThis test has tiered scoring. You receive partial credit for requirements met within your current tier. However, a tier must be fully satisfied before you can earn points from the next tier. For example, if you fulfill the Tier 3 checks but do not fulfill all the Tier 2 checks, you will not receive any points for Tier 3.\n\nNote: If Scorecard is run without an administrative access token, the requirements that specify “For administrators” can be safely ignored, and scores will be determined as if all such requirements have been met.\n\nTier 1 Requirements (3/10 points):\n  - Prevent force push\n  - Prevent branch deletion\n\nTier 2 Requirements (6/10 points):\n  - Require at least 1 reviewer for approval before merging (for administrators, this requirement weights twice than the others in this tier)\n  - For administrators: Require PRs prior to make any code changes\n  - For administrators: Require branch to be up to date before merging (or require a [merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) via repository rulesets)\n  - For administrators: Require approval of the most recent reviewable push\n\nTier 3 Requirements (8/10 points):\n  - Require branch to pass at least 1 status check before merging\n\nTier 4 Requirements (9/10 points):\n  - Require at least 2 reviewers for approval before merging\n  - Require review from code owners\n\nTier 5 Requirements (10/10 points):\n  - For administrators: Dismiss stale reviews and approvals when new commits are pushed\n  - For administrators: Include administrator for review\n\nGitLab Integration Status:\n  - GitLab associates releases with commits and not with the branch. Releases are ignored in this portion of the scoring.\n\nAzure DevOps Integration Status:\n  - Default and named branches use the same applicable PR policies, including inherited policies and later result pages.\n  - Only enabled, required, non-deleted PR policies establish protection. Repository push restrictions, such as secrets scanning, do not establish PR protection.\n  - Reviewer counts are conservative independent-approval floors. Self-votes and path filters do not receive unconditional review credit.\n  - Required build contexts use `azure-pipelines/<definition-id>`. These identify policy requirements, not successful test runs.\n  - Permission evaluations describe the caller. A proven caller exception can show that forced updates are allowed, but a caller denial does not prove protection for everyone.\n  - Unreadable or unsupported permission controls remain unknown. Administrator enforcement and CODEOWNERS enforcement are not inferred.\n  - Unknown deletion or force-push protection receives no Tier 1 credit, so the score can remain zero despite mapped PR policies."
+              },
+              {
+                "id": "scorecard-branch-protection_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-branch-protection_rem.1",
+                    "name": "item",
+                    "prose": "Enable branch protection settings in your source hosting provider to avoid force pushes or deletion of your important branches."
+                  },
+                  {
+                    "id": "scorecard-branch-protection_rem.2",
+                    "name": "item",
+                    "prose": "For GitHub, check out the steps for rulesets [here](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository) and rules [here](https://docs.github.com/en/github/administering-a-repository/managing-a-branch-protection-rule)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-ci-tests",
+            "class": "check",
+            "title": "CI-Tests",
+            "props": [
+              {
+                "name": "label",
+                "value": "CI-Tests"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "Low"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "supply-chain, testing"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, GitLab, Azure DevOps"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-ci-tests_smt",
+                "name": "statement",
+                "prose": "Determines if the project runs tests before pull requests are merged."
+              },
+              {
+                "id": "scorecard-ci-tests_gdn",
+                "name": "guidance",
+                "prose": "Risk: `Low` (possible unknown vulnerabilities)\n\nThis check tries to determine if the project runs tests before pull requests are\nmerged. It is currently limited to repositories hosted on GitHub, and does not\nsupport other source hosting repositories (i.e., Forges). This check only \nconsiders tests which run successfully.\n\nRunning tests helps developers catch mistakes early on, which can reduce the\nnumber of vulnerabilities that find their way into a project.\n\nThe check works by looking for a set of CI-system names in GitHub `CheckRuns`\nand `Statuses` among the recent commits (~30). A CI-system is considered\nwell-known if its name contains any of the following: appveyor, buildkite,\ncircleci, e2e, github-actions, jenkins, mergeable, test, travis-ci, woodpecker.\n\nNote: A project that fulfills this criterion with other tools may still receive\na low score on this test. There are many ways to implement CI testing, and it is\nchallenging for an automated tool like Scorecard to detect them all. A low score\nis therefore not a definitive indication that the project is at risk.\n\nIf a project's system was not detected and you think it should be, please\n[open an issue in the scorecard project](https://github.com/ossf/scorecard/issues/new/choose)."
+              },
+              {
+                "id": "scorecard-ci-tests_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-ci-tests_rem.1",
+                    "name": "item",
+                    "prose": "Check-in scripts that run all the tests in your repository."
+                  },
+                  {
+                    "id": "scorecard-ci-tests_rem.2",
+                    "name": "item",
+                    "prose": "Integrate those scripts with a CI/CD platform that runs it on every pull request (e.g. if hosted on GitHub, [GitHub Actions](https://docs.github.com/en/actions/learn-github-actions/introduction-to-github-actions), [Prow](https://github.com/kubernetes/test-infra/tree/master/prow), etc)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-cii-best-practices",
+            "class": "check",
+            "title": "CII-Best-Practices",
+            "props": [
+              {
+                "name": "label",
+                "value": "CII-Best-Practices"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "Low"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "security-awareness, security-training, security"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, GitLab, Azure DevOps"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-cii-best-practices_smt",
+                "name": "statement",
+                "prose": "Determines if the project has an OpenSSF (formerly CII) Best Practices Badge."
+              },
+              {
+                "id": "scorecard-cii-best-practices_gdn",
+                "name": "guidance",
+                "prose": "Risk: `Low` (possibly not following security best practices)\n\nThis check determines whether the project has earned an [OpenSSF (formerly CII) Best Practices Badge](https://www.bestpractices.dev/) at the passing, silver, or gold level.\nThe OpenSSF Best Practices badge indicates whether or not that the project uses a set of security-focused best development practices for open\nsource software. The check uses the URL for the Git repo and the OpenSSF Best Practices badge API.\n\nThe OpenSSF Best Practices badge has 3 tiers: passing, silver, and gold. We give\nfull credit to projects that meet the [gold criteria](https://www.bestpractices.dev/criteria/2), which is a significant achievement for projects and requires multiple developers in the project.\nLower scores represent a project that has met the silver criteria, met the passing criteria, or is working to achieve the passing badge, with increasingly more points awarded as more criteria are met. Note that even meeting the passing criteria is a significant achievement.\n\n- [gold badge](https://www.bestpractices.dev/criteria/2): 10\n- [silver badge](https://www.bestpractices.dev/criteria/1): 7\n- [passing badge](https://www.bestpractices.dev/criteria/0): 5\n- in progress badge: 2\n\nSome of these criteria overlap with other Scorecard checks.\nHowever, note that in those overlapping cases, Scorecard can only report what it can automatically detect, while the OpenSSF Best Practices badge can report on claims and claim justifications from people (this counters false negatives and positives but has the challenge of requiring additional work from people)."
+              },
+              {
+                "id": "scorecard-cii-best-practices_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-cii-best-practices_rem.1",
+                    "name": "item",
+                    "prose": "Sign up for the [OpenSSF Best Practices program](https://www.bestpractices.dev/)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-code-review",
+            "class": "check",
+            "title": "Code-Review",
+            "props": [
+              {
+                "name": "label",
+                "value": "Code-Review"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "High"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "supply-chain, security, source-code, code-reviews"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, GitLab, Azure DevOps"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-code-review_smt",
+                "name": "statement",
+                "prose": "Determines if the project requires human code review before pull requests (aka merge requests) are merged."
+              },
+              {
+                "id": "scorecard-code-review_gdn",
+                "name": "guidance",
+                "prose": "Risk: `High` (unintentional vulnerabilities or possible injection of malicious\ncode)\n\nThis check determines whether the project requires human code review\nbefore pull requests (merge requests) are merged.\n\nReviews detect various unintentional problems, including vulnerabilities that\ncan be fixed immediately before they are merged, which improves the quality of\nthe code. Reviews may also detect or deter an attacker trying to insert\nmalicious code (either as a malicious contributor or as an attacker who has\nsubverted a contributor's account), because a reviewer might detect the\nsubversion.\n\nThe check determines whether the most recent changes (over the last ~30 commits) have \nan approval on GitHub/GitLab\nor if the merger is different from the committer (implicit review). It also\nperforms a similar check for reviews using\n[Prow](https://github.com/kubernetes/test-infra/tree/master/prow#readme) (labels\n\"lgtm\" or \"approved\") and [Gerrit](https://www.gerritcodereview.com/) (\"Reviewed-on\" and \"Reviewed-by\").\nIf recent changes are solely bot activity (e.g. Dependabot, Renovate bot, or custom bots),\nthe check returns inconclusively.\n\nScoring is leveled instead of proportional to make the check more predictable.\nIf any bot-originated changes are unreviewed, 3 points are deducted. If any human\nchanges are unreviewed, 7 points are deducted if a single change is unreviewed, and\nanother 3 are deducted if multiple changes are unreviewed.\n\nReview by bots, including bots powered by\nartificial intelligence / machine learning (AI/ML),\ndo not count as code review.\nSuch reviews do not provide confidence that there will\nbe a second person who understands the\ncode change (e.g., if the originator suddenly becomes unavailable).\nHowever, analysis by bots\nmay be able to meet (at least in part) the [SAST](#sast) criterion.\n\nNote: Requiring reviews for all changes is infeasible for some projects, such as\nthose with only one active participant. Even a project with multiple active\ncontributors may not have enough active participation to be able to require\nreview of all proposed changes. Projects with a small number of active\nparticipants instead sometimes aim for a review of a\npercentage of proposals (e.g., \"at least half of all proposed changes are\nreviewed\").\n\nRequiring review does not eliminate all risks. The other reviewers might fail to\nnotice unintentional vulnerabilities or malicious code, be colluding with a\nmalicious developer, or even be the same person (using a \"[sock\npuppet](https://en.wikipedia.org/wiki/Sock_puppet_account)\" account)."
+              },
+              {
+                "id": "scorecard-code-review_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-code-review_rem.1",
+                    "name": "item",
+                    "prose": "If the project has only one contributor, or does not have enough reviewers to practically require that all contributions be reviewed, try to recruit more maintainers to the project who will be willing to review others' work. Ideally at least some of these people will be from different organizations (see [Contributors](checks.md#contributors)). If the project has very limited utility, consider expanding its intended utility so more people will be interested in improving it, and make that larger scope clear to potential contributors."
+                  },
+                  {
+                    "id": "scorecard-code-review_rem.2",
+                    "name": "item",
+                    "prose": "Follow security best practices by performing strict code reviews for every new pull request / merge request."
+                  },
+                  {
+                    "id": "scorecard-code-review_rem.3",
+                    "name": "item",
+                    "prose": "Make \"code reviews\" mandatory in your repository configuration. ([Instructions for GitHub.](https://docs.github.com/en/github/administering-a-repository/about-protected-branches#require-pull-request-reviews-before-merging))"
+                  },
+                  {
+                    "id": "scorecard-code-review_rem.4",
+                    "name": "item",
+                    "prose": "Enforce the rule for administrators / code owners as well. ([Instructions for GitHub.](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#do-not-allow-bypassing-the-above-settings))"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-contributors",
+            "class": "check",
+            "title": "Contributors",
+            "props": [
+              {
+                "name": "label",
+                "value": "Contributors"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "Low"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "source-code"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, Azure DevOps"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-contributors_smt",
+                "name": "statement",
+                "prose": "Determines if the project has a set of contributors from multiple organizations (e.g., companies)."
+              },
+              {
+                "id": "scorecard-contributors_gdn",
+                "name": "guidance",
+                "prose": "Risk: `Low` (lower number of trusted code reviewers)\n\nThis check tries to determine if the project has recent contributors from\nmultiple organizations (e.g., companies). It is currently limited to\nrepositories hosted on GitHub, and does not support other source hosting\nrepositories (i.e., Forges).\n\nThe check looks at the `Company` field on the GitHub user profile for authors of\nrecent commits. To receive the highest score, the project must have had\ncontributors from at least 3 different companies in the last 30 commits; each of\nthose contributors must have had at least 5 commits in the last 30 commits.\n\nNote: Some projects cannot meet this requirement, such as small projects with\nonly one active participant, or projects with a narrow scope that cannot attract\nthe interest of multiple organizations. See\n[Code Reviews](https://github.com/ossf/scorecard/blob/main/docs/checks.md#code-review)\nfor more information about evaluating projects with a small number of\nparticipants."
+              },
+              {
+                "id": "scorecard-contributors_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-contributors_rem.1",
+                    "name": "item",
+                    "prose": "Ask contributors to [join their respective organizations](https://docs.github.com/en/organizations/managing-membership-in-your-organization/inviting-users-to-join-your-organization), if they have not already. Otherwise, there is no remediation for this check; it simply provides insight into which organizations have contributed so that you can make a trust-based decision based on that information."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-fuzzing",
+            "class": "check",
+            "title": "Fuzzing",
+            "props": [
+              {
+                "name": "label",
+                "value": "Fuzzing"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "Medium"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "supply-chain, security, testing"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, GitLab, Azure DevOps, local"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-fuzzing_smt",
+                "name": "statement",
+                "prose": "Determines if the project uses fuzzing."
+              },
+              {
+                "id": "scorecard-fuzzing_gdn",
+                "name": "guidance",
+                "prose": "Risk: `Medium` (possible vulnerabilities in code)\n\nThis check tries to determine if the project uses\n[fuzzing](https://owasp.org/www-community/Fuzzing) by checking:\n1. if the repository name is included in the [OSS-Fuzz](https://github.com/google/oss-fuzz) project list;\n2. if [ClusterFuzzLite](https://google.github.io/clusterfuzzlite/) is deployed in the repository;\n3. if there are user-defined language-specified fuzzing functions in the repository.\n   - currently only supports [Go fuzzing](https://go.dev/doc/fuzz/),\n   - a limited set of property-based testing libraries for Haskell including [QuickCheck](https://hackage.haskell.org/package/QuickCheck), [Hedgehog](https://hedgehog.qa/), [validity](https://hackage.haskell.org/package/validity) or [SmallCheck](https://hackage.haskell.org/package/smallcheck),\n   - a limited set of property-based testing libraries for JavaScript and TypeScript including [fast-check](https://fast-check.dev/).\n   - a limited set of property-based testing libraries for Erlang, including proper and quickcheck.\n   - a limited set of property-based testing libraries for C# and F# including [FsCheck](https://github.com/fscheck/FsCheck).\n\nFuzzing, or fuzz testing, is the practice of feeding unexpected or random data\ninto a program to expose bugs. Regular fuzzing is important to detect\nvulnerabilities that may be exploited by others, especially since attackers can\nalso use fuzzing to find the same flaws.\n\nNote: A project that fulfills this criterion with other tools may still receive\na low score on this test. There are many ways to implement fuzzing, and it is\nchallenging for an automated tool like Scorecard to detect them all. A low score\nis therefore not a definitive indication that the project is at risk."
+              },
+              {
+                "id": "scorecard-fuzzing_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-fuzzing_rem.1",
+                    "name": "item",
+                    "prose": "Integrate the project with OSS-Fuzz by following the instructions [here](https://google.github.io/oss-fuzz/)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-packaging",
+            "class": "check",
+            "title": "Packaging",
+            "props": [
+              {
+                "name": "label",
+                "value": "Packaging"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "Medium"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "supply-chain, security, releases"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, local"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-packaging_smt",
+                "name": "statement",
+                "prose": "Determines if the project is published as a package that others can easily download, install, easily update, and uninstall."
+              },
+              {
+                "id": "scorecard-packaging_gdn",
+                "name": "guidance",
+                "prose": "Risk: `Medium` (users possibly missing security updates)\n\nThis check tries to determine if the project is published as a package. It is\ncurrently limited to repositories hosted on GitHub, and does not support other\nsource hosting repositories (i.e., Forges).\n\nPackages give users of a project an easy way to download, install, update, and\nuninstall the software by a package manager. In particular, they make it easy\nfor users to receive security patches as updates.\n\nThe check currently looks for\n[GitHub packaging workflows](https://docs.github.com/en/packages/learn-github-packages/publishing-a-package)\nand language-specific GitHub Actions that upload the package to a corresponding\nhub, e.g., [Npm](https://www.npmjs.com/). We plan to add better support to query\npackage manager hubs directly in the future, e.g., for\n[Npm](https://www.npmjs.com/), [PyPi](https://pypi.org/).\n\nYou can create a package in several ways:\n\n  - Many program language ecosystems have a generally-used packaging format\n    supported by a language-level package manager tool and public package\n    repository.\n  - Many operating system platforms also have at least one package format,\n    tool, and public repository (in some cases the source repository generates\n    system-independent source packages, which are then used by others to\n    generate system executable packages).\n  - Using container images.\n\nNote: A project that fulfills this criterion with other tools may still receive\na low score on this test. There are many ways to package software, and it is\nchallenging for an automated tool like Scorecard to detect them all. A low\nscore is therefore not a definitive indication that the project is at risk. If\nScorecard fails to detect the way you publish a package and you think we should\nsupport your use case, please let us know by [opening an\nissue](https://github.com/ossf/scorecard/issues/new/choose)."
+              },
+              {
+                "id": "scorecard-packaging_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-packaging_rem.1",
+                    "name": "item",
+                    "prose": "Publish your project as a downloadable package, e.g., if hosted on GitHub, use [GitHub's mechanisms for publishing a package](https://docs.github.com/en/packages/learn-github-packages/publishing-a-package)."
+                  },
+                  {
+                    "id": "scorecard-packaging_rem.2",
+                    "name": "item",
+                    "prose": "If hosted on GitHub, use a GitHub action to release your package to language-specific hubs."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-pinned-dependencies",
+            "class": "check",
+            "title": "Pinned-Dependencies",
+            "props": [
+              {
+                "name": "label",
+                "value": "Pinned-Dependencies"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "Medium"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "supply-chain, security, dependencies"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, GitLab, Azure DevOps, local"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-pinned-dependencies_smt",
+                "name": "statement",
+                "prose": "Determines if the project has declared and pinned the dependencies of its build process."
+              },
+              {
+                "id": "scorecard-pinned-dependencies_gdn",
+                "name": "guidance",
+                "prose": "Risk: `Medium` (possible compromised dependencies)\n\nThis check tries to determine if the project pins dependencies used during its build and release process.\nA \"pinned dependency\" is a dependency that is explicitly set to a specific hash instead of\nallowing a mutable version or range of versions. It\nis currently limited to repositories hosted on GitHub, and does not support\nother source hosting repositories (i.e., Forges).\n\nThe check works by looking for unpinned dependencies in Dockerfiles, shell scripts, and GitHub workflows\nwhich are used during the build and release process of a project.\nSpecial considerations for Go modules treat full semantic versions as pinned\ndue to how the Go tool verifies downloaded content against the hashes when anyone first downloaded the module.\nFor GitHub Actions, a `uses:` reference to a tag is also treated as pinned when that tag is backed by a\npublished [immutable release](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases),\nsince GitHub guarantees the tag and its content cannot change once such a release is published.\n\nPinned dependencies reduce several security risks:\n\n  - They ensure that checking and deployment are all done with the same\n    software, reducing deployment risks, simplifying debugging, and enabling\n    reproducibility.\n  - They can help mitigate compromised dependencies from undermining the\n    security of the project (in the case where you've evaluated the pinned\n    dependency, you are confident it's not compromised, and a later version is\n    released that is compromised).\n  - They are one way to [counter dependency confusion (aka substitution) attacks](https://azure.microsoft.com/en-us/resources/3-ways-to-mitigate-risk-using-private-package-feeds/),\n    in which an application uses multiple feeds to acquire software packages (a\n    \"hybrid configuration\"), and attackers fool the user into using a malicious\n    package via a feed that was not expected for that package.\n\nHowever, pinning dependencies can inhibit software updates, either because of a\nsecurity vulnerability or because the pinned version is compromised. Mitigate\nthis risk by:\n\n  - using automated tools to notify applications when their dependencies are\n    outdated;\n  - quickly updating applications that do pin dependencies.\n\nFor projects hosted on GitHub, you can learn more about\ndependencies using the [GitHub dependency graph](https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-the-dependency-graph)."
+              },
+              {
+                "id": "scorecard-pinned-dependencies_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-pinned-dependencies_rem.1",
+                    "name": "item",
+                    "prose": "If your project is producing an application, declare all your dependencies with specific versions in your package format file (e.g. `package.json` for npm, `requirements.txt` for python, `packages.config` for nuget). For C/C++, check in the code from a trusted source and add a `README` on the specific version used (and the archive SHA hashes)."
+                  },
+                  {
+                    "id": "scorecard-pinned-dependencies_rem.2",
+                    "name": "item",
+                    "prose": "If your project is producing an application and the package manager supports lock files (e.g. `package-lock.json` for npm), make sure to check these in the source code as well. These files maintain signatures for the entire dependency tree and saves from future exploitation in case the package is compromised."
+                  },
+                  {
+                    "id": "scorecard-pinned-dependencies_rem.3",
+                    "name": "item",
+                    "prose": "For Dockerfiles used in building and releasing your project, pin dependencies by hash. See [Dockerfile](https://github.com/ossf/scorecard/blob/main/Dockerfile) for example. If you are using a manifest list to support builds across multiple architectures, you can pin to the manifest list hash instead of a single image hash. You can use a tool like [crane](https://github.com/google/go-containerregistry/blob/main/cmd/crane/README.md) to obtain the hash of the manifest list like in this [example](https://github.com/ossf/scorecard/issues/1773#issuecomment-1076699039)."
+                  },
+                  {
+                    "id": "scorecard-pinned-dependencies_rem.4",
+                    "name": "item",
+                    "prose": "For GitHub workflows used in building and releasing your project, pin dependencies by hash. See [main.yaml](https://github.com/ossf/scorecard/blob/f55b86d6627cc3717e3a0395e03305e81b9a09be/.github/workflows/main.yml#L27) for example. To determine the permissions needed for your workflows, you may use [StepSecurity's online tool](https://app.stepsecurity.io/secureworkflow/) by ticking the \"Pin actions to a full length commit SHA\". You may also tick the \"Restrict permissions for GITHUB_TOKEN\" to fix issues found by the Token-Permissions check."
+                  },
+                  {
+                    "id": "scorecard-pinned-dependencies_rem.5",
+                    "name": "item",
+                    "prose": "To help update your dependencies after pinning them, use tools such as those listed for the dependency update tool check."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-sast",
+            "class": "check",
+            "title": "SAST",
+            "props": [
+              {
+                "name": "label",
+                "value": "SAST"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "Medium"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "supply-chain, security, testing"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, Azure DevOps, local"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-sast_smt",
+                "name": "statement",
+                "prose": "Determines if the project uses static code analysis."
+              },
+              {
+                "id": "scorecard-sast_gdn",
+                "name": "guidance",
+                "prose": "Risk: `Medium` (possible unknown bugs)\n\nThis check tries to determine if the project uses Static Application Security\nTesting (SAST), also known as [static code analysis](https://owasp.org/www-community/controls/Static_Code_Analysis).\nIt is currently limited to repositories hosted on GitHub, and does not support\nother source hosting repositories (i.e., Forges).\n\nSAST is testing run on source code before the application is run. Using SAST\ntools can prevent known classes of bugs from being inadvertently introduced in the\ncodebase.\n\nThe checks currently looks for known GitHub apps such as\n[CodeQL](https://codeql.github.com/) (github-code-scanning) or\n[SonarCloud](https://sonarcloud.io/) in the recent (~30) merged PRs, or the use\nof \"github/codeql-action\" in a GitHub workflow.\n\nNote: A project that fulfills this criterion with other tools may still receive\na low score on this test. There are many ways to implement SAST, and it is\nchallenging for an automated tool like Scorecard to detect them all. A low score\nis therefore not a definitive indication that the project is at risk."
+              },
+              {
+                "id": "scorecard-sast_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-sast_rem.1",
+                    "name": "item",
+                    "prose": "Run CodeQL checks in your CI/CD by following the instructions [here](https://github.com/github/codeql-action#usage)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-sbom",
+            "class": "check",
+            "title": "SBOM",
+            "props": [
+              {
+                "name": "label",
+                "value": "SBOM"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "Medium"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "supply-chain, security, vulnerabilities, dependencies, SBOM"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, Gitlab"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-sbom_smt",
+                "name": "statement",
+                "prose": "Determines if the project maintains a Software Bill of Materials."
+              },
+              {
+                "id": "scorecard-sbom_gdn",
+                "name": "guidance",
+                "prose": "Risk: `Medium` (possible inaccurate reporting of dependencies/vulnerabilities)\n\nThis check tries to determine if the project maintains a Software Bill of Materials (SBOM)\neither as a file in the source or a release artifact. \n\nAn SBOM can give users information about what dependencies your project has which\nallows them to identify vulnerabilities in the software supply chain.\n\nStandards to be used during checks;\n- OSSF SBOM Everywhere SIG naming and directory conventions:\n  - <https://github.com/ossf/SBOM-everywhere/blob/main/reference/sbom_naming.md#consistent-naming-conventions>\n\nThis check currently looks for the existence of an SBOM in the\nsource of a project and as a pipeline or release artifact.\n\nAn SBOM Exists (one or more) (5/10 points):\n  - Any SBOM found counts for this test either in source. pipeline or release. \n  - A SBOM stored with your source code is not ideal, but is a good first step.\n  \\* It is recommended to publish with your release artifacts.\n\nAn SBOM is published as a release artifact (5/10 points):\n  - This is the preferred way to store an SBOM, and will be awarded full points.\n  - Checks release artifacts for an SBOM file matching established standards"
+              },
+              {
+                "id": "scorecard-sbom_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-sbom_rem.1",
+                    "name": "item",
+                    "prose": "For Gitlab, see more information [here](https://docs.gitlab.com/user/application_security/dependency_scanning/dependency_scanning_sbom/#cyclonedx-software-bill-of-materials)."
+                  },
+                  {
+                    "id": "scorecard-sbom_rem.2",
+                    "name": "item",
+                    "prose": "For GitHub, see more information [here](https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-supply-chain-security)."
+                  },
+                  {
+                    "id": "scorecard-sbom_rem.3",
+                    "name": "item",
+                    "prose": "Alternatively, there are other tools available to generate [CycloneDX](https://cyclonedx.org/tool-center/) and [SPDX](https://spdx.dev/use/spdx-tools/) SBOMs."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-security-policy",
+            "class": "check",
+            "title": "Security-Policy",
+            "props": [
+              {
+                "name": "label",
+                "value": "Security-Policy"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "Medium"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "supply-chain, security, policy"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, GitLab, Azure DevOps, local"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-security-policy_smt",
+                "name": "statement",
+                "prose": "Determines if the project has published a security policy."
+              },
+              {
+                "id": "scorecard-security-policy_gdn",
+                "name": "guidance",
+                "prose": "Risk: `Medium` (possible insecure reporting of vulnerabilities)\n\nThis check tries to determine if the project has published a security policy. It\nworks by looking for a file named `SECURITY.md` (case-insensitive) in a few\nwell-known directories.\n\nA security policy (typically a `SECURITY.md` file) can give users information\nabout what constitutes a vulnerability and how to report one securely so that\ninformation about a bug is not publicly visible.\n\nThis check examines the contents of the security policy file awarding points\nfor those policies that express vulnerability process(es), disclosure timelines,\nand have links (e.g., URL(s) and email(s)) to support the users.\n\nLinking Requirements (one or more) (6/10 points):\n  - A valid form of an email address to contact for vulnerabilities\n  - A valid form of a http/https address to support vulnerability reporting\n\nFree Form Text (3/10 points):\n  - Free form text is present in the security policy file which is beyond\n    simply having a http/https address and/or email in the file\n  - The string length of any such links in the policy file do not count\n    towards detecting free form text\n\nSecurity Policy Specific Text (1/10 points):\n  - Specific text providing basic or general information about vulnerability\n    and disclosure practices, expectations, and/or timelines\n  - Text should include a total of 2 or more hits which match (case-insensitive)\n    `vuln` and as in \"Vulnerability\" or \"vulnerabilities\";\n    `disclos` as \"Disclosure\" or \"disclose\";\n    and numbers which convey expectations of times, e.g., 30 days or 90 days"
+              },
+              {
+                "id": "scorecard-security-policy_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-security-policy_rem.1",
+                    "name": "item",
+                    "prose": "Place a security policy file `SECURITY.md` in the root directory of your repository. This makes it easily discoverable by a vulnerability reporter."
+                  },
+                  {
+                    "id": "scorecard-security-policy_rem.2",
+                    "name": "item",
+                    "prose": "The file should contain information on what constitutes a vulnerability and a way to report it securely (e.g. issue tracker with private issue support, encrypted email with a published public key). Follow the [coordinated vulnerability disclosure guidelines](https://github.com/ossf/oss-vulnerability-guide/blob/main/maintainer-guide.md) to respond to vulnerability disclosures."
+                  },
+                  {
+                    "id": "scorecard-security-policy_rem.3",
+                    "name": "item",
+                    "prose": "For GitHub, see more information [here](https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-signed-releases",
+            "class": "check",
+            "title": "Signed-Releases",
+            "props": [
+              {
+                "name": "label",
+                "value": "Signed-Releases"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "High"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "supply-chain, security, releases"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-signed-releases_smt",
+                "name": "statement",
+                "prose": "Determines if the project cryptographically signs release artifacts."
+              },
+              {
+                "id": "scorecard-signed-releases_gdn",
+                "name": "guidance",
+                "prose": "Risk: `High` (possibility of installing malicious releases)\n\nThis check tries to determine if the project cryptographically signs release\nartifacts. It is currently limited to repositories hosted on GitHub, and does\nnot support other source hosting repositories (i.e., Forges).\n\nSigned releases attest to the provenance of the artifact.\n\nThis check looks for the following filenames in the project's last five\n[release assets](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases):\n[*.minisig](https://github.com/jedisct1/minisign), *.asc (pgp),\n*.sig, *.sign, *.sigstore, *.sigstore.json, [*.intoto.jsonl](https://slsa.dev).\n\nIf a signature is found in the assets for each release, a score of 8 is given.\nIf a [SLSA provenance file](https://slsa.dev/spec/v0.1/index) is found in the assets for each release (*.intoto.jsonl), the maximum score of 10 is given.\n\nThis check looks for the 30 most recent releases associated with an artifact. It ignores the source code-only releases that are created automatically by GitHub.\n\nNote: The check does not verify the signatures."
+              },
+              {
+                "id": "scorecard-signed-releases_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-signed-releases_rem.1",
+                    "name": "item",
+                    "prose": "Publish the release."
+                  },
+                  {
+                    "id": "scorecard-signed-releases_rem.2",
+                    "name": "item",
+                    "prose": "Generate a signing key."
+                  },
+                  {
+                    "id": "scorecard-signed-releases_rem.3",
+                    "name": "item",
+                    "prose": "Download the release as an archive locally."
+                  },
+                  {
+                    "id": "scorecard-signed-releases_rem.4",
+                    "name": "item",
+                    "prose": "Sign the release archive with this key (should output a signature file)."
+                  },
+                  {
+                    "id": "scorecard-signed-releases_rem.5",
+                    "name": "item",
+                    "prose": "Attach the signature file next to the release archive."
+                  },
+                  {
+                    "id": "scorecard-signed-releases_rem.6",
+                    "name": "item",
+                    "prose": "If the source is hosted on GitHub, check out the steps [here](https://wiki.debian.org/Creating%20signed%20GitHub%20releases)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-token-permissions",
+            "class": "check",
+            "title": "Token-Permissions",
+            "props": [
+              {
+                "name": "label",
+                "value": "Token-Permissions"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "High"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "supply-chain, security, infrastructure"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, local"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-token-permissions_smt",
+                "name": "statement",
+                "prose": "Determines if the project's workflows follow the principle of least privilege."
+              },
+              {
+                "id": "scorecard-token-permissions_gdn",
+                "name": "guidance",
+                "prose": "Risk: `High` (vulnerable to malicious code additions)\n\nThis check determines whether the project's automated workflows tokens follow the\nprinciple of least privilege. This is important because attackers may use a\ncompromised token with write access to, for example, push malicious code into the\nproject.\n\nIt is currently limited to repositories hosted on GitHub, and does not support\nother source hosting repositories (i.e., Forges).\n\nThe highest score is awarded when the permissions definitions in each workflow's\nyaml file are set as read-only at the\n[top level](https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions#permissions)\nand the required write permissions are declared at the\n[run-level](https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions#jobsjob_idpermissions).\nOne point is reduced from the score if all jobs have their permissions defined but the top level permissions are not defined.\nThis configuration is secure, but there is a chance that when a new job is added to the workflow, its job permissions could be\nleft undefined because of human error.\n\nThough a project's score won't be penalized, the check's details will include\nwarnings for more sensitive run-level permissions, listed below:\n\n* `actions` - May allow an attacker to steal GitHub secrets by approving to run an action that needs approval.\n* `checks` - May allow an attacker to remove pre-submit checks and introduce a bug.\n* `contents` - Allows an attacker to commit unreviewed code. However, points are not reduced if the job utilizes a recognized packaging action or command.\n* `deployments` - May allow an attacker to charge repo owner by triggering VM runs, and tiny chance an attacker can trigger a remote service with code they own if server accepts code/location variables unsanitized.\n* `packages` - Allows an attacker to publish packages. However, points are not reduced if the job utilizes a recognized packaging action or command.\n* `security-events` - May allow an attacker to read vulnerability reports before a patch is available. However, points are not reduced if the job utilizes a recognized action for uploading SARIF results.\n* `statuses` - May allow an attacker to change the result of pre-submit checks and get a PR merged.\n\nThis compromise makes it clear the maintainer has done what's possible to use those permissions safety,\nbut allows users to identify that the permissions are used.\n\nThe check cannot detect if the \"read-only\" GitHub permission setting is\nenabled, as there is no API available."
+              },
+              {
+                "id": "scorecard-token-permissions_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-token-permissions_rem.1",
+                    "name": "item",
+                    "prose": "Set top-level permissions as `read-all` or `contents: read` as described in GitHub's [documentation](https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions#permissions)."
+                  },
+                  {
+                    "id": "scorecard-token-permissions_rem.2",
+                    "name": "item",
+                    "prose": "Set any required write permissions at the job-level. Only set the permissions required for that job; do not set `permissions: write-all` at the job level."
+                  },
+                  {
+                    "id": "scorecard-token-permissions_rem.3",
+                    "name": "item",
+                    "prose": "To help determine the permissions needed for your workflows, you may use [StepSecurity's online tool](https://app.stepsecurity.io/secureworkflow/) by ticking the \"Restrict permissions for GITHUB_TOKEN\". You may also tick the \"Pin actions to a full length commit SHA\" to fix issues found by the Pinned-dependencies check."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-vulnerabilities",
+            "class": "check",
+            "title": "Vulnerabilities",
+            "props": [
+              {
+                "name": "label",
+                "value": "Vulnerabilities"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "High"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "supply-chain, security, vulnerabilities"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, GitLab, Azure DevOps, local"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-vulnerabilities_smt",
+                "name": "statement",
+                "prose": "Determines if the project has open, known unfixed vulnerabilities."
+              },
+              {
+                "id": "scorecard-vulnerabilities_gdn",
+                "name": "guidance",
+                "prose": "Risk: `High`  (known vulnerabilities)\n\nThis check determines whether the project has open, unfixed vulnerabilities \nin its own codebase or its dependencies using the [OSV (Open Source Vulnerabilities)](https://osv.dev/) service.\nAn open vulnerability is readily exploited by attackers and should be fixed as soon as\npossible."
+              },
+              {
+                "id": "scorecard-vulnerabilities_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-vulnerabilities_rem.1",
+                    "name": "item",
+                    "prose": "Fix the vulnerabilities in your own code base. The details of each vulnerability can be found on <https://osv.dev>."
+                  },
+                  {
+                    "id": "scorecard-vulnerabilities_rem.2",
+                    "name": "item",
+                    "prose": "If the vulnerability is in a dependency, update the dependency to a non-vulnerable version. If no update is available, consider whether to remove the dependency."
+                  },
+                  {
+                    "id": "scorecard-vulnerabilities_rem.3",
+                    "name": "item",
+                    "prose": "If you believe the vulnerability does not affect your project, the  vulnerability can be ignored.  To ignore, create an `osv-scanner.toml` file next to the dependency manifest (e.g. package-lock.json) and specify the ID to ignore and reason. Details on the structure of `osv-scanner.toml` can be found on  [OSV-Scanner documentation](https://google.github.io/osv-scanner/configuration/#ignore-vulnerabilities-by-id)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-dangerous-workflow",
+            "class": "check",
+            "title": "Dangerous-Workflow",
+            "props": [
+              {
+                "name": "label",
+                "value": "Dangerous-Workflow"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "Critical"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "supply-chain, security, infrastructure"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, local"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-dangerous-workflow_smt",
+                "name": "statement",
+                "prose": "Determines if the project's GitHub Action workflows avoid dangerous patterns."
+              },
+              {
+                "id": "scorecard-dangerous-workflow_gdn",
+                "name": "guidance",
+                "prose": "Risk: `Critical`  (vulnerable to repository compromise)\n\nThis check determines whether the project's GitHub Action workflows has dangerous\ncode patterns. Some examples of these patterns are untrusted code checkouts,\nlogging github context and secrets, or use of potentially untrusted inputs in scripts.\nThe following patterns are checked:\n\nUntrusted Code Checkout: This is the misuse of potentially dangerous triggers.\nThis checks if a `pull_request_target` or `workflow_run` workflow trigger was used in conjunction\nwith an explicit pull request checkout. Workflows triggered with `pull_request_target` / `workflow_run`\nhave write permission to the target repository and access to target repository\nsecrets. With the PR checkout, PR authors may compromise the repository, for\nexample, by using build scripts controlled by the author of the PR or reading\ntoken in memory. This check does not detect whether untrusted code checkouts are\nused safely, for example, only on pull request that have been assigned a label.\n\nScript Injection with Untrusted Context Variables: This pattern detects whether a\nworkflow's inline script may execute untrusted input from attackers. This occurs when\nan attacker adds malicious commands and scripts to a context. When a workflow runs,\nthese strings may be interpreted as code that is executed on the runner. Attackers\ncan add their own content to certain github context variables that are considered\nuntrusted, for example, `github.event.issue.title`. These values should not flow\ndirectly into executable code.\n\nThe highest score is awarded when all workflows avoid the dangerous code patterns."
+              },
+              {
+                "id": "scorecard-dangerous-workflow_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-dangerous-workflow_rem.1",
+                    "name": "item",
+                    "prose": "Avoid the dangerous workflow patterns. See this [post](https://securitylab.github.com/research/github-actions-preventing-pwn-requests/) for information on avoiding untrusted code checkouts. See this [document](https://docs.github.com/en/actions/concepts/security/script-injections#understanding-the-risk-of-script-injections) for information on avoiding and mitigating the risk of script injections."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-license",
+            "class": "check",
+            "title": "License",
+            "props": [
+              {
+                "name": "label",
+                "value": "License"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "Low"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "license"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub, GitLab, Azure DevOps, local"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-license_smt",
+                "name": "statement",
+                "prose": "Determines if the project has defined a license."
+              },
+              {
+                "id": "scorecard-license_gdn",
+                "name": "guidance",
+                "prose": "Risk: `Low` (possible impediment to security review)\n\nThis check tries to determine if the project has published a license. It\nworks by using either hosting APIs or by checking standard locations\nfor a file named according to common conventions for licenses.\n\nA license can give users information about how the source code may or may\nnot be used. The lack of a license will impede any kind of security review\nor audit and creates a legal risk for potential users.\n\nScorecard uses the\n[GitHub License API](https://docs.github.com/en/rest/licenses/licenses#get-the-license-for-a-repository)\nfor GitHub hosted projects. Otherwise, Scorecard uses its own heuristics to\ndetect a published license file.\n\nOn its own, this check will detect files in the top-level directory with\nany combination of the following names and extensions:`LICENSE`, `LICENCE`,\n`COPYING`, `COPYRIGHT` and having common extensions such as `.html`, `.txt`,\nor `.md`. It will also detect these files in a directory named `LICENSES`.\n(Files in a `LICENSES` directory are typically named as their\n[SPDX](https://spdx.org/licenses/) license identifier followed by an\nappropriate file extension, as described in the [REUSE Specification](https://reuse.software/spec/).)\n\nLicense Requirements:\n  - A detected `LICENSE`, `COPYRIGHT`, or `COPYING` filename, or license\n    files in a `LICENSES` directory (6/10 points)\n  - The detected file is at the top-level directory (3/10 points)\n  - A [FSF or OSI](https://spdx.org/licenses/) license is specified (1/10 points)"
+              },
+              {
+                "id": "scorecard-license_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-license_rem.1",
+                    "name": "item",
+                    "prose": "Determine [which license](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) to apply to your project. For GitHub hosted projects, follow those instructions to establish a license for your project."
+                  },
+                  {
+                    "id": "scorecard-license_rem.2",
+                    "name": "item",
+                    "prose": "For other hosting environments, create the license in a `.adoc`, `.asc`, `.docx`, `.doc`, `.ext`, `.html`, `.markdown`, `.md`, `.rst`, `.txt`, or `.xml`, named `LICENSE`, `COPYRIGHT`, or `COPYING`, and place it in the top-level directory. To identify a specific license, use an [SPDX license identifier](https://spdx.org/licenses/) in the filename. Examples include `LICENSE.md`, `Apache-2.0-LICENSE.md` or `LICENSE-Apache-2.0`."
+                  },
+                  {
+                    "id": "scorecard-license_rem.3",
+                    "name": "item",
+                    "prose": "Alternately, create a `LICENSES` directory and add a license file(s) with a name that matches your [SPDX license identifier](https://spdx.org/licenses/). such as `LICENSES/Apache-2.0.txt`."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "scorecard-webhooks",
+            "class": "check",
+            "title": "Webhooks",
+            "props": [
+              {
+                "name": "label",
+                "value": "Webhooks"
+              },
+              {
+                "name": "risk",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "Critical"
+              },
+              {
+                "name": "tags",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "security, infrastructure"
+              },
+              {
+                "name": "repos",
+                "ns": "https://github.com/cocreiamo/compliance/ns",
+                "value": "GitHub"
+              }
+            ],
+            "parts": [
+              {
+                "id": "scorecard-webhooks_smt",
+                "name": "statement",
+                "prose": "This check validates if the webhook defined in the repository has a token configured."
+              },
+              {
+                "id": "scorecard-webhooks_gdn",
+                "name": "guidance",
+                "prose": "Risk: `Critical` (service possibly accessible to third parties)\n\nThis check determines whether the webhook defined in the repository has a token configured to authenticate the origins of requests."
+              },
+              {
+                "id": "scorecard-webhooks_rem",
+                "name": "remediation",
+                "parts": [
+                  {
+                    "id": "scorecard-webhooks_rem.1",
+                    "name": "item",
+                    "prose": "Check if the service your webhooks is configured with supports secrets."
+                  },
+                  {
+                    "id": "scorecard-webhooks_rem.2",
+                    "name": "item",
+                    "prose": "If there is support for token authentication, set the secret in the webhook configuration. See [Setting up a webhook](https://docs.github.com/en/webhooks/using-webhooks/creating-webhooks#creating-a-repository-webhook)."
+                  },
+                  {
+                    "id": "scorecard-webhooks_rem.3",
+                    "name": "item",
+                    "prose": "If there is no support for token authentication, request the webhook service implement token authentication functionality by following [these directions](https://docs.github.com/en/developers/webhooks-and-events/webhooks/securing-your-webhooks)."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -40,6 +40,23 @@ SAMM = {
     "answer_sets/A.yml": "id: x1\nvalues:\n- text: No\n  value: 0\n  weight: 1\n  order: 0\n- text: Yes\n  value: 1\n  weight: 1\n  order: 1\ntype: AnswerSet\n",
 }
 
+SCORECARD = """checks:
+  Lamp-Lit:
+    risk: High
+    tags: light
+    repos: GitHub, local
+    short: Determines if the lamp is lit.
+    description: |
+      Risk: `High` (darkness)
+
+      This check looks at the lamp.
+    remediation:
+      - >-
+        Switch it
+        on.
+      - Keep it on.
+"""
+
 
 class Repository(unittest.TestCase):
     def setUp(self):
@@ -79,6 +96,16 @@ class Repository(unittest.TestCase):
         assessment = activity["parts"][-1]
         self.assertEqual(assessment["prose"], "Do you switch on?")
         self.assertEqual([p["prose"] for p in assessment["parts"]], ["The knob turns", "No", "Yes"])
+
+    def test_a_scorecard_check_has_its_risk_and_its_remediation(self):
+        self.save("lamp-scorecard", "scorecard", {"checks.yaml": SCORECARD}, file="checks.yaml")
+        check = self.groups("lamp-scorecard")[0]["controls"][0]
+        self.assertEqual((check["id"], check["title"]), ("scorecard-lamp-lit", "Lamp-Lit"))
+        self.assertIn({"name": "risk", "ns": "https://github.com/cocreiamo/compliance/ns", "value": "High"}, check["props"])
+        statement, guidance, remediation = check["parts"]
+        self.assertEqual(statement["prose"], "Determines if the lamp is lit.")
+        self.assertEqual(guidance["prose"], "Risk: `High` (darkness)\n\nThis check looks at the lamp.")
+        self.assertEqual([p["prose"] for p in remediation["parts"]], ["Switch it on.", "Keep it on."])
 
     def test_a_field_the_reader_does_not_know_stops_the_build(self):
         files = dict(SAMM)
