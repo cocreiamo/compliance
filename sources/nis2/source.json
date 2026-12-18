@@ -1,0 +1,20 @@
+{
+  "kind": "eur-lex",
+  "celex": "02022L2555-20221227",
+  "regulation": "Directive (EU) 2022/2555",
+  "title": "NIS 2 Directive",
+  "modified": "2022-12-27T00:00:00Z",
+  "eli": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng",
+  "articles": 46,
+  "sha256": "f37e2670c72b82f28f910e9d395bbac71d1f9d14ddbcfd7d2fbe503527a9beb4",
+  "acts": [
+    {
+      "id": "recital",
+      "celex": "32022L2555",
+      "regulation": "Directive (EU) 2022/2555",
+      "recitals": 144,
+      "file": "nis2-original.xhtml",
+      "sha256": "6ee66d5c419d9a056fb98d94083cacf9b818803bd6b416435718e0d4919cb589"
+    }
+  ]
+}
