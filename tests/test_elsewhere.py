@@ -66,6 +66,31 @@ Lamps shall glow.
       the part that glows
 """
 
+ANNEXED = """Contents
+1         Scope ................................. 1
+Annex A (normative) Lamp controls ............... 2
+\f
+1         Scope
+Lamps shall glow.
+                    Annex A
+                   (normative)
+                 Lamp controls
+A.1 General
+The controls of Table A.1 apply.
+          Table A.1 — Lamp controls
+5     Light controls
+5.1   Glow of the                Control
+      lamp
+                                 The lamp shall glow when it is
+                                 switched on.
+5.2   Colour of the light and Control
+      of its                     The light shall be warm.
+      reflections
+A.2 Use
+Control
+Lamps should be used.
+"""
+
 
 class Readers(unittest.TestCase):
     def setUp(self):
@@ -129,6 +154,37 @@ class Readers(unittest.TestCase):
         # The heading is found by its letters, whatever the spaces.
         found = pdfclauses.sections(["2  .  1  Glow", "Lamps glow."], [{"number": "2.1", "text": "2.1 Glow"}], letters=True)
         self.assertEqual([(entry["text"], body) for entry, body in found], [("2.1 Glow", ["Lamps glow."])])
+
+
+    def test_an_annex_has_its_numbered_clauses_and_a_table_whose_rows_are_clauses(self):
+        lines = pdfclauses.lines_of(ANNEXED, [])
+        entries, after = pdfclauses.contents(lines, "Contents")
+        moved: dict = {}
+        found = pdfclauses.sections(lines[after:], entries, tables=[r"Table A\.1 — "], moved=moved)
+        self.assertEqual([(e["number"], e.get("label"), e["text"]) for e, _ in found], [
+            ("1", None, "1         Scope"),
+            ("Annex A", None, "Annex A (normative) Lamp controls"),
+            ("A.1", None, "A.1 General"),
+            ("A.5", "5", "5 Light controls"),
+            ("A.5.1", "5.1", "5.1 Glow of the lamp"),
+            ("A.5.2", "5.2", "5.2 Colour of the light and of its reflections"),
+            ("A.2", None, "A.2 Use"),
+        ])
+        # The columns of a row are read apart: the title, then the text.
+        self.assertEqual([line.strip() for line in found[5][1]], ["Control", "The light shall be warm."])
+        groups = pdfclauses.tree(found, "lamp", subheads=["Control"])
+        annex = groups[1]
+        self.assertEqual(annex["id"], "lamp-annex-a")
+        self.assertEqual([c["id"] for c in annex["controls"]], ["lamp-A.1", "lamp-A.5", "lamp-A.2"])
+        light = annex["controls"][1]
+        self.assertEqual([(c["id"], c["props"][0]["value"]) for c in light["controls"]], [("lamp-A.5.1", "5.1"), ("lamp-A.5.2", "5.2")])
+        glow = light["controls"][0]
+        self.assertEqual([p["prose"] for p in glow["parts"][0]["parts"]], ["Control", "The lamp shall glow when it is switched on."])
+        use = annex["controls"][2]
+        self.assertEqual([p["prose"] for p in use["parts"][0]["parts"]], ["Control", "Lamps should be used."])
+        read = pdfclauses.reading(lines[after:], moved)
+        self.assertEqual(pdfclauses.said(groups), pdfclauses.words("\n".join(read)))
+        self.assertEqual(sorted(pdfclauses.words("\n".join(read))), sorted(pdfclauses.words("\n".join(lines[after:]))))
 
 
 if __name__ == "__main__":

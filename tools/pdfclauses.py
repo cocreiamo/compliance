@@ -19,6 +19,12 @@ the title, is the first line of the clause. Another option, `"lists": "nested"`,
 as `1.` or `a.`, and whose kinds of mark nest one list in another: a kind not seen yet in the list opens a list inside
 the item above, one already seen goes back to its own level. With it, `footnote` may give the pattern of the line that
 starts a footnote, kept as a part of its own where the page puts it, which does not end a list.
+
+Two more things source.json may give. "tables": the titles of tables whose rows are clauses, each with its number at
+the margin, its title in the next column and its text in the last; pdftotext lays the columns of a row side by side,
+line by line, so the row is read column by column: its title, then its text. A row numbered without the letter of its
+annex, such as 5.1 in Annex A, is the clause A.5.1, with 5.1 as its label. "subheads": the lines that stand alone as
+the heading of a part of a clause's text, such as "Control"; each makes a paragraph of its own.
 """
 
 from __future__ import annotations
@@ -44,6 +50,7 @@ COLUMNS = re.compile(r"\S {3,}\S")
 # A heading the contents do not list: its number at the margin, then its title after a wide space, or after one space
 # when the title starts with a capital or an opening quotation mark.
 INNER = re.compile(r"^((?:[A-Z]{1,2}|\d+)(?:\.\d+)+)(?:\s{2,}|\s(?=[A-Z‘“]))(\S.*)$")
+ROW = re.compile(r"^((?:[A-Z]{1,2}\.)?\d+(?:\.\d+)*)\s{2,}(\S.*)$")  # a row of a table of clauses, at the margin
 TERM = re.compile(r"^((?:[A-Z]{1,2}\.)?\d+(?:\.\d+)+)$")  # an entry of terms and definitions: its number alone, the term below
 WORD = re.compile(r"\w+")
 INVISIBLE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f\u200b-\u200f\u2060\ufeff]")
@@ -240,6 +247,45 @@ def depth(number: str) -> int:
     return number.count(".") + 1
 
 
+def indent(line: str) -> int:
+    return len(line) - len(line.lstrip())
+
+
+def row(lines: list[str], position: int, annex: str, entry: dict | None) -> tuple[dict, list[str], list[str], int]:
+    """A row of a table of clauses that starts at the position: its heading, its text, its lines read column by column,
+    and the position after it. The row goes on while its lines are indented as far as its title, up to the next
+    heading of the contents."""
+    first = ROW.match(lines[position])
+    column = first.start(2)
+    end = position + 1
+    while end < len(lines) and (not lines[end].strip() or indent(lines[end]) >= column):
+        if entry and heading(lines, end, words(entry["text"])) is not None:
+            break
+        end += 1
+    while not lines[end - 1].strip():
+        end -= 1
+    span = lines[position:end]
+    # The text starts at the least indent of a line below the title, or after a wide gap beside the title.
+    edges = [indent(line) for line in span[1:] if line.strip() and indent(line) > column]
+    edges += [column + gap.end() for line in span for gap in re.finditer(r"\s{2,}(?=\S)", line[column:]) if gap.start() > 0]
+    split = min(edges, default=len(span[0]))
+    left, right = [], []
+    for line in span:
+        cut = split
+        if line[cut - 1:cut].strip() and line[cut:cut + 1].strip():
+            # A line may cross the column a little: the text starts at the word that starts nearest the column.
+            places = [at.start() for at in re.finditer(r"(?<= )\S", line) if at.start() > column]
+            if not places:
+                raise Failure(f"the row {first[1]} has a word across its columns: {line.strip()[:80]!r}")
+            cut = min(places, key=lambda at: abs(at - split))
+        left.append(line[:cut].rstrip())
+        if line[cut:].strip():  # the text of a row goes on over the lines of the title and over a page
+            right.append(line[cut:])
+    number = first[1] if not annex or first[1].startswith(annex + ".") else f"{annex}.{first[1]}"
+    title = {"number": number, "label": first[1], "text": prose([line for line in left if line.strip()])}
+    return title, right, [line for line in left if line.strip()] + right, end
+
+
 def identifier(prefix: str, entry: dict) -> str:
     if entry["number"].startswith("Annex "):
         return f"{prefix}-annex-{entry['number'][6:].lower()}"
@@ -285,18 +331,32 @@ def heading(lines: list[str], position: int, wanted: list[str], letters: bool = 
     return position
 
 
-def sections(lines: list[str], entries: list[dict], letters: bool = False, clauses: list[dict] | None = None) -> list[tuple[dict, list[str]]]:
+def sections(lines: list[str], entries: list[dict], letters: bool = False, clauses: list[dict] | None = None,
+             tables: list[str] = (), moved: dict | None = None) -> list[tuple[dict, list[str]]]:
     """Each heading of the contents with the lines of its text, found in order; and the headings the contents do not
-    list: a numbered line at the margin, in or beside the clause the contents name last, whose number comes next. With
-    `letters`, a heading is found by its letters (see heading()). And the numbered headings that the patterns of
-    `clauses` find, each number once."""
+    list: a numbered line at the margin, in or beside the clause or annex the contents name last, whose number comes
+    next. With `letters`, a heading is found by its letters (see heading()). And the numbered headings that the
+    patterns of `clauses` find, each number once; and the rows of the tables of clauses that `tables` names, where
+    `moved` gets, for the first line of each row, the position after it and its lines read column by column."""
     out: list[tuple[dict, list[str]]] = []
     index, position = 0, 0
     listed = {entry["number"] for entry in entries}
-    clause = last = ""
+    clause = last = annex = ""
     seen: set[str] = set()
+    table = False
+    titles = [re.compile(each) for each in tables]
     while position < len(lines):
         line = lines[position]
+        if any(t.search(line) for t in titles):
+            table = True
+        entry = entries[index] if index < len(entries) else None
+        if table and out and ROW.match(line) and not (entry and heading(lines, position, words(entry["text"])) is not None):
+            title, text, read, end = row(lines, position, annex, entry)
+            out.append((title, text))
+            if moved is not None:
+                moved[position] = (end, read)
+            position = end
+            continue
         found = numbered(lines, position, clauses) if clauses and line.strip() else None
         if found and found[0]["number"] not in seen:
             seen.add(found[0]["number"])
@@ -337,8 +397,10 @@ def sections(lines: list[str], entries: list[dict], letters: bool = False, claus
             if end is not None:
                 position = end
                 out.append((entries[index], []))
-                # Below an annex, its clauses are numbered with its letter: A.1, A.2.
-                clause = last = number[6:] if number.startswith("Annex ") else number
+                # Below an annex, its clauses are numbered with its letter: A.1, A.2; and so are the rows of its tables.
+                annex = number[6:] if number.startswith("Annex ") else annex if "." in number and number[0].isalpha() else ""
+                clause = last = annex if number.startswith("Annex ") else number
+                table = False
                 index += 1
                 continue
         if not out:
@@ -454,13 +516,18 @@ def numbered_parts(parts: list[dict], prefix: str) -> list[dict]:
     return out
 
 
-def blocks(body: list[str], prefix: str, lists: str = "", footnote: str | None = None) -> list[dict]:
-    """Paragraphs, notes, list items and tables, at the blank lines between them."""
+def blocks(body: list[str], prefix: str, lists: str = "", footnote: str | None = None, subheads: list[str] = ()) -> list[dict]:
+    """Paragraphs, notes, list items and tables, at the blank lines between them, and at the subheads."""
     if lists == "nested":
         return numbered_parts(nested(body, footnote), prefix)
     chunks, current = [], []
     for line in body + [""]:
-        if line.strip():
+        if line.strip() in subheads:  # a paragraph of its own: a blank line before and after
+            if current:
+                chunks.append(current)
+            chunks.append([line])
+            current = []
+        elif line.strip():
             current.append(line)
         elif current:
             chunks.append(current)
@@ -500,7 +567,8 @@ def blocks(body: list[str], prefix: str, lists: str = "", footnote: str | None =
     return [{"id": f"{prefix}.{index}", **part} for index, part in enumerate(parts, 1)]
 
 
-def tree(found: list[tuple[dict, list[str]]], prefix: str, lists: str = "", footnote: str | None = None) -> list[dict]:
+def tree(found: list[tuple[dict, list[str]]], prefix: str, lists: str = "", footnote: str | None = None,
+         subheads: list[str] = ()) -> list[dict]:
     groups: list[dict] = []
     stack: list[tuple[int, dict]] = []
     used: set[str] = set()
@@ -512,8 +580,8 @@ def tree(found: list[tuple[dict, list[str]]], prefix: str, lists: str = "", foot
         used.add(ident)
         item: dict = {"id": ident, "title": re.sub(r"\s+", " ", entry["text"]).strip()}
         if entry["number"]:
-            item["props"] = [{"name": "label", "value": entry["number"]}]
-        parts = blocks(body, f"{ident}_{'ovw' if level == 1 else 'smt'}", lists, footnote)
+            item["props"] = [{"name": "label", "value": entry.get("label", entry["number"])}]
+        parts = blocks(body, f"{ident}_{'ovw' if level == 1 else 'smt'}", lists, footnote, subheads)
         if parts:
             item["parts"] = [{"id": f"{ident}_{'ovw' if level == 1 else 'smt'}", "name": "overview" if level == 1 else "statement", "parts": parts}]
         while stack and stack[-1][0] >= level:
@@ -546,6 +614,23 @@ def said(groups: list[dict]) -> list[str]:
     return out
 
 
+def reading(lines: list[str], moved: dict) -> list[str]:
+    """The lines in the order they are read: the rows of a table of clauses column by column. Each line of a row is cut
+    in two between its columns, so no word is lost or added."""
+    out, position = [], 0
+    while position < len(lines):
+        if position in moved:
+            end, read = moved[position]
+            if sorted(words("\n".join(read))) != sorted(words("\n".join(lines[position:end]))):
+                raise Failure(f"a row is not read whole: {lines[position].strip()[:80]!r}")
+            out += read
+            position = end
+        else:
+            out.append(lines[position])
+            position += 1
+    return out
+
+
 def build(name: str, facts: dict, folder: Path) -> dict:
     verify(folder / facts["file"], facts["sha256"][facts["file"]])
     text = layout(folder / facts["file"], facts["pdftotext"])
@@ -556,9 +641,10 @@ def build(name: str, facts: dict, folder: Path) -> dict:
         entries, after = contents(lines, facts["contents"])
     else:
         entries, after = named(lines, facts["start"], facts.get("headings", []))
-    found = sections(lines[after:], entries, "joins" in facts, facts.get("clauses"))
-    groups = tree(found, facts["prefix"], facts.get("lists", ""), facts.get("footnote"))
-    official = words("\n".join(lines[after:]))
+    moved: dict = {}
+    found = sections(lines[after:], entries, "joins" in facts, facts.get("clauses"), facts.get("tables", []), moved)
+    groups = tree(found, facts["prefix"], facts.get("lists", ""), facts.get("footnote"), facts.get("subheads", []))
+    official = words("\n".join(reading(lines[after:], moved)))
     ours = said(groups)
     if "joins" in facts:  # where the spaces are not sure, the letters must be the same, in the same order
         ours, official = list("".join(ours)), list("".join(official))
