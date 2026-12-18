@@ -1,0 +1,21 @@
+{
+  "kind": "eur-lex",
+  "celex": "32023R2854",
+  "format": "oj",
+  "regulation": "Regulation (EU) 2023/2854",
+  "title": "Data Act",
+  "modified": "2023-12-22T00:00:00Z",
+  "eli": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng",
+  "articles": 50,
+  "sha256": "1085b7fa3011970b65b1e4d56205202dceb37f72cd22336aa0c78af35ceaea66",
+  "acts": [
+    {
+      "id": "recital",
+      "celex": "32023R2854",
+      "regulation": "Regulation (EU) 2023/2854",
+      "recitals": 119,
+      "file": "data-act-original.xhtml",
+      "sha256": "1085b7fa3011970b65b1e4d56205202dceb37f72cd22336aa0c78af35ceaea66"
+    }
+  ]
+}
