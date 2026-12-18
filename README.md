@@ -74,6 +74,7 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | `owasp-masvs` | [OWASP Mobile Application Security Verification Standard v2.1.0](https://mas.owasp.org/MASVS/) | `OWASP_MASVS.yaml` of its release v2.1.0 |
 | `owasp-samm` | [OWASP Software Assurance Maturity Model v2.2.0](https://owaspsamm.org/) | its YAML model at tag v2.2.0 of owaspsamm/core |
 | `owasp-aisvs` | [OWASP AISVS 1.01](https://github.com/OWASP/AISVS/tree/v1.01/1.01/en), Artificial Intelligence Security Verification Standard, with the official profiles Level 1, 2 and 3 | Markdown pages of `OWASP/AISVS` at release v1.01, the folder `1.01/en` that the project has locked |
+| `owasp-wstg` | [OWASP Web Security Testing Guide v4.2](https://github.com/OWASP/wstg/tree/v4.2/document), its latest stable release: each test case, such as WSTG-INFO-02, with its sections | Markdown pages of `OWASP/wstg` at tag v4.2, and its `checklist.json` |
 | `openssf-scorecard` | [OpenSSF Scorecard](https://github.com/ossf/scorecard/blob/v5.7.0/docs/checks.md) v5.7.0: its 20 checks, each with its risk level | `docs/checks/internal/checks.yaml` at tag v5.7.0 of ossf/scorecard, from which the project writes its documentation |
 | `mitre-atlas` | [MITRE ATLAS](https://atlas.mitre.org/) 2026.11, Adversarial Threat Landscape for AI Systems: its 16 tactics, 137 techniques with 98 sub-techniques, and 44 mitigations with what each does for each technique | `ATLAS-2026.11.yaml` of release v2026.11 of mitre-atlas/atlas-data |
 | `cyclonedx-1.7` | [CycloneDX 1.7](https://cyclonedx.org/specification/overview/) JSON Schema (specification 1.7.2): every field, its title, description and what is asked of it | `schema/bom-1.7.schema.json` at tag 1.7.2 of CycloneDX/specification |
@@ -148,6 +149,7 @@ the reader in `tools/`. The build stops if one word is lost, added or moved. Onl
 | `clig` | `tools/markdown.py` | a group for each chapter and for each section of Guidelines, `clig-output`; a control for each guideline that opens in bold, `clig-output.use-color-with-intention`, and for each principle of Philosophy, `clig-empathy` |
 | `zalando` | `tools/zalando.py` | one for each numbered rule, `zalando-104`, labelled `#104`, with its `keyword` (MUST, SHOULD, MAY); one for each other section, `zalando-status-code-205`, nested as the page nests them; a group for each chapter, and one for the footnotes |
 | `oscal-archive` | `tools/oscalarchive.py` | a catalog its authors publish as OSCAL only inside an archive they serve for download, not in a repository Copybara could copy: taken out of the archive (`member` in `source.json`, a path through archives inside archives) and kept as it is, with nothing added or taken away |
+| `wstg` | `tools/wstg.py` | the OWASP Web Security Testing Guide: the pages its table of contents links, in its order; a group for each chapter, `wstg-ch4`, category of tests, `wstg-4.1`, appendix, `wstg-appendix-a`, and page of chapter 3; a control for each test case, named after its identifier, `wstg-info-02` (WSTG-INFO-02), with a part for each section (`summary`, `test-objectives`, `how-to-test`, `remediation`, `tools`, `references`) and the headings inside them as parts of those; a page numbered under a test case with no identifier of its own, such as 4.7.5.1, is a control inside it, `wstg-inpv-05.1`, and the introduction of a category, 4.10.0, a part of it; the identifiers, titles and objectives are also compared with the checklist the project ships |
 
 Left out of laws: footnotes, and the opening and closing formulas; of Italian laws also the notes the administration
 writes to help the reading ("N O T E") and the brackets (( )) with which Normattiva marks changed words. Left out of RFCs: the front matter, the references,
@@ -164,7 +166,7 @@ publishers has any part in this project, nor endorses it.
 Our tools and tests: © Cocreiamo di Bilotta Francesco, all rights reserved. Each text keeps its own licence, and so
 does a catalog that quotes it: `REUSE.toml` says which licence each file has, and `LICENSES/` holds their texts. The
 catalogs of WCAG keep the notice that the W3C Document License asks for, and those of OASIS its Notices. The
-catalogs of ASVS and AISVS (CC BY-SA 4.0), SLSA (Community Specification License 1.0), the AIPs and OpenChain (CC BY 4.0, AIP code samples
+catalogs of ASVS, AISVS and WSTG (CC BY-SA 4.0), SLSA (Community Specification License 1.0), the AIPs and OpenChain (CC BY 4.0, AIP code samples
 Apache 2.0), CloudEvents, OpenSSF Scorecard and MITRE ATLAS (Apache 2.0), the Model Context Protocol (Apache 2.0, and MIT for the contributions not yet relicensed) are under the licence of their standard. Works of NIST are not subject to copyright in the United States; NIST says that what it publishes is public
 information and may be distributed or copied.
 
