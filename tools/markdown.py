@@ -550,6 +550,142 @@ def clig_page(name: str, text: str, url: str = "") -> dict:
     return root
 
 
+# ---- OpenFeature: a group for each page and heading, a control for each numbered requirement and condition.
+
+OPENFEATURE_RULE = re.compile(r"^(Requirement|Condition|Conditional Requirement) (\d+(?:\.\d+)+)$")
+MARKDOWN_LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+OPENFEATURE_SECTION = re.compile(r"^(\d+(?:\.\d+)+)\.? ")
+OPENFEATURE_STATUS = re.compile(r"img\.shields\.io/static/v1\?label=Status&message=(\w+)")
+
+
+def openfeature_text(name: str, text: str) -> str:
+    """The words of a page: its description and its body. The rest of the front matter only places the page on the site."""
+    _, description, body = front_matter(name, text)
+    return f"{description}\n{body}"
+
+
+def openfeature_rule(page: str, kind: str, number: str, title: str, lines: list[str], url: str) -> dict:
+    """A requirement or condition: the quotation under its heading is its statement, the rest its guidance."""
+    start = 0
+    while start < len(lines) and not lines[start].strip():
+        start += 1
+    # A rule that is not yet stable says so with a badge before its statement.
+    badge = OPENFEATURE_STATUS.search(lines[start]) if start < len(lines) else None
+    if badge:
+        start += 1
+    quoted = start
+    while quoted < len(lines) and (lines[quoted].startswith(">") or (quoted == start and not lines[quoted].strip())):
+        if not lines[quoted].strip():
+            start += 1
+        quoted += 1
+    statement = "\n".join(re.sub(r"^> ?", "", line) for line in lines[start:quoted]).strip()
+    if not statement:
+        raise Failure(f"{page}: {title} has no quoted statement")
+    identifier = f"{kind.lower().replace(' ', '-')}-{number}"
+    control: dict = {"id": identifier, "class": kind.lower().replace(" ", "-"), "title": title,
+                     "props": [{"name": "label", "value": title}]}
+    if badge:
+        control["props"].append({"name": "status", "ns": NS, "value": badge[1]})
+    control["props"] += [{"name": "keyword", "ns": NS, "value": value} for value in dict.fromkeys(KEYWORDS.findall(statement))]
+    if url:
+        control["links"] = [{"href": f"{url}#{slug(title)}", "rel": "reference"}]
+    control["parts"] = [{"id": f"{identifier}_smt", "name": "statement", "prose": statement}]
+    if badge:
+        control["parts"].insert(0, {"id": f"{identifier}_sts", "name": "status", "prose": "\n".join(lines[:start]).strip()})
+    if rest := "\n".join(lines[quoted:]).strip():
+        control["parts"].append({"id": f"{identifier}_gdn", "name": "guidance", "prose": rest})
+    return control
+
+
+def openfeature_page(name: str, text: str, url: str = "") -> dict:
+    _, description, body = front_matter(name, text)
+    found = sections_of(body)
+    if "\n".join(found[0]["lines"]).strip() or len(found) < 2 or found[1]["depth"] != 1:
+        raise Failure(f"{name}: the page does not start with its title")
+    identifier = token(re.sub(r"^\d+-", "", name))
+    unique = unique_names()
+
+    def section_group(group_id: str, title: str, lines: list[str]) -> dict:
+        group: dict = {"id": group_id, "class": "section", "title": plain(title)}
+        if url and group_id != identifier:
+            # GitHub names the anchor after the words of a heading, not the address of a link in it.
+            anchor = slug(MARKDOWN_LINK.sub(r"\1", plain(title)))
+            group["links"] = [{"href": f"{url}#{anchor}", "rel": "reference"}]
+        if prose := "\n".join(lines).strip():
+            group["parts"] = [{"id": f"{group_id}_ovw", "name": "overview", "prose": prose}]
+        return group
+
+    page = section_group(identifier, found[1]["title"], found[1]["lines"])
+    page["class"] = "page"
+    if status := OPENFEATURE_STATUS.search("\n".join(found[1]["lines"])):
+        page["props"] = [{"name": "status", "ns": NS, "value": status[1]}]
+    if description:
+        page["parts"] = [{"id": f"{identifier}_dsc", "name": "description", "prose": description}, *page.get("parts", [])]
+    stack: list[tuple[int, dict]] = [(1, page)]
+    condition: dict | None = None
+    # The numbered sections (### 1.1.) are sections of the page, whatever heading stands above them, and so are
+    # the other headings of their level.
+    numbered = [section["depth"] for section in found[2:] if OPENFEATURE_SECTION.match(plain(section["title"]))]
+    for section in found[2:]:
+        title = plain(section["title"])
+        if section["depth"] == 1:
+            raise Failure(f"{name}: a second title, {title}")
+        depth = 2 if numbered and section["depth"] == min(numbered) else section["depth"]
+        while stack[-1][0] >= depth:
+            stack.pop()
+        if rule := OPENFEATURE_RULE.match(title):
+            control = openfeature_rule(name, rule[1], rule[2], title, section["lines"], url)
+            if rule[1] == "Conditional Requirement":
+                if not condition or not rule[2].startswith(condition["id"].removeprefix("condition-") + "."):
+                    raise Failure(f"{name}: {title} is under no condition of its number")
+                condition.setdefault("controls", []).append(control)
+                continue
+            condition = control if rule[1] == "Condition" else None
+            stack[-1][1].setdefault("controls", []).append(control)
+            continue
+        number = OPENFEATURE_SECTION.match(title)
+        words = MARKDOWN_LINK.sub(r"\1", title)
+        group_id = f"section-{number[1]}" if number else f"{identifier}.{token(unique(slug(words)))}"
+        group = section_group(group_id, section["title"], section["lines"])
+        if number:
+            group["props"] = [{"name": "label", "value": number[1]}]
+        stack[-1][1].setdefault("groups", []).append(group)
+        stack.append((depth, group))
+    return page
+
+
+def openfeature_rules(groups: list[dict]) -> list[dict]:
+    """The requirements and conditions in the order of the pages, each with its conditional requirements."""
+    out = []
+    for group in groups:
+        for control in group.get("controls", []):
+            out.append(control)
+        out += openfeature_rules(group.get("groups", []))
+    return out
+
+
+def check_openfeature_data(groups: list[dict], data: str) -> None:
+    """OpenFeature also publishes its rules as data, specification.json: the two must agree, words and keywords."""
+    def published(rules: list[dict]) -> list[str]:
+        return [row for rule in rules for row in (
+            f"{rule['id']}|{rule['RFC 2119 keyword'] or ''}|{' '.join(words_of(rule['content']))}", *published(rule["children"]))]
+
+    def converted(controls: list[dict]) -> list[str]:
+        rows = []
+        for control in controls:
+            # specification.json names only the first keyword of a rule.
+            keyword = next((p["value"] for p in control["props"] if p["name"] == "keyword"), "")
+            prose = next(part["prose"] for part in control["parts"] if part["name"] == "statement")
+            statement = MARKDOWN_LINK.sub(r"\1", prose)
+            rows += [f"{control['title']}|{keyword}|{' '.join(words_of(statement))}", *converted(control.get("controls", []))]
+        return rows
+
+    theirs, ours = published(json.loads(data)["rules"]), converted(openfeature_rules(groups))
+    if theirs != ours:
+        different = [row for row in theirs if row not in ours] + [row for row in ours if row not in theirs]
+        raise Failure("the requirements differ from specification.json:\n" + "\n".join(different[:10]))
+
+
 # ---- Proof that no word was lost.
 
 def words_of(text: str) -> list[str]:
@@ -561,10 +697,14 @@ def texts_of(group: dict) -> list[str]:
     def of_parts(parts: list[dict]) -> list[str]:
         return [text for part in parts for text in (part.get("title", ""), part.get("prose", ""), *of_parts(part.get("parts", [])))]
 
-    out = [group["title"], *of_parts(group.get("parts", []))]
-    for control in group.get("controls", []):
-        bare_number = control["class"] == "requirement" and re.fullmatch(r"(?:V|C|AC\.)[\d.]+", control["title"])
-        out += ["" if bare_number else control["title"], *of_parts(control.get("parts", []))]
+    def of_controls(controls: list[dict]) -> list[str]:
+        out = []
+        for control in controls:
+            bare_number = control["class"] == "requirement" and re.fullmatch(r"(?:V|C|AC\.)[\d.]+", control["title"])
+            out += ["" if bare_number else control["title"], *of_parts(control.get("parts", [])), *of_controls(control.get("controls", []))]
+        return out
+
+    out = [group["title"], *of_parts(group.get("parts", [])), *of_controls(group.get("controls", []))]
     for inner in group.get("groups", []):
         out += texts_of(inner)
     return out
@@ -600,6 +740,8 @@ def check_words(name: str, text: str, group: dict, kind: str) -> None:
         source = text
     elif kind == "clig":
         source = clig_text(text)
+    elif kind == "openfeature":
+        source = openfeature_text(name, text)
     else:
         title, description, body = front_matter(name, text)
         source = f"{title}\n{description}\n{body}"
@@ -608,8 +750,10 @@ def check_words(name: str, text: str, group: dict, kind: str) -> None:
         return re.sub(r"\s+", " ", value).strip()
 
     whole = spaced(source)
+    # The statement of an OpenFeature rule is its quotation without the marks of the quotation.
+    unquoted = spaced(re.sub(r"^> ?", "", source, flags=re.M)) if kind == "openfeature" else whole
     for paragraph in (spaced(each) for prose in proses_of(group) for each in re.split(r"\n\s*\n", prose)):
-        if paragraph not in whole:
+        if paragraph not in whole and paragraph not in unquoted:
             raise Failure(f"{name}: this paragraph is not in the source: {paragraph}")
     before = count(words_of(source))
     after = count([word for text in texts_of(group) for word in words_of(text)])
@@ -674,6 +818,8 @@ def convert_page(name: str, text: str, kind: str, url: str = "") -> dict:
         group = cloudevents_page(name, text, url)
     elif kind == "clig":
         group = clig_page(name, text, url)
+    elif kind == "openfeature":
+        group = openfeature_page(name, text, url)
     else:
         group = {"asvs": asvs_page, "slsa": slsa_page, "aip": aip_page, "scvs": scvs_page, "aisvs": aisvs_page}[kind](name, text)
     check_words(name, text, group, kind)
@@ -724,6 +870,8 @@ def build(name: str, facts: dict, folder: Path) -> dict:
         check_scvs_data(groups, (folder / "requirements.json").read_text(encoding="utf-8"))
     if facts["kind"] == "aisvs":
         check_aisvs_inventory(groups)
+    if "specification.json" in files and facts["kind"] == "openfeature":
+        check_openfeature_data(groups, (folder / "specification.json").read_text(encoding="utf-8"))
     check_identifiers(groups)
     return {
         "catalog": {
@@ -763,6 +911,10 @@ def summary(catalog: dict) -> str:
     if groups and groups[0].get("class") == "guide":
         sections = [group for chapter in groups[0]["groups"] for group in chapter.get("groups", [])]
         return f"guidelines {sum(len(group.get('controls', [])) for group in sections)}, sections {len(sections)}, word for word"
+    if groups and groups[0].get("class") == "page":
+        rules = openfeature_rules(groups)
+        inner = sum(len(rule.get("controls", [])) for rule in rules)
+        return f"requirements and conditions {len(rules) + inner}, pages {len(groups)}, word for word"
     if groups and groups[0].get("class") == "aip":
         return f"AIPs {len(groups)}, sections {sum(len(group.get('controls', [])) for group in groups)}, word for word"
     return f"requirements {sum(len(requirements_of(group)) for group in groups)}, pages {len(groups)}, word for word"

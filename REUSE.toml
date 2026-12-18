@@ -291,3 +291,9 @@ path = ["sources/sei-cert-*/**", "catalogs/sei-cert-*/**", "profiles/sei-cert-*/
 precedence = "override"
 SPDX-FileCopyrightText = ["2026 Carnegie Mellon University", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "CC-BY-4.0 AND MIT"
+
+[[annotations]]
+path = ["sources/openfeature/**", "catalogs/openfeature/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["OpenFeature Maintainers", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
