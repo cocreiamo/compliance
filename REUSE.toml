@@ -192,6 +192,20 @@ precedence = "override"
 SPDX-FileCopyrightText = ["2021 in-toto Developers", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "Apache-2.0"
 
+# NIST publications in PDF: works of the United States government, public information; a catalog quotes them in an
+# arrangement of ours.
+[[annotations]]
+path = ["sources/nist-privacy-framework-1.1/**", "sources/nist-sp800-218a/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "National Institute of Standards and Technology"
+SPDX-License-Identifier = "LicenseRef-NIST-Public-Information"
+
+[[annotations]]
+path = ["catalogs/nist-privacy-framework-1.1/**", "catalogs/nist-sp800-218a/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Institute of Standards and Technology", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-NIST-Public-Information AND LicenseRef-Cocreiamo"
+
 # Copies of OSCAL that others publish, kept as they are; the Copybara configuration is ours.
 [[annotations]]
 path = ["third_party/nist-ssdf/**", "third_party/nist-sp800-53/**", "third_party/nist-csf/**", "third_party/nist-ai-rmf/**"]

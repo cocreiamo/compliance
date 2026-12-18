@@ -1,0 +1,70 @@
+{
+  "kind": "pdf-clauses",
+  "file": "NIST.CSWP.40.pdf",
+  "sha256": {
+    "NIST.CSWP.40.pdf": "5480b867492237ba6ea1ae9814f3256d316e0afb1f11b14ef265f42208b6b8d5"
+  },
+  "pdftotext": "24.02.0",
+  "frame": [
+    "^NIST CSWP 40\\s+NIST Privacy Framework 1\\.1$",
+    "^December 8, 2026$",
+    "^\\s*(?:\\d+|[ivx]+)\\s*$"
+  ],
+  "contents": "Executive Summary.*",
+  "prefix": "nist-pf",
+  "title": "NIST Privacy Framework 1.1",
+  "modified": "2026-12-08",
+  "version": "1.1",
+  "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf",
+  "remarks": "Generated word for word from NIST CSWP 40, NIST Privacy Framework 1.1 (December 8, 2026), https://doi.org/10.6028/NIST.CSWP.40, by tools/build.py: the text of its PDF as pdftotext -layout gives it. Left out: the front matter before the Executive Summary (cover, notices, abstract, contents, lists of tables and figures, acknowledgments). The contents list only some levels; the clauses they leave out are found by their numbers. Table 2 of Appendix A, the Core, is read by the place of its words: a group for each Function, a control for each Category, and in it a control for each Subcategory, withdrawn and moved ones included; the marks A and I of the legend of Appendix A are properties named marker; its header is kept once. Table 1 and the figures are kept as the PDF lays them out. NIST publications are not subject to copyright in the United States (17 U.S.C. 105).",
+  "contents-end": "List of Tables",
+  "body": "Executive Summary",
+  "entry-tables": [
+    {
+      "caption": "Table 2: Privacy Framework Core",
+      "until": "Appendix B\\. Glossary",
+      "clause": "Appendix A",
+      "pages": [
+        30,
+        39
+      ],
+      "columns": [
+        "Function",
+        "Category",
+        "Subcategory"
+      ],
+      "header": [
+        "Function",
+        "Category",
+        "Subcategory"
+      ],
+      "marker": "[AI]",
+      "levels": [
+        {
+          "column": "Function",
+          "id": "\\(([A-Z]{2}-\\s?P)\\)",
+          "group": true,
+          "class": "function"
+        },
+        {
+          "column": "Category",
+          "id": "\\(([A-Z]{2}\\.[A-Z]{2}-\\s?P)\\)",
+          "class": "category",
+          "parent": [
+            "^([A-Z]{2})\\.[A-Z]{2}(-P)$",
+            "\\1\\2"
+          ]
+        },
+        {
+          "column": "Subcategory",
+          "start": "^([A-Z]{2}\\.[A-Z]{2}-P\\d+):",
+          "class": "subcategory",
+          "parent": [
+            "^([A-Z]{2}\\.[A-Z]{2}-P)\\d+$",
+            "\\1"
+          ]
+        }
+      ]
+    }
+  ]
+}

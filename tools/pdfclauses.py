@@ -25,6 +25,11 @@ the margin, its title in the next column and its text in the last; pdftotext lay
 line by line, so the row is read column by column: its title, then its text. A row numbered without the letter of its
 annex, such as 5.1 in Annex A, is the clause A.5.1, with 5.1 as its label. "subheads": the lines that stand alone as
 the heading of a part of a clause's text, such as "Control"; each makes a paragraph of its own.
+
+For white papers: "contents" may be the first entry of contents that have no title; "contents-end", the line where
+they stop, such as "List of Tables"; "body", the first line of the text, so that what lies between, such as lists of
+figures or acknowledgments, is left out as front matter. "entry-tables": tables whose rows are the entries of a
+framework, such as its functions, categories and subcategories, read by pdftable.py into groups and controls.
 """
 
 from __future__ import annotations
@@ -35,22 +40,24 @@ import subprocess
 import uuid
 from pathlib import Path
 
+import pdftable
 from common import NS, Failure, verify
 
 # Pages in Arabic or Roman numbers, after leader dots, or after a leader that the PDF draws with a glyph pdftotext cannot
 # name (U+FFFD), or after a wide space.
 LEADER = re.compile(r"\s*[.\ufffd]{2,}\s*(?:\d+|[ivxlc]+)\s*$|\s{2,}(?:\d+|[ivxlc]+)\s*$")
-NUMBERED = re.compile(r"^(Annex [A-Z]{1,2}\b|[A-Z]{1,2}\.\d+(?:\.\d+)*|\d+(?:\.\d+)*)\.?\s+(.*)$")  # "1 Scope" or "1. Scope"
+NUMBERED = re.compile(r"^((?:Annex|Appendix) [A-Z]{1,2}\b|[A-Z]{1,2}\.\d+(?:\.\d+)*|\d+(?:\.\d+)*)\.?\s+(.*)$")  # "1 Scope" or "1. Scope"
 BULLET = re.compile(r"^\s*(?:[•\-–—]|[a-z]\)|\d+\)|[ivx]+\))\s+")
 LEAD = re.compile(r"^\s*\.?\d+\s+")  # the number of a paragraph, such as .12, and the space after it
 NUMBERED_PARAGRAPH = re.compile(r"^\s*\.\d+\s")  # a paragraph that starts with its number, as .12, starts a block
 MARKED = re.compile(r"^\s*(?:([•\-–—])|([a-z])([.)])|(\d+)([.)])|([ivx]+)([.)]))\s+")  # the marks of nested lists
 NOTE = re.compile(r"^\s*(?:NOTE(?:\s+\d+)?\s*:?|Note \d+ to entry:|EXAMPLE(?:\s+\d+)?\s*:?)\s")
 COLUMNS = re.compile(r"\S {3,}\S")
-# A heading the contents do not list: its number at the margin, then its title after a wide space, or after one space
-# when the title starts with a capital or an opening quotation mark.
-INNER = re.compile(r"^((?:[A-Z]{1,2}|\d+)(?:\.\d+)+)(?:\s{2,}|\s(?=[A-Z‘“]))(\S.*)$")
+# A heading the contents do not list: its number at the margin, perhaps with a dot after it, then its title after a wide
+# space, or after one space when the title starts with a capital or an opening quotation mark.
+INNER = re.compile(r"^((?:[A-Z]{1,2}|\d+)(?:\.\d+)+)\.?(?:\s{2,}|\s(?=[A-Z‘“]))(\S.*)$")
 ROW = re.compile(r"^((?:[A-Z]{1,2}\.)?\d+(?:\.\d+)*)\s{2,}(\S.*)$")  # a row of a table of clauses, at the margin
+ANNEX = re.compile(r"(Annex|Appendix) ([A-Z]{1,2})")
 TERM = re.compile(r"^((?:[A-Z]{1,2}\.)?\d+(?:\.\d+)+)$")  # an entry of terms and definitions: its number alone, the term below
 WORD = re.compile(r"\w+")
 INVISIBLE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f\u200b-\u200f\u2060\ufeff]")
@@ -175,15 +182,23 @@ def lines_of(text: str, frame: list[str], pages: bool = False) -> list[str]:
     return out
 
 
-def contents(lines: list[str], start: str) -> tuple[list[dict], int]:
-    """The headings that the table of contents lists, and the index of the first line after it."""
+def contents(lines: list[str], start: str, end: str | None = None) -> tuple[list[dict], int]:
+    """The headings that the table of contents lists, and the index of the first line after it.
+
+    start is the line that opens the contents: their title, or, when they have none, their first entry. end, if given, is
+    a line that closes them, such as the title of a list of tables that follows them."""
     begin = next((i for i, line in enumerate(lines) if re.fullmatch(start, line.strip())), None)
     if begin is None:
         raise Failure(f"no table of contents: no line is {start!r}")
-    entries, pending, index = [], [], begin + 1
+    untitled = bool(LEADER.search(lines[begin]))
+    entries, pending, index = [], [], begin if untitled else begin + 1
     listing = True  # False in a list of figures or tables after the contents: its entries are not headings
     while index < len(lines):
         line = lines[index].strip()
+        if end and re.fullmatch(end, line):
+            if pending:
+                raise Failure(f"an entry of the contents with no page: {' '.join(pending)!r}")
+            break
         index += 1
         if not line:
             if len(pending) == 1 and entries and not NUMBERED.match(pending[0]):
@@ -197,7 +212,7 @@ def contents(lines: list[str], start: str) -> tuple[list[dict], int]:
             entry = LEADER.sub("", " ".join(pending)).strip()
             pending = []
             numbered = NUMBERED.match(entry)
-            if listing and not re.fullmatch(start, entry):  # the contents may list themselves
+            if listing and (untitled or not re.fullmatch(start, entry)):  # the contents may list themselves
                 entries.append({"number": numbered[1] if numbered else "", "text": entry})
             following = next((l.strip() for l in lines[index:] if l.strip()), "")
             if not LEADER.search(following) and not any(LEADER.search(l) for l in lines[index:index + 4]):
@@ -242,7 +257,7 @@ def numbered(lines: list[str], position: int, rules: list[dict]) -> tuple[dict, 
 
 
 def depth(number: str) -> int:
-    if not number or number.startswith("Annex "):
+    if not number or ANNEX.match(number):
         return 1
     return number.count(".") + 1
 
@@ -287,8 +302,8 @@ def row(lines: list[str], position: int, annex: str, entry: dict | None) -> tupl
 
 
 def identifier(prefix: str, entry: dict) -> str:
-    if entry["number"].startswith("Annex "):
-        return f"{prefix}-annex-{entry['number'][6:].lower()}"
+    if annex := ANNEX.match(entry["number"]):
+        return f"{prefix}-{annex[1].lower()}-{annex[2].lower()}"
     if entry["number"]:
         return f"{prefix}-{entry['number']}"
     return f"{prefix}-{re.sub(r'[^a-z0-9]+', '-', entry['text'].lower()).strip('-')}"
@@ -377,8 +392,9 @@ def sections(lines: list[str], entries: list[dict], letters: bool = False, claus
             position += 1
             continue
         inner = INNER.match(line)
-        # Below the clause, or beside it: the contents of a standard may leave out a clause by mistake.
-        if (out and inner and inner[1] not in listed and clause and inner[1].startswith(clause.rsplit(".", 1)[0] + ".")
+        # In the chapter of the clause the contents name last, when its number comes next: the contents of a standard
+        # may leave out a clause by mistake, or list only some levels.
+        if (out and inner and inner[1] not in listed and clause and inner[1].split(".")[0] == clause.split(".")[0]
                 and follows(numbers(inner[1]), numbers(last))):
             column = line.index(inner[2], len(inner[1]))
             title = [inner[2]]
@@ -386,20 +402,22 @@ def sections(lines: list[str], entries: list[dict], letters: bool = False, claus
             while position < len(lines) and lines[position].strip() and len(lines[position]) - len(lines[position].lstrip()) == column:
                 title.append(lines[position].strip())
                 position += 1
-            out.append(({"number": inner[1], "text": f"{inner[1]} {' '.join(title)}"}, []))
+            out.append(({"number": inner[1], "text": f"{line[:column].strip()} {' '.join(title)}"}, []))
             last = inner[1]
             continue
         if index < len(entries):
             number = entries[index]["number"]
             # A numbered clause starts at the margin: a row of a table that lists clauses is further in.
-            at_margin = not number or number.startswith("Annex ") or not line[:1].isspace()
+            at_margin = not number or bool(ANNEX.match(number)) or not line[:1].isspace()
             end = heading(lines, position, words(entries[index]["text"]), letters) if at_margin else None
             if end is not None:
                 position = end
                 out.append((entries[index], []))
-                # Below an annex, its clauses are numbered with its letter: A.1, A.2; and so are the rows of its tables.
-                annex = number[6:] if number.startswith("Annex ") else annex if "." in number and number[0].isalpha() else ""
-                clause = last = annex if number.startswith("Annex ") else number
+                # Below an annex or appendix, its clauses are numbered with its letter: A.1, A.2; and so are the rows of
+                # its tables.
+                lettered = ANNEX.match(number)
+                annex = lettered[2] if lettered else annex if "." in number and number[0].isalpha() else ""
+                clause = last = annex if lettered else number
                 table = False
                 index += 1
                 continue
@@ -596,6 +614,14 @@ def tree(found: list[tuple[dict, list[str]]], prefix: str, lists: str = "", foot
     return groups
 
 
+def every(items: list[dict]) -> list[dict]:
+    out = []
+    for item in items:
+        out.append(item)
+        out += every(item.get("controls", []))
+    return out
+
+
 def said(groups: list[dict]) -> list[str]:
     out: list[str] = []
 
@@ -631,6 +657,17 @@ def reading(lines: list[str], moved: dict) -> list[str]:
     return out
 
 
+def start_of_body(lines: list[str], after: int, body: str | None) -> int:
+    """Where the text starts: right after the contents, or, if source.json names its first line as body, at that line,
+    so that what lies between, such as lists of tables and figures or acknowledgments, is left out as front matter."""
+    if not body:
+        return after
+    start = next((i for i in range(after, len(lines)) if re.fullmatch(body, lines[i].strip())), None)
+    if start is None:
+        raise Failure(f"no line after the contents is {body!r}")
+    return start
+
+
 def build(name: str, facts: dict, folder: Path) -> dict:
     verify(folder / facts["file"], facts["sha256"][facts["file"]])
     text = layout(folder / facts["file"], facts["pdftotext"])
@@ -638,19 +675,48 @@ def build(name: str, facts: dict, folder: Path) -> dict:
         text = joined(text, boxes(folder / facts["file"]), facts["joins"])
     lines = lines_of(text, facts["frame"], facts.get("lists") == "nested" and bool(facts.get("footnote")))
     if "contents" in facts:
-        entries, after = contents(lines, facts["contents"])
+        entries, after = contents(lines, facts["contents"], facts.get("contents-end"))
     else:
         entries, after = named(lines, facts["start"], facts.get("headings", []))
+    after = start_of_body(lines, after, facts.get("body"))
+    text = lines[after:]
+    # Tables whose rows are entries, read by pdftable.py: they leave the text, and come back as groups or controls.
+    laid_out = []
+    for spec in facts.get("entry-tables", []):
+        begin, end = pdftable.region(text, spec, 0)
+        laid_out.append((spec, text[begin:end]))
+        text = text[:begin] + text[end:]
     moved: dict = {}
-    found = sections(lines[after:], entries, "joins" in facts, facts.get("clauses"), facts.get("tables", []), moved)
+    found = sections(text, entries, "joins" in facts, facts.get("clauses"), facts.get("tables", []), moved)
     groups = tree(found, facts["prefix"], facts.get("lists", ""), facts.get("footnote"), facts.get("subheads", []))
-    official = words("\n".join(reading(lines[after:], moved)))
+    official = words("\n".join(reading(text, moved)))
     ours = said(groups)
     if "joins" in facts:  # where the spaces are not sure, the letters must be the same, in the same order
         ours, official = list("".join(ours)), list("".join(official))
     if ours != official:
         at = next((i for i, (a, b) in enumerate(zip(ours, official)) if a != b), min(len(ours), len(official)))
         raise Failure(f"lost or added words near {('' if 'joins' in facts else ' ').join(official[max(0, at - 8):at + 8])!r}")
+    for spec, region in laid_out:
+        pages = pdftable.pages_of(folder / facts["file"], *spec["pages"])
+        head, inner_groups, inner_controls = pdftable.table(pages, spec, region, facts["prefix"])
+        clause = next((item for item in every(groups) if any(p["name"] == "label" and p["value"] == spec["clause"] for p in item.get("props", []))), None)
+        if clause is None:
+            raise Failure(f"no clause {spec['clause']} for the table {spec['caption']!r}")
+        if not clause.get("parts"):
+            clause["parts"] = [{"id": f"{clause['id']}_smt", "name": "statement", "parts": []}]
+        own = clause["parts"][0].setdefault("parts", [])
+        own += [{"id": f"{clause['parts'][0]['id']}.{len(own) + n}", **part} for n, part in enumerate(head, 1)]
+        if inner_groups:
+            if any(group is clause for group in groups):
+                clause["groups"] = inner_groups
+            else:
+                raise Failure(f"the table {spec['caption']!r} has groups, but its clause is not a group")
+        if inner_controls:
+            clause.setdefault("controls", []).extend(inner_controls)
+        # Keys in the order OSCAL lists them.
+        ordered = {key: clause[key] for key in ("id", "class", "title", "props", "links", "parts", "groups", "controls") if key in clause}
+        clause.clear()
+        clause.update(ordered)
     return {
         "catalog": {
             "uuid": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{NS}/{name}")),
@@ -676,5 +742,9 @@ def summary(catalog: dict) -> str:
     def count(items: list[dict]) -> int:
         return sum(1 + count(item.get("controls", [])) for item in items)
 
+    def rows(items: list[dict]) -> int:
+        return sum(rows(item.get("groups", [])) + count(item.get("groups", [])) + rows(item.get("controls", [])) for item in items)
+
     groups = catalog["catalog"]["groups"]
-    return f"clauses {count(groups)}, top level {len(groups)}, word for word"
+    entries = rows(groups)
+    return f"clauses {count(groups)}, top level {len(groups)}{f', entries of tables {entries}' if entries else ''}, word for word"
