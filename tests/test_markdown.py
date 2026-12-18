@@ -130,8 +130,74 @@ Save power.
 **Use LEDs.**
 """)
 
+OPENFEATURE = ("01-lamps", """---
+title: Lamps
+description: How lamps work.
+---
+
+# 1. Lamps
+
+## Overview
+
+About lamps.
+
+### 1.1. Switching
+
+#### Requirement 1.1.1
+
+> The `lamp` **MUST** switch on.
+
+It clicks.
+
+#### Condition 1.1.2
+
+[![hardening](https://img.shields.io/static/v1?label=Status&message=hardening&color=yellow)](https://example.org/#hardening)
+
+> The lamp has a [dimmer](./glossary.md#dimmer).
+
+##### Conditional Requirement 1.1.2.1
+
+> The dimmer **SHOULD** turn
+> smoothly.
+""")
+
+OPENFEATURE_JSON = {"rules": [
+    {"id": "Requirement 1.1.1", "content": "The `lamp` MUST switch on.", "RFC 2119 keyword": "MUST", "children": []},
+    {"id": "Condition 1.1.2", "content": "The lamp has a dimmer.", "RFC 2119 keyword": None, "children": [
+        {"id": "Conditional Requirement 1.1.2.1", "content": "The dimmer SHOULD turn smoothly.", "RFC 2119 keyword": "SHOULD", "children": []}]},
+]}
+
 
 class Pages(unittest.TestCase):
+    def test_an_openfeature_requirement_is_a_control_and_a_condition_holds_its_conditional_requirements(self):
+        group = tool.convert_page(*OPENFEATURE, "openfeature", "https://example.org/lamps.md")
+        self.assertEqual((group["id"], group["title"]), ("lamps", "1. Lamps"))
+        self.assertEqual(group["parts"][0]["prose"], "How lamps work.")
+        overview, switching = group["groups"]
+        self.assertEqual((overview["id"], switching["id"]), ("lamps.overview", "section-1.1"))
+        requirement, condition = switching["controls"]
+        self.assertEqual(requirement["id"], "requirement-1.1.1")
+        self.assertEqual([p["value"] for p in requirement["props"]], ["Requirement 1.1.1", "MUST"])
+        self.assertEqual([(p["name"], p["prose"]) for p in requirement["parts"]],
+                         [("statement", "The `lamp` **MUST** switch on."), ("guidance", "It clicks.")])
+        self.assertEqual(requirement["links"][0]["href"], "https://example.org/lamps.md#requirement-111")
+        self.assertEqual([p["value"] for p in condition["props"]], ["Condition 1.1.2", "hardening"])
+        self.assertEqual([p["name"] for p in condition["parts"]], ["status", "statement"])
+        inner = condition["controls"][0]
+        self.assertEqual((inner["id"], inner["parts"][0]["prose"]), ("conditional-requirement-1.1.2.1", "The dimmer **SHOULD** turn\nsmoothly."))
+        tool.check_openfeature_data([group], json.dumps(OPENFEATURE_JSON))
+
+    def test_an_openfeature_rule_that_differs_from_specification_json_stops_the_build(self):
+        group = tool.convert_page(*OPENFEATURE, "openfeature")
+        changed = json.loads(json.dumps(OPENFEATURE_JSON))
+        changed["rules"][1]["children"][0]["RFC 2119 keyword"] = "MUST"
+        with self.assertRaisesRegex(Failure, "specification.json"):
+            tool.check_openfeature_data([group], json.dumps(changed))
+
+    def test_a_conditional_requirement_under_another_condition_stops_the_conversion(self):
+        with self.assertRaisesRegex(Failure, "no condition"):
+            tool.convert_page(OPENFEATURE[0], OPENFEATURE[1].replace("Conditional Requirement 1.1.2.1", "Conditional Requirement 1.1.3.1"), "openfeature")
+
     def test_a_clig_guideline_is_the_paragraph_that_opens_in_bold_up_to_the_next(self):
         group = tool.convert_page(*CLIG, "clig", "https://example.org/")
         self.assertEqual([g["id"] for g in group["groups"]], ["clig-philosophy", "clig-guidelines"])
