@@ -1,0 +1,74 @@
+{
+  "kind": "pdf-clauses",
+  "prefix": "agid-acc",
+  "title": "AgID — Linee guida sull'accessibilità degli strumenti informatici (versione del 21 dicembre 2022), con gli Allegati 1, 2 e 3",
+  "version": "21/12/2022",
+  "modified": "2022-12-21",
+  "url": "https://www.agid.gov.it/it/design-servizi/accessibilita/linee-guida-accessibilita-pa",
+  "references": {
+    "Determinazione n. 354/2022 (rettifica)": "https://trasparenza.agid.gov.it/download/8952.html",
+    "Allegato di rettifica": "https://trasparenza.agid.gov.it/download/8956.html",
+    "Determinazione n. 437/2019 (adozione)": "https://trasparenza.agid.gov.it/download/4399.html"
+  },
+  "file": "linee-guida.pdf",
+  "urls": {
+    "linee-guida.pdf": "https://www.agid.gov.it/sites/default/files/repository_files/linee_guida_accessibilita_versione_rettifica_del_21_dic_2022_rev_rscc.pdf",
+    "allegato-1.pdf": "https://trasparenza.agid.gov.it/download/8953.html",
+    "allegato-2.pdf": "https://trasparenza.agid.gov.it/download/8954.html",
+    "allegato-3.pdf": "https://trasparenza.agid.gov.it/download/8955.html"
+  },
+  "pdftotext": "24.02.0",
+  "frame": [
+    "^\\s*_{20,}\\s*$",
+    "^\\s*Pag\\. \\d+ a 39\\s*$",
+    "^\\s*Linee Guida sull’accessibilità degli strumenti\\s*$",
+    "^\\s*informatici\\s*$",
+    "^\\s*21/12/2022\\s*$"
+  ],
+  "contents": "Indice",
+  "chapters": "Capitolo",
+  "lettered": true,
+  "indent": 4,
+  "lists": "nested",
+  "footnote": "^\\d+$",
+  "annexes": [
+    {
+      "file": "allegato-1.pdf",
+      "id": "allegato-1",
+      "title": "applicazione mobile",
+      "frame": [
+        "^\\s*_{20,}\\s*$",
+        "^\\s*AGID \\| via Liszt",
+        "^\\s*Pagina \\d+ di 4\\s*$"
+      ]
+    },
+    {
+      "file": "allegato-2.pdf",
+      "id": "allegato-2",
+      "title": "Modello di autovalutazione",
+      "contents": "Indice",
+      "frame": [
+        "^\\s*_{20,}\\s*$",
+        "^\\s*AGID \\| via Liszt",
+        "^\\s*Pag\\. \\d+ a 35\\s*$"
+      ]
+    },
+    {
+      "file": "allegato-3.pdf",
+      "id": "allegato-3",
+      "title": "relativa alla comunicazione e gestione dell’informazione",
+      "frame": [
+        "^\\s*_{20,}\\s*$",
+        "^\\s*AGID \\| via Liszt",
+        "^\\s*Pagina \\d+ di 3\\s*$"
+      ]
+    }
+  ],
+  "remarks": "Linee guida sull'accessibilità degli strumenti informatici of the Agenzia per l'Italia Digitale, adopted under article 11 of L. 4/2004 and article 71 of the CAD (D.Lgs. 82/2005) with Determinazione n. 437/2019, corrected with Determinazione n. 396/2020 and, for the harmonised standard that followed, with Determinazione n. 354/2022 of 21 December 2022: the version in force, as AgID publishes it on its site and in its Amministrazione trasparente, with Allegati 1, 2 and 3, which the guidelines say are part of them (paragraph 1.3). Official acts of a public administration have no copyright (art. 5, L. 633/1941); AgID also publishes the content of its site under CC BY 4.0 (Note legali, https://www.agid.gov.it/it/note-legali). Converted from the PDFs to OSCAL word for word; left out are the cover, the table of contents and the page frame (running header, date, page numbers, AgID's address). Not legal advice; not made or endorsed by AgID.",
+  "sha256": {
+    "linee-guida.pdf": "9043373eef2c585a9ffc09739fa4a156603d27e4abe189b8399eaf7d150f95e8",
+    "allegato-1.pdf": "ab77e57a7cfe6163f1dd12ecfc2a033891113819cdaeee7562ff2c49471f3752",
+    "allegato-2.pdf": "2abca862131a30c108e10a09ec1c4f6502fe901b805c51830c89ca88a7fbf3a2",
+    "allegato-3.pdf": "09073ac9a50ee4e54c0e11f5bff39f6cc325a424d976f230b5be58132fef052e"
+  }
+}

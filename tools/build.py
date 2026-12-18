@@ -7,7 +7,7 @@
     python3 tools/build.py --root ../other build   # the same for the sources/ and catalogs/ of another folder
 
 Each catalog has a folder in sources/ whose source.json says what kind of text it is, which official files
-it uses and their SHA-256. The kind chooses the reader: eurlex.py for European laws, acn.py for the basic security measures of the Italian ACN, normattiva.py for Italian laws, rfc.py for RFCs, rfctext.py for RFCs older than their XML, markdown.py for ASVS, SCVS, SLSA, AIP, CloudEvents, other specifications in Markdown and the CLI Guidelines, wcag.py for WCAG, bikeshed.py for W3C specifications made with Bikeshed, zalando.py for the Zalando API guidelines, oasis.py for OASIS specifications made in Word, yamlmodel.py for MASVS, SAMM and the OpenSSF Scorecard checks, spdxmodel.py for the SPDX 3 model, jsonspec.py for specifications published as a JSON Schema (CycloneDX), opengroup.py for The Open Group's HTML pages, openchain.py for the OpenChain specifications, pdfclauses.py for standards published only as PDF, with numbered clauses, nistpages.py for NIST publications on pages.nist.gov, nistai.py for NIST AI publications in PDF laid out as the Generative AI Profile.
+it uses and their SHA-256. The kind chooses the reader: eurlex.py for European laws, acn.py for the basic security measures of the Italian ACN, normattiva.py for Italian laws, gazzetta.py for acts of the Gazzetta Ufficiale that Normattiva does not carry, rfc.py for RFCs, rfctext.py for RFCs older than their XML, markdown.py for ASVS, SCVS, SLSA, AIP, CloudEvents, other specifications in Markdown and the CLI Guidelines, wcag.py for WCAG, bikeshed.py for W3C specifications made with Bikeshed, zalando.py for the Zalando API guidelines, oasis.py for OASIS specifications made in Word, yamlmodel.py for MASVS, SAMM and the OpenSSF Scorecard checks, spdxmodel.py for the SPDX 3 model, jsonspec.py for specifications published as a JSON Schema (CycloneDX), opengroup.py for The Open Group's HTML pages, openchain.py for the OpenChain specifications, pdfclauses.py for standards published only as PDF, with numbered clauses, nistpages.py for NIST publications on pages.nist.gov, nistai.py for NIST AI publications in PDF laid out as the Generative AI Profile.
 A reader that has profiles() also gives the official profiles, written to profiles/<id>/profile.json.
 """
 
@@ -20,6 +20,7 @@ from pathlib import Path
 import acn
 import bikeshed
 import eurlex
+import gazzetta
 import markdown
 import nistai
 import nistpages
@@ -38,7 +39,7 @@ import zalando
 from common import Failure, write
 
 ROOT = Path(__file__).resolve().parents[1]
-READERS = {"acn-misure": acn, "eur-lex": eurlex, "normattiva": normattiva, "rfc": rfc, "rfc-text": rfctext, "asvs": markdown, "slsa": markdown, "aip": markdown, "cloudevents": markdown, "spec-markdown": markdown, "clig": markdown, "scvs": markdown, "oasis-word": oasis, "wcag": wcag, "zalando": zalando, "bikeshed": bikeshed, "masvs": yamlmodel, "samm": yamlmodel, "scorecard": yamlmodel, "spdx-model": spdxmodel, "json-schema": jsonspec, "opengroup": opengroup, "pdf-clauses": pdfclauses, "openchain": openchain, "nist-pages": nistpages, "nist-ai-pdf": nistai}
+READERS = {"acn-misure": acn, "eur-lex": eurlex, "normattiva": normattiva, "gazzetta": gazzetta, "rfc": rfc, "rfc-text": rfctext, "asvs": markdown, "slsa": markdown, "aip": markdown, "cloudevents": markdown, "spec-markdown": markdown, "clig": markdown, "scvs": markdown, "oasis-word": oasis, "wcag": wcag, "zalando": zalando, "bikeshed": bikeshed, "masvs": yamlmodel, "samm": yamlmodel, "scorecard": yamlmodel, "spdx-model": spdxmodel, "json-schema": jsonspec, "opengroup": opengroup, "pdf-clauses": pdfclauses, "openchain": openchain, "nist-pages": nistpages, "nist-ai-pdf": nistai}
 
 
 def catalogs(root: Path) -> dict[str, Path]:
