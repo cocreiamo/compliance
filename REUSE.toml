@@ -66,6 +66,13 @@ precedence = "override"
 SPDX-FileCopyrightText = ["The OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
+# AISVS: copyright of the AISVS Project, under CC BY-SA 4.0 like its OSCAL version. Its converter is ours.
+[[annotations]]
+path = ["sources/owasp-aisvs/**", "catalogs/owasp-aisvs/**", "profiles/owasp-aisvs-*/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2025-2026 The AISVS Project", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
 # The OSCAL version of SLSA keeps the licence of the specification. Its converter is ours.
 [[annotations]]
 path = ["sources/slsa/**", "catalogs/slsa/**", "profiles/slsa-*/**"]
