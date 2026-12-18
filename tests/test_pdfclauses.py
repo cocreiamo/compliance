@@ -155,5 +155,77 @@ class NamedHeadingsTest(unittest.TestCase):
         self.assertEqual(pdfclauses.said(groups), pdfclauses.words("\n".join(NAMED[after:])))
 
 
+# A made-up guide in chapters, as the Italian administration lays out its guidelines: each chapter opens with a word and
+# its number, one chapter has its title on a line of its own in the contents, a heading stands a little in from the
+# margin, clauses are marked with letters, and lists use round bullets, Roman numbers and a letter that is not a mark.
+CHAPTERS = """Indice
+Capitolo 1 Lampade                                     5
+  1.1. Colore                                          5
+Capitolo 2                                             6
+Accensione                                             6
+  2.1. Prove                                           6
+       2.1.1. Prova soggettiva                         6
+         a) Analisi                                    6
+         b) Gruppo                                     7
+  2.2. Esito                                           7
+
+                                              Capitolo 1
+
+                                                Lampade
+
+1.1. Colore
+La lampada è bianca:
+    ● di giorno;
+       ○ al sole
+    ● di notte.
+A tal proposito si veda il Testo unico
+n. 445 del 2000.
+                                              Capitolo 2
+
+                                             Accensione
+2.1. Prove
+   2.1.1. Prova soggettiva
+a) Analisi
+L'esperto valuta:
+   a) i casi:
+         i. primo;
+         ii. secondo;
+   b) i risultati:
+         I.   uno;
+         II. due.
+b) Gruppo
+Il gruppo prova.
+2.2. Esito
+Fine.
+""".split("\n")
+
+
+class ChaptersTest(unittest.TestCase):
+    def read(self):
+        entries, after = pdfclauses.contents(CHAPTERS, "Indice")
+        entries = pdfclauses.lettered(pdfclauses.chaptered(entries, "Capitolo"))
+        found = pdfclauses.sections(CHAPTERS[after:], entries, margin=4)
+        return after, entries, found, pdfclauses.tree(found, "guida", "nested")
+
+    def test_chapters_and_lettered_clauses(self):
+        _, entries, found, groups = self.read()
+        self.assertEqual([(e["number"], e["text"]) for e in entries[:4]],
+                         [("1", "Capitolo 1 Lampade"), ("1.1", "1.1. Colore"), ("2", "Capitolo 2 Accensione"), ("2.1", "2.1. Prove")])
+        self.assertEqual([e["number"] for e, _ in found], ["1", "1.1", "2", "2.1", "2.1.1", "2.1.1.a", "2.1.1.b", "2.2"])
+        analysis = groups[1]["controls"][0]["controls"][0]["controls"][0]
+        self.assertEqual((analysis["id"], analysis["props"][0]["value"]), ("guida-2.1.1.a", "a)"))
+
+    def test_round_bullets_roman_numbers_and_letters_that_are_text(self):
+        after, _, _, groups = self.read()
+        colour = groups[0]["controls"][0]["parts"][0]["parts"]
+        self.assertEqual([p["name"] for p in colour], ["paragraph", "item", "item", "paragraph"])
+        self.assertEqual(colour[1]["parts"][0]["prose"], "○ al sole")
+        self.assertEqual(colour[3]["prose"], "A tal proposito si veda il Testo unico n. 445 del 2000.")
+        cases = groups[1]["controls"][0]["controls"][0]["controls"][0]["parts"][0]["parts"]
+        self.assertEqual([[q["prose"] for q in p.get("parts", [])] for p in cases[1:]],
+                         [["i. primo;", "ii. secondo;"], ["I. uno;", "II. due."]])
+        self.assertEqual(pdfclauses.said(groups), pdfclauses.words("\n".join(CHAPTERS[after:])))
+
+
 if __name__ == "__main__":
     unittest.main()
