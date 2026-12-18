@@ -257,3 +257,9 @@ path = ["catalogs/nist-sp800-63b-4/**", "catalogs/nist-ai-600-1/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["National Institute of Standards and Technology", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
 SPDX-License-Identifier = "LicenseRef-NIST-Public-Information AND LicenseRef-Cocreiamo"
+
+[[annotations]]
+path = ["sources/mcp-*/**", "catalogs/mcp-*/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["Model Context Protocol a Series of LF Projects, LLC", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0 AND MIT"

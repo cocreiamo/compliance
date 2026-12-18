@@ -159,6 +159,19 @@ class Pages(unittest.TestCase):
         self.assertEqual(group["controls"][0]["title"], "Lamp")
         self.assertEqual(group["controls"][0]["links"][0]["href"], "https://example.org/spec#definitionsLamp")
 
+    def test_an_mdx_page_takes_its_title_from_its_front_matter_and_keeps_its_tags(self):
+        page = ("transports-lamp", '---\ntitle: Lamp\n---\n\n<div id="numbers" />\n\nA lamp.\n\n## Light\n\n<Note>\n  It **MUST** glow.\n</Note>\n')
+        group = tool.convert_page(*page, "spec-markdown", "https://example.org/lamp")
+        self.assertEqual((group["id"], group["title"]), ("transports-lamp", "Lamp"))
+        self.assertEqual(group["parts"][0]["prose"], '<div id="numbers" />\n\nA lamp.')
+        light = group["controls"][0]
+        self.assertEqual((light["id"], light["props"][0]["value"]), ("transports-lamp.light", "MUST"))
+        self.assertEqual(light["parts"][0]["prose"], "<Note>\n  It **MUST** glow.\n</Note>")
+
+    def test_an_mdx_page_with_a_second_title_stops_the_conversion(self):
+        with self.assertRaisesRegex(Failure, "title"):
+            tool.convert_page("lamp", "---\ntitle: Lamp\n---\n# Lamp\n", "spec-markdown")
+
     def test_an_scvs_row_is_a_requirement_with_each_level_it_is_marked_for(self):
         page = ("0x10-V1-Inventory", "# V1: Inventory Requirements\n\n## Control Objective\n\nKnow your parts.\n\n"
                 "## Verification Requirements\n\n| # | Description | L1 | L2 | L3 |\n| :---: | :--- | :---: | :---: | :---: |\n"

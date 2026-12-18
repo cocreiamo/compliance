@@ -356,15 +356,27 @@ def aip_page(name: str, text: str) -> dict:
 # ---- CloudEvents: a group for each document, a control for each section, with its BCP 14 keywords.
 
 def cloudevents_page(name: str, text: str, url: str = "") -> dict:
-    found = sections_of(text)
+    description = ""
+    if text.startswith("---\n"):
+        # A page of a site (MDX, as Mintlify serves it): its title is in its front matter, and its headings start at ##.
+        title, description, body = front_matter(name, text)
+        found = sections_of(body)
+        found = [{"title": "", "depth": 0, "lines": []}, {"title": title, "depth": 1, "lines": found[0]["lines"]}, *found[1:]]
+        if any(section["depth"] == 1 for section in found[2:]):
+            raise Failure(f"{name}: a title in the text as well as in the front matter")
+    else:
+        found = sections_of(text)
     if "\n".join(found[0]["lines"]).strip() or len(found) < 2 or found[1]["depth"] != 1:
         raise Failure(f"{name}: the document does not start with its title")
     identifier = token(name)
     unique = unique_names()
     group: dict = {"id": identifier, "class": "document", "title": plain(found[1]["title"])}
     introduction = "\n".join(found[1]["lines"]).strip()
+    parts = [{"id": f"{identifier}_dsc", "name": "description", "prose": description}] if description else []
     if introduction:
-        group["parts"] = [{"id": f"{identifier}_int", "name": "overview", "prose": introduction}]
+        parts.append({"id": f"{identifier}_int", "name": "overview", "prose": introduction})
+    if parts:
+        group["parts"] = parts
     controls = []
     for section in found[2:]:
         title = plain(section["title"])
@@ -497,7 +509,7 @@ def check_words(name: str, text: str, group: dict, kind: str) -> None:
         source = "\n".join(SCVS_ROW.sub(r"\1 \2", line, count=1) for line in text.split("\n") if not SCVS_TABLE_HEAD.search(line))
     elif kind == "aip":
         source = aip_front(name, text)[1]
-    elif kind in ("cloudevents", "spec-markdown"):
+    elif kind in ("cloudevents", "spec-markdown") and not text.startswith("---\n"):
         source = text
     elif kind == "clig":
         source = clig_text(text)
@@ -596,13 +608,15 @@ def build(name: str, facts: dict, folder: Path) -> dict:
         if file not in facts["sha256"]:
             raise Failure(f"{file} is in sources/{name} but not in source.json")
         verify(folder / file, facts["sha256"][file])
-    pages = sorted(file.removesuffix(".md") for file in files if file.endswith(".md"))
+    # A page is Markdown, or MDX: Markdown with the tags of a site's components.
+    suffixes = {re.sub(r"\.mdx?$", "", file): file for file in files if re.search(r"\.mdx?$", file)}
+    pages = sorted(suffixes)
     order = facts.get("pages") or pages
     if sorted(order) != pages:
         raise Failure("the list of pages and the files differ")
     # utf-8-sig: a byte order mark at the start of a file says how it is encoded; it is not part of the text.
     groups = [
-        convert_page(page, (folder / f"{page}.md").read_text(encoding="utf-8-sig"), facts["kind"], facts.get("links", {}).get(f"{page}.md", ""))
+        convert_page(page, (folder / suffixes[page]).read_text(encoding="utf-8-sig"), facts["kind"], facts.get("links", {}).get(suffixes[page], ""))
         for page in order
     ]
     if "requirements.json" in files and facts["kind"] == "asvs":
