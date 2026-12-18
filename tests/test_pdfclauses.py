@@ -98,6 +98,60 @@ class PdfClausesTest(unittest.TestCase):
         self.assertEqual(pdfclauses.said(groups), pdfclauses.words("\n".join(LISTED[after:])))
 
 
+# A made-up standard whose contents write a heading in another case, and another in other words, than its text; whose
+# annexes are named with a colon; whose clauses 2.1 and 2.2 are kinds of lamps, each a group of rules, and each rule
+# refers to an entry of a register.
+DIFFERENT = """Contents
+
+1 Scope��� 1
+2 Lamp kinds��� 1
+2.1 Kind Desk��� 1
+2.1.1 R-7 Bright enough��� 1
+2.1.2 Dim lamps��� 2
+2.2 Kind Floor��� 2
+2.2.1 Stable��� 2
+Annex A: Bulbs (Informative)��� 3
+
+1 Scope
+Lamps.
+
+2 Lamp Kinds
+2.1 Kind Desk
+2.1.1 R-7 Bright enough
+Register
+https://register.example/entry/7
+2.1.2 Dim lamps (Informative)
+None.
+2.2 Kind Floor
+2.2.1 Stable
+https://register.example/entry/R-9
+Annex A: Bulbs (Informative)
+Glass.
+""".split("\n")
+
+
+class DifferentContentsTest(unittest.TestCase):
+    def test_case_other_words_groups_and_props(self):
+        entries, after = pdfclauses.contents(DIFFERENT, "Contents")
+        retitled = {"2.1.2 Dim lamps": "2.1.2 Dim lamps (Informative)"}
+        entries = [{**e, "text": retitled.get(e["text"], e["text"])} for e in entries]
+        with self.assertRaises(pdfclauses.Failure):
+            pdfclauses.sections(DIFFERENT[after:], entries)
+        found = pdfclauses.sections(DIFFERENT[after:], entries, case=True)
+        rules = [{"name": "entry", "clauses": r"^2\.\d+\.\d+$", "pattern": r"register\.example/entry/(?:R-)?(\d+)", "value": r"R-\1"}]
+        groups = pdfclauses.tree(found, "lamp", grouped=["2.1", "2.2"], props=rules)
+        self.assertEqual([g["id"] for g in groups], ["lamp-1", "lamp-2", "lamp-annex-a"])
+        self.assertEqual(groups[1]["title"], "2 Lamp Kinds")
+        kinds = groups[1]["groups"]
+        self.assertEqual([(g["id"], [c["id"] for c in g["controls"]]) for g in kinds],
+                         [("lamp-2.1", ["lamp-2.1.1", "lamp-2.1.2"]), ("lamp-2.2", ["lamp-2.2.1"])])
+        props = [[p["value"] for p in c["props"] if p["name"] == "entry"] for g in kinds for c in g["controls"]]
+        self.assertEqual(props, [["R-7"], [], ["R-9"]])
+        self.assertEqual(pdfclauses.said(groups), pdfclauses.words("\n".join(DIFFERENT[after:])))
+        with self.assertRaises(pdfclauses.Failure):
+            pdfclauses.tree(found, "lamp", grouped=["2.1.1"])
+
+
 # A made-up text with no table of contents, laid out over two pages: headings that source.json names, numbered
 # clauses found by patterns, lists inside lists, a numbered paragraph and a footnote at the foot of a page.
 NAMED = """Cover of the lamp guide

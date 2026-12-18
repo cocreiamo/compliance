@@ -37,6 +37,14 @@ entry that is only "Capitolo 3" takes its title from the next entry. "lettered":
 below a numbered one, are its clauses: 3.2.2.1.a, labelled "a)". "indent": how far in from the margin a numbered heading
 may stand. "annexes": annexes published as PDFs of their own, each a group after the clauses (see annex()). "urls":
 where each file is published, for fetch. "references": other documents to link, such as the act that adopted the text.
+
+Where the contents and the text differ: "contents-case": "ignore", for contents that write some words of a heading in
+another case than the text: the heading is found whatever the case, and its title is as the text has it; "retitled",
+for contents that give a heading in other words: for each such entry of the contents, the heading as the text has it.
+For the structure: "groups", the numbers of clauses below the first level that are groups too, inside the group above
+them; "props", rules that give a property to clauses, each with the "name" of the property, a regular expression
+"clauses" for the numbers of the clauses it applies to, a "pattern" found in the title or else in the clause's own
+text, and the "value", made from what the pattern found, such as "ID-\\1" or "\\g<1>".
 """
 
 from __future__ import annotations
@@ -55,7 +63,8 @@ from common import NS, Failure, sha256, verify
 # Pages in Arabic or Roman numbers, after leader dots, or after a leader that the PDF draws with a glyph pdftotext cannot
 # name (U+FFFD), or after a wide space.
 LEADER = re.compile(r"\s*[.\ufffd]{2,}\s*(?:\d+|[ivxlc]+)\s*$|\s{2,}(?:\d+|[ivxlc]+)\s*$")
-NUMBERED = re.compile(r"^((?:Annex|Appendix) [A-Z]{1,2}\b|[A-Z]{1,2}\.\d+(?:\.\d+)*|\d+(?:\.\d+)*)\.?\s+(.*)$")  # "1 Scope" or "1. Scope"
+# "1 Scope", "1. Scope", "Annex A Title" or "Annex A: Title"
+NUMBERED = re.compile(r"^((?:Annex|Appendix) [A-Z]{1,2}\b|[A-Z]{1,2}\.\d+(?:\.\d+)*|\d+(?:\.\d+)*)[.:]?\s+(.*)$")
 BULLET = re.compile(r"^\s*(?:[•●○▪◦\-–—]|[a-z]\)|\d+\)|[ivx]+\))\s+")
 LEAD = re.compile(r"^\s*\.?\d+\s+")  # the number of a paragraph, such as .12, and the space after it
 NUMBERED_PARAGRAPH = re.compile(r"^\s*\.\d+\s")  # a paragraph that starts with its number, as .12, starts a block
@@ -364,26 +373,30 @@ def follows(new: list, last: list) -> bool:
     return any(isinstance(last[at], int) and new == last[:at] + [last[at] + 1] for at in range(len(last)))
 
 
-def starts(got: list[str], wanted: list[str], letters: bool = False) -> bool:
-    """Whether the words got are the first of the words wanted; with `letters`, whether their letters are."""
+def starts(got: list[str], wanted: list[str], letters: bool = False, case: bool = False) -> bool:
+    """Whether the words got are the first of the words wanted; with `letters`, whether their letters are; with `case`,
+    whatever their case."""
+    if case:
+        got, wanted = [each.casefold() for each in got], [each.casefold() for each in wanted]
     if letters:
         return "".join(wanted).startswith("".join(got))
     return got == wanted[:len(got)]
 
 
-def heading(lines: list[str], position: int, wanted: list[str], letters: bool = False) -> int | None:
+def heading(lines: list[str], position: int, wanted: list[str], letters: bool = False, case: bool = False) -> int | None:
     """Where a heading of the contents ends if it starts at this line, which may go on over the next lines; None if it
     does not start here, or if the line only starts like it, such as a reference to the clause ending a sentence. With
-    `letters`, for a PDF whose spaces are not sure, a heading is found by its letters, whatever the spaces in between."""
+    `letters`, for a PDF whose spaces are not sure, a heading is found by its letters, whatever the spaces in between.
+    With `case`, for contents that write some words of a heading in another case, a heading is found whatever the case."""
     got = words(lines[position])
-    if not got or not starts(got, wanted, letters) or (len(got) < 2 and len(wanted) > 1):
+    if not got or not starts(got, wanted, letters, case) or (len(got) < 2 and len(wanted) > 1):
         return None
     position += 1
-    while not (starts(got, wanted, letters) and starts(wanted, got, letters)):
+    while not (starts(got, wanted, letters, case) and starts(wanted, got, letters, case)):
         if position >= len(lines):
             return None
         more = words(lines[position])
-        if more and not starts(got + more, wanted, letters):
+        if more and not starts(got + more, wanted, letters, case):
             return None
         got += more
         position += 1
@@ -391,13 +404,15 @@ def heading(lines: list[str], position: int, wanted: list[str], letters: bool = 
 
 
 def sections(lines: list[str], entries: list[dict], letters: bool = False, clauses: list[dict] | None = None,
-             tables: list[str] = (), moved: dict | None = None, margin: int = 0) -> list[tuple[dict, list[str]]]:
+             tables: list[str] = (), moved: dict | None = None, margin: int = 0,
+             case: bool = False) -> list[tuple[dict, list[str]]]:
     """Each heading of the contents with the lines of its text, found in order; and the headings the contents do not
     list: a numbered line at the margin, in or beside the clause or annex the contents name last, whose number comes
     next. With `letters`, a heading is found by its letters (see heading()). And the numbered headings that the
     patterns of `clauses` find, each number once; and the rows of the tables of clauses that `tables` names, where
     `moved` gets, for the first line of each row, the position after it and its lines read column by column. A numbered
-    heading may stand up to `margin` spaces in from the margin; the heading of a chapter anywhere on its line."""
+    heading may stand up to `margin` spaces in from the margin; the heading of a chapter anywhere on its line. With
+    `case`, a heading of the contents is found whatever its case, and its title is the heading as the text writes it."""
     out: list[tuple[dict, list[str]]] = []
     index, position = 0, 0
     listed = {entry["number"] for entry in entries}
@@ -454,10 +469,10 @@ def sections(lines: list[str], entries: list[dict], letters: bool = False, claus
             number = entries[index]["number"]
             # A numbered clause starts at the margin: a row of a table that lists clauses is further in.
             at_margin = not number or bool(ANNEX.match(number)) or entries[index].get("chapter") or indent(line) <= margin
-            end = heading(lines, position, words(entries[index]["text"]), letters) if at_margin else None
+            end = heading(lines, position, words(entries[index]["text"]), letters, case) if at_margin else None
             if end is not None:
-                position = end
-                out.append((entries[index], []))
+                found_at, position = position, end
+                out.append(({**entries[index], "text": prose(lines[found_at:end])} if case else entries[index], []))
                 # Below an annex or appendix, its clauses are numbered with its letter: A.1, A.2; and so are the rows of
                 # its tables.
                 lettered = ANNEX.match(number)
@@ -649,8 +664,13 @@ def blocks(body: list[str], prefix: str, lists: str = "", footnote: str | None =
 
 
 def tree(found: list[tuple[dict, list[str]]], prefix: str, lists: str = "", footnote: str | None = None,
-         subheads: list[str] = ()) -> list[dict]:
+         subheads: list[str] = (), grouped: list[str] = (), props: list[dict] = ()) -> list[dict]:
+    """The clauses as groups and controls: a clause of the first level is a group, and so is each clause that `grouped`
+    names, inside the group above it; the others are controls. Each rule of `props` gives a property to the clauses whose
+    number matches its "clauses": its "name", and its "value" made from the first match of its "pattern" in the title,
+    or else in the clause's own text."""
     groups: list[dict] = []
+    rules = [(rule, re.compile(rule["pattern"]), re.compile(rule.get("clauses", ""))) for rule in props]
     stack: list[tuple[int, dict]] = []
     used: set[str] = set()
     for entry, body in found:
@@ -662,15 +682,24 @@ def tree(found: list[tuple[dict, list[str]]], prefix: str, lists: str = "", foot
         item: dict = {"id": ident, "title": re.sub(r"\s+", " ", entry["text"]).strip()}
         if entry["number"]:
             item["props"] = [{"name": "label", "value": entry.get("label", entry["number"])}]
-        parts = blocks(body, f"{ident}_{'ovw' if level == 1 else 'smt'}", lists, footnote, subheads)
+        for rule, pattern, clauses in rules:
+            if entry["number"] and clauses.search(entry["number"]):
+                if match := pattern.search(item["title"]) or pattern.search(prose(body)):
+                    item.setdefault("props", []).append({"name": rule["name"], "ns": NS, "value": match.expand(rule["value"])})
+        group = level == 1 or entry["number"] in grouped
+        parts = blocks(body, f"{ident}_{'ovw' if group else 'smt'}", lists, footnote, subheads)
         if parts:
-            item["parts"] = [{"id": f"{ident}_{'ovw' if level == 1 else 'smt'}", "name": "overview" if level == 1 else "statement", "parts": parts}]
+            item["parts"] = [{"id": f"{ident}_{'ovw' if group else 'smt'}", "name": "overview" if group else "statement", "parts": parts}]
         while stack and stack[-1][0] >= level:
             stack.pop()
         if level == 1:
             groups.append(item)
         elif not stack:
             raise Failure(f"{entry['text']!r} has no clause above it")
+        elif group:
+            if stack[-1][0] != 1 and stack[-1][1].get("props", [{}])[0].get("value") not in grouped:
+                raise Failure(f"{entry['text']!r} is a group, but the clause above it is not")
+            stack[-1][1].setdefault("groups", []).append(item)
         else:
             stack[-1][1].setdefault("controls", []).append(item)
         stack.append((level, item))
@@ -681,7 +710,7 @@ def every(items: list[dict]) -> list[dict]:
     out = []
     for item in items:
         out.append(item)
-        out += every(item.get("controls", []))
+        out += every(item.get("groups", []) + item.get("controls", []))
     return out
 
 
@@ -694,7 +723,7 @@ def said(groups: list[dict]) -> list[str]:
                 out.extend(words(value["title"]))
             if value.get("name") in ("paragraph", "note", "item", "table", "footnote"):
                 out.extend(words(value["prose"].removeprefix("```\n").removesuffix("\n```")))
-            for key in ("parts", "controls"):
+            for key in ("parts", "groups", "controls"):
                 for inner in value.get(key, []):
                     visit(inner)
 
@@ -746,6 +775,11 @@ def build(name: str, facts: dict, folder: Path) -> dict:
     if facts.get("lettered"):
         entries = lettered(entries)
     after = start_of_body(lines, after, facts.get("body"))
+    # Contents that give a heading in other words than the text: source.json says how the text has it.
+    retitled = facts.get("retitled", {})
+    if unknown := set(retitled) - {entry["text"] for entry in entries}:
+        raise Failure(f"retitled names headings that the contents do not list: {sorted(unknown)}")
+    entries = [{**entry, "text": retitled.get(entry["text"], entry["text"])} for entry in entries]
     text = lines[after:]
     # Tables whose rows are entries, read by pdftable.py: they leave the text, and come back as groups or controls.
     laid_out = []
@@ -754,8 +788,10 @@ def build(name: str, facts: dict, folder: Path) -> dict:
         laid_out.append((spec, text[begin:end]))
         text = text[:begin] + text[end:]
     moved: dict = {}
-    found = sections(text, entries, "joins" in facts, facts.get("clauses"), facts.get("tables", []), moved, facts.get("indent", 0))
-    groups = tree(found, facts["prefix"], facts.get("lists", ""), facts.get("footnote"), facts.get("subheads", []))
+    found = sections(text, entries, "joins" in facts, facts.get("clauses"), facts.get("tables", []), moved, facts.get("indent", 0),
+                     facts.get("contents-case") == "ignore")
+    groups = tree(found, facts["prefix"], facts.get("lists", ""), facts.get("footnote"), facts.get("subheads", []),
+                  facts.get("groups", []), facts.get("props", []))
     official = words("\n".join(reading(text, moved)))
     ours = said(groups)
     if "joins" in facts:  # where the spaces are not sure, the letters must be the same, in the same order
