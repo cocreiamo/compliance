@@ -166,8 +166,9 @@ It then has two commands more:
 Both run with the tools, the Python packages and the OSCAL schemas of that commit, and the repository names none of
 them: mise fetches this whole repository with the tasks, and a command installs Python, uv and `pdftotext` from the
 `mise.lock` here, each with its checksum, and the packages from the `uv.lock` here, each with its hashes, the first
-time it runs ([`tools/own_tools.py`](tools/own_tools.py), as
-[`lib/tool.ts`](https://github.com/cocreiamo/platform/blob/main/lib/tool.ts) does for the commands of the platform).
+time it runs. The platform does that for the commands of any repository, with its inherited command `tool`
+([a repository that offers commands to others](https://github.com/cocreiamo/platform/blob/main/inherited/README.md));
+[`tools/own_tools.py`](tools/own_tools.py) only asks it.
 So the `mise.lock` of that repository holds Node and nothing of Python, a download that changes no longer installs,
 and a new version of a tool here reaches it as one changed line: the commit it follows. The commands are started by
 the `python3` of the computer, which only finds the tools: 3.9 or later, with nothing installed in it.

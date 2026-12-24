@@ -4,7 +4,8 @@ A project is cocreiamo/compliance itself, or a repository that includes mise-tas
 (README, "Catalogs kept elsewhere"). mise fetches this whole repository with the tasks, so mise.toml, mise.lock and
 uv.lock are always beside this folder. Python, uv and pdftotext are installed from mise.lock here, each with its
 checksum, and the Python packages from uv.lock here, each with its hashes: the project names none of them, and its own
-mise.lock holds none. It is what lib/tool.ts of cocreiamo/platform does for the tools of the inherited commands.
+mise.lock holds none. The platform finds and installs the three: its command `tool`, which every project inherits,
+does for this repository what it does for the tools of the inherited commands.
 
 The tasks start this file with whatever `python3` the computer has, so it uses only the standard library, as 3.9 has it.
 """
@@ -28,31 +29,21 @@ def project() -> Path:
     return Path(os.environ.get("MISE_PROJECT_ROOT") or Path.cwd()).resolve()
 
 
-def mise(*arguments: str, locked: bool = False) -> subprocess.CompletedProcess:
-    """Run mise in this repository, whose mise.toml no person was asked to trust."""
-    trusted = os.pathsep.join(filter(None, [os.environ.get("MISE_TRUSTED_CONFIG_PATHS"), str(TOOLS)]))
-    # MISE_LOCKED: only what mise.lock records, with its checksum, never a version that mise would choose now.
-    environment = {**os.environ, "MISE_TRUSTED_CONFIG_PATHS": trusted, **({"MISE_LOCKED": "1"} if locked else {})}
-    try:
-        return subprocess.run(["mise", "--cd", str(TOOLS), *arguments], env=environment, capture_output=True, text=True)
-    except FileNotFoundError:
-        raise Failure("mise is not here: https://mise.jdx.dev/installing-mise.html") from None
-
-
 def tool(program: str, source: str | None = None) -> str:
     """The path of a program of this repository, at the version its mise.lock records; installed first when it is not
-    there yet. `source` is the tool that brings the program, as mise.toml here names it, when the two differ."""
-    source = source or program
-    found = mise("which", program)
-    if found.returncode == 0:
-        return found.stdout.strip()
-    installed = mise("install", source, locked=True)
-    if installed.returncode != 0:
-        raise Failure(f"mise could not install {source}, a tool of cocreiamo/compliance in {TOOLS}:\n{installed.stderr.strip()}")
-    found = mise("which", program)
-    if found.returncode != 0:
-        raise Failure(f"{program} is not a program of {source}, a tool of cocreiamo/compliance in {TOOLS}:\n{found.stderr.strip()}")
-    return found.stdout.strip()
+    there yet. `source` is the tool that brings the program, as mise.toml here names it, when the two differ.
+
+    The platform does it, with its command `tool`, which every project inherits: one mechanism for the tools of every
+    repository that offers commands (cocreiamo/platform, inherited/README.md)."""
+    command = ["mise", "run", "tool", str(TOOLS), program, *([source] if source else [])]
+    try:
+        # Its errors are shown as they come: they say what mise could not do, and where.
+        asked = subprocess.run(command, cwd=project(), stdout=subprocess.PIPE, text=True)
+    except FileNotFoundError:
+        raise Failure("mise is not here: https://mise.jdx.dev/installing-mise.html") from None
+    if asked.returncode != 0:
+        raise Failure(f"{source or program}, a tool of cocreiamo/compliance in {TOOLS}, is not here: the reason is above")
+    return asked.stdout.strip()
 
 
 def needs_pdftotext(root: Path) -> bool:
