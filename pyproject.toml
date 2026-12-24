@@ -1,11 +1,11 @@
-# The Python packages that the tools and trestle need. uv.lock pins each one with the checksums of its files:
+# The Python packages that the tools need: PyYAML to read sources, jsonschema to check catalogs against the OSCAL schemas. uv.lock pins each one with the checksums of its files:
 # `uv lock` writes it, and a command runs with exactly those through `uv run --locked`.
 [project]
 name = "compliance-tools"
 version = "0"
 requires-python = ">=3.11"
 dependencies = [
-  "compliance-trestle==5.2.2",
+  "jsonschema==4.26.0",
   "pyyaml==6.0.3",
 ]
 

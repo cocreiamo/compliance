@@ -28,7 +28,7 @@ description = "The tests of the readers"
 run = "uv run --locked python -m unittest discover tests"
 
 [tasks."check:third-party"]
-description = "third_party/ is what its sources publish at the pinned commits, and trestle validates it and resolves its profiles"
+description = "third_party/ is what its sources publish at the pinned commits, valid OSCAL, and its profiles select controls that exist"
 run = [
   "uv run --locked python tools/third_party.py check",
   "uv run --locked python tools/third_party.py validate",

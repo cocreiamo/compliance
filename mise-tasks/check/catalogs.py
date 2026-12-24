@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-#MISE description="Every catalog is what its sources give, word for word, and valid OSCAL for trestle"
+#MISE description="Every catalog is what its sources give, word for word, and valid OSCAL by the schemas of NIST"
 """Checks the sources/ and catalogs/ of the project it runs in, with the tools of the repository this file is in:
 cocreiamo/compliance itself, or another repository that includes this folder of tasks at a pinned commit (README,
-"Catalogs kept elsewhere"). The Python packages are those of uv.lock here, whichever project is checked.
+"Catalogs kept elsewhere"). The Python packages are those of uv.lock here and the OSCAL schemas those of third_party/oscal/
+here, whichever project is checked.
 
 It is in Python, not in TypeScript as the tasks of the platform: CodeQL starts a job for each language it finds.
 """
@@ -40,4 +41,4 @@ if versions and not shutil.which("pdftotext"):
          '`mise install` brings it where mise.toml has "conda:poppler"')
 
 locked("tools/build.py check", "python", str(TOOLS / "tools/build.py"), "--root", str(PROJECT), "check")
-locked("trestle validate", "trestle", "validate", "--all")
+locked("tools/oscal.py", "python", str(TOOLS / "tools/oscal.py"), "--root", str(PROJECT))

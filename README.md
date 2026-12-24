@@ -123,14 +123,20 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | Command | What it checks |
 | --- | --- |
 | `mise run test` | the tests of the readers |
-| `mise run check:catalogs` | no source or catalog was changed alone (`tools/build.py check`), and trestle validates every catalog and profile |
-| `mise run check:third-party` | `third_party/` is what its sources publish at the pinned commits, trestle validates it, and each profile resolves |
+| `mise run check:catalogs` | no source or catalog was changed alone (`tools/build.py check`), and every catalog and profile is valid OSCAL (`tools/oscal.py`) |
+| `mise run check:third-party` | `third_party/` is what its sources publish at the pinned commits, it is valid OSCAL, and each profile selects controls that its catalog has |
+
+Valid OSCAL means: the file passes the JSON Schema that NIST publishes for the version of OSCAL it declares in
+`oscal-version`, kept in [`third_party/oscal/`](third_party/README.md), and four rules that a schema cannot state: no
+`uuid` is used twice, no parameter `id` twice in a catalog, no parameter is set twice in a profile, and each `role-id`
+of `responsible-parties` is a role of the document. It does not mean that every link reaches something, or that the
+ids of controls differ: no check here looks at those.
 
 The other commands are [inherited from the platform](https://github.com/cocreiamo/platform/blob/main/inherited/README.md).
 [mise](https://mise.jdx.dev) brings every tool at the version and checksum `mise.lock` holds: Python, uv, Java and Go
 for Copybara and the OSPS command, and `pdftotext` (poppler, from conda-forge), at the version the `source.json` of a
-catalog made from PDF names. The Python packages, PyYAML and compliance-trestle, are in `pyproject.toml`, and `uv.lock`
-pins each with the checksums of its files; `uv run --locked` runs a command with them.
+catalog made from PDF names. The Python packages, PyYAML and [jsonschema](https://github.com/python-jsonschema/jsonschema),
+are in `pyproject.toml`, and `uv.lock` pins each with the checksums of its files; `uv run --locked` runs a command with them.
 
 ### Catalogs kept elsewhere
 
@@ -154,8 +160,9 @@ python = "3.13.18"
 uv = "0.13.15"
 ```
 
-`mise run check:catalogs` then checks its catalogs with the tools and the Python packages of that commit. By hand,
-`python3 tools/build.py --root ../other check` does the first half for the `sources/` and `catalogs/` of another folder.
+`mise run check:catalogs` then checks its catalogs with the tools, the Python packages and the OSCAL schemas of that
+commit. By hand, `python3 tools/build.py --root ../other check` does the first half for the `sources/` and `catalogs/`
+of another folder, and `python3 tools/oscal.py --root ../other` the second for its `catalogs/` and `profiles/`.
 
 Each catalog has a folder in `sources/`: the official files and `source.json`, which says what kind of text it is and
 holds the SHA-256 of each file. Each catalog repeats them, so it always says which texts it comes from. The kind chooses
