@@ -75,22 +75,30 @@ def origins() -> dict[str, tuple[str, str]]:
     return found
 
 
+def elsewhere() -> dict[str, str]:
+    """The environment without what ties git to one repository. A git hook, such as the check before a push, sets
+    GIT_DIR, and with it git would fetch and check out in this repository instead of the folder it is given."""
+    local = subprocess.run(["git", "rev-parse", "--local-env-vars"], check=True, capture_output=True, text=True).stdout.split()
+    return {name: value for name, value in os.environ.items() if name not in local}
+
+
 def copy(workflow: str, target: Path) -> None:
     subprocess.run(
         [os.environ.get("JAVA", "java"), "-jar", str(jar()), "migrate", str(CONFIG), workflow, "--folder-dir", str(target), "--force"],
-        check=True, capture_output=True, cwd=tempfile.gettempdir(),
+        check=True, capture_output=True, cwd=tempfile.gettempdir(), env=elsewhere(),
     )
 
 
 def osps_catalog(upstream: Path, url: str, ref: str) -> str:
     """What the OSPS Baseline's own command writes as OSCAL from the copied YAML, with its code at the same commit."""
+    env = elsewhere()
     with tempfile.TemporaryDirectory() as work:
-        subprocess.run(["git", "init", "--quiet", work], check=True)
-        subprocess.run(["git", "-C", work, "fetch", "--quiet", "--depth", "1", url, ref], check=True)
-        subprocess.run(["git", "-C", work, "checkout", "--quiet", "FETCH_HEAD"], check=True)
+        subprocess.run(["git", "init", "--quiet", work], check=True, env=env)
+        subprocess.run(["git", "-C", work, "fetch", "--quiet", "--depth", "1", url, ref], check=True, env=env)
+        subprocess.run(["git", "-C", work, "checkout", "--quiet", "FETCH_HEAD"], check=True, env=env)
         result = subprocess.run(
             [os.environ.get("GO", "go"), "run", ".", "oscal", "-b", str((upstream / "baseline").resolve())],
-            check=True, capture_output=True, text=True, cwd=Path(work) / "cmd", env={**os.environ, "TZ": "UTC"},
+            check=True, capture_output=True, text=True, cwd=Path(work) / "cmd", env={**env, "TZ": "UTC"},
         )
     return result.stdout
 
