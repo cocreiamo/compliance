@@ -1,0 +1,21 @@
+# The same in every repository that declares nothing: what a repository declares is in its resources.yaml.
+# https://github.com/cocreiamo/platform/blob/main/.github/workflows/lifecycle.yml
+name: lifecycle
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  lifecycle:
+    permissions:
+      actions: read
+      attestations: write
+      contents: write
+      id-token: write
+      pull-requests: write
+      security-events: write
+    uses: cocreiamo/platform/.github/workflows/lifecycle.yml@d34d3000622c1dc737cbbd99138445bd6d1c6c91 # v4.0.0
