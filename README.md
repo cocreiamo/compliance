@@ -109,19 +109,57 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
   baselines (LOW, MODERATE, HIGH, PRIVACY) as profiles, the NIST CSF 2.0, NIST SSDF (SP 800-218), the Core of the NIST
   AI RMF 1.0 (AI 100-1), the conformance
   criteria of NIST SP 800-63-4 and the OpenSSF OSPS Baseline, copied by [Copybara](https://github.com/google/copybara)
-  at pinned commits; `python3 tools/third_party.py check` fails if they differ from their sources.
+  at pinned commits; `mise run check:third-party` fails if they differ from their sources.
 
 ## How it works
 
+    mise install                        # the tools, each at the version mise.lock holds
     python3 tools/build.py fetch gdpr   # download the official texts of a catalog
     python3 tools/build.py build        # generate every catalog
-    python3 tools/build.py check        # fail if a source or a catalog was changed alone
-    python3 -m unittest discover tests
-    python3 tools/build.py --root ../other check   # the same tools, for the sources/ and catalogs/ of another folder
+    mise run ci                         # everything a pull request must pass
+
+`mise run ci` is all that the workflow starts, so the same checks run on your computer:
+
+| Command | What it checks |
+| --- | --- |
+| `mise run test` | the tests of the readers |
+| `mise run check:catalogs` | no source or catalog was changed alone (`tools/build.py check`), and trestle validates every catalog and profile |
+| `mise run check:third-party` | `third_party/` is what its sources publish at the pinned commits, trestle validates it, and each profile resolves |
+
+The other commands are [inherited from the platform](https://github.com/cocreiamo/platform/blob/main/inherited/README.md).
+[mise](https://mise.jdx.dev) brings every tool at the version and checksum `mise.lock` holds: Python, uv, Java and Go
+for Copybara and the OSPS command, and `pdftotext` (poppler, from conda-forge), at the version the `source.json` of a
+catalog made from PDF names. The Python packages, PyYAML and compliance-trestle, are in `pyproject.toml`, and `uv.lock`
+pins each with the checksums of its files; `uv run --locked` runs a command with them.
+
+### Catalogs kept elsewhere
+
+A catalog whose text may not be published has its `sources/` and `catalogs/` in a repository of its own, and is
+checked by the same command. That repository adds this folder of tasks to its `mise.toml`, at a pinned commit, and the
+tools the command runs:
+
+```toml
+[task_config]
+includes = [
+  "mise-tasks",
+  "git::https://github.com/cocreiamo/compliance.git//mise-tasks?ref=<commit>",
+]
+
+[env]
+UV_PYTHON_PREFERENCE = "only-system"
+
+[tools]
+"conda:poppler" = "24.02.0"
+python = "3.13.18"
+uv = "0.13.15"
+```
+
+`mise run check:catalogs` then checks its catalogs with the tools and the Python packages of that commit. By hand,
+`python3 tools/build.py --root ../other check` does the first half for the `sources/` and `catalogs/` of another folder.
 
 Each catalog has a folder in `sources/`: the official files and `source.json`, which says what kind of text it is and
 holds the SHA-256 of each file. Each catalog repeats them, so it always says which texts it comes from. The kind chooses
-the reader in `tools/`. The build stops if one word is lost, added or moved. Only Python 3.11 or later is needed, and git to fetch the Markdown standards.
+the reader in `tools/`. The build stops if one word is lost, added or moved. The readers need only Python 3.11 or later with PyYAML, `pdftotext` for the PDFs, and git to fetch the Markdown standards.
 
 | Kind | Reader | Controls |
 |---|---|---|

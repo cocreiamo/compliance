@@ -2,6 +2,7 @@
 
   python3 tools/third_party.py update   copy again with Copybara, at the commits that third_party/copy.bara.sky pins
   python3 tools/third_party.py check    copy into a temporary folder and fail if anything differs from third_party/
+  python3 tools/third_party.py validate validate every catalog and profile with compliance-trestle
   python3 tools/third_party.py profiles resolve each profile with compliance-trestle, and fail if one does not resolve
 
 nist-ssdf, nist-csf, nist-ai-rmf: NIST publishes SP 800-218, the CSF 2.0 and the Core of the AI RMF 1.0 as OSCAL; Copybara copies the catalog and the licence.
@@ -120,6 +121,28 @@ PROFILES = {
 }
 
 
+REV5 = "nist-sp800-53/nist.gov/SP800-53/rev5/json"
+# The catalogs in third_party/, under the names they get in the workspace of trestle.
+CATALOGS = {
+    **{name: f"{name}/catalog.json" for name in ("nist-ssdf", "nist-csf", "nist-ai-rmf", "nist-sp800-63-4-conformance", "osps-baseline")},
+    "nist-sp800-53": f"{REV5}/NIST_SP-800-53_rev5_catalog.json",
+}
+
+
+def validate() -> None:
+    """trestle validates catalogs and profiles inside a workspace of its own, where each has the folder trestle expects."""
+    with tempfile.TemporaryDirectory() as work:
+        subprocess.run(["trestle", "init"], check=True, capture_output=True, cwd=work)
+        for name, path in CATALOGS.items():
+            (Path(work) / "catalogs" / name).mkdir()
+            shutil.copy(FOLDER / path, Path(work) / "catalogs" / name / "catalog.json")
+        for path in PROFILES:
+            name = "nist-sp800-53-" + re.search(r"rev5_([A-Z]+)-baseline", path)[1].lower()
+            (Path(work) / "profiles" / name).mkdir()
+            shutil.copy(FOLDER / path, Path(work) / "profiles" / name / "profile.json")
+        subprocess.run(["trestle", "validate", "--all"], check=True, cwd=work)
+
+
 def profiles() -> None:
     """Resolve each profile with compliance-trestle. A profile names its catalog by a path relative to its own folder,
     which trestle reads from the folder it runs in."""
@@ -174,7 +197,7 @@ def check() -> None:
 
 if __name__ == "__main__":
     try:
-        {"update": update, "check": check, "profiles": profiles}[sys.argv[1] if len(sys.argv) > 1 else ""]()
+        {"update": update, "check": check, "validate": validate, "profiles": profiles}[sys.argv[1] if len(sys.argv) > 1 else ""]()
     except (KeyError, IndexError):
         sys.exit(__doc__)
     except (Failure, subprocess.CalledProcessError) as error:

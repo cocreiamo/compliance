@@ -14,14 +14,14 @@ kept here as they are, not converted by this repository; the catalogs in `catalo
 | `osps-baseline/catalog.json` | The OSPS Baseline as OSCAL | written by the project's own command, `go run . oscal` in `cmd/` at the same commit, from the YAML in `upstream/` |
 
 [Copybara](https://github.com/google/copybara) makes the copies, at the commits that [`copy.bara.sky`](copy.bara.sky)
-pins. To update, change a commit there and run `python3 tools/third_party.py update`; CI runs
-`python3 tools/third_party.py check`, which copies and writes again and fails if anything differs. It needs Java 25
-and Go.
+pins. To update, change a commit there and run `python3 tools/third_party.py update`; `mise run check:third-party`,
+which CI runs too, starts `python3 tools/third_party.py check`, which copies and writes again and fails if anything
+differs. It needs Java 25 and Go, which mise brings.
 
 The OSPS command gives the catalog the time it runs as `last-modified` and new UUIDs each time, so the check compares
 all the rest. It writes `devel` as the version even at a release: that is what the command does.
 
-`python3 tools/third_party.py profiles` resolves each profile with compliance-trestle, as CI does, and fails if one
+`python3 tools/third_party.py profiles` resolves each profile with compliance-trestle, in the same command, and fails if one
 does not resolve or selects a different number of controls (LOW 149, MODERATE 287, HIGH 370, PRIVACY 96).
 
 NIST's material is in the public domain in the United States; oscal-content also dedicates it to the public domain
