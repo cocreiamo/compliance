@@ -3,7 +3,9 @@
 [project]
 name = "compliance-tools"
 version = "0"
-requires-python = ">=3.11"
+# The Python that mise.toml locks. The readers run on 3.11 too, but a lock for it would also hold typing-extensions,
+# which only older Pythons need and which nothing here would ever install.
+requires-python = ">=3.13"
 dependencies = [
   "jsonschema==4.26.0",
   "pyyaml==6.0.3",
