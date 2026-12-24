@@ -120,6 +120,19 @@ class AnotherRepository(unittest.TestCase):
         self.assertIn("catalogs/clig/catalog.json: $.catalog: 'uuid' is a required property", done.stderr)
         self.assertIn("check:catalogs: tools/oscal.py failed, see above", done.stderr)
 
+    def test_a_repository_with_no_catalog_yet_passes_and_says_so(self):
+        shutil.rmtree(self.project / "sources")
+        shutil.rmtree(self.project / "catalogs")
+        done = self.task("check/catalogs.py")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("yet: nothing to check", done.stdout)
+
+    def test_catalogs_that_lost_their_sources_are_still_checked(self):
+        shutil.rmtree(self.project / "sources")
+        done = self.task("check/catalogs.py")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("1 catalogs and profiles are valid OSCAL", done.stdout)
+
     def test_its_catalogs_are_built_with_the_same_tools(self):
         catalog = self.project / "catalogs" / "clig" / "catalog.json"
         before = catalog.read_text(encoding="utf-8")

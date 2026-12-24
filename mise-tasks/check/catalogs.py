@@ -18,6 +18,11 @@ import own_tools  # noqa: E402
 
 def main() -> None:
     root = own_tools.project()
+    # A repository just made from its template: tools/oscal.py fails when it finds nothing, so that a check of nothing
+    # is never taken for a pass, and here there is nothing to lose yet.
+    if not any(path for pattern in ("sources/*/source.json", "catalogs/*/catalog.json", "profiles/*/profile.json") for path in root.glob(pattern)):
+        print(f"no catalog in {root} yet: nothing to check")
+        return
     try:
         for what, script, arguments in (("tools/build.py check", "build.py", ["check"]), ("tools/oscal.py", "oscal.py", [])):
             if own_tools.run(root, script, *arguments) != 0:
