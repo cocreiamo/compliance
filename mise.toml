@@ -19,5 +19,32 @@ includes = [
 description = "Every file has a licence, as the REUSE specification asks"
 run = "uvx reuse@6.3.0 lint"
 
+[tasks.update]
+description = "Refresh the Python packages after a pull, as uv.lock pins them"
+run = "uv sync --locked"
+
+[tasks.test]
+description = "The tests of the readers"
+run = "uv run --locked python -m unittest discover tests"
+
+[tasks."check:third-party"]
+description = "third_party/ is what its sources publish at the pinned commits, valid OSCAL, and its profiles select controls that exist"
+run = [
+  "uv run --locked python tools/third_party.py check",
+  "uv run --locked python tools/third_party.py validate",
+  "uv run --locked python tools/third_party.py profiles",
+]
+
+[env]
+# uv runs the Python that mise locks, never one of its own.
+UV_PYTHON_PREFERENCE = "only-system"
+# Go builds the command of the OSPS Baseline with the version locked here, whatever its go.mod asks for.
+GOTOOLCHAIN = "local"
+
 [tools]
+# pdftotext, which reads the catalogs made from PDF, at the version their source.json names.
+"conda:poppler" = "24.02.0"
+go = "1.27.4"
+java = "temurin-25.0.5.1+2.0.LTS"
+python = "3.13.18"
 uv = "0.13.15"

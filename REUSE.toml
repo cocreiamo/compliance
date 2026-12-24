@@ -267,9 +267,10 @@ precedence = "override"
 SPDX-FileCopyrightText = ["National Security Agency and Cybersecurity and Infrastructure Security Agency", "The Kubernetes Authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
 SPDX-License-Identifier = "LicenseRef-US-Government-Work AND CC-BY-4.0 AND LicenseRef-Cocreiamo"
 
-# Copies of OSCAL that others publish, kept as they are; the Copybara configuration is ours.
+# Copies of OSCAL that others publish, and of the JSON Schemas of OSCAL itself, kept as they are; the Copybara
+# configuration is ours.
 [[annotations]]
-path = ["third_party/nist-ssdf/**", "third_party/nist-sp800-53/**", "third_party/nist-csf/**", "third_party/nist-ai-rmf/**"]
+path = ["third_party/nist-ssdf/**", "third_party/nist-sp800-53/**", "third_party/nist-csf/**", "third_party/nist-ai-rmf/**", "third_party/oscal/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "National Institute of Standards and Technology"
 SPDX-License-Identifier = "CC0-1.0"
