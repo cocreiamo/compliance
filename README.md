@@ -141,28 +141,36 @@ are in `pyproject.toml`, and `uv.lock` pins each with the checksums of its files
 ### Catalogs kept elsewhere
 
 A catalog whose text may not be published has its `sources/` and `catalogs/` in a repository of its own, and is
-checked by the same command. That repository adds this folder of tasks to its `mise.toml`, at a pinned commit, and the
-tools the command runs:
+checked by the same command. That repository adds this folder of tasks to its `mise.toml`, at a pinned commit, beside
+the tasks of the platform, and nothing else:
 
 ```toml
 [task_config]
 includes = [
   "mise-tasks",
+  "git::https://github.com/cocreiamo/platform.git//inherited/tasks?ref=<commit>", # <version>
   "git::https://github.com/cocreiamo/compliance.git//mise-tasks?ref=<commit>",
 ]
 
-[env]
-UV_PYTHON_PREFERENCE = "only-system"
-
 [tools]
-"conda:poppler" = "24.02.0"
-python = "3.13.18"
-uv = "0.13.15"
+node = "24"
 ```
 
-`mise run check:catalogs` then checks its catalogs with the tools, the Python packages and the OSCAL schemas of that
-commit. By hand, `python3 tools/build.py --root ../other check` does the first half for the `sources/` and `catalogs/`
-of another folder, and `python3 tools/oscal.py --root ../other` the second for its `catalogs/` and `profiles/`.
+It then has two commands more:
+
+| Command | What it does |
+| --- | --- |
+| `mise run check:catalogs` | the check above, for its own catalogs; `mise run check` and `mise run ci` run it with the others, so it needs no workflow of its own |
+| `mise run catalog fetch <id>`, `mise run catalog build [<id>]` | `tools/build.py` for its own `sources/` and `catalogs/` |
+
+Both run with the tools, the Python packages and the OSCAL schemas of that commit, and the repository names none of
+them: mise fetches this whole repository with the tasks, and a command installs Python, uv and `pdftotext` from the
+`mise.lock` here, each with its checksum, and the packages from the `uv.lock` here, each with its hashes, the first
+time it runs ([`tools/own_tools.py`](tools/own_tools.py), as
+[`lib/tool.ts`](https://github.com/cocreiamo/platform/blob/main/lib/tool.ts) does for the commands of the platform).
+So the `mise.lock` of that repository holds Node and nothing of Python, a download that changes no longer installs,
+and a new version of a tool here reaches it as one changed line: the commit it follows. The commands are started by
+the `python3` of the computer, which only finds the tools: 3.9 or later, with nothing installed in it.
 
 Each catalog has a folder in `sources/`: the official files and `source.json`, which says what kind of text it is and
 holds the SHA-256 of each file. Each catalog repeats them, so it always says which texts it comes from. The kind chooses
