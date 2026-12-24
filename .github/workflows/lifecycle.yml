@@ -18,4 +18,4 @@ jobs:
       id-token: write
       pull-requests: write
       security-events: write
-    uses: cocreiamo/platform/.github/workflows/lifecycle.yml@0ec9e0493db710173e7dce8097f1dd496459ab52 # v6.0.0
+    uses: cocreiamo/platform/.github/workflows/lifecycle.yml@be9fa4d844e4e248914dc50e122509a9fa60e7a2 # unreleased
