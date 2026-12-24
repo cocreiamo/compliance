@@ -1,0 +1,5 @@
+# The official texts of others, kept as published, and the catalogs that quote them word for word: the keys in them
+# are the examples of an RFC or of a testing guide, and open nothing.
+sources/
+catalogs/
+third_party/
