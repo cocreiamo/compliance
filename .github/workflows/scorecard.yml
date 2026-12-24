@@ -1,0 +1,48 @@
+# Measures the repository with OpenSSF Scorecard and publishes the result on scorecard.dev, and in the Security tab.
+#
+# scorecard.dev accepts a result only from a workflow of the repository itself that keeps its rules (no env or defaults,
+# only the job of Scorecard with an identity, no run step in it: README of ossf/scorecard-action, "Workflow
+# Restrictions"), so this file cannot be a called workflow. Each public project has a copy of it, the same everywhere:
+# cocreiamo/template brings it, and cocreiamo/platform keeps the original, whose verify/scorecard.test.ts proves the rules.
+#
+# A private repository skips it: a published result would make its name public.
+name: Scorecard
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "15 6 * * 1"
+  # The Branch-Protection check reads the rules again when they change.
+  branch_protection_rule:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  analysis:
+    name: Scorecard
+    if: ${{ !github.event.repository.private && github.ref_name == github.event.repository.default_branch }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      security-events: write # the results in the Security tab
+      id-token: write # the identity with which scorecard.dev knows the results come from here
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: results.sarif
+          category: scorecard

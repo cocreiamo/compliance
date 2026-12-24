@@ -1,0 +1,23 @@
+# What is not here is inherited: https://github.com/cocreiamo/platform/blob/main/inherited/README.md
+min_version = "2026.12.5"
+include = [
+  "git::https://github.com/cocreiamo/platform.git//inherited/mise.toml?ref=d34d3000622c1dc737cbbd99138445bd6d1c6c91", # v4.0.0
+]
+
+[settings]
+experimental = true
+lockfile = true
+lockfile_platforms = ["linux-x64", "macos-arm64"]
+
+[task_config]
+includes = [
+  "mise-tasks",
+  "git::https://github.com/cocreiamo/platform.git//inherited/tasks?ref=d34d3000622c1dc737cbbd99138445bd6d1c6c91", # v4.0.0
+]
+
+[tasks."check:licences"]
+description = "Every file has a licence, as the REUSE specification asks"
+run = "uvx reuse@6.3.0 lint"
+
+[tools]
+uv = "0.13.15"
