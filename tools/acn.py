@@ -12,11 +12,10 @@ and the title at the top of the first page are left out. The words of the text a
 from __future__ import annotations
 
 import re
-import urllib.request
 import uuid
 from pathlib import Path
 
-from common import NS, Failure, difference, sha256, verify
+from common import NS, Failure, difference, download, sha256, verify, words
 from pdfclauses import layout
 
 READS = ("acn-misure",)
@@ -27,11 +26,6 @@ CATEGORY = re.compile(r"^(\d+\.\d+)\.\s+(.*\(([A-Z]{2}\.[A-Z]{2})\):.*)$")
 MEASURE = re.compile(r"^(\d+\.\d+\.\d+)\.\s+([A-Z]{2}\.[A-Z]{2}-\d{2})[:.]\s+(.*)$")
 REQUIREMENT = re.compile(r"^\s{4,}(\d+)\.\s+(.*)$")
 POINT = re.compile(r"^\s{4,}([a-z])\)\s+(.*)$")
-WORD = re.compile(r"\w+")
-
-
-def words(text: str) -> list[str]:
-    return WORD.findall(text)
 
 
 def pages(text: str, frame: str) -> tuple[list[str], list[tuple[str, str]]]:
@@ -207,9 +201,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 
 
 def fetch(name: str, facts: dict, folder: Path) -> None:
-    request = urllib.request.Request(facts["url"], headers={"User-Agent": "Mozilla/5.0 (compatible; oscal-catalog-fetch)"})
-    with urllib.request.urlopen(request, timeout=120) as response:
-        content = response.read()
+    content = download(facts["url"])
     if not content.startswith(b"%PDF"):
         raise Failure("the address did not give a PDF")
     (folder / facts["file"]).write_bytes(content)
