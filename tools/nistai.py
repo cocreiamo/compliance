@@ -27,11 +27,10 @@ import uuid
 from collections import Counter
 from pathlib import Path
 
-from common import NS, Failure, sha256, verify
+from common import NS, Failure, download, sha256, verify, words
 
 READS = ("nist-ai-pdf",)
 
-WORD = re.compile(r"\w+")
 SMALL = 10.5  # the height of the footnote numbers and of the marks that point to them; the text is 13 or more
 SUBCATEGORY = re.compile(r"(GOVERN|MAP|MEASURE|MANAGE) (\d+\.\d+):")
 # As printed: the PDF has one as "GV4.3--001". The identifier is made from its parts; the title keeps the print.
@@ -44,10 +43,6 @@ ACTORS = re.compile(r"(AI Actor Tasks|AI Actors):")
 # The PDF draws ff, fi, fl, ffi and ffl as one glyph: they are the letters.
 LIGATURES = str.maketrans({"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl"})
 END = (".", "?", "!", ":", ";", "”", ")")
-
-
-def words(text: str) -> list[str]:
-    return WORD.findall(text)
 
 
 # ---- The words of the PDF and their places
@@ -415,7 +410,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 
 
 def fetch(name: str, facts: dict, folder: Path) -> None:
-    content = subprocess.run(["curl", "-sSfL", "--max-time", "300", "-A", "oscal-fetch", facts["download"]], check=True, capture_output=True).stdout
+    content = download(facts["download"])
     (folder / facts["file"]).write_bytes(content)
     facts["sha256"][facts["file"]] = sha256(content)
 
