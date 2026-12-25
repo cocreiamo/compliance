@@ -9,7 +9,7 @@ lockfile_platforms = ["linux-x64"]
 [task_config]
 includes = [
   "mise-tasks",
-  "git::https://github.com/cocreiamo/platform.git//inherited/tasks?ref=v9.0.0",
+  "git::https://github.com/cocreiamo/platform.git//inherited/tasks?ref=v9.2.2",
 ]
 
 [tasks.update]
