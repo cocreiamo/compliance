@@ -24,5 +24,25 @@
       "file": "ai-act-amendment-2026.xhtml",
       "sha256": "9d754652b867722807e4219c85912ce354233e58a1b4eb8c7752b4d1922993db"
     }
-  ]
+  ],
+  "readme": {
+    "text": "Artificial Intelligence Act, [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), with the changes of Regulation (EU) 2026/1744",
+    "source": "consolidated text CELEX 02024R1689-20260727"
+  },
+  "rights": {
+    "reason": "European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "European Union, 1998-2026"
+      ],
+      "licence": "LicenseRef-EUR-Lex"
+    },
+    "catalog": {
+      "copyright": [
+        "European Union, 1998-2026",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+    }
+  }
 }

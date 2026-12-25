@@ -19,5 +19,25 @@
     "file": "wcag.json",
     "url": "https://www.w3.org/WAI/WCAG22/wcag.json",
     "sha256": "cc65737864c240abff66b005194c49918258d8baf686e342ca57096b61f2d460"
+  },
+  "readme": {
+    "text": "[WCAG 2.2](https://www.w3.org/TR/2024/REC-WCAG22-20241212/), Web Content Accessibility Guidelines, with the official profiles Level A, AA and AAA",
+    "source": "the W3C Recommendation of 12 December 2024, and its `wcag.json`"
+  },
+  "rights": {
+    "reason": "WCAG: the Recommendation is the W3C's; a catalog and its profiles quote it in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "2020-2024 World Wide Web Consortium"
+      ],
+      "licence": "LicenseRef-W3C-Document"
+    },
+    "catalog": {
+      "copyright": [
+        "2020-2024 World Wide Web Consortium",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-W3C-Document AND LicenseRef-Cocreiamo"
+    }
   }
 }

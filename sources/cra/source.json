@@ -16,5 +16,25 @@
       "file": "cra-original.xhtml",
       "sha256": "fe0cca4a0caec50e7cf5a91432b94a19b211f86be8584fdba56372bdcea571ed"
     }
-  ]
+  ],
+  "readme": {
+    "text": "Cyber Resilience Act, [Regulation (EU) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng)",
+    "source": "consolidated text CELEX 02024R2847-20241120"
+  },
+  "rights": {
+    "reason": "European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "European Union, 1998-2026"
+      ],
+      "licence": "LicenseRef-EUR-Lex"
+    },
+    "catalog": {
+      "copyright": [
+        "European Union, 1998-2026",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+    }
+  }
 }

@@ -17,5 +17,25 @@
     "file": "odata-v4.01-os-part2-url-conventions.docx",
     "url": "https://docs.oasis-open.org/odata/odata/v4.01/os/part2-url-conventions/odata-v4.01-os-part2-url-conventions.docx",
     "sha256": "e3faf5046e62ff00c3dcac0a4018fdd56a35ececaad6a3a9cf43b1f6cbfb5c5a"
+  },
+  "readme": {
+    "text": "[OData Version 4.01. Part 2: URL Conventions](https://docs.oasis-open.org/odata/odata/v4.01/os/part2-url-conventions/odata-v4.01-os-part2-url-conventions.html)",
+    "source": "OASIS Standard of 23 April 2020: its HTML, and its authoritative .docx"
+  },
+  "rights": {
+    "reason": "OASIS specifications: copied in part under the OASIS notice, which each catalog carries.",
+    "sources": {
+      "copyright": [
+        "OASIS Open 2020"
+      ],
+      "licence": "LicenseRef-OASIS"
+    },
+    "catalog": {
+      "copyright": [
+        "OASIS Open 2020",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-OASIS AND LicenseRef-Cocreiamo"
+    }
   }
 }

@@ -31,5 +31,27 @@
   "version": "1.2 (August 2022)",
   "url": "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF",
   "obtained": "Downloaded by a person in a web browser from the url on 2026-12-18: the server refuses automated downloads, so build.py fetch cannot reproduce it, and the file is checked by its SHA-256.",
-  "remarks": "Generated word for word from the Kubernetes Hardening Guide, version 1.2 (August 2022), Cybersecurity Technical Report U/OO/168286-21, PP-22-0324 of the National Security Agency (NSA) and the Cybersecurity and Infrastructure Security Agency (CISA), by tools/build.py: the text of its PDF as pdftotext -layout gives it. The PDF was downloaded by a person in a web browser from the official address, which refuses automated downloads: build.py fetch cannot reproduce it, and its SHA-256 is checked. Left out: the front matter before the Introduction (cover, notices and history, publication information, executive summary, contents, lists of figures and tables), the lines of the page frame and the links \"Return to Contents\". The sections have no numbers: their levels are those of the contents, a group for each chapter and appendix, a control for each section inside it. Lists keep their nesting; tables are kept as the PDF lays them out; the examples of the appendices (Dockerfile, YAML, commands) are blocks of code as the PDF lays them out, with its line breaks; figures are pictures, and only their titles are here. A work of the United States government, not subject to copyright in the United States (17 U.S.C. 105); its information, examples and figures are based on the Kubernetes Documentation by The Kubernetes Authors, published under the Creative Commons Attribution 4.0 license, as the guide says. Not made or endorsed by NSA or CISA."
+  "remarks": "Generated word for word from the Kubernetes Hardening Guide, version 1.2 (August 2022), Cybersecurity Technical Report U/OO/168286-21, PP-22-0324 of the National Security Agency (NSA) and the Cybersecurity and Infrastructure Security Agency (CISA), by tools/build.py: the text of its PDF as pdftotext -layout gives it. The PDF was downloaded by a person in a web browser from the official address, which refuses automated downloads: build.py fetch cannot reproduce it, and its SHA-256 is checked. Left out: the front matter before the Introduction (cover, notices and history, publication information, executive summary, contents, lists of figures and tables), the lines of the page frame and the links \"Return to Contents\". The sections have no numbers: their levels are those of the contents, a group for each chapter and appendix, a control for each section inside it. Lists keep their nesting; tables are kept as the PDF lays them out; the examples of the appendices (Dockerfile, YAML, commands) are blocks of code as the PDF lays them out, with its line breaks; figures are pictures, and only their titles are here. A work of the United States government, not subject to copyright in the United States (17 U.S.C. 105); its information, examples and figures are based on the Kubernetes Documentation by The Kubernetes Authors, published under the Creative Commons Attribution 4.0 license, as the guide says. Not made or endorsed by NSA or CISA.",
+  "readme": {
+    "text": "[Kubernetes Hardening Guide](https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF) of NSA and CISA, version 1.2 (August 2022): its chapters, sections and appendices, the examples of the appendices as blocks of code",
+    "source": "the PDF of the U.S. Department of Defense, downloaded in a browser: the site refuses automated downloads"
+  },
+  "rights": {
+    "reason": "The Kubernetes Hardening Guide of NSA and CISA: a work of the United States government, whose examples are based on the Kubernetes Documentation (CC BY 4.0); a catalog quotes it in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "National Security Agency and Cybersecurity and Infrastructure Security Agency",
+        "The Kubernetes Authors"
+      ],
+      "licence": "LicenseRef-US-Government-Work AND CC-BY-4.0"
+    },
+    "catalog": {
+      "copyright": [
+        "National Security Agency and Cybersecurity and Infrastructure Security Agency",
+        "The Kubernetes Authors",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-US-Government-Work AND CC-BY-4.0 AND LicenseRef-Cocreiamo"
+    }
+  }
 }

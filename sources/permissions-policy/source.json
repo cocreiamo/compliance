@@ -10,5 +10,25 @@
     "file": "permissions-policy.html",
     "url": "https://www.w3.org/TR/2026/WD-permissions-policy-1-20261026/",
     "sha256": "f7458c1e52ea860043b539742379ab09ced25a6e0b9453aaf55f9e52951b45a7"
+  },
+  "readme": {
+    "text": "[Permissions Policy](https://www.w3.org/TR/2026/WD-permissions-policy-1-20261026/)",
+    "source": "W3C Working Draft of 26 October 2026, at its dated address: a draft, which may change"
+  },
+  "rights": {
+    "reason": "W3C specifications made with Bikeshed: under the W3C Software and Document License; a catalog quotes them in an arrangement of ours, with the notice the licence asks for.",
+    "sources": {
+      "copyright": [
+        "2026 World Wide Web Consortium"
+      ],
+      "licence": "LicenseRef-W3C-Software-Document"
+    },
+    "catalog": {
+      "copyright": [
+        "2026 World Wide Web Consortium",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-W3C-Software-Document AND LicenseRef-Cocreiamo"
+    }
   }
 }

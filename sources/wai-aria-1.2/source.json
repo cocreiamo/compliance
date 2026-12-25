@@ -29,5 +29,25 @@
     "file": "wai-aria-1.2.html",
     "url": "https://www.w3.org/TR/2023/REC-wai-aria-1.2-20230606/",
     "sha256": "c0fea16fc747779569ab754d2d25bca3e2b7e8a673b8ef5362aeb9ebc73a4849"
+  },
+  "readme": {
+    "text": "[WAI-ARIA 1.2](https://www.w3.org/TR/2023/REC-wai-aria-1.2-20230606/), Accessible Rich Internet Applications, with a control for each of its 94 roles, 10 states and 38 properties",
+    "source": "the W3C Recommendation of 6 June 2023, at its dated address"
+  },
+  "rights": {
+    "reason": "WAI-ARIA 1.2 (2023) is under the W3C Software and Document License of 2015, which its copyright notice names.",
+    "sources": {
+      "copyright": [
+        "2013-2023 World Wide Web Consortium"
+      ],
+      "licence": "LicenseRef-W3C-Software-Document-2015"
+    },
+    "catalog": {
+      "copyright": [
+        "2013-2023 World Wide Web Consortium",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-W3C-Software-Document-2015 AND LicenseRef-Cocreiamo"
+    }
   }
 }

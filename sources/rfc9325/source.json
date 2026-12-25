@@ -15,5 +15,25 @@
     "file": "rfc9325.txt",
     "url": "https://www.rfc-editor.org/rfc/rfc9325.txt",
     "sha256": "e3475381d056bde1eed65252954cce68250168454387f6799b38660806f215bc"
+  },
+  "readme": {
+    "text": "[RFC 9325](https://www.rfc-editor.org/rfc/rfc9325) (BCP 195), Recommendations for Secure Use of TLS and DTLS",
+    "source": "XML and plain text of the RFC Editor"
+  },
+  "rights": {
+    "reason": "RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors"
+      ],
+      "licence": "LicenseRef-IETF-Trust"
+    },
+    "catalog": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+    }
   }
 }

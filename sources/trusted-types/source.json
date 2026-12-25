@@ -10,5 +10,25 @@
     "file": "trusted-types.html",
     "url": "https://www.w3.org/TR/2026/WD-trusted-types-20261007/",
     "sha256": "a487f2501c7bae462a9c74c0cebc0bb40b5cefb229f130c9edb6b971effc8a79"
+  },
+  "readme": {
+    "text": "[Trusted Types](https://www.w3.org/TR/2026/WD-trusted-types-20261007/)",
+    "source": "W3C Working Draft of 7 October 2026, at its dated address: a draft, which may change"
+  },
+  "rights": {
+    "reason": "W3C specifications made with Bikeshed: under the W3C Software and Document License; a catalog quotes them in an arrangement of ours, with the notice the licence asks for.",
+    "sources": {
+      "copyright": [
+        "2026 World Wide Web Consortium"
+      ],
+      "licence": "LicenseRef-W3C-Software-Document"
+    },
+    "catalog": {
+      "copyright": [
+        "2026 World Wide Web Consortium",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-W3C-Software-Document AND LicenseRef-Cocreiamo"
+    }
   }
 }

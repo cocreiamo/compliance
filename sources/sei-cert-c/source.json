@@ -450,5 +450,26 @@
     "08.recommendations/18.signals-sig/3.sig01-c.md": "29e5f178a141afe4041ab11acfdfa01aa68f79da0058f96105681cd602a57c7c",
     "08.recommendations/18.signals-sig/4.sig02-c.md": "b94d1b7250993e41c3873b8b383c6828c0142da53a62d26e2330d7222e5b2694",
     "09.cert-manifest-files.md": "99113f9926e4c47c053547d32fc49b78680252c459787b6a9128712a0f34a99a"
+  },
+  "readme": {
+    "text": "[SEI CERT C Coding Standard](https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard): its rules and recommendations, each with its risk assessment, and the official profiles of its conformance levels (L1, L2, fully conforming)",
+    "source": "the Markdown pages of `cmu-sei/secure-coding-standards`, the official project, at a fixed commit"
+  },
+  "rights": {
+    "reason": "The SEI CERT coding standards: the text under CC BY 4.0 and the code examples under MIT, and so are their OSCAL versions.",
+    "sources": {
+      "copyright": [
+        "2026 Carnegie Mellon University",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-4.0 AND MIT"
+    },
+    "catalog": {
+      "copyright": [
+        "2026 Carnegie Mellon University",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-4.0 AND MIT"
+    }
   }
 }

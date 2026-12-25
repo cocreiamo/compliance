@@ -43,5 +43,26 @@
     "0x90-Appendix-A_Glossary.md": "c35d5eebe1b6eff90827da5ad4cb5bb1b50a514654a0dac857a7a0289e6cecf7",
     "0x91-Appendix-B_References.md": "9989ef7b89cfc488ad4907d3762361181d405068fc11e8b524b110547fded1ad",
     "requirements.json": "5434c4f78bdbc9042856414acf8a8dd04c9744e01859358fee11577d6632cf63"
+  },
+  "readme": {
+    "text": "[OWASP Software Component Verification Standard 1.0](https://scvs.owasp.org/), with the official profiles Level 1, 2 and 3",
+    "source": "its Markdown and JSON at tag 1.0 of OWASP/Software-Component-Verification-Standard"
+  },
+  "rights": {
+    "reason": "The OSCAL versions of OWASP ASVS, SCVS, MASVS and SAMM are adaptations of them, so they keep their licence. The converters are ours.",
+    "sources": {
+      "copyright": [
+        "The OWASP Foundation",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-SA-4.0"
+    },
+    "catalog": {
+      "copyright": [
+        "The OWASP Foundation",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-SA-4.0"
+    }
   }
 }

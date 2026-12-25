@@ -49,5 +49,26 @@
     "attestation-predicate.md": "e8bbe65af30d7a94ed9c5eabd698cf3781ca5bbb66377a584eed8e64d52d0a99",
     "attestation-envelope.md": "c02c65880ccc117bbdecc6c916d5108541c1a864de67f8f9082efbaf15265d11",
     "attestation-bundle.md": "e90a4419c8913f91ad8ec34ce810404130400faf8f22866607c5083bcacee690"
+  },
+  "readme": {
+    "text": "[in-toto Attestation Framework v1.2.0](https://github.com/in-toto/attestation)",
+    "source": "`spec/v1/` at tag v1.2.0"
+  },
+  "rights": {
+    "reason": "Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.",
+    "sources": {
+      "copyright": [
+        "2021 in-toto Developers",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Apache-2.0"
+    },
+    "catalog": {
+      "copyright": [
+        "2021 in-toto Developers",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Apache-2.0"
+    }
   }
 }

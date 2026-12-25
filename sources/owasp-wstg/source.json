@@ -157,5 +157,26 @@
     "document/6-Appendix/E-History.md": "0a23322dac8e467a58ffe030c7b46cb97c9475dc1d9b9e5eac2309efcc3d6f93",
     "document/6-Appendix/F-Leveraging_Dev_Tools.md": "e9bacf00c4e5d6337cbeb583ae73f2b2b514b88a6ddf973e35786be57ebbc45f",
     "document/6-Appendix/README.md": "62fcf7b98b03b552a535a05fdfefc45a9518cf8e7668cbbcdae97f6481a7b6bd"
+  },
+  "readme": {
+    "text": "[OWASP Web Security Testing Guide v4.2](https://github.com/OWASP/wstg/tree/v4.2/document), its latest stable release: each test case, such as WSTG-INFO-02, with its sections",
+    "source": "Markdown pages of `OWASP/wstg` at tag v4.2, and its `checklist.json`"
+  },
+  "rights": {
+    "reason": "WSTG: copyright of The OWASP Foundation, under CC BY-SA 4.0 like its OSCAL version. Its converter is ours.",
+    "sources": {
+      "copyright": [
+        "2020 The OWASP Foundation",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-SA-4.0"
+    },
+    "catalog": {
+      "copyright": [
+        "2020 The OWASP Foundation",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-SA-4.0"
+    }
   }
 }

@@ -21,5 +21,26 @@
   ],
   "sha256": {
     "clig.md": "05b22ad61dee2b86a50cf5bcc97b86301a058d6520346cc9e57cba88f9879e34"
+  },
+  "readme": {
+    "text": "[Command Line Interface Guidelines](https://clig.dev/)",
+    "source": "Its Markdown, at a commit of cli-guidelines/cli-guidelines"
+  },
+  "rights": {
+    "reason": "Command Line Interface Guidelines: under CC BY-SA 4.0, and so is their OSCAL version.",
+    "sources": {
+      "copyright": [
+        "Aanand Prasad, Ben Firshman, Carl Tashian and Eva Parish",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-SA-4.0"
+    },
+    "catalog": {
+      "copyright": [
+        "Aanand Prasad, Ben Firshman, Carl Tashian and Eva Parish",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-SA-4.0"
+    }
   }
 }

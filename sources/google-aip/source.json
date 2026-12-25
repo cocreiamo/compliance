@@ -85,5 +85,26 @@
     "0234.md": "7410fcc88f810dd925b20872f25c181dade0bd7b0e8d12d074f5ce62656d6d65",
     "0235.md": "93167b5b6bc483942f2939926d09ab1801113902c6f1fe5cdba835ef9ff8278e",
     "0236.md": "09c999de991b930f4424c0f80a485a2d227a68d472d1b69e50b1b2ebdcbeb4e7"
+  },
+  "readme": {
+    "text": "[Google AIPs](https://google.aip.dev/general), API Improvement Proposals, the general ones",
+    "source": "Markdown pages of `aip-dev/google.aip.dev`, at a fixed commit"
+  },
+  "rights": {
+    "reason": "Google AIPs: the text is under CC BY 4.0, its code samples under Apache 2.0. The catalog keeps both.",
+    "sources": {
+      "copyright": [
+        "Google LLC",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-4.0 AND Apache-2.0"
+    },
+    "catalog": {
+      "copyright": [
+        "Google LLC",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-4.0 AND Apache-2.0"
+    }
   }
 }

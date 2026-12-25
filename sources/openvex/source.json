@@ -21,5 +21,26 @@
   ],
   "sha256": {
     "openvex-spec.md": "2abdc5d06f2254fea39830e23e482c65d1631e9564a259dd884559a4a21ce330"
+  },
+  "readme": {
+    "text": "[OpenVEX Specification v0.2.0](https://github.com/openvex/spec)",
+    "source": "`OPENVEX-SPEC.md` at tag v0.2.0"
+  },
+  "rights": {
+    "reason": "Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.",
+    "sources": {
+      "copyright": [
+        "The OpenVEX Authors",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC0-1.0"
+    },
+    "catalog": {
+      "copyright": [
+        "The OpenVEX Authors",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC0-1.0"
+    }
   }
 }

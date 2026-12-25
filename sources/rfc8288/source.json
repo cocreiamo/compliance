@@ -10,5 +10,25 @@
     "file": "rfc8288.txt",
     "url": "https://www.rfc-editor.org/rfc/rfc8288.txt",
     "sha256": "820f624e0b0884af5c732e8087a65182452e49f2f49cd784ad7c30e16a4fc35d"
+  },
+  "readme": {
+    "text": "[RFC 8288](https://www.rfc-editor.org/rfc/rfc8288), Web Linking",
+    "source": "plain text of the RFC Editor: it has no XML v3"
+  },
+  "rights": {
+    "reason": "RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors"
+      ],
+      "licence": "LicenseRef-IETF-Trust"
+    },
+    "catalog": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+    }
   }
 }

@@ -14,5 +14,25 @@
     "file": "referrer-policy.html",
     "url": "https://www.w3.org/TR/2017/CR-referrer-policy-20170126/",
     "sha256": "4e60be213bbe74353fd4be29e519c9dd046f3dc6f012cc1149a7d50234a81e81"
+  },
+  "readme": {
+    "text": "[Referrer Policy](https://www.w3.org/TR/2017/CR-referrer-policy-20170126/)",
+    "source": "W3C Candidate Recommendation of 26 January 2017, its latest version"
+  },
+  "rights": {
+    "reason": "Referrer Policy (2017) is under the W3C Document License of 2015.",
+    "sources": {
+      "copyright": [
+        "2017 W3C (MIT, ERCIM, Keio, Beihang)"
+      ],
+      "licence": "LicenseRef-W3C-Document-2015"
+    },
+    "catalog": {
+      "copyright": [
+        "2017 W3C (MIT, ERCIM, Keio, Beihang)",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-W3C-Document-2015 AND LicenseRef-Cocreiamo"
+    }
   }
 }

@@ -12,5 +12,25 @@
   "frame": "Allegato 2 – Misure di sicurezza di base per i soggetti essenziali",
   "measures": 43,
   "remarks": "Allegato 2 of the determination of the Director General of the Agenzia per la cybersicurezza nazionale n. 379907/2025, adopted under articles 31, 40(5)(l) and 42(1)(c) of D.Lgs. 138/2024, as ACN publishes it at https://www.acn.gov.it/portale/documents/d/guest/allegato-2-v2. Official acts of a public administration have no copyright (art. 5, L. 633/1941). Converted from the PDF to OSCAL word for word; the page frame, the title at the top and the numbers of the footnotes in the text are left out, the footnotes are kept apart. Not legal advice; not made or endorsed by ACN.",
-  "sha256": "c8466e38fe5347bb0a6f612b6f15c9b4dbdb4ee4a8ee56a8652ab0134ac3fb2b"
+  "sha256": "c8466e38fe5347bb0a6f612b6f15c9b4dbdb4ee4a8ee56a8652ab0134ac3fb2b",
+  "readme": {
+    "text": "Misure di sicurezza di base per i soggetti essenziali: Allegato 2 to the same determinazione",
+    "source": "the PDF of the annex that ACN publishes, v2"
+  },
+  "rights": {
+    "reason": "Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "Repubblica Italiana"
+      ],
+      "licence": "LicenseRef-Atti-Ufficiali-IT"
+    },
+    "catalog": {
+      "copyright": [
+        "Repubblica Italiana",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-Atti-Ufficiali-IT AND LicenseRef-Cocreiamo"
+    }
+  }
 }

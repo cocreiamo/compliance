@@ -182,5 +182,26 @@
     "4.back-matter/5.dd-related-guidelines/3.mitre-cwe.md": "0c48eca2698f4e3cbbe4c775964eeda816d460e27a654ac90fcf203ad9c647af",
     "4.back-matter/6.ee-risk-assessments.md": "3336b092fb64cc04c3fd3da8e9960b705122faa30048c41d6c7034d42355e47e",
     "6.errata-for-sei-cert-cpp-coding-standard-2016-edition.md": "c80514727e08558a9b54d514c01ba8066bd0937e13f3b8336f16ef55f99f3e1e"
+  },
+  "readme": {
+    "text": "[SEI CERT C++ Coding Standard](https://cmu-sei.github.io/secure-coding-standards/sei-cert-cpp-coding-standard): its rules, with the same profiles",
+    "source": "the same pages"
+  },
+  "rights": {
+    "reason": "The SEI CERT coding standards: the text under CC BY 4.0 and the code examples under MIT, and so are their OSCAL versions.",
+    "sources": {
+      "copyright": [
+        "2026 Carnegie Mellon University",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-4.0 AND MIT"
+    },
+    "catalog": {
+      "copyright": [
+        "2026 Carnegie Mellon University",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-4.0 AND MIT"
+    }
   }
 }

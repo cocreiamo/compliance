@@ -10,5 +10,25 @@
     "file": "rfc8594.txt",
     "url": "https://www.rfc-editor.org/rfc/rfc8594.txt",
     "sha256": "1a20d634f9cb1d68295b5c501d32c68f43799dfbdb1e8b4ac21707b8c273aa80"
+  },
+  "readme": {
+    "text": "[RFC 8594](https://www.rfc-editor.org/rfc/rfc8594), The Sunset HTTP Header Field",
+    "source": "plain text of the RFC Editor, its only official form"
+  },
+  "rights": {
+    "reason": "RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors"
+      ],
+      "licence": "LicenseRef-IETF-Trust"
+    },
+    "catalog": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+    }
   }
 }

@@ -8,5 +8,25 @@
   "version": "2026-11-24",
   "articles": 222,
   "file": "it-codice-privacy.xml",
-  "sha256": "c138ad225cb4480dcc4b2acc5eaf51640c49ee0307dc37c7d0c2ed7e3f8766cf"
+  "sha256": "c138ad225cb4480dcc4b2acc5eaf51640c49ee0307dc37c7d0c2ed7e3f8766cf",
+  "readme": {
+    "text": "Codice in materia di protezione dei dati personali, [D.Lgs. 30 giugno 2003, n. 196](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-06-30;196), with its annexes",
+    "source": "the text in force of Normattiva, as Akoma Ntoso XML, version of 24 November 2026"
+  },
+  "rights": {
+    "reason": "Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "Repubblica Italiana"
+      ],
+      "licence": "LicenseRef-Atti-Ufficiali-IT"
+    },
+    "catalog": {
+      "copyright": [
+        "Repubblica Italiana",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-Atti-Ufficiali-IT AND LicenseRef-Cocreiamo"
+    }
+  }
 }
