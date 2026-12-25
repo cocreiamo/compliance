@@ -148,7 +148,7 @@ the tasks of the platform, and nothing else:
 [task_config]
 includes = [
   "mise-tasks",
-  "git::https://github.com/cocreiamo/platform.git//inherited/tasks?ref=<commit>", # <version>
+  "git::https://github.com/cocreiamo/platform.git//inherited/tasks?ref=<version>",
   "git::https://github.com/cocreiamo/compliance.git//mise-tasks?ref=<commit>",
 ]
 
