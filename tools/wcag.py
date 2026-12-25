@@ -10,12 +10,11 @@ from __future__ import annotations
 
 import json
 import re
-import urllib.request
 import uuid
 from html.parser import HTMLParser
 from pathlib import Path
 
-from common import NS, Failure, difference, sha256, verify
+from common import NS, Failure, difference, download, sha256, verify, words
 
 READS = ("wcag",)
 
@@ -309,10 +308,6 @@ def glossary(section: Node, canonical: str) -> list[dict]:
     return out
 
 
-def words(value: str) -> list[str]:
-    return re.findall(r"\w+", value)
-
-
 def spoken(value: dict, *, labels: bool = True) -> list[str]:
     out = []
     if labels:
@@ -481,8 +476,7 @@ def profiles(name: str, facts: dict, catalog: dict) -> dict[str, dict]:
 def fetch(name: str, facts: dict, folder: Path) -> None:
     """Download the Recommendation and its wcag.json, and record their SHA-256 in facts."""
     for kind in ("html", "json"):
-        with urllib.request.urlopen(facts[kind]["url"], timeout=120) as response:
-            content = response.read()
+        content = download(facts[kind]["url"])
         (folder / facts[kind]["file"]).write_bytes(content)
         facts[kind]["sha256"] = sha256(content)
 
