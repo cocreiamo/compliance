@@ -10,14 +10,13 @@ they are marks of the consolidation, not words of the law.
 
 from __future__ import annotations
 
+import http.cookiejar
 import re
-import subprocess
-import tempfile
 import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from common import NS, Failure, difference, sha256, verify
+from common import NS, Failure, difference, download, sha256, verify, words
 
 READS = ("normattiva",)
 
@@ -52,10 +51,6 @@ def paragraphs(node: ET.Element) -> str:
     """The text of a content: each <p> a paragraph."""
     found = [clean(text(p)) for p in node.iter(A + "p") if not any(tag(c) == "authorialNote" for c in p)] if node.find(A + "p") is not None else [clean(text(node))]
     return "\n\n".join(each for each in found if each)
-
-
-def words(value: str) -> list[str]:
-    return re.findall(r"\w+", value)
 
 
 def token(label: str) -> str:
@@ -308,14 +303,9 @@ def walk(group: dict) -> list[dict]:
 
 def fetch(law: str, facts: dict, folder: Path) -> None:
     """Normattiva gives the XML in a session: open the act at its URN first, then ask for the text in force on a date."""
-    agent = "Mozilla/5.0 (compatible; oscal-catalog-fetch)"
-    with tempfile.TemporaryDirectory() as work:
-        jar = str(Path(work) / "cookies")
-        subprocess.run(["curl", "-sSf", "--max-time", "120", "-A", agent, "-c", jar, "-o", "/dev/null", f"{SITE}/uri-res/N2Ls?{facts['urn']}"], check=True)
-        content = subprocess.run(
-            ["curl", "-sSf", "--max-time", "300", "-A", agent, "-b", jar,
-             f"{SITE}/do/atto/caricaAKN?dataGU={facts['dataGU']}&codiceRedaz={facts['codiceRedaz']}&dataVigenza={facts['vigenza']}"],
-            check=True, capture_output=True).stdout
+    session = http.cookiejar.CookieJar()
+    download(f"{SITE}/uri-res/N2Ls?{facts['urn']}", cookies=session)
+    content = download(f"{SITE}/do/atto/caricaAKN?dataGU={facts['dataGU']}&codiceRedaz={facts['codiceRedaz']}&dataVigenza={facts['vigenza']}", cookies=session)
     if not content.startswith(b"<?xml"):
         raise Failure("Normattiva did not give XML")
     (folder / facts["file"]).write_bytes(content)
