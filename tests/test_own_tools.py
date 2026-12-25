@@ -94,7 +94,7 @@ class AnotherRepository(unittest.TestCase):
         # What such a repository writes (README, "Catalogs kept elsewhere"): the commands of the platform, at the
         # release that this repository follows, and Node, which runs them. The tools come through its command `tool`.
         ours = (ROOT / "mise.toml").read_text(encoding="utf-8")
-        platform = re.search(r'^ *"git::https://github\.com/cocreiamo/platform\.git//inherited/tasks\?ref=[0-9a-f]{40}",.*$', ours, re.M).group(0)
+        platform = re.search(r'^ *"git::https://github\.com/cocreiamo/platform\.git//inherited/tasks\?ref=v\d+\.\d+\.\d+",.*$', ours, re.M).group(0)
         node = re.search(r'^node = ".*"$', ours, re.M).group(0)
         (self.project / "mise.toml").write_text(f"[settings]\nexperimental = true\n\n[task_config]\nincludes = [\n{platform}\n]\n\n[tools]\n{node}\n", encoding="utf-8")
 
