@@ -9,13 +9,12 @@ of a definition list as a label.
 from __future__ import annotations
 
 import re
-import urllib.request
 import uuid
 from pathlib import Path
 
-from bikeshed import HEADING, every, prune, said, tree
-from common import NS, Failure, sha256, verify
-from wcag import Node, clean, difference, parse, spaced, words
+from bikeshed import HEADING, prune, said, tree
+from common import NS, Failure, download, every, sha256, verify, words
+from wcag import Node, clean, difference, parse, spaced
 
 READS = ("opengroup",)
 
@@ -87,8 +86,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 
 
 def fetch(name: str, facts: dict, folder: Path) -> None:
-    with urllib.request.urlopen(facts["url"], timeout=120) as response:
-        content = response.read()
+    content = download(facts["url"])
     (folder / facts["file"]).write_bytes(content)
     facts["sha256"][facts["file"]] = sha256(content)
 
