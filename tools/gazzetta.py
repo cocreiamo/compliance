@@ -24,6 +24,8 @@ from pathlib import Path
 import pdfclauses
 from common import NS, Failure, difference, sha256, verify
 
+READS = ("gazzetta",)
+
 PRE = re.compile(r"<pre>(.*?)</pre>", re.S)
 HEADING = re.compile(r"^ {2,}(\d+(?:\.\d+)*)\.?\s+(\S.*)$")
 FOOTNOTE = re.compile(r"^\((\d+)\)\s")

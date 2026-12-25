@@ -19,6 +19,8 @@ from pathlib import Path
 from common import NS, Failure, sha256, verify
 from markdown import sections_of, slug, token, unique_names, words_of
 
+READS = ("spdx-model",)
+
 LICENCE_LINE = re.compile(r"\ASPDX-License-Identifier: [^\n]*\n")
 # REUSE-IgnoreEnd
 METADATA = re.compile(r"^- ([A-Za-z]+):[ \t]*(.+?)[ \t]*$")

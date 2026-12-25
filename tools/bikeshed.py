@@ -17,6 +17,8 @@ from pathlib import Path
 from common import NS, Failure, difference, sha256, verify
 from wcag import Node, clean, inline_all, parse, spaced, words
 
+READS = ("bikeshed",)
+
 HEADING = re.compile(r"h([2-6])")
 INLINE = {"a", "abbr", "b", "bdi", "br", "c-", "cite", "code", "data", "dfn", "em", "i", "img", "kbd", "mark", "q", "s",
           "samp", "small", "span", "strong", "sub", "sup", "time", "u", "var", "wbr", "del", "ins",

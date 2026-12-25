@@ -21,6 +21,8 @@ from pathlib import Path
 from common import NS, Failure, difference, sha256, verify
 from wcag import Node, clean, inline_all, parse
 
+READS = ("oasis-word",)
+
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 HEADING = re.compile(r"^h([1-6])$")
 LIST = re.compile(r"^MsoListParagraph")

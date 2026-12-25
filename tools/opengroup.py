@@ -17,6 +17,8 @@ from bikeshed import HEADING, every, prune, said, tree
 from common import NS, Failure, sha256, verify
 from wcag import Node, clean, difference, parse, spaced, words
 
+READS = ("opengroup",)
+
 
 def text_nodes(root: Node) -> list:
     body = root.find(lambda node: node.tag == "body")

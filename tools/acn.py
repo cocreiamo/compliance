@@ -19,6 +19,8 @@ from pathlib import Path
 from common import NS, Failure, difference, sha256, verify
 from pdfclauses import layout
 
+READS = ("acn-misure",)
+
 FUNCTION = re.compile(r"^(\d+)\.\s+([A-ZÀ-Ù' ]+\([A-Z]+\))$")
 CATEGORY = re.compile(r"^(\d+\.\d+)\.\s+(.*\(([A-Z]{2}\.[A-Z]{2})\):.*)$")
 # The code ends with a colon, once with a full stop.

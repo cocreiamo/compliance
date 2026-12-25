@@ -19,6 +19,8 @@ from pathlib import Path
 
 from common import NS, Failure, difference, sha256, verify
 
+READS = ("normattiva",)
+
 A = "{http://docs.oasis-open.org/legaldocml/ns/akn/3.0}"
 SITE = "https://www.normattiva.it"
 LABEL = re.compile(r"(\d+(?:-?[a-z]+)?\.)\s+(?=\S)")

@@ -24,6 +24,8 @@ from pathlib import Path
 from common import NS, Failure, difference, sha256, verify
 from markdown import sections_of
 
+READS = ("sei-cert",)
+
 RULE = re.compile(r"^([A-Z]{3}\d{2}-(?:C|CPP|J))\.? +(.+)$")
 WORDS = re.compile(r"[^\W_]+")
 SECTIONS = {

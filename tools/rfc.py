@@ -14,6 +14,8 @@ from pathlib import Path
 
 from common import NS, Failure, difference, sha256, verify
 
+READS = ("rfc",)
+
 BLOCKS = {"t", "ul", "ol", "dl", "blockquote", "sourcecode", "artwork", "figure", "table", "aside"}
 
 

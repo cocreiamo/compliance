@@ -85,7 +85,7 @@ the `python3` of the computer, which only finds the tools: 3.9 or later, with no
 
 Each catalog has a folder in `sources/`: the official files and `source.json`, which says what kind of text it is and
 holds the SHA-256 of each file. Each catalog repeats them, so it always says which texts it comes from. The kind chooses
-the reader in `tools/`: a reader names the kinds it reads in its `KINDS`, and `tools/build.py` finds it there. The same
+the reader in `tools/`: a reader names the kinds it reads in its `READS`, and `tools/build.py` finds it there. The same
 `source.json` holds the row of the catalog in [`catalogs/README.md`](catalogs/README.md) (`readme`) and the licence and
 copyright of its sources and of its catalog, with the reason for them (`rights`): `mise run write-derived` writes the
 table and `REUSE.toml` from them, so a new catalog is a folder in `sources/` and changes no list by hand.

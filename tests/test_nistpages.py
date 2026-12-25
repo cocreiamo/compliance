@@ -110,7 +110,7 @@ class NistPagesTest(unittest.TestCase):
             nistpages.build("lamps", facts, folder)
 
     def test_registered(self):
-        self.assertIs(tool.READERS["nist-pages"], nistpages)
+        self.assertIs(tool.readers()["nist-pages"], nistpages)
 
 
 if __name__ == "__main__":

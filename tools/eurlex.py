@@ -16,6 +16,8 @@ from pathlib import Path
 
 from common import NS, Failure, difference, sha256, verify
 
+READS = ("eur-lex",)
+
 X = "{http://www.w3.org/1999/xhtml}"
 
 

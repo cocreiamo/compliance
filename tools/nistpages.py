@@ -22,6 +22,8 @@ from bikeshed import every, finish, flat, prune, said
 from common import NS, Failure, difference, sha256, verify
 from wcag import Node, clean, parse, spaced, words
 
+READS = ("nist-pages",)
+
 HEADING = re.compile(r"h([1-6])")
 KEYWORDS = ("SHALL NOT", "SHALL", "SHOULD NOT", "SHOULD", "MAY", "NEED NOT", "CAN", "CANNOT")
 BUILT = re.compile(r"(Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{1,2} \w{3} \d{4} \d{2}:\d{2}:\d{2} [+-]\d{4}")

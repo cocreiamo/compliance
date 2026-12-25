@@ -16,6 +16,8 @@ from pathlib import Path
 
 from common import NS, Failure, sha256, verify
 
+READS = ("asvs", "slsa", "aip", "cloudevents", "spec-markdown", "clig", "openfeature", "scvs", "aisvs")
+
 # \w without the underscore is a letter or a number of any script.
 WORD = r"[^\W_]"
 

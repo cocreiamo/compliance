@@ -18,6 +18,8 @@ from pathlib import Path
 
 from common import NS, Failure, sha256, verify
 
+READS = ("json-schema",)
+
 KNOWN = {"$schema", "$id", "$comment", "$ref", "title", "description", "type", "format", "pattern", "enum", "meta:enum", "default",
          "examples", "minimum", "maximum", "minLength", "maxLength", "minItems", "maxItems", "uniqueItems", "required",
          "additionalProperties", "properties", "items", "oneOf", "anyOf", "allOf", "not", "if", "then", "else", "deprecated", "definitions", "const"}

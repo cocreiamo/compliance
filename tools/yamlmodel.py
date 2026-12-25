@@ -27,6 +27,8 @@ import yaml
 
 from common import NS, Failure, sha256, verify
 
+READS = ("masvs", "samm", "scorecard", "atlas")
+
 
 def load(content: bytes) -> dict:
     return yaml.load(content.decode("utf-8"), Loader=yaml.BaseLoader)

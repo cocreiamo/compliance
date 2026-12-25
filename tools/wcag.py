@@ -17,6 +17,8 @@ from pathlib import Path
 
 from common import NS, Failure, difference, sha256, verify
 
+READS = ("wcag",)
+
 VOID = {"br", "img", "hr", "wbr", "meta", "link", "input", "source", "col"}
 INLINE = {"a", "abbr", "strong", "em", "i", "b", "code", "span", "sup", "sub", "cite", "dfn", "var", "kbd", "bdi", "q", "small", "mark", "br", "time"}
 LEVELS = ("A", "AA", "AAA")

@@ -16,6 +16,8 @@ from pathlib import Path
 from common import NS, Failure, difference, sha256, verify
 from wcag import Node, clean, inline_all, parse, spaced, words
 
+READS = ("zalando",)
+
 SECTIONS = re.compile(r"sect[1-5]")
 
 

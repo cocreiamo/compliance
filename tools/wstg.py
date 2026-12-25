@@ -21,6 +21,8 @@ from pathlib import Path
 from common import NS, Failure, sha256, verify
 from markdown import check_identifiers, count, proses_of, sections_of, slug, token, unique_names, words_of
 
+READS = ("wstg",)
+
 TOC = "document/README.md"
 CHECKLIST = "checklist/checklist.json"
 ID_TABLE = re.compile(r"\A(# [^\n]+\n\n)\|ID\s*\|\n\|-+\|\n\|(WSTG-[A-Z]+-\d+)\s*\|\n")

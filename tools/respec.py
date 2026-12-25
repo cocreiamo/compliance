@@ -19,6 +19,8 @@ from bikeshed import blocks, every, prune, said
 from common import NS, Failure, difference, verify
 from wcag import Node, clean, parse, spaced, words
 
+READS = ("respec",)
+
 HEADING = re.compile(r"h[2-6]")
 KINDS = ("role", "state", "property")
 KEPT = {*bikeshed.NAMED, "header-wrapper"}

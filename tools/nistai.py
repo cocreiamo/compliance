@@ -29,6 +29,8 @@ from pathlib import Path
 
 from common import NS, Failure, sha256, verify
 
+READS = ("nist-ai-pdf",)
+
 WORD = re.compile(r"\w+")
 SMALL = 10.5  # the height of the footnote numbers and of the marks that point to them; the text is 13 or more
 SUBCATEGORY = re.compile(r"(GOVERN|MAP|MEASURE|MANAGE) (\d+\.\d+):")

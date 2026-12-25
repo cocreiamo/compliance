@@ -16,6 +16,8 @@ from pathlib import Path
 
 from common import Failure, sha256, verify
 
+READS = ("oscal-archive",)
+
 
 def unpack(content: bytes, member: list[str]) -> bytes:
     for name in member:

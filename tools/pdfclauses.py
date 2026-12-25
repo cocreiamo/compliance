@@ -68,6 +68,8 @@ import urllib.request
 import pdftable
 from common import NS, Failure, sha256, verify
 
+READS = ("pdf-clauses",)
+
 # Pages in Arabic or Roman numbers, after leader dots, or after a leader that the PDF draws with a glyph pdftotext cannot
 # name (U+FFFD), or after a wide space, or after a single dot and a space, where a long title leaves room for
 # no more.

@@ -15,6 +15,8 @@ from pathlib import Path
 
 from common import NS, Failure, sha256, verify
 
+READS = ("rfc-text",)
+
 PAGE = re.compile(r"^(\S.*\s{2,}\[Page \d+\]|RFC \d+\s{2,}\S.*\s{2,}\w+ \d{4})$")
 HEADING = re.compile(r"^(\d+(?:\.\d+)*)\.\s+(\S.*)$")
 
