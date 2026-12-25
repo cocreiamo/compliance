@@ -17,23 +17,17 @@ from __future__ import annotations
 
 import html
 import re
-import urllib.request
 import uuid
 from pathlib import Path
 
 import pdfclauses
-from common import NS, Failure, difference, sha256, verify
+from common import NS, Failure, difference, download, sha256, verify, words
 
 READS = ("gazzetta",)
 
 PRE = re.compile(r"<pre>(.*?)</pre>", re.S)
 HEADING = re.compile(r"^ {2,}(\d+(?:\.\d+)*)\.?\s+(\S.*)$")
 FOOTNOTE = re.compile(r"^\((\d+)\)\s")
-WORD = re.compile(r"\w+")
-
-
-def words(text: str) -> list[str]:
-    return WORD.findall(text)
 
 
 def text_of(page: str) -> list[str]:
@@ -177,9 +171,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 def fetch(name: str, facts: dict, folder: Path) -> None:
     """Download the page of the act and the PDFs of its annexes from the addresses that `urls` gives them."""
     for file, url in facts["urls"].items():
-        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; oscal-catalog-fetch)"})
-        with urllib.request.urlopen(request, timeout=120) as response:
-            content = response.read()
+        content = download(url)
         if file.endswith(".pdf") != content.startswith(b"%PDF"):
             raise Failure(f"{url} did not give what {file} should be")
         (folder / file).write_bytes(content)
