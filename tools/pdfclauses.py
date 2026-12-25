@@ -63,10 +63,9 @@ import subprocess
 import uuid
 from pathlib import Path
 
-import urllib.request
 
 import pdftable
-from common import NS, Failure, sha256, verify
+from common import NS, Failure, download, sha256, verify, words
 
 READS = ("pdf-clauses",)
 
@@ -91,12 +90,7 @@ INNER = re.compile(r"^((?:[A-Z]{1,2}|\d+)(?:\.\d+)+)\.?(?:\s{2,}|\s(?=[A-Z‘“
 ROW = re.compile(r"^((?:[A-Z]{1,2}\.)?\d+(?:\.\d+)*)\s{2,}(\S.*)$")  # a row of a table of clauses, at the margin
 ANNEX = re.compile(r"(Annex|Appendix) ([A-Z]{1,2})")
 TERM = re.compile(r"^((?:[A-Z]{1,2}\.)?\d+(?:\.\d+)+)$")  # an entry of terms and definitions: its number alone, the term below
-WORD = re.compile(r"\w+")
 INVISIBLE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f\u200b-\u200f\u2060\ufeff]")
-
-
-def words(text: str) -> list[str]:
-    return WORD.findall(text)
 
 
 def layout(pdf: Path, version: str) -> str:
@@ -1024,9 +1018,7 @@ def fetch(name: str, facts: dict, folder: Path) -> None:
     if not facts.get("urls"):
         raise Failure("the PDF is not downloaded by this tool: put the file in the folder and record its SHA-256 in source.json")
     for file, url in facts["urls"].items():
-        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; oscal-catalog-fetch)"})
-        with urllib.request.urlopen(request, timeout=120) as response:
-            content = response.read()
+        content = download(url)
         if not content.startswith(b"%PDF"):
             raise Failure(f"{url} did not give a PDF")
         (folder / file).write_bytes(content)
