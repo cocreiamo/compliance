@@ -22,10 +22,10 @@ and Italian laws, RFCs, W3C and OASIS specifications, and standards of OWASP, NI
 
 ## How it works
 
-    mise install                        # the tools, each at the version mise.lock holds
-    python3 tools/build.py fetch gdpr   # download the official texts of a catalog
-    python3 tools/build.py build        # generate every catalog
-    mise run ci                         # everything a pull request must pass
+    mise install                                       # the tools, each at the version mise.lock holds
+    uv run --locked python tools/build.py fetch gdpr   # download the official texts of a catalog
+    uv run --locked python tools/build.py build        # generate every catalog
+    mise run ci                                        # everything a pull request must pass
 
 `mise run ci` is all that the workflow starts, so the same checks run on your computer:
 
@@ -91,7 +91,7 @@ the reader in `tools/`: a reader names the kinds it reads in its `READS`, and `t
 `source.json` holds the row of the catalog in [`catalogs/README.md`](catalogs/README.md) (`readme`) and the licence and
 copyright of its sources and of its catalog, with the reason for them (`rights`): `mise run write-derived` writes the
 table and `REUSE.toml` from them, so a new catalog is a folder in `sources/` and changes no list by hand.
-[`tools/derived.py`](tools/derived.py) says what the two keys hold. The build stops if one word is lost, added or moved. The readers need only Python 3.11 or later with PyYAML, `pdftotext` for the PDFs, and git to fetch the Markdown standards.
+[`tools/derived.py`](tools/derived.py) says what the two keys hold. The build stops if one word is lost, added or moved. The readers need only the Python that `pyproject.toml` asks for, with PyYAML, `pdftotext` for the PDFs, and git to fetch the Markdown standards.
 
 | Kind | Reader | Controls |
 |---|---|---|
