@@ -14,11 +14,9 @@ from __future__ import annotations
 
 import json
 import re
-import subprocess
-import tempfile
 from pathlib import Path
 
-from common import NS, Failure, sha256, verify
+from common import NS, Failure, at_commit, sha256, verify
 from markdown import check_identifiers, count, proses_of, sections_of, slug, token, unique_names, words_of
 
 READS = ("wstg",)
@@ -252,9 +250,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 
 def fetch(name: str, facts: dict, folder: Path) -> None:
     """Take again the table of contents, the pages it links and the checklist, at the commit source.json names."""
-    with tempfile.TemporaryDirectory() as work:
-        subprocess.run(["git", "clone", "--quiet", "--filter=blob:none", "--no-checkout", facts["repository"], work], check=True)
-        subprocess.run(["git", "-C", work, "checkout", "--quiet", facts["commit"]], check=True)
+    with at_commit(facts["repository"], facts["commit"]) as work:
         root = Path(work)
         pages = [page for page, _ in contents((root / TOC).read_text(encoding="utf-8"))] + [page for page, _ in facts["extra-pages"]]
         facts["sha256"] = {}
