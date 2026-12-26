@@ -11,15 +11,16 @@ section, with the levels it says a service MUST conform to.
 from __future__ import annotations
 
 import re
-import urllib.request
 import uuid
 import xml.etree.ElementTree as ET
 import zipfile
 from io import BytesIO
 from pathlib import Path
 
-from common import NS, Failure, difference, sha256, verify
+from common import NS, Failure, difference, download, sha256, verify, words
 from wcag import Node, clean, inline_all, parse
+
+READS = ("oasis-word",)
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 HEADING = re.compile(r"^h([1-6])$")
@@ -208,10 +209,6 @@ def groups_of(blocks: list[dict], prefix: str, canonical: str) -> list[dict]:
     return groups
 
 
-def words(value: str) -> list[str]:
-    return re.findall(r"\w+", value.replace("\xa0", " "))
-
-
 def html_words(blocks: list[dict]) -> list[str]:
     """The words of the body as the .docx holds them: Word numbers headings and lists by itself."""
     out = []
@@ -363,8 +360,7 @@ def profiles(name: str, facts: dict, catalog: dict) -> dict[str, dict]:
 def fetch(name: str, facts: dict, folder: Path) -> None:
     """Download the HTML and the authoritative .docx, and record their SHA-256 in facts."""
     for kind in ("html", "docx"):
-        with urllib.request.urlopen(facts[kind]["url"], timeout=120) as response:
-            content = response.read()
+        content = download(facts[kind]["url"])
         (folder / facts[kind]["file"]).write_bytes(content)
         facts[kind]["sha256"] = sha256(content)
 

@@ -10,5 +10,25 @@
     "file": "rfc8446.txt",
     "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
     "sha256": "47871bc8820a2c3b6ea89f061055577058862cf543686b82d10131239702b3bd"
+  },
+  "readme": {
+    "text": "[RFC 8446](https://www.rfc-editor.org/rfc/rfc8446), The Transport Layer Security (TLS) Protocol Version 1.3",
+    "source": "plain text of the RFC Editor: it has no XML v3"
+  },
+  "rights": {
+    "reason": "RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors"
+      ],
+      "licence": "LicenseRef-IETF-Trust"
+    },
+    "catalog": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+    }
   }
 }

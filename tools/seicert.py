@@ -16,13 +16,13 @@ from __future__ import annotations
 
 import re
 import shutil
-import subprocess
-import tempfile
 import uuid
 from pathlib import Path
 
-from common import NS, Failure, difference, sha256, verify
+from common import NS, Failure, at_commit, difference, sha256, verify
 from markdown import sections_of
+
+READS = ("sei-cert",)
 
 RULE = re.compile(r"^([A-Z]{3}\d{2}-(?:C|CPP|J))\.? +(.+)$")
 WORDS = re.compile(r"[^\W_]+")
@@ -281,9 +281,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 
 def fetch(name: str, facts: dict, folder: Path) -> None:
     """Take the pages of the standard again from the commit that source.json names, and record their SHA-256."""
-    with tempfile.TemporaryDirectory() as work:
-        subprocess.run(["git", "clone", "--quiet", "--filter=blob:none", "--no-checkout", facts["repository"], work], check=True)
-        subprocess.run(["git", "-C", work, "checkout", "--quiet", facts["commit"]], check=True)
+    with at_commit(facts["repository"], facts["commit"]) as work:
         top = Path(work) / facts["folder"]
         for old in folder.iterdir():
             if old.name != "source.json":

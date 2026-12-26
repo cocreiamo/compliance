@@ -9,12 +9,13 @@ MAY...). Notes, warnings, lists, code and tables are parts, in the order of the 
 from __future__ import annotations
 
 import re
-import urllib.request
 import uuid
 from pathlib import Path
 
-from common import NS, Failure, difference, sha256, verify
-from wcag import Node, clean, inline_all, parse, spaced, words
+from common import NS, Failure, difference, download, every, renumber, sha256, verify, words
+from wcag import Node, clean, inline_all, parse, spaced
+
+READS = ("zalando",)
 
 SECTIONS = re.compile(r"sect[1-5]")
 
@@ -109,13 +110,6 @@ def blocks(children: list, prefix: str) -> tuple[str, list[dict]]:
     return "\n\n".join(paragraphs), parts
 
 
-def renumber(value: dict, identifier: str) -> dict:
-    value["id"] = identifier
-    for index, each in enumerate(value.get("parts", []), 1):
-        renumber(each, f"{identifier}.{index}")
-    return value
-
-
 def piece(children: list, identifier: str, name: str, label: str | None = None) -> dict:
     prose, parts = blocks(children, identifier)
     out: dict = {"id": identifier, "name": name}
@@ -205,14 +199,6 @@ def said(item: dict) -> list[str]:
     return out
 
 
-def every(controls: list[dict]) -> list[dict]:
-    out = []
-    for each in controls:
-        out.append(each)
-        out += every(each.get("controls", []))
-    return out
-
-
 def build(name: str, facts: dict, folder: Path) -> dict:
     html = verify(folder / facts["html"]["file"], facts["html"]["sha256"]).decode("utf-8")
     root = parse(html)
@@ -267,8 +253,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 def fetch(name: str, facts: dict, folder: Path) -> None:
     """Download the page at the commit source.json names, and record its SHA-256."""
     for kind in ("html",):
-        with urllib.request.urlopen(facts[kind]["url"], timeout=120) as response:
-            content = response.read()
+        content = download(facts[kind]["url"])
         (folder / facts[kind]["file"]).write_bytes(content)
         facts[kind]["sha256"] = sha256(content)
 

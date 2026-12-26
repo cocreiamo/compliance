@@ -11,12 +11,13 @@ from __future__ import annotations
 
 import json
 import re
-import subprocess
 import uuid
 from collections import Counter
 from pathlib import Path
 
-from common import NS, Failure, sha256, verify
+from common import NS, Failure, download, sha256, verify
+
+READS = ("json-schema",)
 
 KNOWN = {"$schema", "$id", "$comment", "$ref", "title", "description", "type", "format", "pattern", "enum", "meta:enum", "default",
          "examples", "minimum", "maximum", "minLength", "maxLength", "minItems", "maxItems", "uniqueItems", "required",
@@ -190,7 +191,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 def fetch(name: str, facts: dict, folder: Path) -> None:
     """Take the schema again from the commit that source.json names, and record its SHA-256."""
     url = f"https://raw.githubusercontent.com/{facts['repository_name']}/{facts['commit']}/{facts['path']}"
-    content = subprocess.run(["curl", "-sSfL", "--max-time", "120", url], check=True, capture_output=True).stdout
+    content = download(url)
     (folder / facts["file"]).write_bytes(content)
     facts["sha256"][facts["file"]] = sha256(content)
 

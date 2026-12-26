@@ -21,5 +21,26 @@
   ],
   "sha256": {
     "asyncapi-3.1.0.md": "983a9c0ccb35412d4f6f254ab1ae9ea09a560664b1e41efb0109b12d0cd91869"
+  },
+  "readme": {
+    "text": "[AsyncAPI Specification 3.1.0](https://www.asyncapi.com/docs/reference/specification/v3.1.0)",
+    "source": "its Markdown in asyncapi/spec at tag v3.1.0"
+  },
+  "rights": {
+    "reason": "OpenAPI and AsyncAPI: the specifications are under the Apache License 2.0, and so are their OSCAL versions.",
+    "sources": {
+      "copyright": [
+        "The Linux Foundation, on behalf of the AsyncAPI Initiative",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Apache-2.0"
+    },
+    "catalog": {
+      "copyright": [
+        "The Linux Foundation, on behalf of the AsyncAPI Initiative",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Apache-2.0"
+    }
   }
 }

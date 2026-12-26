@@ -14,5 +14,25 @@
     "file": "rfc9421.txt",
     "url": "https://www.rfc-editor.org/rfc/rfc9421.txt",
     "sha256": "612655786bf4293bfc486e4177571467fbb3de6e6f0eea90cb74c346a34fdf3c"
+  },
+  "readme": {
+    "text": "[RFC 9421](https://www.rfc-editor.org/rfc/rfc9421), HTTP Message Signatures",
+    "source": "XML and plain text of the RFC Editor"
+  },
+  "rights": {
+    "reason": "RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors"
+      ],
+      "licence": "LicenseRef-IETF-Trust"
+    },
+    "catalog": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+    }
   }
 }

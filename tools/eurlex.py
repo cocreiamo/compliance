@@ -9,12 +9,13 @@ from __future__ import annotations
 
 import html
 import re
-import urllib.request
 import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from common import NS, Failure, difference, sha256, verify
+from common import NS, Failure, difference, download, sha256, verify, words
+
+READS = ("eur-lex",)
 
 X = "{http://www.w3.org/1999/xhtml}"
 
@@ -266,17 +267,9 @@ def legacy(source: bytes) -> list[str]:
     return [re.sub(r"(?<=[^\W\d]|\))\(\d+\)", "", each) for each in found]
 
 
-def download(celex: str, kind: str = "application/xhtml+xml") -> bytes:
-    request = urllib.request.Request(
-        f"http://publications.europa.eu/resource/celex/{celex}",
-        headers={"Accept": kind, "Accept-Language": "eng"},
-    )
-    with urllib.request.urlopen(request, timeout=120) as response:
-        return response.read()
-
-
-def words(value: str) -> list[str]:
-    return re.findall(r"\w+", value)
+def official(celex: str, kind: str = "application/xhtml+xml") -> bytes:
+    """The act with this CELEX number, in English, in the form asked for, from the Publications Office."""
+    return download(f"http://publications.europa.eu/resource/celex/{celex}", headers={"Accept": kind, "Accept-Language": "eng"})
 
 
 def spoken(value) -> list[str]:
@@ -380,7 +373,7 @@ def build(law: str, facts: dict, folder: Path) -> dict:
 def fetch(law: str, facts: dict, folder: Path) -> None:
     """Download the consolidated text and the original acts, and record their SHA-256 in facts."""
     for each, name in [(facts, f"{law}.xhtml"), *((act, act["file"]) for act in facts["acts"])]:
-        content = download(each["celex"], "text/html" if name.endswith(".html") else "application/xhtml+xml")
+        content = official(each["celex"], "text/html" if name.endswith(".html") else "application/xhtml+xml")
         (folder / name).write_bytes(content)
         each["sha256"] = sha256(content)
 

@@ -16,5 +16,25 @@
       "file": "ucpd-original.xhtml",
       "sha256": "e3bb49ef6c1bc917e05b26032df8d8dd2a37f36fbf1b86bf3f839505419f0c52"
     }
-  ]
+  ],
+  "readme": {
+    "text": "Unfair Commercial Practices Directive, [Directive 2005/29/EC](https://eur-lex.europa.eu/eli/dir/2005/29/oj/eng), with the changes of Directives (EU) 2019/2161 and 2024/825",
+    "source": "consolidated text CELEX 02005L0029-20260927"
+  },
+  "rights": {
+    "reason": "European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "European Union, 1998-2026"
+      ],
+      "licence": "LicenseRef-EUR-Lex"
+    },
+    "catalog": {
+      "copyright": [
+        "European Union, 1998-2026",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+    }
+  }
 }

@@ -14,5 +14,26 @@
   "remarks": "Material: the OpenChain License Compliance Specification 2.1, by the OpenChain Project, from https://github.com/OpenChain-Project/License-Compliance-Specification (Official/en/ISO-5230-2020/ISO-5230-2020.md), licensed under CC BY 4.0. The OpenChain Project says it has exactly the same requirements as ISO/IEC 5230:2020, with differences only of formatting; this is the OpenChain Project's text, not ISO's. Changes: converted from Markdown to OSCAL, words unchanged; the Contents, a list of the headings, left out. This catalog is under CC BY 4.0 too. The specification defines no levels, so there are no profiles. Not made or endorsed by the OpenChain Project.",
   "sha256": {
     "ISO-5230-2020.md": "4622fed2d67120a7b83a905e2880bf29f097efaa9741c78c616341f99df8171a"
+  },
+  "readme": {
+    "text": "[OpenChain License Compliance Specification 2.1](https://github.com/OpenChain-Project/License-Compliance-Specification), which the OpenChain Project says has the same requirements as ISO/IEC 5230:2020",
+    "source": "its Markdown, `Official/en/ISO-5230-2020/ISO-5230-2020.md`, at a commit of OpenChain-Project/License-Compliance-Specification"
+  },
+  "rights": {
+    "reason": "OpenChain specifications: under CC BY 4.0, and so are their OSCAL versions.",
+    "sources": {
+      "copyright": [
+        "The OpenChain Project",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-4.0"
+    },
+    "catalog": {
+      "copyright": [
+        "The OpenChain Project",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-4.0"
+    }
   }
 }

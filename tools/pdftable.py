@@ -29,15 +29,10 @@ from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree
 
-from common import NS, Failure
+from common import NS, Failure, words
 
-WORD = re.compile(r"\w+")
 ALIGNED = 3.0  # points: lines of two columns at most this far apart are level with each other
 APART = 12.0  # points: a mark stands this far from the word before it, or from the start of its column
-
-
-def words(text: str) -> list[str]:
-    return WORD.findall(text)
 
 
 def pages_of(pdf: Path, first: int, last: int) -> list[list[dict]]:

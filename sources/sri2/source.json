@@ -10,5 +10,25 @@
     "file": "sri2.html",
     "url": "https://www.w3.org/TR/2026/WD-sri-2-20260320/",
     "sha256": "d6eacb528f89ca8df9b0f6ae602490e102cb3d98ee87c5a9bffb164b4fb5d4ff"
+  },
+  "readme": {
+    "text": "[Subresource Integrity Level 2](https://www.w3.org/TR/2026/WD-sri-2-20260320/)",
+    "source": "W3C Working Draft of 20 March 2026, at its dated address: a draft, which may change"
+  },
+  "rights": {
+    "reason": "W3C specifications made with Bikeshed: under the W3C Software and Document License; a catalog quotes them in an arrangement of ours, with the notice the licence asks for.",
+    "sources": {
+      "copyright": [
+        "2026 World Wide Web Consortium"
+      ],
+      "licence": "LicenseRef-W3C-Software-Document"
+    },
+    "catalog": {
+      "copyright": [
+        "2026 World Wide Web Consortium",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-W3C-Software-Document AND LicenseRef-Cocreiamo"
+    }
   }
 }

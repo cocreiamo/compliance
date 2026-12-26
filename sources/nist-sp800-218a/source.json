@@ -87,5 +87,25 @@
         }
       ]
     }
-  ]
+  ],
+  "readme": {
+    "text": "[NIST SP 800-218A](https://doi.org/10.6028/NIST.SP.800-218A), Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile, its Profile read into practices and tasks",
+    "source": "the PDF of NIST"
+  },
+  "rights": {
+    "reason": "NIST publications in PDF: works of the United States government, public information; a catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "National Institute of Standards and Technology"
+      ],
+      "licence": "LicenseRef-NIST-Public-Information"
+    },
+    "catalog": {
+      "copyright": [
+        "National Institute of Standards and Technology",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-NIST-Public-Information AND LicenseRef-Cocreiamo"
+    }
+  }
 }

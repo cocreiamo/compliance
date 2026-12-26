@@ -36,3 +36,5 @@ controls by id and change nothing in them, as these do, and refuses any other.
 NIST's material is in the public domain in the United States; oscal-content also dedicates it to the public domain
 elsewhere under CC0 1.0. The conformance criteria come with no licence of their own: NIST says that what it presents is
 public information and may be distributed or copied. The OSPS Baseline is under the Apache License 2.0.
+[`rights.json`](rights.json) says the licence and the copyright of each folder here, with the reason: `mise run
+write-derived` writes `REUSE.toml` from it, and a folder that it does not name is refused.

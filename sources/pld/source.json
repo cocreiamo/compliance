@@ -16,5 +16,25 @@
       "file": "pld-original.xhtml",
       "sha256": "5f20d9d33eb307683419f481f0e661e1be9d2daf186780a65c20d7690bf940b5"
     }
-  ]
+  ],
+  "readme": {
+    "text": "Product Liability Directive, [Directive (EU) 2024/2853](https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng)",
+    "source": "consolidated text CELEX 02024L2853-20241118"
+  },
+  "rights": {
+    "reason": "European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "European Union, 1998-2026"
+      ],
+      "licence": "LicenseRef-EUR-Lex"
+    },
+    "catalog": {
+      "copyright": [
+        "European Union, 1998-2026",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+    }
+  }
 }

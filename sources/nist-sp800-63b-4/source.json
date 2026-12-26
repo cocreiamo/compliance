@@ -10,5 +10,25 @@
   "sha256": {
     "sp800-63b.html": "ad866694f399930be8e37a0867ef556c121d1a788fa56fda033088e5bfcbd2d9"
   },
-  "remarks": "Generated word for word by tools/build.py from the HTML of SP 800-63B-4 that NIST serves at https://pages.nist.gov/800-63-4/sp800-63b.html, as commit 4f2487bb81adecdc84ccaac6920bf0b500b379ae of usnistgov/800-63-4 (branch nist-pages) holds it. NIST says the official version is the PDF, https://doi.org/10.6028/NIST.SP.800-63b-4, and that the HTML is believed to be a faithful representation of it. Section numbers are counted from the headings, as the PDF numbers them. Not subject to copyright in the United States."
+  "remarks": "Generated word for word by tools/build.py from the HTML of SP 800-63B-4 that NIST serves at https://pages.nist.gov/800-63-4/sp800-63b.html, as commit 4f2487bb81adecdc84ccaac6920bf0b500b379ae of usnistgov/800-63-4 (branch nist-pages) holds it. NIST says the official version is the PDF, https://doi.org/10.6028/NIST.SP.800-63b-4, and that the HTML is believed to be a faithful representation of it. Section numbers are counted from the headings, as the PDF numbers them. Not subject to copyright in the United States.",
+  "readme": {
+    "text": "[NIST SP 800-63B-4](https://doi.org/10.6028/NIST.SP.800-63b-4), Digital Identity Guidelines: Authentication and Authenticator Management (August 2025)",
+    "source": "the page of the whole volume that NIST serves on [pages.nist.gov](https://pages.nist.gov/800-63-4/sp800-63b.html), at a commit of usnistgov/800-63-4; NIST says the PDF is the official version and the HTML a faithful representation of it"
+  },
+  "rights": {
+    "reason": "NIST publishes these with no licence of their own: as works of the United States government they are public. A catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "National Institute of Standards and Technology"
+      ],
+      "licence": "LicenseRef-NIST-Public-Information"
+    },
+    "catalog": {
+      "copyright": [
+        "National Institute of Standards and Technology",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-NIST-Public-Information AND LicenseRef-Cocreiamo"
+    }
+  }
 }

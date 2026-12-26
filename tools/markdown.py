@@ -9,12 +9,12 @@ from __future__ import annotations
 
 import json
 import re
-import subprocess
-import tempfile
 import uuid
 from pathlib import Path
 
-from common import NS, Failure, sha256, verify
+from common import NS, Failure, at_commit, sha256, verify
+
+READS = ("asvs", "slsa", "aip", "cloudevents", "spec-markdown", "clig", "openfeature", "scvs", "aisvs")
 
 # \w without the underscore is a letter or a number of any script.
 WORD = r"[^\W_]"
@@ -895,9 +895,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 
 def fetch(name: str, facts: dict, folder: Path) -> None:
     """Take the pages again from the commit that source.json names, and record their SHA-256."""
-    with tempfile.TemporaryDirectory() as work:
-        subprocess.run(["git", "clone", "--quiet", "--filter=blob:none", "--no-checkout", facts["repository"], work], check=True)
-        subprocess.run(["git", "-C", work, "checkout", "--quiet", facts["commit"]], check=True)
+    with at_commit(facts["repository"], facts["commit"]) as work:
         for file in facts["sha256"]:
             content = (Path(work) / facts["path"].get(file, f"{facts['folder']}/{file}")).read_bytes()
             (folder / file).write_bytes(content)

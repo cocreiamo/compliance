@@ -7,12 +7,13 @@ official anchor; list items are parts of it. Nothing is rewritten, so nothing he
 from __future__ import annotations
 
 import re
-import urllib.request
 import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from common import NS, Failure, difference, sha256, verify
+from common import NS, Failure, difference, download, sha256, verify
+
+READS = ("rfc",)
 
 BLOCKS = {"t", "ul", "ol", "dl", "blockquote", "sourcecode", "artwork", "figure", "table", "aside"}
 
@@ -342,8 +343,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 def fetch(name: str, facts: dict, folder: Path) -> None:
     """Download the official XML and plain text, and record their SHA-256 in facts."""
     for kind in ("xml", "txt"):
-        with urllib.request.urlopen(facts[kind]["url"], timeout=120) as response:
-            content = response.read()
+        content = download(facts[kind]["url"])
         (folder / facts[kind]["file"]).write_bytes(content)
         facts[kind]["sha256"] = sha256(content)
 

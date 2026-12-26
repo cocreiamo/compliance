@@ -8,5 +8,25 @@
   "version": "2024-10-16",
   "articles": 44,
   "file": "it-nis.xml",
-  "sha256": "02c2e56050ee1f9a35194b8c7a5c94f4479af824500f15311d66acc9dbcf3cbc"
+  "sha256": "02c2e56050ee1f9a35194b8c7a5c94f4479af824500f15311d66acc9dbcf3cbc",
+  "readme": {
+    "text": "NIS 2 in Italy, [D.Lgs. 4 settembre 2024, n. 138](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-04;138), with its annexes",
+    "source": "the text in force of Normattiva, as Akoma Ntoso XML, version of 16 October 2024"
+  },
+  "rights": {
+    "reason": "Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "Repubblica Italiana"
+      ],
+      "licence": "LicenseRef-Atti-Ufficiali-IT"
+    },
+    "catalog": {
+      "copyright": [
+        "Repubblica Italiana",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-Atti-Ufficiali-IT AND LicenseRef-Cocreiamo"
+    }
+  }
 }

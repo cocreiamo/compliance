@@ -14,5 +14,25 @@
     "file": "rfc10070.txt",
     "url": "https://www.rfc-editor.org/rfc/rfc10070.txt",
     "sha256": "bca193c44b10f864396706e29192a091256d9c15a66c1549b01e75866165e163"
+  },
+  "readme": {
+    "text": "[RFC 10070](https://www.rfc-editor.org/rfc/rfc10070), Updates to OAuth 2.0 JWT Client Authentication and Assertion-Based Authorization Grants (updates RFC 9126)",
+    "source": "XML and plain text of the RFC Editor"
+  },
+  "rights": {
+    "reason": "RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors"
+      ],
+      "licence": "LicenseRef-IETF-Trust"
+    },
+    "catalog": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+    }
   }
 }

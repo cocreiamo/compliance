@@ -75,5 +75,26 @@
     "appendix-d.md": "4857b45f085e0b74aa713514567a92ae6633f1bd8f1859bb16d7d797578d2b7a",
     "appendix-e.md": "20a1f7b3de848fdd179191c8717f673bb7fd3ea1e39b0bfb66035e88497633a6",
     "specification.json": "3521bb43472fca0ce438e3c784ab2638e74b840ad5be448b6d8bce387ac28cfe"
+  },
+  "readme": {
+    "text": "[OpenFeature Specification v0.9.0](https://github.com/open-feature/spec/tree/v0.9.0/specification)",
+    "source": "its Markdown in open-feature/spec, tag `v0.9.0`, and its `specification.json`"
+  },
+  "rights": {
+    "reason": "OpenFeature: the specification is under the Apache License 2.0, and so is its OSCAL version.",
+    "sources": {
+      "copyright": [
+        "OpenFeature Maintainers",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Apache-2.0"
+    },
+    "catalog": {
+      "copyright": [
+        "OpenFeature Maintainers",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Apache-2.0"
+    }
   }
 }
