@@ -1,0 +1,5 @@
+# The counts of 2026-12-26 that may only fall: `mise run check:ceilings` counts each again, and tools/ceilings.py says
+# what each counts and what to do instead. Above its number a count fails; below it, it fails too until the lower
+# number is written here in the same change. They are the debts that #76 pays off.
+outside-touches: 30
+bare-numbers: 3
