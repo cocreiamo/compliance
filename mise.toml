@@ -28,6 +28,11 @@ run = "uv run --locked python tools/derived.py write"
 description = "REUSE.toml and the table in catalogs/README.md are what the source.json of each catalog gives"
 run = "uv run --locked python tools/derived.py check"
 
+# Here and not in mise-tasks/, which the repositories of catalogs include: the counts are of the tools of this one.
+[tasks."check:ceilings"]
+description = "The counts of ceilings.yaml do not rise, and are lowered when they fall: programs started and the network reached outside adapters/, bare numbers of the environment"
+run = "uv run --locked python tools/ceilings.py check"
+
 [tasks."check:third-party"]
 description = "third_party/ is what its sources publish at the pinned commits, valid OSCAL, and its profiles select controls that exist"
 run = [
