@@ -18,14 +18,12 @@ Case studies, entities and software are not controls, and are left out.
 from __future__ import annotations
 
 import re
-import subprocess
-import tempfile
 import uuid
 from pathlib import Path
 
 import yaml
 
-from common import NS, Failure, sha256, verify
+from common import NS, Failure, at_commit, download, sha256, verify
 
 READS = ("masvs", "samm", "scorecard", "atlas")
 
@@ -436,13 +434,11 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 def fetch(name: str, facts: dict, folder: Path) -> None:
     """Take the files again from the release or commit that source.json names, and record their SHA-256."""
     if facts["kind"] in ("masvs", "scorecard", "atlas"):
-        content = subprocess.run(["curl", "-sSL", "--max-time", "120", facts["download"]], check=True, capture_output=True).stdout
+        content = download(facts["download"])
         (folder / facts["file"]).write_bytes(content)
         facts["sha256"][facts["file"]] = sha256(content)
         return
-    with tempfile.TemporaryDirectory() as work:
-        subprocess.run(["git", "clone", "--quiet", "--filter=blob:none", "--no-checkout", facts["repository"], work], check=True)
-        subprocess.run(["git", "-C", work, "checkout", "--quiet", facts["commit"]], check=True)
+    with at_commit(facts["repository"], facts["commit"]) as work:
         for file in facts["sha256"]:
             content = (Path(work) / facts["folder"] / file).read_bytes()
             (folder / file).parent.mkdir(parents=True, exist_ok=True)
