@@ -175,8 +175,9 @@ PROFILES = {
 
 
 def copied() -> list[Path]:
-    """Every catalog and profile in third_party/: all its JSON files but the schemas."""
-    return sorted(path for path in FOLDER.rglob("*.json") if FOLDER / "oscal" not in path.parents)
+    """Every catalog and profile in third_party/: the JSON files of its folders, but the schemas. What stands in
+    third_party/ itself is ours and no copy: rights.json, which says the licence of each folder."""
+    return sorted(path for path in FOLDER.rglob("*.json") if FOLDER / "oscal" not in path.parents and path.parent != FOLDER)
 
 
 def validate() -> None:

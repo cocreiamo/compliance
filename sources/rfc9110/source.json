@@ -18,5 +18,25 @@
     "file": "rfc9110.txt",
     "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
     "sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a"
+  },
+  "readme": {
+    "text": "[RFC 9110](https://www.rfc-editor.org/rfc/rfc9110), HTTP Semantics (STD 97)",
+    "source": "XML and plain text of the RFC Editor"
+  },
+  "rights": {
+    "reason": "RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors"
+      ],
+      "licence": "LicenseRef-IETF-Trust"
+    },
+    "catalog": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+    }
   }
 }

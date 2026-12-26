@@ -8,5 +8,25 @@
   "version": "2022-07-16",
   "articles": 16,
   "file": "it-legge-stanca.xml",
-  "sha256": "38893b1e1bbb4daeaca08b7dddb88b36983da236a97233cf76bf1fa1c2cda4f3"
+  "sha256": "38893b1e1bbb4daeaca08b7dddb88b36983da236a97233cf76bf1fa1c2cda4f3",
+  "readme": {
+    "text": "Legge Stanca on accessibility, [Legge 9 gennaio 2004, n. 4](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2004-01-09;4)",
+    "source": "the text in force of Normattiva, as Akoma Ntoso XML, version of 16 July 2022"
+  },
+  "rights": {
+    "reason": "Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "Repubblica Italiana"
+      ],
+      "licence": "LicenseRef-Atti-Ufficiali-IT"
+    },
+    "catalog": {
+      "copyright": [
+        "Repubblica Italiana",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-Atti-Ufficiali-IT AND LicenseRef-Cocreiamo"
+    }
+  }
 }

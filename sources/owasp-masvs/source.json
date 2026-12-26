@@ -11,5 +11,26 @@
   "remarks": "Copyright The OWASP Foundation, licensed under CC BY-SA 4.0; this catalog has the same licence. Source: OWASP_MASVS.yaml of release v2.1.0 of OWASP/owasp-masvs. Changes: converted from YAML to OSCAL, words unchanged; the description of each control is its guidance. The MAS testing profiles (L1, L2, R) belong to the MASTG, not to the MASVS, and are not here. Not made or endorsed by OWASP.",
   "sha256": {
     "OWASP_MASVS.yaml": "1175fe92ddb846c327b48f8efbd3fcb0148397cfb1ae0bb5a06f8c169e5e34a8"
+  },
+  "readme": {
+    "text": "[OWASP Mobile Application Security Verification Standard v2.1.0](https://mas.owasp.org/MASVS/)",
+    "source": "`OWASP_MASVS.yaml` of its release v2.1.0"
+  },
+  "rights": {
+    "reason": "The OSCAL versions of OWASP ASVS, SCVS, MASVS and SAMM are adaptations of them, so they keep their licence. The converters are ours.",
+    "sources": {
+      "copyright": [
+        "The OWASP Foundation",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-SA-4.0"
+    },
+    "catalog": {
+      "copyright": [
+        "The OWASP Foundation",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-SA-4.0"
+    }
   }
 }

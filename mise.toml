@@ -20,6 +20,14 @@ run = "uv sync --locked"
 description = "The tests of the readers"
 run = "uv run --locked python -m unittest discover tests"
 
+[tasks.write-derived]
+description = "Write REUSE.toml and the table in catalogs/README.md from the source.json of each catalog"
+run = "uv run --locked python tools/derived.py write"
+
+[tasks."check:derived"]
+description = "REUSE.toml and the table in catalogs/README.md are what the source.json of each catalog gives"
+run = "uv run --locked python tools/derived.py check"
+
 [tasks."check:third-party"]
 description = "third_party/ is what its sources publish at the pinned commits, valid OSCAL, and its profiles select controls that exist"
 run = [

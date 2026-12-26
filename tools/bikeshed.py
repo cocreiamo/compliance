@@ -10,12 +10,13 @@ definitions, code and tables are parts, in the order of the page.
 from __future__ import annotations
 
 import re
-import urllib.request
 import uuid
 from pathlib import Path
 
-from common import NS, Failure, difference, sha256, verify
-from wcag import Node, clean, inline_all, parse, spaced, words
+from common import NS, Failure, difference, download, every, renumber, sha256, verify, words
+from wcag import Node, clean, inline_all, parse, spaced
+
+READS = ("bikeshed",)
 
 HEADING = re.compile(r"h([2-6])")
 INLINE = {"a", "abbr", "b", "bdi", "br", "c-", "cite", "code", "data", "dfn", "em", "i", "img", "kbd", "mark", "q", "s",
@@ -138,13 +139,6 @@ def blocks(children: list, prefix: str) -> tuple[str, list[dict]]:
     return "\n\n".join(paragraphs), parts
 
 
-def renumber(value: dict, identifier: str) -> dict:
-    value["id"] = identifier
-    for index, each in enumerate(value.get("parts", []), 1):
-        renumber(each, f"{identifier}.{index}")
-    return value
-
-
 def piece(children: list, identifier: str, name: str, label: str | None = None) -> dict:
     prose, parts = blocks(children, identifier)
     out: dict = {"id": identifier, "name": name}
@@ -249,14 +243,6 @@ def said(item: dict) -> list[str]:
     return out
 
 
-def every(controls: list[dict]) -> list[dict]:
-    out = []
-    for each in controls:
-        out.append(each)
-        out += every(each.get("controls", []))
-    return out
-
-
 def conformance_of(root: Node) -> list:
     """The Conformance section after <main>: the <div> it heads, or, in older pages, its heading and what follows it
     up to the next chapter."""
@@ -324,8 +310,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 
 def fetch(name: str, facts: dict, folder: Path) -> None:
     """Download the dated version, and record its SHA-256."""
-    with urllib.request.urlopen(facts["html"]["url"], timeout=120) as response:
-        content = response.read()
+    content = download(facts["html"]["url"])
     (folder / facts["html"]["file"]).write_bytes(content)
     facts["html"]["sha256"] = sha256(content)
 

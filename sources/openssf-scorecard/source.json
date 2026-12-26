@@ -11,5 +11,26 @@
   "remarks": "Copyright OpenSSF Scorecard Authors, licensed under the Apache License 2.0; this catalog has the same licence. Source: docs/checks/internal/checks.yaml at tag v5.7.0 of ossf/scorecard, the file from which the project generates its checks documentation. Changes: converted from YAML to OSCAL, words unchanged; the short text of each check is its statement, its description the guidance, its remediation steps items; risk, tags and platforms are properties. Scorecard defines no levels, so there are no profiles. Not made or endorsed by the OpenSSF.",
   "sha256": {
     "checks.yaml": "9690a648d8c043d5ccb074be2138c03f268387e7141901a616b13f837f356610"
+  },
+  "readme": {
+    "text": "[OpenSSF Scorecard](https://github.com/ossf/scorecard/blob/v5.7.0/docs/checks.md) v5.7.0: its 20 checks, each with its risk level",
+    "source": "`docs/checks/internal/checks.yaml` at tag v5.7.0 of ossf/scorecard, from which the project writes its documentation"
+  },
+  "rights": {
+    "reason": "OpenSSF Scorecard: its checks documentation is under the Apache License 2.0, and so is its OSCAL version.",
+    "sources": {
+      "copyright": [
+        "OpenSSF Scorecard Authors",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Apache-2.0"
+    },
+    "catalog": {
+      "copyright": [
+        "OpenSSF Scorecard Authors",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Apache-2.0"
+    }
   }
 }

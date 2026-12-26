@@ -10,14 +10,14 @@ The line `SPDX-License-Identifier: ...` that opens each page names its licence; 
 from __future__ import annotations
 
 import re
-import subprocess
-import tempfile
 import uuid
 from collections import Counter
 from pathlib import Path
 
-from common import NS, Failure, sha256, verify
+from common import NS, Failure, at_commit, sha256, verify
 from markdown import sections_of, slug, token, unique_names, words_of
+
+READS = ("spdx-model",)
 
 LICENCE_LINE = re.compile(r"\ASPDX-License-Identifier: [^\n]*\n")
 # REUSE-IgnoreEnd
@@ -154,9 +154,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 
 def fetch(name: str, facts: dict, folder: Path) -> None:
     """Take every page of the model again from the commit that source.json names, and record their SHA-256."""
-    with tempfile.TemporaryDirectory() as work:
-        subprocess.run(["git", "clone", "--quiet", "--filter=blob:none", "--no-checkout", facts["repository"], work], check=True)
-        subprocess.run(["git", "-C", work, "checkout", "--quiet", facts["commit"]], check=True)
+    with at_commit(facts["repository"], facts["commit"]) as work:
         root = Path(work) / facts["folder"]
         # A file whose name starts with _ is a template for a new page, not part of the model.
         found = sorted(str(path.relative_to(root)) for path in root.rglob("*.md") if not path.name.startswith("_"))

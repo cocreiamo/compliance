@@ -312,5 +312,26 @@
     "maturity_levels/1.yml": "7553fdd841079f27661d259662e152078c92860d34853dc023abf247a8ce0384",
     "maturity_levels/2.yml": "465202c9d612ea70b70c4fda8f35cb5074a07c636463397ac17e4d4038552b02",
     "maturity_levels/3.yml": "ffc9befedc231b357803e402f092f02b40aeee8b947003ca18263c7ca010b8a3"
+  },
+  "readme": {
+    "text": "[OWASP Software Assurance Maturity Model v2.2.0](https://owaspsamm.org/)",
+    "source": "its YAML model at tag v2.2.0 of owaspsamm/core"
+  },
+  "rights": {
+    "reason": "The OSCAL versions of OWASP ASVS, SCVS, MASVS and SAMM are adaptations of them, so they keep their licence. The converters are ours.",
+    "sources": {
+      "copyright": [
+        "The OWASP Foundation",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-SA-4.0"
+    },
+    "catalog": {
+      "copyright": [
+        "The OWASP Foundation",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-SA-4.0"
+    }
   }
 }

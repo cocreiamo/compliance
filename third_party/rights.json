@@ -1,0 +1,51 @@
+{
+  "nist-ai-rmf": {
+    "reason": "Copies of OSCAL that others publish, and of the JSON Schemas of OSCAL itself, kept as they are; the Copybara configuration is ours.",
+    "copyright": [
+      "National Institute of Standards and Technology"
+    ],
+    "licence": "CC0-1.0"
+  },
+  "nist-csf": {
+    "reason": "Copies of OSCAL that others publish, and of the JSON Schemas of OSCAL itself, kept as they are; the Copybara configuration is ours.",
+    "copyright": [
+      "National Institute of Standards and Technology"
+    ],
+    "licence": "CC0-1.0"
+  },
+  "nist-sp800-53": {
+    "reason": "Copies of OSCAL that others publish, and of the JSON Schemas of OSCAL itself, kept as they are; the Copybara configuration is ours.",
+    "copyright": [
+      "National Institute of Standards and Technology"
+    ],
+    "licence": "CC0-1.0"
+  },
+  "nist-sp800-63-4-conformance": {
+    "reason": "NIST publishes these with no licence of their own: as works of the United States government they are public.",
+    "copyright": [
+      "National Institute of Standards and Technology"
+    ],
+    "licence": "LicenseRef-NIST-Public-Information"
+  },
+  "nist-ssdf": {
+    "reason": "Copies of OSCAL that others publish, and of the JSON Schemas of OSCAL itself, kept as they are; the Copybara configuration is ours.",
+    "copyright": [
+      "National Institute of Standards and Technology"
+    ],
+    "licence": "CC0-1.0"
+  },
+  "oscal": {
+    "reason": "Copies of OSCAL that others publish, and of the JSON Schemas of OSCAL itself, kept as they are; the Copybara configuration is ours.",
+    "copyright": [
+      "National Institute of Standards and Technology"
+    ],
+    "licence": "CC0-1.0"
+  },
+  "osps-baseline": {
+    "reason": "The OSPS Baseline is under the Apache License 2.0.",
+    "copyright": [
+      "The OSPS Baseline Authors"
+    ],
+    "licence": "Apache-2.0"
+  }
+}

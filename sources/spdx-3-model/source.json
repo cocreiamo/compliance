@@ -279,5 +279,26 @@
     "Software/Vocabularies/FileKindType.md": "20783f84da78c53b3fe70db305ee7f5c85f832a2b1068bd6e78e7444a2c67316",
     "Software/Vocabularies/SbomType.md": "dd72e3342751df9af44e115d756d5f66b9e72f5b3d2bd891c707afb4b9f3df48",
     "Software/Vocabularies/SoftwarePurpose.md": "b11a45da1a2611d203a6102839815153b5012fbb954d802fff984b60732a9533"
+  },
+  "readme": {
+    "text": "The SPDX 3.0.1 model: profiles, classes, properties, vocabularies",
+    "source": "`model/` at tag 3.0.1 of spdx/spdx-3-model"
+  },
+  "rights": {
+    "reason": "Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.",
+    "sources": {
+      "copyright": [
+        "The Linux Foundation and its Contributors",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Community-Spec-1.0 AND CC-BY-3.0"
+    },
+    "catalog": {
+      "copyright": [
+        "The Linux Foundation and its Contributors",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Community-Spec-1.0 AND CC-BY-3.0"
+    }
   }
 }

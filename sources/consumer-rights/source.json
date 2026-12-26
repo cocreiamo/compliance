@@ -16,5 +16,25 @@
       "file": "consumer-rights-original.xhtml",
       "sha256": "6e9c0ddd987ff051e2ca291bf04cc7891ec002e04e1e5ea4a00f3ba4845e1b3a"
     }
-  ]
+  ],
+  "readme": {
+    "text": "Consumer Rights Directive, [Directive 2011/83/EU](https://eur-lex.europa.eu/eli/dir/2011/83/oj/eng), with the changes of Directives (EU) 2015/2302, 2019/2161, 2023/2673 and 2024/825",
+    "source": "consolidated text CELEX 02011L0083-20260927"
+  },
+  "rights": {
+    "reason": "European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "European Union, 1998-2026"
+      ],
+      "licence": "LicenseRef-EUR-Lex"
+    },
+    "catalog": {
+      "copyright": [
+        "European Union, 1998-2026",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+    }
+  }
 }

@@ -15,5 +15,25 @@
     "file": "rfc9205.txt",
     "url": "https://www.rfc-editor.org/rfc/rfc9205.txt",
     "sha256": "43f73e1abf672f4183892a022efe9e71fd40d2def597e546cfb3c035990e2675"
+  },
+  "readme": {
+    "text": "[RFC 9205](https://www.rfc-editor.org/rfc/rfc9205), Building Protocols with HTTP (BCP 56)",
+    "source": "XML and plain text of the RFC Editor"
+  },
+  "rights": {
+    "reason": "RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors"
+      ],
+      "licence": "LicenseRef-IETF-Trust"
+    },
+    "catalog": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+    }
   }
 }

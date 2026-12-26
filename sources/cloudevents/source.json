@@ -29,5 +29,26 @@
     "spec.md": "e327435c858d19fd171e4ab9781a01fc22dfa949d23c4220976529ebd16a1aa3",
     "json-format.md": "30778f995a2c82f3ac6c4f7cd56415d675111990151c9ab67bd0a2de1d0e1ce5",
     "http-protocol-binding.md": "35b0bc7949dd95e1134867c0f3854d97f7d7f3adcfe7a9b378705489ccc65e83"
+  },
+  "readme": {
+    "text": "[CloudEvents 1.0.2](https://github.com/cloudevents/spec/tree/v1.0.2/cloudevents): the specification, the JSON Event Format and the HTTP Protocol Binding",
+    "source": "Markdown of `cloudevents/spec`, tag `v1.0.2`"
+  },
+  "rights": {
+    "reason": "CloudEvents: the specification is under the Apache License 2.0, and so is its OSCAL version.",
+    "sources": {
+      "copyright": [
+        "The CloudEvents Authors",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Apache-2.0"
+    },
+    "catalog": {
+      "copyright": [
+        "The CloudEvents Authors",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Apache-2.0"
+    }
   }
 }

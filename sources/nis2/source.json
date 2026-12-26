@@ -16,5 +16,25 @@
       "file": "nis2-original.xhtml",
       "sha256": "6ee66d5c419d9a056fb98d94083cacf9b818803bd6b416435718e0d4919cb589"
     }
-  ]
+  ],
+  "readme": {
+    "text": "NIS 2 Directive, [Directive (EU) 2022/2555](https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng)",
+    "source": "consolidated text CELEX 02022L2555-20221227"
+  },
+  "rights": {
+    "reason": "European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "European Union, 1998-2026"
+      ],
+      "licence": "LicenseRef-EUR-Lex"
+    },
+    "catalog": {
+      "copyright": [
+        "European Union, 1998-2026",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+    }
+  }
 }

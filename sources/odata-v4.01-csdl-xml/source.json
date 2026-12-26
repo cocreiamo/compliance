@@ -17,5 +17,25 @@
     "file": "odata-csdl-xml-v4.01-os.docx",
     "url": "https://docs.oasis-open.org/odata/odata-csdl-xml/v4.01/os/odata-csdl-xml-v4.01-os.docx",
     "sha256": "03dfe2402eb570dddcafbb51a0117d6164ff9251605d2ccb7777aeed3943847f"
+  },
+  "readme": {
+    "text": "[OData CSDL XML Representation Version 4.01](https://docs.oasis-open.org/odata/odata-csdl-xml/v4.01/os/odata-csdl-xml-v4.01-os.html)",
+    "source": "OASIS Standard of 11 May 2020: its HTML, and its authoritative .docx"
+  },
+  "rights": {
+    "reason": "OASIS specifications: copied in part under the OASIS notice, which each catalog carries.",
+    "sources": {
+      "copyright": [
+        "OASIS Open 2020"
+      ],
+      "licence": "LicenseRef-OASIS"
+    },
+    "catalog": {
+      "copyright": [
+        "OASIS Open 2020",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-OASIS AND LicenseRef-Cocreiamo"
+    }
   }
 }

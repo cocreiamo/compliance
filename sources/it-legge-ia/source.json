@@ -8,5 +8,25 @@
   "version": "2026-06-27",
   "articles": 28,
   "file": "it-legge-ia.xml",
-  "sha256": "5a6b6869ba3b948cc74e59e75429cb366551ce7fa1170d1d4338aead99ad0259"
+  "sha256": "5a6b6869ba3b948cc74e59e75429cb366551ce7fa1170d1d4338aead99ad0259",
+  "readme": {
+    "text": "Disposizioni e deleghe al Governo in materia di intelligenza artificiale, [Legge 23 settembre 2025, n. 132](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132)",
+    "source": "the text in force of Normattiva, as Akoma Ntoso XML, version of 27 June 2026"
+  },
+  "rights": {
+    "reason": "Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "Repubblica Italiana"
+      ],
+      "licence": "LicenseRef-Atti-Ufficiali-IT"
+    },
+    "catalog": {
+      "copyright": [
+        "Repubblica Italiana",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-Atti-Ufficiali-IT AND LicenseRef-Cocreiamo"
+    }
+  }
 }

@@ -17,5 +17,25 @@
       "file": "eaa-original.xhtml",
       "sha256": "f1047e0732b744f5e7bd0e01c69d1db54a461de693ab375aa5b39a0c212fa50d"
     }
-  ]
+  ],
+  "readme": {
+    "text": "European Accessibility Act, [Directive (EU) 2019/882](https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng)",
+    "source": "the act as the Official Journal printed it, CELEX 32019L0882: it has no consolidated text"
+  },
+  "rights": {
+    "reason": "European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "European Union, 1998-2026"
+      ],
+      "licence": "LicenseRef-EUR-Lex"
+    },
+    "catalog": {
+      "copyright": [
+        "European Union, 1998-2026",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+    }
+  }
 }

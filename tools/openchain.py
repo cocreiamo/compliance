@@ -16,6 +16,8 @@ from pathlib import Path
 from common import NS, Failure, verify
 from markdown import fetch, sections_of, words_of  # noqa: F401  (fetch is the same: files at a commit of a repository)
 
+READS = ("openchain",)
+
 NUMBERED = re.compile(r"(\d+(?:\.\d+)*)\s*(?:[-:]\s+|\s+|$)(.*)")
 MATERIAL = re.compile(r"[-—]\s+(\d+(?:\.\d+)+)\s*[-:]\s+")
 PARTS = {"verification material(s):": "verification", "rationale:": "rationale"}

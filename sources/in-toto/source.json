@@ -21,5 +21,26 @@
   ],
   "sha256": {
     "in-toto-spec.md": "17d3326e4cf58234619dbfe821cdc5187e55e2c89f7b63f03699c46588322097"
+  },
+  "readme": {
+    "text": "[in-toto Specification 1.0.0](https://in-toto.io/)",
+    "source": "`in-toto-spec.md` at tag v1.0"
+  },
+  "rights": {
+    "reason": "Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.",
+    "sources": {
+      "copyright": [
+        "The in-toto Developers",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "MIT"
+    },
+    "catalog": {
+      "copyright": [
+        "The in-toto Developers",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "MIT"
+    }
   }
 }

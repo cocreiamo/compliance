@@ -137,5 +137,26 @@
     "server-utilities-completion.mdx": "1965c563aadb99e141131444caa81ff1860ed82bab314b286c40a0f0ba839f99",
     "server-utilities-logging.mdx": "4e77ec3257e07ad69bfd6ed902771f14d6498b60fe6c9c325b8ff4bfc35647a6",
     "server-utilities-pagination.mdx": "c4c7b674ae9ce16c012b5da35559d35768f6b7a508ceb5d2d71393a9f46afd2b"
+  },
+  "readme": {
+    "text": "[Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28), revision 2026-07-28",
+    "source": "its MDX pages in modelcontextprotocol/modelcontextprotocol, tag `2026-07-28`; the Schema Reference, generated from `schema.ts`, is left out"
+  },
+  "rights": {
+    "reason": "The Model Context Protocol: the specification is under the Apache License 2.0, and MIT for the contributions not yet relicensed, and so is its OSCAL version.",
+    "sources": {
+      "copyright": [
+        "Model Context Protocol a Series of LF Projects, LLC",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Apache-2.0 AND MIT"
+    },
+    "catalog": {
+      "copyright": [
+        "Model Context Protocol a Series of LF Projects, LLC",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Apache-2.0 AND MIT"
+    }
   }
 }

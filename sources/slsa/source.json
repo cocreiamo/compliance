@@ -64,5 +64,26 @@
     "verifying-artifacts.md": "acdfe8f67f1f6ebc66094304491dde776fde01e9f5c14568e1f71e199de2c263",
     "verifying-source.md": "d17a7928b157cc0d1f1e62ca73589174bf961735b5fcc459c1848e6d66ace11f",
     "whats-new.md": "1a1074f114596850289d7417462949de989914abb2c533cef51de23da54da281"
+  },
+  "readme": {
+    "text": "[SLSA 1.2](https://slsa.dev/spec/v1.2/), Supply-chain Levels for Software Artifacts, with the official profiles of its levels, Build L1–L3 and Source L1–L4",
+    "source": "Markdown pages of `slsa-framework/slsa`, at a fixed commit"
+  },
+  "rights": {
+    "reason": "The OSCAL version of SLSA keeps the licence of the specification. Its converter is ours.",
+    "sources": {
+      "copyright": [
+        "The SLSA Working Group",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Community-Spec-1.0"
+    },
+    "catalog": {
+      "copyright": [
+        "The SLSA Working Group",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Community-Spec-1.0"
+    }
   }
 }

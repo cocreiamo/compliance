@@ -16,5 +16,25 @@
   "remarks": "Generated word for word from the PDF of NIST AI 600-1 by tools/build.py. Left out: the cover, the table of contents, page numbers, footnotes and the marks that point to them, the header rows of the tables, and Appendix B (References). The Generative AI Profile is a profile of the AI RMF in NIST's sense; here it is a catalog of its own, and its suggested actions are not OSCAL profiles. A work of the U.S. Government, not subject to copyright in the United States. Not made or endorsed by NIST.",
   "sha256": {
     "NIST.AI.600-1.pdf": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a"
+  },
+  "readme": {
+    "text": "[NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (July 2024): its 12 risks and 212 suggested actions under 49 subcategories of the AI RMF. NIST calls it a profile of the AI RMF; here it is a catalog, with no OSCAL profiles",
+    "source": "the PDF NIST publishes, its only form; NIST publishes no OSCAL of it"
+  },
+  "rights": {
+    "reason": "NIST publishes these with no licence of their own: as works of the United States government they are public. A catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "National Institute of Standards and Technology"
+      ],
+      "licence": "LicenseRef-NIST-Public-Information"
+    },
+    "catalog": {
+      "copyright": [
+        "National Institute of Standards and Technology",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-NIST-Public-Information AND LicenseRef-Cocreiamo"
+    }
   }
 }

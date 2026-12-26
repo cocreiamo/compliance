@@ -10,11 +10,12 @@ from __future__ import annotations
 
 import io
 import json
-import subprocess
 import zipfile
 from pathlib import Path
 
-from common import Failure, sha256, verify
+from common import Failure, download, sha256, verify
+
+READS = ("oscal-archive",)
 
 
 def unpack(content: bytes, member: list[str]) -> bytes:
@@ -40,8 +41,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 
 def fetch(name: str, facts: dict, folder: Path) -> None:
     """Download the archive again from the address that source.json names, and record its SHA-256."""
-    content = subprocess.run(["curl", "-sSfL", "--max-time", "300", "-A", "compliance-catalogs", facts["download"]],
-                             check=True, capture_output=True).stdout
+    content = download(facts["download"])
     (folder / facts["file"]).write_bytes(content)
     facts["sha256"][facts["file"]] = sha256(content)
 

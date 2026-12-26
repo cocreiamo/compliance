@@ -9,11 +9,12 @@ cuts in two is joined again.
 from __future__ import annotations
 
 import re
-import urllib.request
 import uuid
 from pathlib import Path
 
-from common import NS, Failure, sha256, verify
+from common import NS, Failure, download, sha256, verify, words
+
+READS = ("rfc-text",)
 
 PAGE = re.compile(r"^(\S.*\s{2,}\[Page \d+\]|RFC \d+\s{2,}\S.*\s{2,}\w+ \d{4})$")
 HEADING = re.compile(r"^(\d+(?:\.\d+)*)\.\s+(\S.*)$")
@@ -95,10 +96,6 @@ def groups_of(lines: list[str], rfc: int) -> list[dict]:
     return groups
 
 
-def words(value: str) -> list[str]:
-    return re.findall(r"\w+", value)
-
-
 def build(name: str, facts: dict, folder: Path) -> dict:
     plain = verify(folder / facts["txt"]["file"], facts["txt"]["sha256"]).decode("utf-8")
     if not re.search(rf"^Request for Comments: {facts['rfc']}\b", plain, re.M):
@@ -144,8 +141,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 
 def fetch(name: str, facts: dict, folder: Path) -> None:
     """Download the official plain text and record its SHA-256 in facts."""
-    with urllib.request.urlopen(facts["txt"]["url"], timeout=120) as response:
-        content = response.read()
+    content = download(facts["txt"]["url"])
     (folder / facts["txt"]["file"]).write_bytes(content)
     facts["txt"]["sha256"] = sha256(content)
 

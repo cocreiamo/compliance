@@ -15,5 +15,25 @@
     "file": "rfc10017.txt",
     "url": "https://www.rfc-editor.org/rfc/rfc10017.txt",
     "sha256": "ebbf745b69cb48390ed65b30b8d3e5badfec5b6f250979f7107dfa4684f82b7d"
+  },
+  "readme": {
+    "text": "[RFC 10017](https://www.rfc-editor.org/rfc/rfc10017) (BCP 212), OAuth 2.0 for Browser-Based Applications",
+    "source": "XML and plain text of the RFC Editor"
+  },
+  "rights": {
+    "reason": "RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors"
+      ],
+      "licence": "LicenseRef-IETF-Trust"
+    },
+    "catalog": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+    }
   }
 }

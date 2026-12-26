@@ -1,327 +1,1745 @@
 # Which licence each file has, in the form of the REUSE specification. The texts are in LICENSES/.
+# Written by `mise run write-derived` from the "rights" of each sources/<id>/source.json and from third_party/rights.json:
+# change them there. tools/derived.py says how.
 version = 1
 
 [[annotations]]
 path = "**"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Cocreiamo di Bilotta Francesco"
+SPDX-FileCopyrightText = ["2026 Cocreiamo di Bilotta Francesco"]
 SPDX-License-Identifier = "LicenseRef-Cocreiamo"
 
 # European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
 [[annotations]]
-path = ["sources/gdpr/**", "sources/ai-act/**", "sources/cra/**", "sources/eaa/**", "sources/nis2/**", "sources/pld/**", "sources/data-act/**", "sources/eprivacy/**", "sources/dsa/**", "sources/eidas/**", "sources/dora/**", "sources/consumer-rights/**", "sources/e-commerce/**", "sources/ucpd/**", "sources/p2b/**", "sources/nis2-implementing-2024-2690/**"]
+path = [
+  "sources/ai-act/**",
+]
 precedence = "override"
-SPDX-FileCopyrightText = "European Union, 1998-2026"
+SPDX-FileCopyrightText = ["European Union, 1998-2026"]
 SPDX-License-Identifier = "LicenseRef-EUR-Lex"
 
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
 [[annotations]]
-path = ["catalogs/gdpr/**", "catalogs/ai-act/**", "catalogs/cra/**", "catalogs/eaa/**", "catalogs/nis2/**", "catalogs/pld/**", "catalogs/data-act/**", "catalogs/eprivacy/**", "catalogs/dsa/**", "catalogs/eidas/**", "catalogs/dora/**", "catalogs/consumer-rights/**", "catalogs/e-commerce/**", "catalogs/ucpd/**", "catalogs/p2b/**", "catalogs/nis2-implementing-2024-2690/**"]
+path = [
+  "catalogs/ai-act/**",
+]
 precedence = "override"
 SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
 SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
 
+# OpenAPI and AsyncAPI: the specifications are under the Apache License 2.0, and so are their OSCAL versions.
+[[annotations]]
+path = [
+  "sources/asyncapi-3/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The Linux Foundation, on behalf of the AsyncAPI Initiative", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# OpenAPI and AsyncAPI: the specifications are under the Apache License 2.0, and so are their OSCAL versions.
+[[annotations]]
+path = [
+  "catalogs/asyncapi-3/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The Linux Foundation, on behalf of the AsyncAPI Initiative", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# Command Line Interface Guidelines: under CC BY-SA 4.0, and so is their OSCAL version.
+[[annotations]]
+path = [
+  "sources/clig/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["Aanand Prasad, Ben Firshman, Carl Tashian and Eva Parish", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Command Line Interface Guidelines: under CC BY-SA 4.0, and so is their OSCAL version.
+[[annotations]]
+path = [
+  "catalogs/clig/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["Aanand Prasad, Ben Firshman, Carl Tashian and Eva Parish", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# CloudEvents: the specification is under the Apache License 2.0, and so is its OSCAL version.
+[[annotations]]
+path = [
+  "sources/cloudevents/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The CloudEvents Authors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# CloudEvents: the specification is under the Apache License 2.0, and so is its OSCAL version.
+[[annotations]]
+path = [
+  "catalogs/cloudevents/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The CloudEvents Authors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/consumer-rights/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/consumer-rights/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/cra/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/cra/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+
+# W3C specifications made with Bikeshed: under the W3C Software and Document License; a catalog quotes them in an arrangement of ours, with the notice the licence asks for.
+[[annotations]]
+path = [
+  "sources/csp3/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 World Wide Web Consortium"]
+SPDX-License-Identifier = "LicenseRef-W3C-Software-Document"
+
+# W3C specifications made with Bikeshed: under the W3C Software and Document License; a catalog quotes them in an arrangement of ours, with the notice the licence asks for.
+[[annotations]]
+path = [
+  "catalogs/csp3/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 World Wide Web Consortium", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-W3C-Software-Document AND LicenseRef-Cocreiamo"
+
+# Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.
+[[annotations]]
+path = [
+  "sources/cyclonedx-1.7/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.
+[[annotations]]
+path = [
+  "catalogs/cyclonedx-1.7/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/data-act/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/data-act/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/dora/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/dora/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/dsa/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/dsa/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/e-commerce/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/e-commerce/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/eaa/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/eaa/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/eidas/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/eidas/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/eprivacy/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/eprivacy/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+
+# W3C specifications made with Bikeshed: under the W3C Software and Document License; a catalog quotes them in an arrangement of ours, with the notice the licence asks for.
+[[annotations]]
+path = [
+  "sources/fetch-metadata/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 World Wide Web Consortium"]
+SPDX-License-Identifier = "LicenseRef-W3C-Software-Document"
+
+# W3C specifications made with Bikeshed: under the W3C Software and Document License; a catalog quotes them in an arrangement of ours, with the notice the licence asks for.
+[[annotations]]
+path = [
+  "catalogs/fetch-metadata/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 World Wide Web Consortium", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-W3C-Software-Document AND LicenseRef-Cocreiamo"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/gdpr/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/gdpr/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+
+# Google AIPs: the text is under CC BY 4.0, its code samples under Apache 2.0. The catalog keeps both.
+[[annotations]]
+path = [
+  "sources/google-aip/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["Google LLC", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-4.0 AND Apache-2.0"
+
+# Google AIPs: the text is under CC BY 4.0, its code samples under Apache 2.0. The catalog keeps both.
+[[annotations]]
+path = [
+  "catalogs/google-aip/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["Google LLC", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-4.0 AND Apache-2.0"
+
+# Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.
+[[annotations]]
+path = [
+  "sources/in-toto/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The in-toto Developers", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "MIT"
+
+# Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.
+[[annotations]]
+path = [
+  "catalogs/in-toto/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The in-toto Developers", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "MIT"
+
+# Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.
+[[annotations]]
+path = [
+  "sources/in-toto-attestation/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2021 in-toto Developers", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.
+[[annotations]]
+path = [
+  "catalogs/in-toto-attestation/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2021 in-toto Developers", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
 # Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.
 [[annotations]]
-path = "sources/it-*/**"
+path = [
+  "sources/it-acn-misure-base-essenziali/**",
+]
 precedence = "override"
-SPDX-FileCopyrightText = "Repubblica Italiana"
+SPDX-FileCopyrightText = ["Repubblica Italiana"]
 SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT"
 
+# Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.
 [[annotations]]
-path = "catalogs/it-*/**"
+path = [
+  "catalogs/it-acn-misure-base-essenziali/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["Repubblica Italiana", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT AND LicenseRef-Cocreiamo"
+
+# Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/it-acn-misure-base-importanti/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["Repubblica Italiana"]
+SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT"
+
+# Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/it-acn-misure-base-importanti/**",
+]
 precedence = "override"
 SPDX-FileCopyrightText = ["Repubblica Italiana", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
 SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT AND LicenseRef-Cocreiamo"
 
 # AgID's accessibility guidelines: an official act, and AgID also publishes its site under CC BY 4.0 (Note legali).
 [[annotations]]
-path = "sources/it-agid-accessibilita/**"
+path = [
+  "sources/it-agid-accessibilita/**",
+]
 precedence = "override"
-SPDX-FileCopyrightText = "Agenzia per l'Italia Digitale"
+SPDX-FileCopyrightText = ["Agenzia per l'Italia Digitale"]
 SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT OR CC-BY-4.0"
 
+# AgID's accessibility guidelines: an official act, and AgID also publishes its site under CC BY 4.0 (Note legali).
 [[annotations]]
-path = "catalogs/it-agid-accessibilita/**"
+path = [
+  "catalogs/it-agid-accessibilita/**",
+]
 precedence = "override"
 SPDX-FileCopyrightText = ["Agenzia per l'Italia Digitale", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
 SPDX-License-Identifier = "(LicenseRef-Atti-Ufficiali-IT OR CC-BY-4.0) AND LicenseRef-Cocreiamo"
 
-# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+# Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.
 [[annotations]]
-path = "sources/rfc*/**"
+path = [
+  "sources/it-codice-privacy/**",
+]
 precedence = "override"
-SPDX-FileCopyrightText = "IETF Trust and the persons identified as the document authors"
-SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+SPDX-FileCopyrightText = ["Repubblica Italiana"]
+SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT"
 
+# Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.
 [[annotations]]
-path = "catalogs/rfc*/**"
+path = [
+  "catalogs/it-codice-privacy/**",
+]
 precedence = "override"
-SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
-SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+SPDX-FileCopyrightText = ["Repubblica Italiana", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT AND LicenseRef-Cocreiamo"
 
-# The OSCAL versions of OWASP ASVS, SCVS, MASVS and SAMM are adaptations of them, so they keep their licence. The converters are ours.
+# Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.
 [[annotations]]
-path = ["sources/owasp-asvs/**", "catalogs/owasp-asvs/**", "profiles/owasp-asvs-*/**", "sources/owasp-scvs/**", "catalogs/owasp-scvs/**", "profiles/owasp-scvs-*/**", "sources/owasp-masvs/**", "catalogs/owasp-masvs/**", "sources/owasp-samm/**", "catalogs/owasp-samm/**"]
+path = [
+  "sources/it-garante-cookie/**",
+]
 precedence = "override"
-SPDX-FileCopyrightText = ["The OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "CC-BY-SA-4.0"
+SPDX-FileCopyrightText = ["Repubblica Italiana"]
+SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT"
 
-# AISVS: copyright of the AISVS Project, under CC BY-SA 4.0 like its OSCAL version. Its converter is ours.
+# Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.
 [[annotations]]
-path = ["sources/owasp-aisvs/**", "catalogs/owasp-aisvs/**", "profiles/owasp-aisvs-*/**"]
+path = [
+  "catalogs/it-garante-cookie/**",
+]
 precedence = "override"
-SPDX-FileCopyrightText = ["2025-2026 The AISVS Project", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "CC-BY-SA-4.0"
+SPDX-FileCopyrightText = ["Repubblica Italiana", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT AND LicenseRef-Cocreiamo"
 
-# WSTG: copyright of The OWASP Foundation, under CC BY-SA 4.0 like its OSCAL version. Its converter is ours.
+# Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.
 [[annotations]]
-path = ["sources/owasp-wstg/**", "catalogs/owasp-wstg/**"]
+path = [
+  "sources/it-legge-ia/**",
+]
 precedence = "override"
-SPDX-FileCopyrightText = ["2020 The OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "CC-BY-SA-4.0"
+SPDX-FileCopyrightText = ["Repubblica Italiana"]
+SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT"
 
-# The OSCAL version of SLSA keeps the licence of the specification. Its converter is ours.
+# Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.
 [[annotations]]
-path = ["sources/slsa/**", "catalogs/slsa/**", "profiles/slsa-*/**"]
+path = [
+  "catalogs/it-legge-ia/**",
+]
 precedence = "override"
-SPDX-FileCopyrightText = ["The SLSA Working Group", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "Community-Spec-1.0"
+SPDX-FileCopyrightText = ["Repubblica Italiana", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT AND LicenseRef-Cocreiamo"
 
-# WCAG: the Recommendation is the W3C's; a catalog and its profiles quote it in an arrangement of ours.
+# Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.
 [[annotations]]
-path = "sources/wcag*/**"
+path = [
+  "sources/it-legge-stanca/**",
+]
 precedence = "override"
-SPDX-FileCopyrightText = "2020-2024 World Wide Web Consortium"
-SPDX-License-Identifier = "LicenseRef-W3C-Document"
+SPDX-FileCopyrightText = ["Repubblica Italiana"]
+SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT"
 
+# Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.
 [[annotations]]
-path = ["catalogs/wcag*/**", "profiles/wcag*/**"]
+path = [
+  "catalogs/it-legge-stanca/**",
+]
 precedence = "override"
-SPDX-FileCopyrightText = ["2020-2024 World Wide Web Consortium", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
-SPDX-License-Identifier = "LicenseRef-W3C-Document AND LicenseRef-Cocreiamo"
+SPDX-FileCopyrightText = ["Repubblica Italiana", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT AND LicenseRef-Cocreiamo"
 
-# Google AIPs: the text is under CC BY 4.0, its code samples under Apache 2.0. The catalog keeps both.
+# Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.
 [[annotations]]
-path = ["sources/google-aip/**", "catalogs/google-aip/**"]
+path = [
+  "sources/it-nis/**",
+]
 precedence = "override"
-SPDX-FileCopyrightText = ["Google LLC", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "CC-BY-4.0 AND Apache-2.0"
+SPDX-FileCopyrightText = ["Repubblica Italiana"]
+SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT"
 
-# CloudEvents: the specification is under the Apache License 2.0, and so is its OSCAL version.
+# Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.
 [[annotations]]
-path = ["sources/cloudevents/**", "catalogs/cloudevents/**"]
+path = [
+  "catalogs/it-nis/**",
+]
 precedence = "override"
-SPDX-FileCopyrightText = ["The CloudEvents Authors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "Apache-2.0"
+SPDX-FileCopyrightText = ["Repubblica Italiana", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-Atti-Ufficiali-IT AND LicenseRef-Cocreiamo"
 
-# OpenSSF Scorecard: its checks documentation is under the Apache License 2.0, and so is its OSCAL version.
+# The Model Context Protocol: the specification is under the Apache License 2.0, and MIT for the contributions not yet relicensed, and so is its OSCAL version.
 [[annotations]]
-path = ["sources/openssf-scorecard/**", "catalogs/openssf-scorecard/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["OpenSSF Scorecard Authors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "Apache-2.0"
-
-# MITRE ATLAS: its data is under the Apache License 2.0, and so is its OSCAL version.
-[[annotations]]
-path = ["sources/mitre-atlas/**", "catalogs/mitre-atlas/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["2021-2026 MITRE", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "Apache-2.0"
-
-# OpenChain specifications: under CC BY 4.0, and so are their OSCAL versions.
-[[annotations]]
-path = ["sources/openchain-*/**", "catalogs/openchain-*/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["The OpenChain Project", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "CC-BY-4.0"
-
-# OASIS specifications: copied in part under the OASIS notice, which each catalog carries.
-[[annotations]]
-path = "sources/odata-*/**"
-precedence = "override"
-SPDX-FileCopyrightText = "OASIS Open 2020"
-SPDX-License-Identifier = "LicenseRef-OASIS"
-
-[[annotations]]
-path = ["catalogs/odata-*/**", "profiles/odata-*/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["OASIS Open 2020", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
-SPDX-License-Identifier = "LicenseRef-OASIS AND LicenseRef-Cocreiamo"
-
-# Zalando RESTful API and Event Guidelines: the repository licenses them under CC BY 4.0, the page declares CC BY-SA 4.0;
-# the catalog keeps the stricter. The page also carries stylesheets under the MIT licence.
-[[annotations]]
-path = "sources/zalando-restful-api/**"
-precedence = "override"
-SPDX-FileCopyrightText = "Zalando SE"
-SPDX-License-Identifier = "CC-BY-4.0 AND MIT"
-
-[[annotations]]
-path = "catalogs/zalando-restful-api/**"
-precedence = "override"
-SPDX-FileCopyrightText = ["Zalando SE", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "CC-BY-SA-4.0"
-
-# Command Line Interface Guidelines: under CC BY-SA 4.0, and so is their OSCAL version.
-[[annotations]]
-path = ["sources/clig/**", "catalogs/clig/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["Aanand Prasad, Ben Firshman, Carl Tashian and Eva Parish", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "CC-BY-SA-4.0"
-
-# W3C specifications made with Bikeshed: under the W3C Software and Document License; a catalog quotes them in an
-# arrangement of ours, with the notice the licence asks for.
-[[annotations]]
-path = ["sources/csp3/**", "sources/trusted-types/**", "sources/fetch-metadata/**", "sources/sri2/**", "sources/permissions-policy/**"]
-precedence = "override"
-SPDX-FileCopyrightText = "2026 World Wide Web Consortium"
-SPDX-License-Identifier = "LicenseRef-W3C-Software-Document"
-
-[[annotations]]
-path = ["catalogs/csp3/**", "catalogs/trusted-types/**", "catalogs/fetch-metadata/**", "catalogs/sri2/**", "catalogs/permissions-policy/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["2026 World Wide Web Consortium", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
-SPDX-License-Identifier = "LicenseRef-W3C-Software-Document AND LicenseRef-Cocreiamo"
-
-# Referrer Policy (2017) is under the W3C Document License of 2015.
-[[annotations]]
-path = "sources/referrer-policy/**"
-precedence = "override"
-SPDX-FileCopyrightText = "2017 W3C (MIT, ERCIM, Keio, Beihang)"
-SPDX-License-Identifier = "LicenseRef-W3C-Document-2015"
-
-[[annotations]]
-path = "catalogs/referrer-policy/**"
-precedence = "override"
-SPDX-FileCopyrightText = ["2017 W3C (MIT, ERCIM, Keio, Beihang)", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
-SPDX-License-Identifier = "LicenseRef-W3C-Document-2015 AND LicenseRef-Cocreiamo"
-# OpenAPI and AsyncAPI: the specifications are under the Apache License 2.0, and so are their OSCAL versions.
-[[annotations]]
-path = ["sources/openapi-*/**", "catalogs/openapi-*/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["The Linux Foundation, on behalf of the OpenAPI Initiative", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "Apache-2.0"
-
-[[annotations]]
-path = ["sources/asyncapi-*/**", "catalogs/asyncapi-*/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["The Linux Foundation, on behalf of the AsyncAPI Initiative", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "Apache-2.0"
-
-# Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.
-[[annotations]]
-path = ["sources/cyclonedx-*/**", "catalogs/cyclonedx-*/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "Apache-2.0"
-
-[[annotations]]
-path = ["sources/spdx-3/**", "catalogs/spdx-3/**", "sources/spdx-3-model/**", "catalogs/spdx-3-model/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["The Linux Foundation and its Contributors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "Community-Spec-1.0 AND CC-BY-3.0"
-
-[[annotations]]
-path = ["sources/openvex/**", "catalogs/openvex/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["The OpenVEX Authors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = ["sources/in-toto/**", "catalogs/in-toto/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["The in-toto Developers", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "MIT"
-
-[[annotations]]
-path = ["sources/in-toto-attestation/**", "catalogs/in-toto-attestation/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["2021 in-toto Developers", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "Apache-2.0"
-
-# NIST publications in PDF: works of the United States government, public information; a catalog quotes them in an
-# arrangement of ours.
-[[annotations]]
-path = ["sources/nist-privacy-framework-1.1/**", "sources/nist-sp800-218a/**"]
-precedence = "override"
-SPDX-FileCopyrightText = "National Institute of Standards and Technology"
-SPDX-License-Identifier = "LicenseRef-NIST-Public-Information"
-
-[[annotations]]
-path = ["catalogs/nist-privacy-framework-1.1/**", "catalogs/nist-sp800-218a/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["National Institute of Standards and Technology", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
-SPDX-License-Identifier = "LicenseRef-NIST-Public-Information AND LicenseRef-Cocreiamo"
-
-# The Kubernetes Hardening Guide of NSA and CISA: a work of the United States government, whose examples are based on
-# the Kubernetes Documentation (CC BY 4.0); a catalog quotes it in an arrangement of ours.
-[[annotations]]
-path = ["sources/nsa-cisa-kubernetes-hardening/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["National Security Agency and Cybersecurity and Infrastructure Security Agency", "The Kubernetes Authors"]
-SPDX-License-Identifier = "LicenseRef-US-Government-Work AND CC-BY-4.0"
-
-[[annotations]]
-path = ["catalogs/nsa-cisa-kubernetes-hardening/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["National Security Agency and Cybersecurity and Infrastructure Security Agency", "The Kubernetes Authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
-SPDX-License-Identifier = "LicenseRef-US-Government-Work AND CC-BY-4.0 AND LicenseRef-Cocreiamo"
-
-# Copies of OSCAL that others publish, and of the JSON Schemas of OSCAL itself, kept as they are; the Copybara
-# configuration is ours.
-[[annotations]]
-path = ["third_party/nist-ssdf/**", "third_party/nist-sp800-53/**", "third_party/nist-csf/**", "third_party/nist-ai-rmf/**", "third_party/oscal/**"]
-precedence = "override"
-SPDX-FileCopyrightText = "National Institute of Standards and Technology"
-SPDX-License-Identifier = "CC0-1.0"
-
-# NIST publishes these with no licence of their own: as works of the United States government they are public.
-[[annotations]]
-path = ["third_party/nist-sp800-63-4-conformance/**", "sources/nist-sp800-63b-4/**", "sources/nist-ai-600-1/**"]
-precedence = "override"
-SPDX-FileCopyrightText = "National Institute of Standards and Technology"
-SPDX-License-Identifier = "LicenseRef-NIST-Public-Information"
-
-[[annotations]]
-path = ["third_party/osps-baseline/**"]
-precedence = "override"
-SPDX-FileCopyrightText = "The OSPS Baseline Authors"
-SPDX-License-Identifier = "Apache-2.0"
-
-[[annotations]]
-path = ["catalogs/nist-sp800-63b-4/**", "catalogs/nist-ai-600-1/**"]
-precedence = "override"
-SPDX-FileCopyrightText = ["National Institute of Standards and Technology", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
-SPDX-License-Identifier = "LicenseRef-NIST-Public-Information AND LicenseRef-Cocreiamo"
-
-[[annotations]]
-path = ["sources/mcp-*/**", "catalogs/mcp-*/**"]
+path = [
+  "sources/mcp-2026-07-28/**",
+]
 precedence = "override"
 SPDX-FileCopyrightText = ["Model Context Protocol a Series of LF Projects, LLC", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "Apache-2.0 AND MIT"
 
-# The SEI CERT coding standards: the text under CC BY 4.0 and the code examples under MIT, and so are their OSCAL versions.
+# The Model Context Protocol: the specification is under the Apache License 2.0, and MIT for the contributions not yet relicensed, and so is its OSCAL version.
 [[annotations]]
-path = ["sources/sei-cert-*/**", "catalogs/sei-cert-*/**", "profiles/sei-cert-*/**"]
+path = [
+  "catalogs/mcp-2026-07-28/**",
+]
 precedence = "override"
-SPDX-FileCopyrightText = ["2026 Carnegie Mellon University", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
-SPDX-License-Identifier = "CC-BY-4.0 AND MIT"
+SPDX-FileCopyrightText = ["Model Context Protocol a Series of LF Projects, LLC", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0 AND MIT"
 
+# MITRE ATLAS: its data is under the Apache License 2.0, and so is its OSCAL version.
 [[annotations]]
-path = ["sources/openfeature/**", "catalogs/openfeature/**"]
+path = [
+  "sources/mitre-atlas/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2021-2026 MITRE", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# MITRE ATLAS: its data is under the Apache License 2.0, and so is its OSCAL version.
+[[annotations]]
+path = [
+  "catalogs/mitre-atlas/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2021-2026 MITRE", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/nis2/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/nis2/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/nis2-implementing-2024-2690/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/nis2-implementing-2024-2690/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+
+# NIST publishes these with no licence of their own: as works of the United States government they are public. A catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/nist-ai-600-1/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Institute of Standards and Technology"]
+SPDX-License-Identifier = "LicenseRef-NIST-Public-Information"
+
+# NIST publishes these with no licence of their own: as works of the United States government they are public. A catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/nist-ai-600-1/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Institute of Standards and Technology", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-NIST-Public-Information AND LicenseRef-Cocreiamo"
+
+# NIST publications in PDF: works of the United States government, public information; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/nist-privacy-framework-1.1/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Institute of Standards and Technology"]
+SPDX-License-Identifier = "LicenseRef-NIST-Public-Information"
+
+# NIST publications in PDF: works of the United States government, public information; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/nist-privacy-framework-1.1/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Institute of Standards and Technology", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-NIST-Public-Information AND LicenseRef-Cocreiamo"
+
+# NIST publications in PDF: works of the United States government, public information; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/nist-sp800-218a/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Institute of Standards and Technology"]
+SPDX-License-Identifier = "LicenseRef-NIST-Public-Information"
+
+# NIST publications in PDF: works of the United States government, public information; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/nist-sp800-218a/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Institute of Standards and Technology", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-NIST-Public-Information AND LicenseRef-Cocreiamo"
+
+# NIST publishes these with no licence of their own: as works of the United States government they are public. A catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/nist-sp800-63b-4/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Institute of Standards and Technology"]
+SPDX-License-Identifier = "LicenseRef-NIST-Public-Information"
+
+# NIST publishes these with no licence of their own: as works of the United States government they are public. A catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/nist-sp800-63b-4/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Institute of Standards and Technology", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-NIST-Public-Information AND LicenseRef-Cocreiamo"
+
+# The Kubernetes Hardening Guide of NSA and CISA: a work of the United States government, whose examples are based on the Kubernetes Documentation (CC BY 4.0); a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/nsa-cisa-kubernetes-hardening/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Security Agency and Cybersecurity and Infrastructure Security Agency", "The Kubernetes Authors"]
+SPDX-License-Identifier = "LicenseRef-US-Government-Work AND CC-BY-4.0"
+
+# The Kubernetes Hardening Guide of NSA and CISA: a work of the United States government, whose examples are based on the Kubernetes Documentation (CC BY 4.0); a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/nsa-cisa-kubernetes-hardening/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Security Agency and Cybersecurity and Infrastructure Security Agency", "The Kubernetes Authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-US-Government-Work AND CC-BY-4.0 AND LicenseRef-Cocreiamo"
+
+# OASIS specifications: copied in part under the OASIS notice, which each catalog carries.
+[[annotations]]
+path = [
+  "sources/odata-v4.01-csdl-json/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["OASIS Open 2020"]
+SPDX-License-Identifier = "LicenseRef-OASIS"
+
+# OASIS specifications: copied in part under the OASIS notice, which each catalog carries.
+[[annotations]]
+path = [
+  "catalogs/odata-v4.01-csdl-json/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["OASIS Open 2020", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-OASIS AND LicenseRef-Cocreiamo"
+
+# OASIS specifications: copied in part under the OASIS notice, which each catalog carries.
+[[annotations]]
+path = [
+  "sources/odata-v4.01-csdl-xml/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["OASIS Open 2020"]
+SPDX-License-Identifier = "LicenseRef-OASIS"
+
+# OASIS specifications: copied in part under the OASIS notice, which each catalog carries.
+[[annotations]]
+path = [
+  "catalogs/odata-v4.01-csdl-xml/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["OASIS Open 2020", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-OASIS AND LicenseRef-Cocreiamo"
+
+# OASIS specifications: copied in part under the OASIS notice, which each catalog carries.
+[[annotations]]
+path = [
+  "sources/odata-v4.01-json-format/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["OASIS Open 2020"]
+SPDX-License-Identifier = "LicenseRef-OASIS"
+
+# OASIS specifications: copied in part under the OASIS notice, which each catalog carries.
+[[annotations]]
+path = [
+  "catalogs/odata-v4.01-json-format/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["OASIS Open 2020", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-OASIS AND LicenseRef-Cocreiamo"
+
+# OASIS specifications: copied in part under the OASIS notice, which each catalog carries.
+[[annotations]]
+path = [
+  "sources/odata-v4.01-protocol/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["OASIS Open 2020"]
+SPDX-License-Identifier = "LicenseRef-OASIS"
+
+# OASIS specifications: copied in part under the OASIS notice, which each catalog carries.
+[[annotations]]
+path = [
+  "catalogs/odata-v4.01-protocol/**",
+  "profiles/odata-v4.01-protocol-4.0-advanced/**",
+  "profiles/odata-v4.01-protocol-4.0-intermediate/**",
+  "profiles/odata-v4.01-protocol-4.0-minimal/**",
+  "profiles/odata-v4.01-protocol-4.01-advanced/**",
+  "profiles/odata-v4.01-protocol-4.01-intermediate/**",
+  "profiles/odata-v4.01-protocol-4.01-minimal/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["OASIS Open 2020", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-OASIS AND LicenseRef-Cocreiamo"
+
+# OASIS specifications: copied in part under the OASIS notice, which each catalog carries.
+[[annotations]]
+path = [
+  "sources/odata-v4.01-url-conventions/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["OASIS Open 2020"]
+SPDX-License-Identifier = "LicenseRef-OASIS"
+
+# OASIS specifications: copied in part under the OASIS notice, which each catalog carries.
+[[annotations]]
+path = [
+  "catalogs/odata-v4.01-url-conventions/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["OASIS Open 2020", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-OASIS AND LicenseRef-Cocreiamo"
+
+# OpenAPI and AsyncAPI: the specifications are under the Apache License 2.0, and so are their OSCAL versions.
+[[annotations]]
+path = [
+  "sources/openapi-3.1/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The Linux Foundation, on behalf of the OpenAPI Initiative", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# OpenAPI and AsyncAPI: the specifications are under the Apache License 2.0, and so are their OSCAL versions.
+[[annotations]]
+path = [
+  "catalogs/openapi-3.1/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The Linux Foundation, on behalf of the OpenAPI Initiative", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# OpenAPI and AsyncAPI: the specifications are under the Apache License 2.0, and so are their OSCAL versions.
+[[annotations]]
+path = [
+  "sources/openapi-3.2/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The Linux Foundation, on behalf of the OpenAPI Initiative", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# OpenAPI and AsyncAPI: the specifications are under the Apache License 2.0, and so are their OSCAL versions.
+[[annotations]]
+path = [
+  "catalogs/openapi-3.2/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The Linux Foundation, on behalf of the OpenAPI Initiative", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# OpenChain specifications: under CC BY 4.0, and so are their OSCAL versions.
+[[annotations]]
+path = [
+  "sources/openchain-18974/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OpenChain Project", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# OpenChain specifications: under CC BY 4.0, and so are their OSCAL versions.
+[[annotations]]
+path = [
+  "catalogs/openchain-18974/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OpenChain Project", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# OpenChain specifications: under CC BY 4.0, and so are their OSCAL versions.
+[[annotations]]
+path = [
+  "sources/openchain-5230/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OpenChain Project", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# OpenChain specifications: under CC BY 4.0, and so are their OSCAL versions.
+[[annotations]]
+path = [
+  "catalogs/openchain-5230/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OpenChain Project", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# OpenFeature: the specification is under the Apache License 2.0, and so is its OSCAL version.
+[[annotations]]
+path = [
+  "sources/openfeature/**",
+]
 precedence = "override"
 SPDX-FileCopyrightText = ["OpenFeature Maintainers", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
 SPDX-License-Identifier = "Apache-2.0"
 
+# OpenFeature: the specification is under the Apache License 2.0, and so is its OSCAL version.
+[[annotations]]
+path = [
+  "catalogs/openfeature/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["OpenFeature Maintainers", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# OpenSSF Scorecard: its checks documentation is under the Apache License 2.0, and so is its OSCAL version.
+[[annotations]]
+path = [
+  "sources/openssf-scorecard/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["OpenSSF Scorecard Authors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# OpenSSF Scorecard: its checks documentation is under the Apache License 2.0, and so is its OSCAL version.
+[[annotations]]
+path = [
+  "catalogs/openssf-scorecard/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["OpenSSF Scorecard Authors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.
+[[annotations]]
+path = [
+  "sources/openvex/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OpenVEX Authors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC0-1.0"
+
+# Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.
+[[annotations]]
+path = [
+  "catalogs/openvex/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OpenVEX Authors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC0-1.0"
+
+# AISVS: copyright of the AISVS Project, under CC BY-SA 4.0 like its OSCAL version. Its converter is ours.
+[[annotations]]
+path = [
+  "sources/owasp-aisvs/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2025-2026 The AISVS Project", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# AISVS: copyright of the AISVS Project, under CC BY-SA 4.0 like its OSCAL version. Its converter is ours.
+[[annotations]]
+path = [
+  "catalogs/owasp-aisvs/**",
+  "profiles/owasp-aisvs-level-1/**",
+  "profiles/owasp-aisvs-level-2/**",
+  "profiles/owasp-aisvs-level-3/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2025-2026 The AISVS Project", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# The OSCAL versions of OWASP ASVS, SCVS, MASVS and SAMM are adaptations of them, so they keep their licence. The converters are ours.
+[[annotations]]
+path = [
+  "sources/owasp-asvs/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# The OSCAL versions of OWASP ASVS, SCVS, MASVS and SAMM are adaptations of them, so they keep their licence. The converters are ours.
+[[annotations]]
+path = [
+  "catalogs/owasp-asvs/**",
+  "profiles/owasp-asvs-level-1/**",
+  "profiles/owasp-asvs-level-2/**",
+  "profiles/owasp-asvs-level-3/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# The OSCAL versions of OWASP ASVS, SCVS, MASVS and SAMM are adaptations of them, so they keep their licence. The converters are ours.
+[[annotations]]
+path = [
+  "sources/owasp-masvs/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# The OSCAL versions of OWASP ASVS, SCVS, MASVS and SAMM are adaptations of them, so they keep their licence. The converters are ours.
+[[annotations]]
+path = [
+  "catalogs/owasp-masvs/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# The OSCAL versions of OWASP ASVS, SCVS, MASVS and SAMM are adaptations of them, so they keep their licence. The converters are ours.
+[[annotations]]
+path = [
+  "sources/owasp-samm/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# The OSCAL versions of OWASP ASVS, SCVS, MASVS and SAMM are adaptations of them, so they keep their licence. The converters are ours.
+[[annotations]]
+path = [
+  "catalogs/owasp-samm/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# The OSCAL versions of OWASP ASVS, SCVS, MASVS and SAMM are adaptations of them, so they keep their licence. The converters are ours.
+[[annotations]]
+path = [
+  "sources/owasp-scvs/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# The OSCAL versions of OWASP ASVS, SCVS, MASVS and SAMM are adaptations of them, so they keep their licence. The converters are ours.
+[[annotations]]
+path = [
+  "catalogs/owasp-scvs/**",
+  "profiles/owasp-scvs-level-1/**",
+  "profiles/owasp-scvs-level-2/**",
+  "profiles/owasp-scvs-level-3/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# WSTG: copyright of The OWASP Foundation, under CC BY-SA 4.0 like its OSCAL version. Its converter is ours.
+[[annotations]]
+path = [
+  "sources/owasp-wstg/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2020 The OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# WSTG: copyright of The OWASP Foundation, under CC BY-SA 4.0 like its OSCAL version. Its converter is ours.
+[[annotations]]
+path = [
+  "catalogs/owasp-wstg/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2020 The OWASP Foundation", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/p2b/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/p2b/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+
+# W3C specifications made with Bikeshed: under the W3C Software and Document License; a catalog quotes them in an arrangement of ours, with the notice the licence asks for.
+[[annotations]]
+path = [
+  "sources/permissions-policy/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 World Wide Web Consortium"]
+SPDX-License-Identifier = "LicenseRef-W3C-Software-Document"
+
+# W3C specifications made with Bikeshed: under the W3C Software and Document License; a catalog quotes them in an arrangement of ours, with the notice the licence asks for.
+[[annotations]]
+path = [
+  "catalogs/permissions-policy/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 World Wide Web Consortium", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-W3C-Software-Document AND LicenseRef-Cocreiamo"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/pld/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/pld/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+
+# Referrer Policy (2017) is under the W3C Document License of 2015.
+[[annotations]]
+path = [
+  "sources/referrer-policy/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2017 W3C (MIT, ERCIM, Keio, Beihang)"]
+SPDX-License-Identifier = "LicenseRef-W3C-Document-2015"
+
+# Referrer Policy (2017) is under the W3C Document License of 2015.
+[[annotations]]
+path = [
+  "catalogs/referrer-policy/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2017 W3C (MIT, ERCIM, Keio, Beihang)", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-W3C-Document-2015 AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc10017/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc10017/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc10070/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc10070/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc6749/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc6749/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc7636/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc7636/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc8288/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc8288/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc8446/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc8446/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc8594/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc8594/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc8725/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc8725/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc9068/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc9068/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc9110/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc9110/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc9111/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc9111/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc9126/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc9126/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc9205/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc9205/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc9325/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc9325/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc9421/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc9421/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc9449/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc9449/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc9457/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc9457/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc9651/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc9651/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc9700/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc9700/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/rfc9745/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust"
+
+# RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/rfc9745/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["IETF Trust and the persons identified as the document authors", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+
+# The SEI CERT coding standards: the text under CC BY 4.0 and the code examples under MIT, and so are their OSCAL versions.
+[[annotations]]
+path = [
+  "sources/sei-cert-c/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Carnegie Mellon University", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-4.0 AND MIT"
+
+# The SEI CERT coding standards: the text under CC BY 4.0 and the code examples under MIT, and so are their OSCAL versions.
+[[annotations]]
+path = [
+  "catalogs/sei-cert-c/**",
+  "profiles/sei-cert-c-fully-conforming/**",
+  "profiles/sei-cert-c-l1-conforming/**",
+  "profiles/sei-cert-c-l2-conforming/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Carnegie Mellon University", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-4.0 AND MIT"
+
+# The SEI CERT coding standards: the text under CC BY 4.0 and the code examples under MIT, and so are their OSCAL versions.
+[[annotations]]
+path = [
+  "sources/sei-cert-cpp/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Carnegie Mellon University", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-4.0 AND MIT"
+
+# The SEI CERT coding standards: the text under CC BY 4.0 and the code examples under MIT, and so are their OSCAL versions.
+[[annotations]]
+path = [
+  "catalogs/sei-cert-cpp/**",
+  "profiles/sei-cert-cpp-fully-conforming/**",
+  "profiles/sei-cert-cpp-l1-conforming/**",
+  "profiles/sei-cert-cpp-l2-conforming/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Carnegie Mellon University", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-4.0 AND MIT"
+
+# The SEI CERT coding standards: the text under CC BY 4.0 and the code examples under MIT, and so are their OSCAL versions.
+[[annotations]]
+path = [
+  "sources/sei-cert-java/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Carnegie Mellon University", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-4.0 AND MIT"
+
+# The SEI CERT coding standards: the text under CC BY 4.0 and the code examples under MIT, and so are their OSCAL versions.
+[[annotations]]
+path = [
+  "catalogs/sei-cert-java/**",
+  "profiles/sei-cert-java-fully-conforming/**",
+  "profiles/sei-cert-java-l1-conforming/**",
+  "profiles/sei-cert-java-l2-conforming/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Carnegie Mellon University", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-4.0 AND MIT"
+
+# The OSCAL version of SLSA keeps the licence of the specification. Its converter is ours.
+[[annotations]]
+path = [
+  "sources/slsa/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The SLSA Working Group", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Community-Spec-1.0"
+
+# The OSCAL version of SLSA keeps the licence of the specification. Its converter is ours.
+[[annotations]]
+path = [
+  "catalogs/slsa/**",
+  "profiles/slsa-build-l1/**",
+  "profiles/slsa-build-l2/**",
+  "profiles/slsa-build-l3/**",
+  "profiles/slsa-source-l1/**",
+  "profiles/slsa-source-l2/**",
+  "profiles/slsa-source-l3/**",
+  "profiles/slsa-source-l4/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The SLSA Working Group", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Community-Spec-1.0"
+
+# Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.
+[[annotations]]
+path = [
+  "sources/spdx-3/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The Linux Foundation and its Contributors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Community-Spec-1.0 AND CC-BY-3.0"
+
+# Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.
+[[annotations]]
+path = [
+  "catalogs/spdx-3/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The Linux Foundation and its Contributors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Community-Spec-1.0 AND CC-BY-3.0"
+
+# Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.
+[[annotations]]
+path = [
+  "sources/spdx-3-model/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The Linux Foundation and its Contributors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Community-Spec-1.0 AND CC-BY-3.0"
+
+# Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.
+[[annotations]]
+path = [
+  "catalogs/spdx-3-model/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The Linux Foundation and its Contributors", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "Community-Spec-1.0 AND CC-BY-3.0"
+
+# W3C specifications made with Bikeshed: under the W3C Software and Document License; a catalog quotes them in an arrangement of ours, with the notice the licence asks for.
+[[annotations]]
+path = [
+  "sources/sri2/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 World Wide Web Consortium"]
+SPDX-License-Identifier = "LicenseRef-W3C-Software-Document"
+
+# W3C specifications made with Bikeshed: under the W3C Software and Document License; a catalog quotes them in an arrangement of ours, with the notice the licence asks for.
+[[annotations]]
+path = [
+  "catalogs/sri2/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 World Wide Web Consortium", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-W3C-Software-Document AND LicenseRef-Cocreiamo"
+
+# W3C specifications made with Bikeshed: under the W3C Software and Document License; a catalog quotes them in an arrangement of ours, with the notice the licence asks for.
+[[annotations]]
+path = [
+  "sources/trusted-types/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 World Wide Web Consortium"]
+SPDX-License-Identifier = "LicenseRef-W3C-Software-Document"
+
+# W3C specifications made with Bikeshed: under the W3C Software and Document License; a catalog quotes them in an arrangement of ours, with the notice the licence asks for.
+[[annotations]]
+path = [
+  "catalogs/trusted-types/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 World Wide Web Consortium", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-W3C-Software-Document AND LicenseRef-Cocreiamo"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/ucpd/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex"
+
+# European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/ucpd/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, 1998-2026", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+
 # WAI-ARIA 1.2 (2023) is under the W3C Software and Document License of 2015, which its copyright notice names.
 [[annotations]]
-path = "sources/wai-aria-*/**"
+path = [
+  "sources/wai-aria-1.2/**",
+]
 precedence = "override"
-SPDX-FileCopyrightText = "2013-2023 World Wide Web Consortium"
+SPDX-FileCopyrightText = ["2013-2023 World Wide Web Consortium"]
 SPDX-License-Identifier = "LicenseRef-W3C-Software-Document-2015"
 
+# WAI-ARIA 1.2 (2023) is under the W3C Software and Document License of 2015, which its copyright notice names.
 [[annotations]]
-path = "catalogs/wai-aria-*/**"
+path = [
+  "catalogs/wai-aria-1.2/**",
+]
 precedence = "override"
 SPDX-FileCopyrightText = ["2013-2023 World Wide Web Consortium", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
 SPDX-License-Identifier = "LicenseRef-W3C-Software-Document-2015 AND LicenseRef-Cocreiamo"
+
+# WCAG: the Recommendation is the W3C's; a catalog and its profiles quote it in an arrangement of ours.
+[[annotations]]
+path = [
+  "sources/wcag22/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2020-2024 World Wide Web Consortium"]
+SPDX-License-Identifier = "LicenseRef-W3C-Document"
+
+# WCAG: the Recommendation is the W3C's; a catalog and its profiles quote it in an arrangement of ours.
+[[annotations]]
+path = [
+  "catalogs/wcag22/**",
+  "profiles/wcag22-level-a/**",
+  "profiles/wcag22-level-aa/**",
+  "profiles/wcag22-level-aaa/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2020-2024 World Wide Web Consortium", "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"]
+SPDX-License-Identifier = "LicenseRef-W3C-Document AND LicenseRef-Cocreiamo"
+
+# Zalando RESTful API and Event Guidelines: the repository licenses them under CC BY 4.0, the page declares CC BY-SA 4.0; the catalog keeps the stricter. The page also carries stylesheets under the MIT licence.
+[[annotations]]
+path = [
+  "sources/zalando-restful-api/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["Zalando SE"]
+SPDX-License-Identifier = "CC-BY-4.0 AND MIT"
+
+# Zalando RESTful API and Event Guidelines: the repository licenses them under CC BY 4.0, the page declares CC BY-SA 4.0; the catalog keeps the stricter. The page also carries stylesheets under the MIT licence.
+[[annotations]]
+path = [
+  "catalogs/zalando-restful-api/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["Zalando SE", "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Copies of OSCAL that others publish, and of the JSON Schemas of OSCAL itself, kept as they are; the Copybara configuration is ours.
+[[annotations]]
+path = [
+  "third_party/nist-ai-rmf/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Institute of Standards and Technology"]
+SPDX-License-Identifier = "CC0-1.0"
+
+# Copies of OSCAL that others publish, and of the JSON Schemas of OSCAL itself, kept as they are; the Copybara configuration is ours.
+[[annotations]]
+path = [
+  "third_party/nist-csf/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Institute of Standards and Technology"]
+SPDX-License-Identifier = "CC0-1.0"
+
+# Copies of OSCAL that others publish, and of the JSON Schemas of OSCAL itself, kept as they are; the Copybara configuration is ours.
+[[annotations]]
+path = [
+  "third_party/nist-sp800-53/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Institute of Standards and Technology"]
+SPDX-License-Identifier = "CC0-1.0"
+
+# NIST publishes these with no licence of their own: as works of the United States government they are public.
+[[annotations]]
+path = [
+  "third_party/nist-sp800-63-4-conformance/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Institute of Standards and Technology"]
+SPDX-License-Identifier = "LicenseRef-NIST-Public-Information"
+
+# Copies of OSCAL that others publish, and of the JSON Schemas of OSCAL itself, kept as they are; the Copybara configuration is ours.
+[[annotations]]
+path = [
+  "third_party/nist-ssdf/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Institute of Standards and Technology"]
+SPDX-License-Identifier = "CC0-1.0"
+
+# Copies of OSCAL that others publish, and of the JSON Schemas of OSCAL itself, kept as they are; the Copybara configuration is ours.
+[[annotations]]
+path = [
+  "third_party/oscal/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["National Institute of Standards and Technology"]
+SPDX-License-Identifier = "CC0-1.0"
+
+# The OSPS Baseline is under the Apache License 2.0.
+[[annotations]]
+path = [
+  "third_party/osps-baseline/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["The OSPS Baseline Authors"]
+SPDX-License-Identifier = "Apache-2.0"

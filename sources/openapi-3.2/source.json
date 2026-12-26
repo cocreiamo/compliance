@@ -21,5 +21,26 @@
   ],
   "sha256": {
     "openapi-3.2.1.md": "01fadb4ce8253fa70b962e1a04cb73c549f2fe98c6311dff2b323cac6e322fad"
+  },
+  "readme": {
+    "text": "[OpenAPI Specification 3.2.1](https://spec.openapis.org/oas/v3.2.1.html)",
+    "source": "its Markdown in OAI/OpenAPI-Specification, `versions/3.2.1.md`"
+  },
+  "rights": {
+    "reason": "OpenAPI and AsyncAPI: the specifications are under the Apache License 2.0, and so are their OSCAL versions.",
+    "sources": {
+      "copyright": [
+        "The Linux Foundation, on behalf of the OpenAPI Initiative",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Apache-2.0"
+    },
+    "catalog": {
+      "copyright": [
+        "The Linux Foundation, on behalf of the OpenAPI Initiative",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Apache-2.0"
+    }
   }
 }

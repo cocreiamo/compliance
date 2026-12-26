@@ -15,9 +15,11 @@ import uuid
 from pathlib import Path
 
 import bikeshed
-from bikeshed import blocks, every, prune, said
-from common import NS, Failure, difference, verify
-from wcag import Node, clean, parse, spaced, words
+from bikeshed import blocks, prune, said
+from common import NS, Failure, difference, every, verify, words
+from wcag import Node, clean, parse, spaced
+
+READS = ("respec",)
 
 HEADING = re.compile(r"h[2-6]")
 KINDS = ("role", "state", "property")

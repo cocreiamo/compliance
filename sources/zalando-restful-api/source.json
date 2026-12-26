@@ -9,5 +9,25 @@
     "file": "index.html",
     "url": "https://raw.githubusercontent.com/zalando/restful-api-guidelines/30784af4163293786ece552929fa1ded549f0d20/index.html",
     "sha256": "4b3a2168ca3dfddec025169ea56f0b684af78ead66d89ca95058ea47b0dbf3bc"
+  },
+  "readme": {
+    "text": "[Zalando RESTful API and Event Guidelines](https://opensource.zalando.com/restful-api-guidelines/)",
+    "source": "The page GitHub Pages serves, at a commit of the gh-pages branch"
+  },
+  "rights": {
+    "reason": "Zalando RESTful API and Event Guidelines: the repository licenses them under CC BY 4.0, the page declares CC BY-SA 4.0; the catalog keeps the stricter. The page also carries stylesheets under the MIT licence.",
+    "sources": {
+      "copyright": [
+        "Zalando SE"
+      ],
+      "licence": "CC-BY-4.0 AND MIT"
+    },
+    "catalog": {
+      "copyright": [
+        "Zalando SE",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-SA-4.0"
+    }
   }
 }

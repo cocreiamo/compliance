@@ -16,5 +16,25 @@
       "file": "e-commerce-original.html",
       "sha256": "ace6f4c0e50a12845be213ad6094ce38f06a5dd2784fdf07b91b7d2e19f0eaaf"
     }
-  ]
+  ],
+  "readme": {
+    "text": "Directive on electronic commerce, [Directive 2000/31/EC](https://eur-lex.europa.eu/eli/dir/2000/31/oj/eng), with the changes of Regulation (EU) 2022/2065",
+    "source": "consolidated text CELEX 02000L0031-20240217; its recitals from the act as published, CELEX 32000L0031, which EUR-Lex has only as plain HTML"
+  },
+  "rights": {
+    "reason": "European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "European Union, 1998-2026"
+      ],
+      "licence": "LicenseRef-EUR-Lex"
+    },
+    "catalog": {
+      "copyright": [
+        "European Union, 1998-2026",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+    }
+  }
 }

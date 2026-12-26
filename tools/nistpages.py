@@ -14,13 +14,14 @@ for each term that its own text sets in bold capitals, as its Notations define t
 from __future__ import annotations
 
 import re
-import urllib.request
 import uuid
 from pathlib import Path
 
-from bikeshed import every, finish, flat, prune, said
-from common import NS, Failure, difference, sha256, verify
-from wcag import Node, clean, parse, spaced, words
+from bikeshed import finish, flat, prune, said
+from common import NS, Failure, difference, download, every, sha256, verify, words
+from wcag import Node, clean, parse, spaced
+
+READS = ("nist-pages",)
 
 HEADING = re.compile(r"h([1-6])")
 KEYWORDS = ("SHALL NOT", "SHALL", "SHOULD NOT", "SHOULD", "MAY", "NEED NOT", "CAN", "CANNOT")
@@ -171,9 +172,7 @@ def build(name: str, facts: dict, folder: Path) -> dict:
 
 def fetch(name: str, facts: dict, folder: Path) -> None:
     """Download the page at the pinned commit, and record its SHA-256."""
-    request = urllib.request.Request(facts["url"], headers={"User-Agent": "compliance-catalogs"})
-    with urllib.request.urlopen(request, timeout=120) as response:
-        content = response.read()
+    content = download(facts["url"])
     (folder / facts["file"]).write_bytes(content)
     facts["sha256"][facts["file"]] = sha256(content)
 

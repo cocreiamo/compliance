@@ -17,5 +17,25 @@
       "file": "p2b-original.xhtml",
       "sha256": "412b3d1ae6070fe3ad574c8895400bd2723608dd55789739dcbd2ab77430cfbe"
     }
-  ]
+  ],
+  "readme": {
+    "text": "Platform-to-business Regulation, [Regulation (EU) 2019/1150](https://eur-lex.europa.eu/eli/reg/2019/1150/oj/eng)",
+    "source": "the act as the Official Journal printed it, CELEX 32019R1150: its consolidated text has no English version"
+  },
+  "rights": {
+    "reason": "European laws: the official texts are the Union's; a catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "European Union, 1998-2026"
+      ],
+      "licence": "LicenseRef-EUR-Lex"
+    },
+    "catalog": {
+      "copyright": [
+        "European Union, 1998-2026",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-EUR-Lex AND LicenseRef-Cocreiamo"
+    }
+  }
 }

@@ -7,43 +7,47 @@
     python3 tools/build.py --root ../other build   # the same for the sources/ and catalogs/ of another folder
 
 Each catalog has a folder in sources/ whose source.json says what kind of text it is, which official files
-it uses and their SHA-256. The kind chooses the reader: eurlex.py for European laws, acn.py for the basic security measures of the Italian ACN, normattiva.py for Italian laws, gazzetta.py for acts of the Gazzetta Ufficiale that Normattiva does not carry, rfc.py for RFCs, rfctext.py for RFCs older than their XML, markdown.py for ASVS, SCVS, AISVS, SLSA, AIP, CloudEvents, OpenFeature, other specifications in Markdown and the CLI Guidelines, wcag.py for WCAG, bikeshed.py for W3C specifications made with Bikeshed, respec.py for those made with ReSpec, zalando.py for the Zalando API guidelines, oasis.py for OASIS specifications made in Word, yamlmodel.py for MASVS, SAMM, the OpenSSF Scorecard checks and MITRE ATLAS, spdxmodel.py for the SPDX 3 model, jsonspec.py for specifications published as a JSON Schema (CycloneDX), opengroup.py for The Open Group's HTML pages, openchain.py for the OpenChain specifications, pdfclauses.py for standards published only as PDF, with numbered clauses, nistpages.py for NIST publications on pages.nist.gov, nistai.py for NIST AI publications in PDF laid out as the Generative AI Profile, wstg.py for the OWASP Web Security Testing Guide, oscalarchive.py for catalogs their authors publish as OSCAL inside an archive.
+it uses and their SHA-256. The kind chooses the reader: the file of tools/ that names that kind in its READS, on a
+line that starts with `READS = `. A reader has fetch(), which downloads, build(), which reads only the files in the
+folder, and summary(); its first lines say which texts it reads. So a new reader is a new file, and this one does
+not change.
 A reader that has profiles() also gives the official profiles, written to profiles/<id>/profile.json.
 """
 
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
+import re
+import sys
 from pathlib import Path
+from types import ModuleType
 
-import acn
-import bikeshed
-import eurlex
-import gazzetta
-import markdown
-import nistai
-import nistpages
-import normattiva
-import oasis
-import rfc
-import respec
-import rfctext
-import seicert
-import wcag
-import jsonspec
-import openchain
-import oscalarchive
-import opengroup
-import pdfclauses
-import spdxmodel
-import yamlmodel
-import wstg
-import zalando
 from common import Failure, write
 
 ROOT = Path(__file__).resolve().parents[1]
-READERS = {"wstg": wstg, "acn-misure": acn, "eur-lex": eurlex, "normattiva": normattiva, "gazzetta": gazzetta, "rfc": rfc, "rfc-text": rfctext, "asvs": markdown, "slsa": markdown, "aip": markdown, "cloudevents": markdown, "spec-markdown": markdown, "clig": markdown, "openfeature": markdown, "scvs": markdown, "aisvs": markdown, "oasis-word": oasis, "wcag": wcag, "zalando": zalando, "bikeshed": bikeshed, "respec": respec, "masvs": yamlmodel, "samm": yamlmodel, "scorecard": yamlmodel, "atlas": yamlmodel, "spdx-model": spdxmodel, "json-schema": jsonspec, "opengroup": opengroup, "pdf-clauses": pdfclauses, "openchain": openchain, "nist-pages": nistpages, "nist-ai-pdf": nistai, "oscal-archive": oscalarchive, "sei-cert": seicert}
+TOOLS = Path(__file__).resolve().parent
+
+
+def readers(folder: Path = TOOLS) -> dict[str, ModuleType]:
+    """The reader of each kind: every file of the folder that declares READS. Only those files are loaded."""
+    found: dict[str, ModuleType] = {}
+    sys.path.insert(0, str(folder))
+    try:
+        for path in sorted(folder.glob("*.py")):
+            if not re.search(r"^READS = ", path.read_text(encoding="utf-8"), re.MULTILINE):
+                continue
+            reader = importlib.import_module(path.stem)
+            if missing := [name for name in ("fetch", "build", "summary") if not callable(getattr(reader, name, None))]:
+                raise Failure(f"{path.name}: a reader needs fetch, build and summary, and has no {', '.join(missing)}")
+            for kind in reader.READS:
+                if kind in found:
+                    raise Failure(f"the kind {kind!r} has two readers: {Path(found[kind].__file__).name} and {path.name}")
+                found[kind] = reader
+    finally:
+        sys.path.remove(str(folder))
+    return found
 
 
 def catalogs(root: Path) -> dict[str, Path]:
@@ -55,13 +59,14 @@ def run(root: Path, command: str, wanted: list[str]) -> list[str]:
     known = catalogs(root)
     if unknown := set(wanted) - set(known):
         raise Failure(f"no such catalog: {', '.join(sorted(unknown))}")
+    by_kind = readers()
     report = []
     for name in wanted or known:
         register = known[name]
         facts = json.loads(register.read_text(encoding="utf-8"))
-        if facts.get("kind") not in READERS:
+        if facts.get("kind") not in by_kind:
             raise Failure(f"{name}: unknown kind {facts.get('kind')!r} in source.json")
-        reader = READERS[facts["kind"]]
+        reader = by_kind[facts["kind"]]
         target = root / "catalogs" / name / "catalog.json"
         if command == "fetch":
             reader.fetch(name, facts, register.parent)

@@ -3,99 +3,8 @@
 Laws and standards as [OSCAL](https://pages.nist.gov/OSCAL/) catalogs, **word for word** from their official texts.
 The catalogs are generated: the official texts are in `sources/`, and a changed text gives a changed catalog.
 
-| Catalog | Text | Official source |
-|---|---|---|
-| `gdpr` | General Data Protection Regulation, [Regulation (EU) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng) | consolidated text CELEX 02016R0679-20160504 |
-| `ai-act` | Artificial Intelligence Act, [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), with the changes of Regulation (EU) 2026/1744 | consolidated text CELEX 02024R1689-20260727 |
-| `cra` | Cyber Resilience Act, [Regulation (EU) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng) | consolidated text CELEX 02024R2847-20241120 |
-| `eaa` | European Accessibility Act, [Directive (EU) 2019/882](https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng) | the act as the Official Journal printed it, CELEX 32019L0882: it has no consolidated text |
-| `nis2` | NIS 2 Directive, [Directive (EU) 2022/2555](https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng) | consolidated text CELEX 02022L2555-20221227 |
-| `pld` | Product Liability Directive, [Directive (EU) 2024/2853](https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng) | consolidated text CELEX 02024L2853-20241118 |
-| `data-act` | Data Act, [Regulation (EU) 2023/2854](https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng) | the act as the Official Journal printed it, CELEX 32023R2854: its consolidated text has no English version |
-| `eprivacy` | Directive on privacy and electronic communications (ePrivacy), [Directive 2002/58/EC](https://eur-lex.europa.eu/eli/dir/2002/58/oj/eng), with the changes of Directives 2006/24/EC and 2009/136/EC | consolidated text CELEX 02002L0058-20091219; its recitals from the act as published, CELEX 32002L0058, which EUR-Lex has only as plain HTML |
-| `dsa` | Digital Services Act, [Regulation (EU) 2022/2065](https://eur-lex.europa.eu/eli/reg/2022/2065/oj/eng) | the act as the Official Journal printed it, CELEX 32022R2065: its consolidated text has no English version |
-| `eidas` | eIDAS, [Regulation (EU) No 910/2014](https://eur-lex.europa.eu/eli/reg/2014/910/oj/eng), as amended by the amending act [Regulation (EU) 2024/1183](https://eur-lex.europa.eu/eli/reg/2024/1183/oj/eng) (eIDAS 2) and by Directive (EU) 2022/2555, with the recitals of both Regulations | consolidated text CELEX 02014R0910-20241018 |
-| `dora` | Digital Operational Resilience Act, [Regulation (EU) 2022/2554](https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng) | the act as the Official Journal printed it, CELEX 32022R2554: its consolidated text has no English version |
-| `consumer-rights` | Consumer Rights Directive, [Directive 2011/83/EU](https://eur-lex.europa.eu/eli/dir/2011/83/oj/eng), with the changes of Directives (EU) 2015/2302, 2019/2161, 2023/2673 and 2024/825 | consolidated text CELEX 02011L0083-20260927 |
-| `e-commerce` | Directive on electronic commerce, [Directive 2000/31/EC](https://eur-lex.europa.eu/eli/dir/2000/31/oj/eng), with the changes of Regulation (EU) 2022/2065 | consolidated text CELEX 02000L0031-20240217; its recitals from the act as published, CELEX 32000L0031, which EUR-Lex has only as plain HTML |
-| `ucpd` | Unfair Commercial Practices Directive, [Directive 2005/29/EC](https://eur-lex.europa.eu/eli/dir/2005/29/oj/eng), with the changes of Directives (EU) 2019/2161 and 2024/825 | consolidated text CELEX 02005L0029-20260927 |
-| `p2b` | Platform-to-business Regulation, [Regulation (EU) 2019/1150](https://eur-lex.europa.eu/eli/reg/2019/1150/oj/eng) | the act as the Official Journal printed it, CELEX 32019R1150: its consolidated text has no English version |
-| `nis2-implementing-2024-2690` | Technical and methodological requirements of NIS 2 for DNS, TLD, cloud, data centre, CDN, managed and managed security service providers, online marketplaces, search engines, social networks and trust services, [Commission Implementing Regulation (EU) 2024/2690](https://eur-lex.europa.eu/eli/reg_impl/2024/2690/oj/eng), with its Annex point by point | the act as the Official Journal printed it, CELEX 32024R2690: its consolidated text has no English version |
-| `it-codice-privacy` | Codice in materia di protezione dei dati personali, [D.Lgs. 30 giugno 2003, n. 196](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-06-30;196), with its annexes | the text in force of Normattiva, as Akoma Ntoso XML, version of 24 November 2026 |
-| `it-legge-ia` | Disposizioni e deleghe al Governo in materia di intelligenza artificiale, [Legge 23 settembre 2025, n. 132](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132) | the text in force of Normattiva, as Akoma Ntoso XML, version of 27 June 2026 |
-| `it-legge-stanca` | Legge Stanca on accessibility, [Legge 9 gennaio 2004, n. 4](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2004-01-09;4) | the text in force of Normattiva, as Akoma Ntoso XML, version of 16 July 2022 |
-| `it-nis` | NIS 2 in Italy, [D.Lgs. 4 settembre 2024, n. 138](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-04;138), with its annexes | the text in force of Normattiva, as Akoma Ntoso XML, version of 16 October 2024 |
-| `it-acn-misure-base-importanti` | Misure di sicurezza di base per i soggetti importanti: Allegato 1 to the [determinazione ACN 379907/2025](https://www.acn.gov.it/portale/nis/modalita-specifiche-base) under D.Lgs. 138/2024 (NIS) | the PDF of the annex that ACN publishes, v2 |
-| `it-acn-misure-base-essenziali` | Misure di sicurezza di base per i soggetti essenziali: Allegato 2 to the same determinazione | the PDF of the annex that ACN publishes, v2 |
-| `it-agid-accessibilita` | AgID, [Linee guida sull'accessibilità degli strumenti informatici](https://www.agid.gov.it/it/design-servizi/accessibilita/linee-guida-accessibilita-pa) under art. 11 of L. 4/2004 and art. 71 of the CAD, with their Allegati 1 (modello di dichiarazione di accessibilità), 2 (modello di autovalutazione) and 3 | the PDFs that AgID publishes, version of 21 December 2022 (Determinazione n. 354/2022) |
-| `it-garante-cookie` | Garante per la protezione dei dati personali, [Linee guida cookie e altri strumenti di tracciamento](https://www.gazzettaufficiale.it/eli/id/2021/07/09/21A04089/sg), provvedimento n. 231 of 10 June 2021, with its Allegato 1 (scheda di sintesi) | the text of the act that the Gazzetta Ufficiale serves (GU n. 163 of 9 July 2021); the annex, which that text lacks, as the PDF of the Garante |
-| `rfc9205` | [RFC 9205](https://www.rfc-editor.org/rfc/rfc9205), Building Protocols with HTTP (BCP 56) | XML and plain text of the RFC Editor |
-| `rfc9110` | [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110), HTTP Semantics (STD 97) | XML and plain text of the RFC Editor |
-| `rfc9457` | [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457), Problem Details for HTTP APIs | XML and plain text of the RFC Editor |
-| `rfc9745` | [RFC 9745](https://www.rfc-editor.org/rfc/rfc9745), The Deprecation HTTP Response Header Field | XML and plain text of the RFC Editor |
-| `rfc9700` | [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700) (BCP 240), Best Current Practice for OAuth 2.0 Security | XML and plain text of the RFC Editor |
-| `rfc10017` | [RFC 10017](https://www.rfc-editor.org/rfc/rfc10017) (BCP 212), OAuth 2.0 for Browser-Based Applications | XML and plain text of the RFC Editor |
-| `rfc7636` | [RFC 7636](https://www.rfc-editor.org/rfc/rfc7636), Proof Key for Code Exchange by OAuth Public Clients (PKCE) | plain text of the RFC Editor: it has no XML v3 |
-| `rfc9126` | [RFC 9126](https://www.rfc-editor.org/rfc/rfc9126), OAuth 2.0 Pushed Authorization Requests | XML and plain text of the RFC Editor |
-| `rfc10070` | [RFC 10070](https://www.rfc-editor.org/rfc/rfc10070), Updates to OAuth 2.0 JWT Client Authentication and Assertion-Based Authorization Grants (updates RFC 9126) | XML and plain text of the RFC Editor |
-| `rfc9449` | [RFC 9449](https://www.rfc-editor.org/rfc/rfc9449), OAuth 2.0 Demonstrating Proof of Possession (DPoP) | XML and plain text of the RFC Editor |
-| `rfc8725` | [RFC 8725](https://www.rfc-editor.org/rfc/rfc8725) (BCP 225), JSON Web Token Best Current Practices | XML and plain text of the RFC Editor |
-| `rfc9068` | [RFC 9068](https://www.rfc-editor.org/rfc/rfc9068), JSON Web Token (JWT) Profile for OAuth 2.0 Access Tokens | XML and plain text of the RFC Editor |
-| `rfc9111` | [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111) (STD 98), HTTP Caching | XML and plain text of the RFC Editor |
-| `rfc8288` | [RFC 8288](https://www.rfc-editor.org/rfc/rfc8288), Web Linking | plain text of the RFC Editor: it has no XML v3 |
-| `rfc9651` | [RFC 9651](https://www.rfc-editor.org/rfc/rfc9651), Structured Field Values for HTTP | XML and plain text of the RFC Editor |
-| `rfc9421` | [RFC 9421](https://www.rfc-editor.org/rfc/rfc9421), HTTP Message Signatures | XML and plain text of the RFC Editor |
-| `rfc8594` | [RFC 8594](https://www.rfc-editor.org/rfc/rfc8594), The Sunset HTTP Header Field | plain text of the RFC Editor, its only official form |
-| `rfc6749` | [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749), The OAuth 2.0 Authorization Framework | plain text of the RFC Editor: it has no XML v3 |
-| `rfc8446` | [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446), The Transport Layer Security (TLS) Protocol Version 1.3 | plain text of the RFC Editor: it has no XML v3 |
-| `rfc9325` | [RFC 9325](https://www.rfc-editor.org/rfc/rfc9325) (BCP 195), Recommendations for Secure Use of TLS and DTLS | XML and plain text of the RFC Editor |
-| `wcag22` | [WCAG 2.2](https://www.w3.org/TR/2024/REC-WCAG22-20241212/), Web Content Accessibility Guidelines, with the official profiles Level A, AA and AAA | the W3C Recommendation of 12 December 2024, and its `wcag.json` |
-| `wai-aria-1.2` | [WAI-ARIA 1.2](https://www.w3.org/TR/2023/REC-wai-aria-1.2-20230606/), Accessible Rich Internet Applications, with a control for each of its 94 roles, 10 states and 38 properties | the W3C Recommendation of 6 June 2023, at its dated address |
-| `csp3` | [Content Security Policy Level 3](https://www.w3.org/TR/2026/WD-CSP3-20261208/) | W3C Working Draft of 8 December 2026, at its dated address: a draft, which may change |
-| `trusted-types` | [Trusted Types](https://www.w3.org/TR/2026/WD-trusted-types-20261007/) | W3C Working Draft of 7 October 2026, at its dated address: a draft, which may change |
-| `fetch-metadata` | [Fetch Metadata Request Headers](https://www.w3.org/TR/2026/WD-fetch-metadata-20260921/) | W3C Working Draft of 21 September 2026, at its dated address: a draft, which may change |
-| `sri2` | [Subresource Integrity Level 2](https://www.w3.org/TR/2026/WD-sri-2-20260320/) | W3C Working Draft of 20 March 2026, at its dated address: a draft, which may change |
-| `permissions-policy` | [Permissions Policy](https://www.w3.org/TR/2026/WD-permissions-policy-1-20261026/) | W3C Working Draft of 26 October 2026, at its dated address: a draft, which may change |
-| `referrer-policy` | [Referrer Policy](https://www.w3.org/TR/2017/CR-referrer-policy-20170126/) | W3C Candidate Recommendation of 26 January 2017, its latest version |
-| `google-aip` | [Google AIPs](https://google.aip.dev/general), API Improvement Proposals, the general ones | Markdown pages of `aip-dev/google.aip.dev`, at a fixed commit |
-| `cloudevents` | [CloudEvents 1.0.2](https://github.com/cloudevents/spec/tree/v1.0.2/cloudevents): the specification, the JSON Event Format and the HTTP Protocol Binding | Markdown of `cloudevents/spec`, tag `v1.0.2` |
-| `openapi-3.1` | [OpenAPI Specification 3.1.2](https://spec.openapis.org/oas/v3.1.2.html) | its Markdown in OAI/OpenAPI-Specification, `versions/3.1.2.md` |
-| `openapi-3.2` | [OpenAPI Specification 3.2.1](https://spec.openapis.org/oas/v3.2.1.html) | its Markdown in OAI/OpenAPI-Specification, `versions/3.2.1.md` |
-| `mcp-2026-07-28` | [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28), revision 2026-07-28 | its MDX pages in modelcontextprotocol/modelcontextprotocol, tag `2026-07-28`; the Schema Reference, generated from `schema.ts`, is left out |
-| `openfeature` | [OpenFeature Specification v0.9.0](https://github.com/open-feature/spec/tree/v0.9.0/specification) | its Markdown in open-feature/spec, tag `v0.9.0`, and its `specification.json` |
-| `asyncapi-3` | [AsyncAPI Specification 3.1.0](https://www.asyncapi.com/docs/reference/specification/v3.1.0) | its Markdown in asyncapi/spec at tag v3.1.0 |
-| `odata-v4.01-protocol` | [OData Version 4.01. Part 1: Protocol](https://docs.oasis-open.org/odata/odata/v4.01/os/part1-protocol/odata-v4.01-os-part1-protocol.html), with the official profiles of its six conformance levels (4.0 and 4.01: Minimal, Intermediate, Advanced) | OASIS Standard of 23 April 2020: its HTML, and its authoritative .docx |
-| `odata-v4.01-url-conventions` | [OData Version 4.01. Part 2: URL Conventions](https://docs.oasis-open.org/odata/odata/v4.01/os/part2-url-conventions/odata-v4.01-os-part2-url-conventions.html) | OASIS Standard of 23 April 2020: its HTML, and its authoritative .docx |
-| `odata-v4.01-json-format` | [OData JSON Format Version 4.01](https://docs.oasis-open.org/odata/odata-json-format/v4.01/os/odata-json-format-v4.01-os.html) | OASIS Standard of 11 May 2020: its HTML, and its authoritative .docx |
-| `odata-v4.01-csdl-json` | [OData CSDL JSON Representation Version 4.01](https://docs.oasis-open.org/odata/odata-csdl-json/v4.01/os/odata-csdl-json-v4.01-os.html) | OASIS Standard of 11 May 2020: its HTML, and its authoritative .docx |
-| `odata-v4.01-csdl-xml` | [OData CSDL XML Representation Version 4.01](https://docs.oasis-open.org/odata/odata-csdl-xml/v4.01/os/odata-csdl-xml-v4.01-os.html) | OASIS Standard of 11 May 2020: its HTML, and its authoritative .docx |
-| `zalando-restful-api` | [Zalando RESTful API and Event Guidelines](https://opensource.zalando.com/restful-api-guidelines/) | The page GitHub Pages serves, at a commit of the gh-pages branch |
-| `clig` | [Command Line Interface Guidelines](https://clig.dev/) | Its Markdown, at a commit of cli-guidelines/cli-guidelines |
-| `owasp-asvs` | [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0/en), Application Security Verification Standard, with the official profiles Level 1, 2 and 3 | Markdown pages and requirements JSON of `OWASP/ASVS`, at a fixed commit |
-| `owasp-scvs` | [OWASP Software Component Verification Standard 1.0](https://scvs.owasp.org/), with the official profiles Level 1, 2 and 3 | its Markdown and JSON at tag 1.0 of OWASP/Software-Component-Verification-Standard |
-| `owasp-masvs` | [OWASP Mobile Application Security Verification Standard v2.1.0](https://mas.owasp.org/MASVS/) | `OWASP_MASVS.yaml` of its release v2.1.0 |
-| `owasp-samm` | [OWASP Software Assurance Maturity Model v2.2.0](https://owaspsamm.org/) | its YAML model at tag v2.2.0 of owaspsamm/core |
-| `owasp-aisvs` | [OWASP AISVS 1.01](https://github.com/OWASP/AISVS/tree/v1.01/1.01/en), Artificial Intelligence Security Verification Standard, with the official profiles Level 1, 2 and 3 | Markdown pages of `OWASP/AISVS` at release v1.01, the folder `1.01/en` that the project has locked |
-| `owasp-wstg` | [OWASP Web Security Testing Guide v4.2](https://github.com/OWASP/wstg/tree/v4.2/document), its latest stable release: each test case, such as WSTG-INFO-02, with its sections | Markdown pages of `OWASP/wstg` at tag v4.2, and its `checklist.json` |
-| `openssf-scorecard` | [OpenSSF Scorecard](https://github.com/ossf/scorecard/blob/v5.7.0/docs/checks.md) v5.7.0: its 20 checks, each with its risk level | `docs/checks/internal/checks.yaml` at tag v5.7.0 of ossf/scorecard, from which the project writes its documentation |
-| `mitre-atlas` | [MITRE ATLAS](https://atlas.mitre.org/) 2026.11, Adversarial Threat Landscape for AI Systems: its 16 tactics, 137 techniques with 98 sub-techniques, and 44 mitigations with what each does for each technique | `ATLAS-2026.11.yaml` of release v2026.11 of mitre-atlas/atlas-data |
-| `cyclonedx-1.7` | [CycloneDX 1.7](https://cyclonedx.org/specification/overview/) JSON Schema (specification 1.7.2): every field, its title, description and what is asked of it | `schema/bom-1.7.schema.json` at tag 1.7.2 of CycloneDX/specification |
-| `spdx-3` | [SPDX Specification 3.0.1](https://spdx.github.io/spdx-spec/v3.0.1/): scope, conformance, serializations and annexes | `docs/` at tag 3.0.1 of spdx/spdx-spec |
-| `spdx-3-model` | The SPDX 3.0.1 model: profiles, classes, properties, vocabularies | `model/` at tag 3.0.1 of spdx/spdx-3-model |
-| `openchain-5230` | [OpenChain License Compliance Specification 2.1](https://github.com/OpenChain-Project/License-Compliance-Specification), which the OpenChain Project says has the same requirements as ISO/IEC 5230:2020 | its Markdown, `Official/en/ISO-5230-2020/ISO-5230-2020.md`, at a commit of OpenChain-Project/License-Compliance-Specification |
-| `openchain-18974` | [OpenChain Security Assurance Specification](https://github.com/OpenChain-Project/Security-Assurance-Specification), the OpenChain Project's text of ISO/IEC 18974:2023 | its Markdown, `Security-Assurance-Specification/ISO-18974/en/ISO-18974.md`, at a commit of OpenChain-Project/Security-Assurance-Specification |
-| `openvex` | [OpenVEX Specification v0.2.0](https://github.com/openvex/spec) | `OPENVEX-SPEC.md` at tag v0.2.0 |
-| `in-toto` | [in-toto Specification 1.0.0](https://in-toto.io/) | `in-toto-spec.md` at tag v1.0 |
-| `in-toto-attestation` | [in-toto Attestation Framework v1.2.0](https://github.com/in-toto/attestation) | `spec/v1/` at tag v1.2.0 |
-| `slsa` | [SLSA 1.2](https://slsa.dev/spec/v1.2/), Supply-chain Levels for Software Artifacts, with the official profiles of its levels, Build L1–L3 and Source L1–L4 | Markdown pages of `slsa-framework/slsa`, at a fixed commit |
-| `nist-sp800-63b-4` | [NIST SP 800-63B-4](https://doi.org/10.6028/NIST.SP.800-63b-4), Digital Identity Guidelines: Authentication and Authenticator Management (August 2025) | the page of the whole volume that NIST serves on [pages.nist.gov](https://pages.nist.gov/800-63-4/sp800-63b.html), at a commit of usnistgov/800-63-4; NIST says the PDF is the official version and the HTML a faithful representation of it |
-| `nist-ai-600-1` | [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (July 2024): its 12 risks and 212 suggested actions under 49 subcategories of the AI RMF. NIST calls it a profile of the AI RMF; here it is a catalog, with no OSCAL profiles | the PDF NIST publishes, its only form; NIST publishes no OSCAL of it |
-| `nist-privacy-framework-1.1` | [NIST Privacy Framework 1.1](https://doi.org/10.6028/NIST.CSWP.40) (NIST CSWP 40, December 2026), its Core read into Functions, Categories and Subcategories | the PDF of NIST |
-| `nist-sp800-218a` | [NIST SP 800-218A](https://doi.org/10.6028/NIST.SP.800-218A), Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile, its Profile read into practices and tasks | the PDF of NIST |
-| `nsa-cisa-kubernetes-hardening` | [Kubernetes Hardening Guide](https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF) of NSA and CISA, version 1.2 (August 2022): its chapters, sections and appendices, the examples of the appendices as blocks of code | the PDF of the U.S. Department of Defense, downloaded in a browser: the site refuses automated downloads |
-| `sei-cert-c` | [SEI CERT C Coding Standard](https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard): its rules and recommendations, each with its risk assessment, and the official profiles of its conformance levels (L1, L2, fully conforming) | the Markdown pages of `cmu-sei/secure-coding-standards`, the official project, at a fixed commit |
-| `sei-cert-cpp` | [SEI CERT C++ Coding Standard](https://cmu-sei.github.io/secure-coding-standards/sei-cert-cpp-coding-standard): its rules, with the same profiles | the same pages |
-| `sei-cert-java` | [SEI CERT Oracle Coding Standard for Java](https://cmu-sei.github.io/secure-coding-standards/sei-cert-oracle-coding-standard-for-java): its rules and recommendations, with the same profiles | the same pages |
+[`catalogs/`](catalogs/README.md) lists the catalogs made here, each with its text and its official source: European
+and Italian laws, RFCs, W3C and OASIS specifications, and standards of OWASP, NIST, the OpenSSF and others.
 
 ## Rules
 
@@ -124,6 +33,7 @@ The catalogs are generated: the official texts are in `sources/`, and a changed 
 | --- | --- |
 | `mise run test` | the tests of the readers |
 | `mise run check:catalogs` | no source or catalog was changed alone (`tools/build.py check`), and every catalog and profile is valid OSCAL (`tools/oscal.py`) |
+| `mise run check:derived` | `REUSE.toml` and the table in `catalogs/README.md` are what the `source.json` of each catalog gives (`tools/derived.py check`); `mise run write-derived` writes them |
 | `mise run check:third-party` | `third_party/` is what its sources publish at the pinned commits, it is valid OSCAL, and each profile selects controls that its catalog has |
 
 Valid OSCAL means: the file passes the JSON Schema that NIST publishes for the version of OSCAL it declares in
@@ -141,15 +51,15 @@ are in `pyproject.toml`, and `uv.lock` pins each with the checksums of its files
 ### Catalogs kept elsewhere
 
 A catalog whose text may not be published has its `sources/` and `catalogs/` in a repository of its own, and is
-checked by the same command. That repository adds this folder of tasks to its `mise.toml`, at a pinned commit, beside
-the tasks of the platform, and nothing else:
+checked by the same command. That repository adds this folder of tasks to its `mise.toml`, at the commit of a
+[release](#releases) with the release after it, below the tasks of the platform, and nothing else:
 
 ```toml
 [task_config]
 includes = [
   "mise-tasks",
   "git::https://github.com/cocreiamo/platform.git//inherited/tasks?ref=<version>",
-  "git::https://github.com/cocreiamo/compliance.git//mise-tasks?ref=<commit>",
+  "git::https://github.com/cocreiamo/compliance.git//mise-tasks?ref=<commit>", # <version>
 ]
 
 [tools]
@@ -163,19 +73,25 @@ It then has two commands more:
 | `mise run check:catalogs` | the check above, for its own catalogs; `mise run check` and `mise run ci` run it with the others, so it needs no workflow of its own |
 | `mise run catalog fetch <id>`, `mise run catalog build [<id>]` | `tools/build.py` for its own `sources/` and `catalogs/` |
 
-Both run with the tools, the Python packages and the OSCAL schemas of that commit, and the repository names none of
+Both run with the tools, the Python packages and the OSCAL schemas of that release, and the repository names none of
 them: mise fetches this whole repository with the tasks, and a command installs Python, uv and `pdftotext` from the
 `mise.lock` here, each with its checksum, and the packages from the `uv.lock` here, each with its hashes, the first
 time it runs. The platform does that for the commands of any repository, with its inherited command `tool`
 ([a repository that offers commands to others](https://github.com/cocreiamo/platform/blob/main/inherited/README.md));
 [`tools/own_tools.py`](tools/own_tools.py) only asks it.
 So the `mise.lock` of that repository holds Node and nothing of Python, a download that changes no longer installs,
-and a new version of a tool here reaches it as one changed line: the commit it follows. The commands are started by
+and a new version of a tool here reaches it as one changed line: the commit it follows, with its release. The weekly
+update of the dependencies reads that line and proposes the next release, as the platform
+[asks of a repository that offers commands to others](https://github.com/cocreiamo/platform/blob/main/inherited/README.md). The commands are started by
 the `python3` of the computer, which only finds the tools: 3.9 or later, with nothing installed in it.
 
 Each catalog has a folder in `sources/`: the official files and `source.json`, which says what kind of text it is and
 holds the SHA-256 of each file. Each catalog repeats them, so it always says which texts it comes from. The kind chooses
-the reader in `tools/`. The build stops if one word is lost, added or moved. The readers need only Python 3.11 or later with PyYAML, `pdftotext` for the PDFs, and git to fetch the Markdown standards.
+the reader in `tools/`: a reader names the kinds it reads in its `READS`, and `tools/build.py` finds it there. The same
+`source.json` holds the row of the catalog in [`catalogs/README.md`](catalogs/README.md) (`readme`) and the licence and
+copyright of its sources and of its catalog, with the reason for them (`rights`): `mise run write-derived` writes the
+table and `REUSE.toml` from them, so a new catalog is a folder in `sources/` and changes no list by hand.
+[`tools/derived.py`](tools/derived.py) says what the two keys hold. The build stops if one word is lost, added or moved. The readers need only Python 3.11 or later with PyYAML, `pdftotext` for the PDFs, and git to fetch the Markdown standards.
 
 | Kind | Reader | Controls |
 |---|---|---|
@@ -220,10 +136,37 @@ This is not legal advice. Only the Official Journal of the European Union is aut
 the Gazzetta Ufficiale for the Italian ones. None of the
 publishers has any part in this project, nor endorses it.
 
+## Releases
+
+A release is for the repositories that keep their catalogs elsewhere. What they follow is `mise-tasks/` and what
+stands behind it: `tools/`, `mise.lock`, `uv.lock` and the schemas in `third_party/oscal/`. The catalogs here are not
+what a release counts: each says its own version.
+
+A release is a tag `v1.2.3` on a commit of `main`, and its number says what it does to a repository that follows it:
+
+| The number that grows | What changed | What a follower does |
+|---|---|---|
+| the first, `v2.0.0` | a reader gives another catalog from the same sources; a key of `source.json` is now needed, or means something else; a command has another name | builds its catalogs again and reads the notes of the release, which say what to change |
+| the second, `v1.3.0` | a new reader, kind, key or command; every catalog that passed is still, byte for byte, what its sources give | nothing |
+| the third, `v1.2.4` | a correction, or a newer version of a tool, that changes no catalog that passed | nothing |
+
+`mise run check:catalogs` proves the second and the third only for the kinds that a catalog here uses. A reader that
+only catalogs kept elsewhere use, such as `opengroup` or `oscal-archive`, has its tests and nothing more here: a
+release that touches one goes to one such repository before the others.
+
+To release, a person with the right to push a tag writes the notes as its message and pushes it:
+
+    git tag -a v1.2.3 -m "<what changes for a repository that follows>" <commit of main> && git push origin v1.2.3
+
+`lifecycle.yml` sees the tag and publishes the release on GitHub: the source at the tag, its SBOM and their signed
+provenance, with the message first in its notes. A tag never moves and is never deleted: a rule of this repository
+refuses both.
+
 ## Licences
 
 Our tools and tests: © Cocreiamo di Bilotta Francesco, all rights reserved. Each text keeps its own licence, and so
-does a catalog that quotes it: `REUSE.toml` says which licence each file has, and `LICENSES/` holds their texts. The
+does a catalog that quotes it: `REUSE.toml` says which licence each file has, written from the `rights` of each
+`source.json`, and `LICENSES/` holds their texts. The
 catalogs of WCAG keep the notice that the W3C Document License asks for, that of WAI-ARIA the notice of the W3C Software and Document License, and those of OASIS their Notices. The
 catalogs of ASVS, AISVS and WSTG (CC BY-SA 4.0), SLSA (Community Specification License 1.0), the AIPs and OpenChain (CC BY 4.0, AIP code samples
 Apache 2.0), CloudEvents, OpenSSF Scorecard, MITRE ATLAS and OpenFeature (Apache 2.0), the Model Context Protocol (Apache 2.0, and MIT for the contributions not yet relicensed) are under the licence of their standard. Works of NIST are not subject to copyright in the United States; NIST says that what it publishes is public

@@ -33,5 +33,25 @@
   "sha256": {
     "provvedimento.html": "a63e745211fde7141cd2ceaf7a64f0a09bc5cc45e6850b31b11c79745caa8411",
     "allegato-1.pdf": "c31f6e60c8ce6baa2edf5d34f052ef73bd0136e4923c18639f0889465c4e8a3f"
+  },
+  "readme": {
+    "text": "Garante per la protezione dei dati personali, [Linee guida cookie e altri strumenti di tracciamento](https://www.gazzettaufficiale.it/eli/id/2021/07/09/21A04089/sg), provvedimento n. 231 of 10 June 2021, with its Allegato 1 (scheda di sintesi)",
+    "source": "the text of the act that the Gazzetta Ufficiale serves (GU n. 163 of 9 July 2021); the annex, which that text lacks, as the PDF of the Garante"
+  },
+  "rights": {
+    "reason": "Italian laws: official acts have no copyright (art. 5, L. 633/1941); a catalog quotes them in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "Repubblica Italiana"
+      ],
+      "licence": "LicenseRef-Atti-Ufficiali-IT"
+    },
+    "catalog": {
+      "copyright": [
+        "Repubblica Italiana",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-Atti-Ufficiali-IT AND LicenseRef-Cocreiamo"
+    }
   }
 }

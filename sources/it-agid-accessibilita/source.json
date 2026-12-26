@@ -70,5 +70,25 @@
     "allegato-1.pdf": "ab77e57a7cfe6163f1dd12ecfc2a033891113819cdaeee7562ff2c49471f3752",
     "allegato-2.pdf": "2abca862131a30c108e10a09ec1c4f6502fe901b805c51830c89ca88a7fbf3a2",
     "allegato-3.pdf": "09073ac9a50ee4e54c0e11f5bff39f6cc325a424d976f230b5be58132fef052e"
+  },
+  "readme": {
+    "text": "AgID, [Linee guida sull'accessibilità degli strumenti informatici](https://www.agid.gov.it/it/design-servizi/accessibilita/linee-guida-accessibilita-pa) under art. 11 of L. 4/2004 and art. 71 of the CAD, with their Allegati 1 (modello di dichiarazione di accessibilità), 2 (modello di autovalutazione) and 3",
+    "source": "the PDFs that AgID publishes, version of 21 December 2022 (Determinazione n. 354/2022)"
+  },
+  "rights": {
+    "reason": "AgID's accessibility guidelines: an official act, and AgID also publishes its site under CC BY 4.0 (Note legali).",
+    "sources": {
+      "copyright": [
+        "Agenzia per l'Italia Digitale"
+      ],
+      "licence": "LicenseRef-Atti-Ufficiali-IT OR CC-BY-4.0"
+    },
+    "catalog": {
+      "copyright": [
+        "Agenzia per l'Italia Digitale",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "(LicenseRef-Atti-Ufficiali-IT OR CC-BY-4.0) AND LicenseRef-Cocreiamo"
+    }
   }
 }

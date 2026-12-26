@@ -65,5 +65,26 @@
     "spdx-license-matching-guidelines-and-templates.md": "6f3d63dd508170986a253082171a0dd20d020fabb213cb623dc290473a08700c",
     "spdx-spdx-lite.md": "558c09e3b0b0400e4e7af0e9a0cc5c055c0e67ff3c59e8fbece941467321890f",
     "spdx-pkg-url-specification.md": "36cf22dd7e6cf621c3b1d3749be3e8b94b944d928259c1eecdf0822017760826"
+  },
+  "readme": {
+    "text": "[SPDX Specification 3.0.1](https://spdx.github.io/spdx-spec/v3.0.1/): scope, conformance, serializations and annexes",
+    "source": "`docs/` at tag 3.0.1 of spdx/spdx-spec"
+  },
+  "rights": {
+    "reason": "Supply chain: the OSCAL versions are adaptations of each specification and keep its licence. The converters are ours.",
+    "sources": {
+      "copyright": [
+        "The Linux Foundation and its Contributors",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Community-Spec-1.0 AND CC-BY-3.0"
+    },
+    "catalog": {
+      "copyright": [
+        "The Linux Foundation and its Contributors",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "Community-Spec-1.0 AND CC-BY-3.0"
+    }
   }
 }

@@ -50,5 +50,26 @@
     "0x90-Appendix-A_Glossary.md": "47b22ff8bd7b8d99fecdeead72354718dc5482d04def76b453a9dfe55bcad05a",
     "0x91-Appendix-B_AI_Security_Controls_Inventory.md": "25a9f8392df4d43c2aa21bd857372f91e9a70e1ca07026b5a24879dbe05551c8",
     "0x92-Appendix-C_AI_for_Code_Generation.md": "4ac26aee7c578f38d00562be683e107dd87a4845d11543f4eb9368d57be6dff0"
+  },
+  "readme": {
+    "text": "[OWASP AISVS 1.01](https://github.com/OWASP/AISVS/tree/v1.01/1.01/en), Artificial Intelligence Security Verification Standard, with the official profiles Level 1, 2 and 3",
+    "source": "Markdown pages of `OWASP/AISVS` at release v1.01, the folder `1.01/en` that the project has locked"
+  },
+  "rights": {
+    "reason": "AISVS: copyright of the AISVS Project, under CC BY-SA 4.0 like its OSCAL version. Its converter is ours.",
+    "sources": {
+      "copyright": [
+        "2025-2026 The AISVS Project",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-SA-4.0"
+    },
+    "catalog": {
+      "copyright": [
+        "2025-2026 The AISVS Project",
+        "2026 Cocreiamo di Bilotta Francesco (conversion to OSCAL)"
+      ],
+      "licence": "CC-BY-SA-4.0"
+    }
   }
 }

@@ -14,5 +14,25 @@
     "file": "rfc9745.txt",
     "url": "https://www.rfc-editor.org/rfc/rfc9745.txt",
     "sha256": "84d1c7e47062f92b08f12e83eee258c59cf6adef970fae938d92c30fa0a0411f"
+  },
+  "readme": {
+    "text": "[RFC 9745](https://www.rfc-editor.org/rfc/rfc9745), The Deprecation HTTP Response Header Field",
+    "source": "XML and plain text of the RFC Editor"
+  },
+  "rights": {
+    "reason": "RFCs: the text is the IETF Trust's; a catalog quotes it in an arrangement of ours.",
+    "sources": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors"
+      ],
+      "licence": "LicenseRef-IETF-Trust"
+    },
+    "catalog": {
+      "copyright": [
+        "IETF Trust and the persons identified as the document authors",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-IETF-Trust AND LicenseRef-Cocreiamo"
+    }
   }
 }

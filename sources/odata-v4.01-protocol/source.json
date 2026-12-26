@@ -24,5 +24,25 @@
     "file": "odata-v4.01-os-part1-protocol.docx",
     "url": "https://docs.oasis-open.org/odata/odata/v4.01/os/part1-protocol/odata-v4.01-os-part1-protocol.docx",
     "sha256": "1e67ab478b41a96bfe23c74b33a721f7a612d27fc3cd970ef55b991c7dbb2570"
+  },
+  "readme": {
+    "text": "[OData Version 4.01. Part 1: Protocol](https://docs.oasis-open.org/odata/odata/v4.01/os/part1-protocol/odata-v4.01-os-part1-protocol.html), with the official profiles of its six conformance levels (4.0 and 4.01: Minimal, Intermediate, Advanced)",
+    "source": "OASIS Standard of 23 April 2020: its HTML, and its authoritative .docx"
+  },
+  "rights": {
+    "reason": "OASIS specifications: copied in part under the OASIS notice, which each catalog carries.",
+    "sources": {
+      "copyright": [
+        "OASIS Open 2020"
+      ],
+      "licence": "LicenseRef-OASIS"
+    },
+    "catalog": {
+      "copyright": [
+        "OASIS Open 2020",
+        "2026 Cocreiamo di Bilotta Francesco (arrangement as OSCAL)"
+      ],
+      "licence": "LicenseRef-OASIS AND LicenseRef-Cocreiamo"
+    }
   }
 }
