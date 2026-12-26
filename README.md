@@ -51,15 +51,15 @@ are in `pyproject.toml`, and `uv.lock` pins each with the checksums of its files
 ### Catalogs kept elsewhere
 
 A catalog whose text may not be published has its `sources/` and `catalogs/` in a repository of its own, and is
-checked by the same command. That repository adds this folder of tasks to its `mise.toml`, at a pinned commit, beside
-the tasks of the platform, and nothing else:
+checked by the same command. That repository adds this folder of tasks to its `mise.toml`, at the commit of a
+[release](#releases) with the release after it, below the tasks of the platform, and nothing else:
 
 ```toml
 [task_config]
 includes = [
   "mise-tasks",
   "git::https://github.com/cocreiamo/platform.git//inherited/tasks?ref=<version>",
-  "git::https://github.com/cocreiamo/compliance.git//mise-tasks?ref=<commit>",
+  "git::https://github.com/cocreiamo/compliance.git//mise-tasks?ref=<commit>", # <version>
 ]
 
 [tools]
@@ -73,14 +73,16 @@ It then has two commands more:
 | `mise run check:catalogs` | the check above, for its own catalogs; `mise run check` and `mise run ci` run it with the others, so it needs no workflow of its own |
 | `mise run catalog fetch <id>`, `mise run catalog build [<id>]` | `tools/build.py` for its own `sources/` and `catalogs/` |
 
-Both run with the tools, the Python packages and the OSCAL schemas of that commit, and the repository names none of
+Both run with the tools, the Python packages and the OSCAL schemas of that release, and the repository names none of
 them: mise fetches this whole repository with the tasks, and a command installs Python, uv and `pdftotext` from the
 `mise.lock` here, each with its checksum, and the packages from the `uv.lock` here, each with its hashes, the first
 time it runs. The platform does that for the commands of any repository, with its inherited command `tool`
 ([a repository that offers commands to others](https://github.com/cocreiamo/platform/blob/main/inherited/README.md));
 [`tools/own_tools.py`](tools/own_tools.py) only asks it.
 So the `mise.lock` of that repository holds Node and nothing of Python, a download that changes no longer installs,
-and a new version of a tool here reaches it as one changed line: the commit it follows. The commands are started by
+and a new version of a tool here reaches it as one changed line: the commit it follows, with its release. The weekly
+update of the dependencies reads that line and proposes the next release, as the platform
+[asks of a repository that offers commands to others](https://github.com/cocreiamo/platform/blob/main/inherited/README.md). The commands are started by
 the `python3` of the computer, which only finds the tools: 3.9 or later, with nothing installed in it.
 
 Each catalog has a folder in `sources/`: the official files and `source.json`, which says what kind of text it is and
@@ -133,6 +135,32 @@ of contents and the appendices.
 This is not legal advice. Only the Official Journal of the European Union is authentic for the European laws, and only
 the Gazzetta Ufficiale for the Italian ones. None of the
 publishers has any part in this project, nor endorses it.
+
+## Releases
+
+A release is for the repositories that keep their catalogs elsewhere. What they follow is `mise-tasks/` and what
+stands behind it: `tools/`, `mise.lock`, `uv.lock` and the schemas in `third_party/oscal/`. The catalogs here are not
+what a release counts: each says its own version.
+
+A release is a tag `v1.2.3` on a commit of `main`, and its number says what it does to a repository that follows it:
+
+| The number that grows | What changed | What a follower does |
+|---|---|---|
+| the first, `v2.0.0` | a reader gives another catalog from the same sources; a key of `source.json` is now needed, or means something else; a command has another name | builds its catalogs again and reads the notes of the release, which say what to change |
+| the second, `v1.3.0` | a new reader, kind, key or command; every catalog that passed is still, byte for byte, what its sources give | nothing |
+| the third, `v1.2.4` | a correction, or a newer version of a tool, that changes no catalog that passed | nothing |
+
+`mise run check:catalogs` proves the second and the third only for the kinds that a catalog here uses. A reader that
+only catalogs kept elsewhere use, such as `opengroup` or `oscal-archive`, has its tests and nothing more here: a
+release that touches one goes to one such repository before the others.
+
+To release, a person with the right to push a tag writes the notes as its message and pushes it:
+
+    git tag -a v1.2.3 -m "<what changes for a repository that follows>" <commit of main> && git push origin v1.2.3
+
+`lifecycle.yml` sees the tag and publishes the release on GitHub: the source at the tag, its SBOM and their signed
+provenance, with the message first in its notes. A tag never moves and is never deleted: a rule of this repository
+refuses both.
 
 ## Licences
 
